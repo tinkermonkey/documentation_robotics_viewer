@@ -18,9 +18,9 @@ REST APIs, operations, endpoints, and API integrations.
 | ------------------------- | ----- |
 | Elements                  | 49    |
 | Intra-Layer Relationships | 42    |
-| Inter-Layer Relationships | 51    |
+| Inter-Layer Relationships | 50    |
 | Inbound Relationships     | 1     |
-| Outbound Relationships    | 50    |
+| Outbound Relationships    | 49    |
 
 **Cross-Layer References**:
 
@@ -140,7 +140,6 @@ flowchart TB
 | `api.operation.references.application.applicationservice`                              | `api.operation.get-changeset-verification`                                                       | `application.applicationservice.plan-verification`                  | `application` | `references` | many-to-many | medium   |
 | `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-changeset-verification`                                                       | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                                       | `api.operation.get-changeset-verification`                                                       | `motivation.requirement.plan-outcome-reads-as-architecture`         | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `api.operation.serves.application.applicationcomponent`                                | `api.operation.get-changeset-verification`                                                       | `application.applicationcomponent.architecture-canvas`              | `application` | `serves`     | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`                              | `api.operation.get-ws`                                                                           | `application.applicationservice.web-socket-client`                  | `application` | `references` | many-to-many | medium   |
 | `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-ws`                                                                           | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`                              | `api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`   | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
@@ -603,7 +602,6 @@ The per-element result of `changeset_verify` for a plan against an as-built chan
 | inter-layer | `application.applicationservice.plan-verification`          | `references` | outbound  |
 | inter-layer | `security.securitypolicy.bearer-token-policy`               | `requires`   | outbound  |
 | inter-layer | `motivation.requirement.plan-outcome-reads-as-architecture` | `satisfies`  | outbound  |
-| inter-layer | `application.applicationcomponent.architecture-canvas`      | `serves`     | outbound  |
 | intra-layer | `api.securityscheme.bearer-auth-scheme`                     | `uses`       | outbound  |
 | intra-layer | `api.pathitem.changeset-verification-path`                  | `composes`   | inbound   |
 
@@ -1285,4 +1283,4 @@ Token as ?token= query param; used for WebSocket connection authentication where
 
 ---
 
-Generated: 2026-11-25T14:21:11.200Z | Model Version: 0.1.0
+Generated: 2026-11-29T12:58:38.235Z | Model Version: 0.1.0

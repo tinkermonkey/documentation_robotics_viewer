@@ -18,8 +18,8 @@ Data entities, relationships, and data structure definitions.
 | ------------------------- | ----- |
 | Elements                  | 40    |
 | Intra-Layer Relationships | 14    |
-| Inter-Layer Relationships | 106   |
-| Inbound Relationships     | 90    |
+| Inter-Layer Relationships | 83    |
+| Inbound Relationships     | 67    |
 | Outbound Relationships    | 16    |
 
 **Cross-Layer References**:
@@ -108,29 +108,6 @@ flowchart TB
 | `582fd707-9e0d-4a98-9b47-b3cda7b26c3d-realizes-ea84399d-45dc-4fef-a5a1-759c9b5b5870`   | `582fd707-9e0d-4a98-9b47-b3cda7b26c3d`                                                                                                | `ea84399d-45dc-4fef-a5a1-759c9b5b5870`            | `business`   | `realizes`   | unknown      | unknown  |
 | `801c2caa-ec19-4175-bec8-970067823754-references-0fa2ddb9-02df-426f-9c9c-89b857b9dc78` | `801c2caa-ec19-4175-bec8-970067823754`                                                                                                | `0fa2ddb9-02df-426f-9c9c-89b857b9dc78`            | `security`   | `references` | unknown      | unknown  |
 | `a0080aee-7e84-4c2c-8d76-0cd604bfd7f5-realizes-ea84399d-45dc-4fef-a5a1-759c9b5b5870`   | `a0080aee-7e84-4c2c-8d76-0cd604bfd7f5`                                                                                                | `ea84399d-45dc-4fef-a5a1-759c9b5b5870`            | `business`   | `realizes`   | unknown      | unknown  |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.app-shell`                                                                                          | `data-model.objectschema.chat-message`            | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.architecture-canvas`                                                                                | `data-model.objectschema.c4-export-mark`          | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.architecture-canvas`                                                                                | `data-model.objectschema.c4-model`                | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.architecture-canvas`                                                                                | `data-model.objectschema.c4-plan-comparison`      | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.architecture-canvas`                                                                                | `data-model.objectschema.c4-view`                 | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.architecture-canvas`                                                                                | `data-model.objectschema.changeset-detail`        | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.architecture-canvas`                                                                                | `data-model.objectschema.plan-verification`       | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.c4-diagram`                                                                                         | `data-model.objectschema.c4-plan-comparison`      | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.c4-diagram`                                                                                         | `data-model.objectschema.c4-view`                 | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.c4-diagram`                                                                                         | `data-model.objectschema.plan-verification`       | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.change-inspector`                                                                                   | `data-model.objectschema.delete-blocker`          | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.changeset-canvas`                                                                                   | `data-model.objectschema.changeset-detail`        | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.changeset-canvas`                                                                                   | `data-model.objectschema.changeset-summary`       | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.changeset-inbox`                                                                                    | `data-model.objectschema.changeset-summary`       | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.changeset-inspector`                                                                                | `data-model.objectschema.changeset-detail`        | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.changeset-review-panel`                                                                             | `data-model.objectschema.changeset-action-result` | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.changeset-review-panel`                                                                             | `data-model.objectschema.changeset-detail`        | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.changeset-review-panel`                                                                             | `data-model.objectschema.commit-body`             | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.changeset-review-panel`                                                                             | `data-model.objectschema.review-decision`         | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.commit-progress-bar`                                                                                | `data-model.objectschema.commit-progress`         | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.drift-notice`                                                                                       | `data-model.objectschema.changeset-detail`        | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.review-parts`                                                                                       | `data-model.objectschema.change-origin`           | `data-model` | `accesses`   | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema`                    | `application.applicationcomponent.tier1-panel`                                                                                        | `data-model.objectschema.tier1status`             | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`                     | `application.applicationfunction.chat-frame-routing`                                                                                  | `data-model.objectschema.checkout-ref`            | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`                     | `application.applicationfunction.chat-store`                                                                                          | `data-model.objectschema.chat-message`            | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`                     | `application.applicationfunction.chat-store`                                                                                          | `data-model.objectschema.tool-invocation-content` | `data-model` | `accesses`   | many-to-many | medium   |
@@ -291,12 +268,11 @@ What a mark on a drawn box or arrow becomes in an export: its status key (an ove
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate  | Direction |
-| ----------- | ------------------------------------------------------ | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.c4-diagram-export`     | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.c4-diagram-marks`      | `accesses` | inbound   |
-| inter-layer | `business.businessobject.architecture-model`           | `realizes` | outbound  |
+| Type        | Related Element                                    | Predicate  | Direction |
+| ----------- | -------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationservice.c4-diagram-export` | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.c4-diagram-marks`  | `accesses` | inbound   |
+| inter-layer | `business.businessobject.architecture-model`       | `realizes` | outbound  |
 
 ### C4 Model {#c4-model}
 
@@ -314,16 +290,15 @@ The C4 reading of a DR model: elements (id, kind, name, technology, description,
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate  | Direction |
-| ----------- | ------------------------------------------------------ | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.c4-changeset-diff`     | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.c4-diagram-export`     | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.c4-model-transform`    | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.c4-plan-comparison`    | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.c4-view-scoping`       | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.use-c4model`           | `accesses` | inbound   |
-| inter-layer | `business.businessobject.architecture-model`           | `realizes` | outbound  |
+| Type        | Related Element                                     | Predicate  | Direction |
+| ----------- | --------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationservice.c4-changeset-diff`  | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.c4-diagram-export`  | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.c4-model-transform` | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.c4-plan-comparison` | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.c4-view-scoping`    | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.use-c4model`        | `accesses` | inbound   |
+| inter-layer | `business.businessobject.architecture-model`        | `realizes` | outbound  |
 
 ### C4 Plan Comparison {#c4-plan-comparison}
 
@@ -341,13 +316,11 @@ The result of `compareC4Plan`: per C4 element and relationship the worst verdict
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate  | Direction |
-| ----------- | ------------------------------------------------------ | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `accesses` | inbound   |
-| inter-layer | `application.applicationcomponent.c4-diagram`          | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.c4-plan-comparison`    | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.use-c4model`           | `accesses` | inbound   |
-| inter-layer | `business.businessobject.architecture-model`           | `realizes` | outbound  |
+| Type        | Related Element                                     | Predicate  | Direction |
+| ----------- | --------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationservice.c4-plan-comparison` | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.use-c4model`        | `accesses` | inbound   |
+| inter-layer | `business.businessobject.architecture-model`        | `realizes` | outbound  |
 
 ### C4 View {#c4-view}
 
@@ -365,17 +338,15 @@ One C4 diagram: level, scope element, the elements in scope, the outside element
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate  | Direction |
-| ----------- | ------------------------------------------------------ | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `accesses` | inbound   |
-| inter-layer | `application.applicationcomponent.c4-diagram`          | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.c4-changeset-diff`     | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.c4-diagram-export`     | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.c4-diagram-layout`     | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.c4-diagram-marks`      | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.c4-plan-comparison`    | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.c4-view-scoping`       | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.use-c4model`           | `accesses` | inbound   |
+| Type        | Related Element                                     | Predicate  | Direction |
+| ----------- | --------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationservice.c4-changeset-diff`  | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.c4-diagram-export`  | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.c4-diagram-layout`  | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.c4-diagram-marks`   | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.c4-plan-comparison` | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.c4-view-scoping`    | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.use-c4model`        | `accesses` | inbound   |
 
 ### ChangeOrigin {#changeorigin}
 
@@ -395,7 +366,6 @@ Who decided a staged change: by (tier0, tier1, agent) with rule, provider, model
 
 | Type        | Related Element                                        | Predicate  | Direction |
 | ----------- | ------------------------------------------------------ | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.review-parts`        | `accesses` | inbound   |
 | inter-layer | `application.applicationservice.change-origin-helpers` | `accesses` | inbound   |
 
 ### ChangesetActionResult {#changesetactionresult}
@@ -414,10 +384,9 @@ The response of POST /api/changesets/:id/commit and /discard: id, name, status, 
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate  | Direction |
-| ----------- | --------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-review-panel` | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.use-changesets`           | `accesses` | inbound   |
+| Type        | Related Element                                 | Predicate  | Direction |
+| ----------- | ----------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationservice.use-changesets` | `accesses` | inbound   |
 
 ### ChangesetDetail {#changesetdetail}
 
@@ -437,11 +406,6 @@ GET /api/changesets/:id's body: the changeset with its changes, revision, unstag
 
 | Type        | Related Element                                            | Predicate  | Direction |
 | ----------- | ---------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas`     | `accesses` | inbound   |
-| inter-layer | `application.applicationcomponent.changeset-canvas`        | `accesses` | inbound   |
-| inter-layer | `application.applicationcomponent.changeset-inspector`     | `accesses` | inbound   |
-| inter-layer | `application.applicationcomponent.changeset-review-panel`  | `accesses` | inbound   |
-| inter-layer | `application.applicationcomponent.drift-notice`            | `accesses` | inbound   |
 | inter-layer | `application.applicationservice.changeset-impact-analysis` | `accesses` | inbound   |
 | inter-layer | `application.applicationservice.use-c4model`               | `accesses` | inbound   |
 | inter-layer | `business.businessobject.changeset`                        | `realizes` | outbound  |
@@ -462,12 +426,10 @@ One entry of GET /api/changesets's list, as the viewer reads it: id, name, statu
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate  | Direction |
-| ----------- | --------------------------------------------------- | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-canvas` | `accesses` | inbound   |
-| inter-layer | `application.applicationcomponent.changeset-inbox`  | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.use-changesets`     | `accesses` | inbound   |
-| inter-layer | `business.businessobject.changeset`                 | `realizes` | outbound  |
+| Type        | Related Element                                 | Predicate  | Direction |
+| ----------- | ----------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationservice.use-changesets` | `accesses` | inbound   |
+| inter-layer | `business.businessobject.changeset`             | `realizes` | outbound  |
 
 ### ChatConversation {#chatconversation}
 
@@ -507,7 +469,6 @@ Multi-part chat conversation message; contains a role (user/assistant/system), o
 
 | Type        | Related Element                                   | Predicate     | Direction |
 | ----------- | ------------------------------------------------- | ------------- | --------- |
-| inter-layer | `application.applicationcomponent.app-shell`      | `accesses`    | inbound   |
 | inter-layer | `application.applicationfunction.chat-store`      | `accesses`    | inbound   |
 | inter-layer | `application.applicationservice.chat-adapter`     | `accesses`    | inbound   |
 | inter-layer | `application.applicationservice.chat-service`     | `accesses`    | inbound   |
@@ -556,10 +517,9 @@ POST /api/changesets/:id/commit's optional body, the reviewed Apply: drop (the s
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate  | Direction |
-| ----------- | --------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-review-panel` | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.changeset-review-model`   | `accesses` | inbound   |
+| Type        | Related Element                                         | Predicate  | Direction |
+| ----------- | ------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationservice.changeset-review-model` | `accesses` | inbound   |
 
 ### Commit Progress {#commit-progress}
 
@@ -577,10 +537,9 @@ The dr CLI's changeset.commit.progress WebSocket event (documentation_robotics#1
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate  | Direction |
-| ----------- | ------------------------------------------------------ | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.commit-progress-bar` | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.commit-progress`       | `accesses` | inbound   |
+| Type        | Related Element                                  | Predicate  | Direction |
+| ----------- | ------------------------------------------------ | ---------- | --------- |
+| inter-layer | `application.applicationservice.commit-progress` | `accesses` | inbound   |
 
 ### DeleteBlocker {#deleteblocker}
 
@@ -595,12 +554,6 @@ A relationship that still uses an element a staged delete removes; the server re
 | Name | Value  |
 | ---- | ------ |
 | type | object |
-
-#### Relationships
-
-| Type        | Related Element                                     | Predicate  | Direction |
-| ----------- | --------------------------------------------------- | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.change-inspector` | `accesses` | inbound   |
 
 ### ExtractedReference {#extractedreference}
 
@@ -764,8 +717,6 @@ The wire shape of Get Changeset Verification, validated before it reaches React 
 
 | Type        | Related Element                                                                                                                       | Predicate  | Direction |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas`                                                                                | `accesses` | inbound   |
-| inter-layer | `application.applicationcomponent.c4-diagram`                                                                                         | `accesses` | inbound   |
 | inter-layer | `application.applicationservice.c4-diagram-marks`                                                                                     | `accesses` | inbound   |
 | inter-layer | `application.applicationservice.c4-model-transform`                                                                                   | `accesses` | inbound   |
 | inter-layer | `application.applicationservice.c4-plan-comparison`                                                                                   | `accesses` | inbound   |
@@ -883,11 +834,10 @@ A reviewer's verdict on one change (keep, drop, ask) by sequence, with note, the
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate  | Direction |
-| ----------- | --------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-review-panel` | `accesses` | inbound   |
-| inter-layer | `application.applicationfunction.local-review-store`      | `accesses` | inbound   |
-| inter-layer | `application.applicationservice.changeset-review-model`   | `accesses` | inbound   |
+| Type        | Related Element                                         | Predicate  | Direction |
+| ----------- | ------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationfunction.local-review-store`    | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.changeset-review-model` | `accesses` | inbound   |
 
 ### SourceReference {#sourcereference}
 
@@ -965,11 +915,10 @@ GET /api/tier1's body: Tier 1 state, provider and model, credential sources (nev
 
 #### Relationships
 
-| Type        | Related Element                                                                                           | Predicate  | Direction |
-| ----------- | --------------------------------------------------------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel`                                                            | `accesses` | inbound   |
-| inter-layer | `testing.testcasesketch.to-tier1status-keeps-a-well-formed-warming-object-and-drops-a-malformed-one`      | `tests`    | inbound   |
-| inter-layer | `testing.testcasesketch.to-tier1status-keeps-mode-only-as-suggest-or-stage-and-routings-string-upstreams` | `tests`    | inbound   |
+| Type        | Related Element                                                                                           | Predicate | Direction |
+| ----------- | --------------------------------------------------------------------------------------------------------- | --------- | --------- |
+| inter-layer | `testing.testcasesketch.to-tier1status-keeps-a-well-formed-warming-object-and-drops-a-malformed-one`      | `tests`   | inbound   |
+| inter-layer | `testing.testcasesketch.to-tier1status-keeps-mode-only-as-suggest-or-stage-and-routings-string-upstreams` | `tests`   | inbound   |
 
 ### ToolInvocationContent {#toolinvocationcontent}
 
@@ -1109,4 +1058,4 @@ Branded string type for architecture element IDs (dot-notation format: layer.typ
 
 ---
 
-Generated: 2026-11-25T14:21:11.200Z | Model Version: 0.1.0
+Generated: 2026-11-29T13:21:34.037Z | Model Version: 0.1.0

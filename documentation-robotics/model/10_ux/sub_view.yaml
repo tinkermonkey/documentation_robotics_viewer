@@ -5,9 +5,7 @@ ux.subview.changeset-impact-tab:
   type: subview
   layer_id: ux
   name: Changeset Impact Tab
-  description: "The Changesets view's Impact tab: layer lanes of what the changed
-    elements reach, with Find, Show, Follow, filter facets, grouped large lanes
-    and a focus breadcrumb."
+  description: "The Changesets view's Impact tab: layer lanes of what the changed elements reach, with Find, Show, Follow, filter facets, grouped large lanes and a focus breadcrumb."
   source_reference:
     provenance: extracted
     locations:
@@ -24,8 +22,7 @@ ux.subview.changeset-review-list:
   type: subview
   layer_id: ux
   name: Changeset Review List
-  description: "The Changesets view's Review tab: labelled columns, change chips,
-    decision pills and link chains."
+  description: "The Changesets view's Review tab: labelled columns, change chips, decision pills and link chains."
   attributes:
     title: Review
   source_reference:
@@ -44,9 +41,7 @@ ux.subview.change-inspector-panel:
   type: subview
   layer_id: ux
   name: Change Inspector Panel
-  description: "The Changesets view's inspector with one change selected: layer
-    band, labelled change and decision, link card, neighbourhood, links with
-    direction, source reference."
+  description: "The Changesets view's inspector with one change selected: layer band, labelled change and decision, link card, neighbourhood, links with direction, source reference."
   attributes:
     title: Change
   source_reference:
@@ -65,10 +60,7 @@ ux.subview.changeset-inbox:
   type: subview
   layer_id: ux
   name: Changeset Inbox
-  description: "The Changesets view with no changeset open: changesets sorted by
-    purpose and what they need (waiting on you or on DrBot, ready to land as
-    built, verification records paired with their plan), then the history with
-    each one's purpose."
+  description: "The Changesets view with no changeset open: changesets sorted by purpose and what they need (waiting on you or on DrBot, ready to land as built, verification records paired with their plan), then the history with each one's purpose."
   attributes:
     title: Inbox
   source_reference:
@@ -87,9 +79,7 @@ ux.subview.tier1-panel:
   type: subview
   layer_id: ux
   name: Tier1 Panel
-  description: Tier 1 state and this month's spend, above the inbox history; while
-    warming, the fill's progress; the mode (stages without the agent / suggests
-    only) and, for OpenRouter, where card text may go.
+  description: Tier 1 state and this month's spend, above the inbox history; while warming, the fill's progress; the mode (stages without the agent / suggests only) and, for OpenRouter, where card text may go.
   attributes:
     title: Tier 1
   source_reference:
@@ -108,9 +98,7 @@ ux.subview.page-view:
   type: subview
   layer_id: ux
   name: Page View
-  description: "The page mode of the Model and Schema views (#/model/page): a
-    layer, node type or element as a detail page with tables and a neighbourhood
-    graph."
+  description: "The page mode of the Model and Schema views (#/model/page): a layer, node type or element as a detail page with tables and a neighbourhood graph."
   attributes:
     title: Page
   source_reference:
@@ -129,9 +117,7 @@ ux.subview.lanes-by-type:
   type: subview
   layer_id: ux
   name: Lanes by Type
-  description: "Model view, View = Lanes by type: one lane per node type in the
-    selected DR layer, titled with the plural type name and count; selection
-    shared with the Inspector drawer."
+  description: "Model view, View = Lanes by type: one lane per node type in the selected DR layer, titled with the plural type name and count; selection shared with the Inspector drawer."
   source_reference:
     provenance: extracted
     locations:
@@ -148,9 +134,7 @@ ux.subview.hive-by-type:
   type: subview
   layer_id: ux
   name: Hive by Type
-  description: "Model view, View = Hive by type: one axis per node type, busiest
-    elements farthest out, links as curves; offered only for layers with 3 or
-    more types."
+  description: "Model view, View = Hive by type: one axis per node type, busiest elements farthest out, links as curves; offered only for layers with 3 or more types."
   source_reference:
     provenance: extracted
     locations:
@@ -167,13 +151,14 @@ ux.subview.c4-diagram:
   type: subview
   layer_id: ux
   name: C4 Diagram
-  description: "Architecture view, the diagram area: the scope's boundary, a card
-    per person, system, container or component, and labelled arrows between
-    them, with pan, zoom and fit. With an overlaid changeset, op marks on cards
-    and arrows; with a plan + as-built pair, verdict marks instead (glyph and
-    line style, never colour alone)."
+  description: "Architecture view, the diagram area: the scope's boundary, a card per person, system, container or component, and labelled arrows between them, with pan, zoom and fit. With an overlaid changeset, op marks on cards and arrows; with a plan + as-built pair, verdict marks instead (glyph and line style, never colour alone)."
   attributes:
     title: C4 Diagram
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/C4Diagram.tsx
+        symbol: C4Diagram
   metadata:
     created_at: 2026-11-20T15:40:02.906Z
     updated_at: 2026-11-20T15:40:02.906Z
@@ -185,12 +170,7 @@ ux.subview.c4-changeset-bar:
   type: subview
   layer_id: ux
   name: C4 Changeset Bar
-  description: "The Architecture view's changeset overlay bar under the
-    breadcrumb: a changeset picker (staged first, then applied), its name and
-    purpose, a drift badge when commit is blocked, a tally, the number of
-    changes in the drawn scope (\"37 changes in Web App, each counted once\",
-    matching the \"N changes inside\" chip that led there), the legend and
-    Clear."
+  description: 'The Architecture view''s changeset overlay bar under the breadcrumb: a changeset picker (staged first, then applied), its name and purpose, a drift badge when commit is blocked, a tally, the number of changes in the drawn scope ("37 changes in Web App, each counted once", matching the "N changes inside" chip that led there), the legend and Clear.'
   source_reference:
     provenance: manual
     locations:
@@ -207,12 +187,7 @@ ux.subview.c4-plan-comparison-bar:
   type: subview
   layer_id: ux
   name: C4 Plan Comparison Bar
-  description: "The Architecture view's bar for a plan + as-built pair
-    (`?changeset=` + `?built=`): the plan and as-built names with a picker for
-    the as-built (the plan's verification records first, then any as-built or
-    reconcile changeset), the overall verdict, a tally per verdict, the legend,
-    what the diagrams leave out, Review in Changesets and Clear. With an older
-    dr CLI it says the server can't compare and how to upgrade."
+  description: "The Architecture view's bar for a plan + as-built pair (`?changeset=` + `?built=`): the plan and as-built names with a picker for the as-built (the plan's verification records first, then any as-built or reconcile changeset), the overall verdict, a tally per verdict, the legend, what the diagrams leave out, Review in Changesets and Clear. With an older dr CLI it says the server can't compare and how to upgrade."
   source_reference:
     provenance: manual
     locations:
@@ -229,10 +204,7 @@ ux.subview.c4-export-menu:
   type: subview
   layer_id: ux
   name: C4 Export Menu
-  description: "The Architecture view's Export control in the page header: a menu
-    of SVG, PNG, Structurizr DSL and PlantUML, keyboard operable, each item a
-    download named `<level>-<scope>.<ext>`; disabled until the diagram is laid
-    out, with a status message after a download."
+  description: "The Architecture view's Export control in the page header: a menu of SVG, PNG, Structurizr DSL and PlantUML, keyboard operable, each item a download named `<level>-<scope>.<ext>`; disabled until the diagram is laid out, with a status message after a download."
   source_reference:
     provenance: manual
     locations:
@@ -249,9 +221,7 @@ ux.subview.checkout-switcher:
   type: subview
   layer_id: ux
   name: Checkout Switcher
-  description: "In the topbar: the current project and checkout as two Heimdall
-    Selects, listing the farm's projects and the chosen project's checkouts;
-    switching opens the same view in the other checkout without a new link."
+  description: "In the topbar: the current project and checkout as two Heimdall Selects, listing the farm's projects and the chosen project's checkouts; switching opens the same view in the other checkout without a new link."
   source_reference:
     provenance: manual
     locations:
@@ -260,4 +230,80 @@ ux.subview.checkout-switcher:
   metadata:
     created_at: 2026-11-24T11:32:08.569Z
     updated_at: 2026-11-24T11:32:08.569Z
+    version: 1
+ux.subview.changeset-inspector:
+  id: 1d94497e-d915-4f3b-905e-7593a870b248
+  path: ux.subview.changeset-inspector
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Changeset Inspector
+  description: "The Changesets view's right pane: status, the drift badge and base-drift section (what the base changed under the changeset), blast radius, added/modified/deleted counts, and Apply / Discard (behind confirmation) for a staged changeset."
+  attributes:
+    title: Changeset inspector
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ChangesetInspector.tsx
+        symbol: ChangesetInspector
+  metadata:
+    created_at: 2026-11-29T11:29:51.355Z
+    updated_at: 2026-11-29T11:29:51.355Z
+    version: 1
+ux.subview.annotations-section:
+  id: 47e8d28a-7004-48ca-8f57-0cf200f70290
+  path: ux.subview.annotations-section
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Annotations Section
+  description: "Annotation threads on the selected element in the inspector: create, edit, resolve, delete and reply, refreshed live from the server's annotation.* broadcasts."
+  attributes:
+    title: Annotations
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/AnnotationsSection.tsx
+        symbol: AnnotationsSection
+  metadata:
+    created_at: 2026-11-29T11:29:51.358Z
+    updated_at: 2026-11-29T11:29:51.358Z
+    version: 1
+ux.subview.edge-inspector:
+  id: 37761c88-0a28-4efd-96cf-bcd1613e8d30
+  path: ux.subview.edge-inspector
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Edge Inspector
+  description: "Inspector content for a selected relationship edge: its predicate (with the predicate tooltip), source and target, and their layers."
+  attributes:
+    title: Edge inspector
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/EdgeInspector.tsx
+        symbol: EdgeInspector
+  metadata:
+    created_at: 2026-11-29T11:29:51.358Z
+    updated_at: 2026-11-29T11:29:51.358Z
+    version: 1
+ux.subview.relationships-with-tooltips:
+  id: 4465d9a4-0210-4793-b8a2-50a9c237f211
+  path: ux.subview.relationships-with-tooltips
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Relationships With Tooltips
+  description: The inspector's Outgoing / Incoming relationship rows and the Followed across layers section (Follow control, reach strip, followed rows with hop badges), with predicate tooltips and click-to-navigate.
+  attributes:
+    title: Relationships
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/RelationshipsWithTooltips.tsx
+        symbol: RelationshipsWithTooltips
+  metadata:
+    created_at: 2026-11-29T11:29:51.358Z
+    updated_at: 2026-11-29T11:29:51.358Z
     version: 1

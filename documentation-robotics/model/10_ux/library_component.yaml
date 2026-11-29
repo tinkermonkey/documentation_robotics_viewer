@@ -1,0 +1,379 @@
+ux.librarycomponent.app-shell:
+  id: 7339cb65-1493-4568-bad2-27f41dfa9dba
+  path: ux.librarycomponent.app-shell
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: App Shell
+  description: "The viewer's four-pane frame: topbar, sidebar nav tree, the active view's canvas (with its inspector), the DrBot chat drawer and the status bar. The Architecture view's canvas takes the canvas pane like the Model, Schema and Changesets views, with no inspector column. Mounts the live model/changeset/annotation refetch hooks."
+  attributes:
+    type: layout
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/AppShell.tsx
+        symbol: AppShell
+  metadata:
+    created_at: 2026-11-29T11:29:51.359Z
+    updated_at: 2026-11-29T11:29:51.359Z
+    version: 1
+ux.librarycomponent.nav-tree:
+  id: 6d90f893-ec62-49d9-b183-5cdcc18c5eca
+  path: ux.librarycomponent.nav-tree
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Nav Tree
+  description: "Sidebar navigation: an accordion of Architecture / Model / Schema / Changesets sections. Architecture lists the C4 levels (Context, Containers) and, under Containers, each container with its components nested as the C4 model nests them; a row opens that diagram scope. Model, Schema and Changesets each have the spec's layers (in the order the spec gives). A Model layer opens onto its node types (count, A–Z, collapsed), each holding its elements (A–Z); a Schema layer lists its node types; Changesets groups the changesets under Open (staged, expanded) and Closed (applied / discarded, collapsed), each with its count, an empty group hidden. Opening a type group or a changeset group is local tree state and pushes no history. Reveals the current selection, opening its type group or changeset group and scrolling it into view after any navigation, including a deep link whose element rows only appear once the model or changesets load."
+  attributes:
+    type: navigation
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/NavTree.tsx
+        symbol: NavTree
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.review-parts:
+  id: 7cbd6f77-ca48-4b64-98f7-08caf2c740d2
+  path: ux.librarycomponent.review-parts
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Review Parts
+  description: "Shared review pieces: the change chip (with glyph), the decision pill, the origin badge, the layer swatch and the link chain chip ([source] —predicate→ [target], dashed when an end is added here)."
+  attributes:
+    type: display
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/reviewParts.tsx
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.change-link-card:
+  id: aee21a1d-f0c6-47e9-b796-73e3d4c084df
+  path: ux.librarycomponent.change-link-card
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Change Link Card
+  description: "A link change in the inspector as source card → predicate → target card, after the Model view's EdgeInspector (Heimdall GraphEdgeInspector): each card shows layer swatch, type, name, description and NEW or 'in the model'; the predicate shows its meaning (PredicateTooltip). The raw source::predicate::target id folds under Identifier."
+  attributes:
+    type: display
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ChangeLinkCard.tsx
+        symbol: ChangeLinkCard
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.change-neighbourhood:
+  id: 8242ce87-439a-4df0-8dc2-ce0e538aa710
+  path: ux.librarycomponent.change-neighbourhood
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Change Neighbourhood
+  description: "Compact layer lanes in the change inspector: the selected element (or both ends of a link) and its reach at the inspector's Follow depth, each lane's elements wrapping (a GraphCanvas lanes graph is one row per layer and unreadable at inspector width). The focused element is amber, elements this changeset adds are dashed, other changed ones carry the Impact op outline, elements past the direct links are faded; an element with a change opens it, and Open in Impact focuses the same element there."
+  attributes:
+    type: chart
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ChangeNeighbourhood.tsx
+        symbol: ChangeNeighbourhood
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.error-boundary:
+  id: 66eca104-f4c7-46b2-9540-cbfafc547245
+  path: ux.librarycomponent.error-boundary
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Error Boundary
+  description: React error boundary that wraps the changeset review panel, the change inspector and the Tier 1 panel so a bad payload degrades locally instead of blanking the viewer.
+  attributes:
+    type: feedback
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ErrorBoundary.tsx
+        symbol: ErrorBoundary
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.left-rail:
+  id: 70b5d2e7-feb8-4c77-852c-7856646cd5cb
+  path: ux.librarycomponent.left-rail
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Left Rail
+  description: "The shell's left navigation column: the view switch (Model, Schema, Changesets) above the 3-level nav tree. Its footer reads SPEC {version} from the spec manifest (useSpec), or — when the server sends none."
+  attributes:
+    type: navigation
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/LeftRail.tsx
+        symbol: LeftRail
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.topbar:
+  id: cd7e6da0-17bb-4c3f-9847-facd1ff74998
+  path: ux.librarycomponent.topbar
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Topbar
+  description: "The shell's top bar: title, the project and checkout switcher, the element and node-type search box, connection state, light/dark canvas toggle and the DrBot drawer toggle."
+  attributes:
+    type: navigation
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/Topbar.tsx
+        symbol: Topbar
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.status-bar:
+  id: 937437d3-db4d-418b-a425-b31d7fecb695
+  path: ux.librarycomponent.status-bar
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Status Bar
+  description: "The shell's bottom status bar (Heimdall Statusbar): connection, model and selection status. Its right side reads cli {version}, the version GET /health reports as cliVersion, or — when the server doesn't send one (never /health's API version). While a changeset commit started outside this tab (the CLI, MCP or DrBot) reports changeset.commit.progress, it shows a compact progress item for it."
+  attributes:
+    type: feedback
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/StatusBar.tsx
+        symbol: StatusBar
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.model-card-node:
+  id: 5cc58bcd-74f1-4dcd-a449-3d13ef1e73f1
+  path: ux.librarycomponent.model-card-node
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Model Card Node
+  description: Card presentation of a model element on the graph canvas (the default Display), with domain swatch and type; selects through selectFromCanvas.
+  attributes:
+    type: display
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ModelCardNode.tsx
+        symbol: ModelCardNode
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.pill-node:
+  id: de313039-8f1c-4ce2-8ce6-a6731939ddc5
+  path: ux.librarycomponent.pill-node
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Pill Node
+  description: "Compact pill presentation of a graph node: the Pill display mode and inter-layer (foreign) neighbours, which navigate to their home layer on click."
+  attributes:
+    type: display
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/PillNode.tsx
+        symbol: PillNode
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.neighborhood-graph-view:
+  id: 1e52aca7-ca44-4760-854d-954f1755d3f9
+  path: ux.librarycomponent.neighborhood-graph-view
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Neighborhood Graph View
+  description: Small graph of an element's or node type's direct neighbourhood on the page view.
+  attributes:
+    type: chart
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/NeighborhoodGraphView.tsx
+        symbol: NeighborhoodGraphView
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.predicate-tooltip:
+  id: 2cf63b67-e3e0-4273-b31b-85ebc99d570b
+  path: ux.librarycomponent.predicate-tooltip
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Predicate Tooltip
+  description: Explains a relationship predicate on hover after a 3s dwell (immediately on keyboard focus), in the inspector, page tables and edge inspector.
+  attributes:
+    type: feedback
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/PredicateTooltip.tsx
+        symbol: PredicateTooltip
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.rich-tooltip:
+  id: 344fdaee-5565-4089-8e94-2cffc142fc86
+  path: ux.librarycomponent.rich-tooltip
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Rich Tooltip
+  description: "The viewer's own positioned tooltip card (TooltipCard): tries all four sides, tracks its anchor through pan and zoom, and stops swallowing clicks when it has to overlap its trigger."
+  attributes:
+    type: feedback
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/RichTooltip.tsx
+        symbol: RichTooltip
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.node-type-tooltip:
+  id: 425e68ef-5524-4731-88eb-03bf309e273d
+  path: ux.librarycomponent.node-type-tooltip
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Node Type Tooltip
+  description: "Hover card for a node type: its definition and the connections the spec allows."
+  attributes:
+    type: feedback
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/NodeTypeTooltip.tsx
+        symbol: NodeTypeTooltip
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.node-type-badge:
+  id: 3e105e7b-9700-4918-b639-af222e86a08b
+  path: ux.librarycomponent.node-type-badge
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Node Type Badge
+  description: Small badge naming an element's node type, used in inspector and page headers.
+  attributes:
+    type: display
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/NodeTypeBadge.tsx
+        symbol: NodeTypeBadge
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.drift-notice:
+  id: 8ad0767a-3635-4b77-813c-ce1e50ca8eed
+  path: ux.librarycomponent.drift-notice
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Drift Notice
+  description: "How a changeset's base drift reads in the Changesets view: the 'Base changed since this was staged' badge (inbox card, canvas header, inspector) for a plan whose drift blocks a commit, the summary card's note before Apply (the server will likely refuse the commit; ask DrBot to restage; the viewer can't land it anyway, the commit route takes no force; Apply stays enabled), and the inspector overview's drift section (message, the staged changes the base now overlaps, per-layer base change counts, a cut list said as cut). Content-free drift is a quiet note, unknown says it couldn't be checked, a verification record or settled changeset only shows the server's message."
+  attributes:
+    type: feedback
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/DriftNotice.tsx
+        symbol: src.apps.embedded.ui.DriftNotice
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.markdown-text:
+  id: caebbb3a-b4f6-44a9-bdd6-995c8c9daf95
+  path: ux.librarycomponent.markdown-text
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Markdown Text
+  description: "Shared renderer for untrusted model prose: node page descriptions and changeset descriptions (#588). Wraps Heimdall's ChatMarkdownContent (react-markdown + GFM, no raw HTML, unsafe URLs stripped) in canvas-token page typography so plain text reads as a paragraph. A foldable variant shows a long text folded behind a Show more / Show less button (aria-expanded); an inline excerpt variant renders only the first paragraph, as inline text (code spans, emphasis, links as plain text), never a list or heading, for a card."
+  attributes:
+    type: display
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/MarkdownText.tsx
+        symbol: MarkdownText
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.commit-progress-bar:
+  id: ec38cfdf-0429-48de-91fe-6ffd47dc3df5
+  path: ux.librarycomponent.commit-progress-bar
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Commit Progress Bar
+  description: 'ui/CommitProgressBar.tsx: a Heimdall ProgressBar for a commit in flight. Determinate ("Applying 340 of 1,200 changes · saving", role=progressbar with aria-valuenow/max) once the server reports progress; indeterminate ("Applying 1,200 changes…", an animated fill, no valuenow, still when reduced motion is asked) before the first report or on an older dr CLI. A visually hidden polite live region announces at intervals. Used by the changeset review summary card while Apply runs, and in compact form by the status bar for a commit the CLI or DrBot started.'
+  attributes:
+    type: feedback
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/CommitProgressBar.tsx
+        symbol: CommitProgressBar
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
+ux.librarycomponent.load-status:
+  id: d7b36d47-af46-4c4e-8a4d-b09cfebc9c63
+  path: ux.librarycomponent.load-status
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Load Status
+  description: '`ui/LoadStatus.tsx`: the one line a region shows while its first read is pending ("Loading…", a polite role="status" live region whose text is set after mount so it is announced) or after it failed (the read''s error, role="alert"). Used by the nav tree, the canvas and its page view in place of their empty hints.'
+  attributes:
+    type: feedback
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/LoadStatus.tsx
+        symbol: LoadStatus
+  metadata:
+    created_at: 2026-11-29T11:29:51.362Z
+    updated_at: 2026-11-29T11:29:51.362Z
+    version: 1
