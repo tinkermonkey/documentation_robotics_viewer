@@ -112,6 +112,25 @@ describe('c4 model: containment', () => {
     expect(c4.issues.join(' ')).toMatch(/2 application containers/);
   });
 
+  it('reads ux views, sub-views and library components as components, nested by composes (spec 0.16)', () => {
+    const app = node('ux.uxapplication', 'Web', { channel: 'web' });
+    const view = node('ux.view', 'Model View');
+    const sub = node('ux.subview', 'Page View');
+    const shell = node('ux.librarycomponent', 'App Shell');
+    const rail = node('ux.librarycomponent', 'Left Rail');
+    const c4 = buildC4Model(derive([app, view, sub, shell, rail], [link(view, 'composes', sub), link(shell, 'composes', rail)]), {
+      catalog: currentCatalog,
+    });
+    expect(c4.issues).toEqual([]);
+    const at = (x: { id: string }) => c4.byId.get(c4.elementOf.get(x.id)!)!;
+    for (const x of [view, sub, shell, rail]) expect(at(x).kind).toBe('component');
+    expect(at(sub).parentId).toBe(ref(view));
+    expect(at(rail).parentId).toBe(ref(shell));
+    // Nothing owns a view or a library component: they sit in the app container.
+    expect(at(view).parentId).toBe(ref(app));
+    expect(at(shell).parentId).toBe(ref(app));
+  });
+
   it('never closes a containment cycle', () => {
     const a = node('application.applicationcomponent', 'A', { type: 'internal' });
     const b = node('application.applicationcomponent', 'B', { type: 'internal' });

@@ -280,8 +280,10 @@ and `dr serve --foreground`; the token is in `$DR_STATE_DIR/servers/<farm-hash>.
   first in the nav accordion) that draws the model as C4 System Context, Container and Component diagrams.
   `data/c4/` is the transformation layer, pure and keyed on spec ids:
   - `c4Rules.ts`: the rules as data. Element rules (a node type plus an attribute guard → person / external
-    system / container / component), identity (a persona and the business role it `references` are one person;
-    same-named people or external systems merge), containment (`composes` strict; `assigned-to` / `realizes`
+    system / container / component; the ux layer's views, sub-views and library components are components too,
+    as spec 0.16 models front-end components there, #670), identity (a persona and the business role it
+    `references` are one person; same-named people or external systems merge), containment (`composes` strict,
+    between application components, view → sub-view and library component → library component; `assigned-to` / `realizes`
     shared: a part several parents claim goes to their nearest common ancestor), folds (a test, feature, schema
     or API operation attaches to the element it tests, realizes, accesses or references, 2 links deep; system
     software that `serves` a component becomes its technology line), relationship rules (keep, or flip `serves`

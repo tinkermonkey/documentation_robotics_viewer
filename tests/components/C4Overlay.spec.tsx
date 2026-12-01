@@ -63,14 +63,18 @@ const base = buildC4Model(model);
 const containerView = buildC4View(base, 'container');
 const nodeOf = (uuid: string) => payload.nodes.find((n) => n.id === uuid)!;
 
-// A container whose parts include a plain component: that component is deleted.
-const parent = containerView.elements.find((e) => {
-  if (!e.inScope || !e.drillable) return false;
-  return buildC4View(base, 'component', e.id).elements.some((p) => p.inScope && !p.drillable && p.element.sources.length === 1);
-})!;
-const doomed = buildC4View(base, 'component', parent.id).elements.find(
-  (p) => p.inScope && !p.drillable && p.element.sources.length === 1,
-)!;
+// A container whose parts include a plain component with arrows: that component is deleted, so its arrows read removed.
+function deletable(view: C4View) {
+  return view.elements.find(
+    (p) =>
+      p.inScope &&
+      !p.drillable &&
+      p.element.sources.length === 1 &&
+      view.relationships.some((r) => r.sourceId === p.id || r.targetId === p.id),
+  );
+}
+const parent = containerView.elements.find((e) => e.inScope && e.drillable && deletable(buildC4View(base, 'component', e.id)))!;
+const doomed = deletable(buildC4View(base, 'component', parent.id))!;
 // Another container with a model element of its own gets a new description.
 const edited = containerView.elements.find((e) => e.inScope && e.id !== parent.id && e.element.sources.length > 0)!;
 
