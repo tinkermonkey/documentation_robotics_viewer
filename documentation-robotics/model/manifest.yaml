@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.9.0
 spec_version: 0.16.0
 created: 2026-03-19T22:01:43.778Z
-updated: 2026-12-01T13:44:17.262Z
+updated: 2026-12-01T13:56:23.539Z
 project:
   name: Documentation Robotics Viewer
   description: ""
@@ -273,6 +273,9 @@ changeset_history:
     action: committed
   - name: heimdall-ui-0-16
     committed_at: 2026-12-01T13:44:17.258Z
+    action: committed
+  - name: ws-operation-keeps-its-constraint
+    committed_at: 2026-12-01T13:56:23.533Z
     action: committed
 reconciled:
   changeset: reconcile-0.15-0.17

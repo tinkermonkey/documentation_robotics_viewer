@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-01T13:16:05.994Z
+# Last updated: 2026-12-01T13:56:23.484Z
 
 - source: motivation.stakeholder.architecture-team
   target: motivation.goal.visualize-multi-layer-architecture-models
@@ -14063,4 +14063,10 @@
   target: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification
   predicate: composes
   layer: api
+  category: structural
+- source: api.operation.get-ws
+  target: motivation.constraint.dr-cli-server-dependency
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
   category: structural

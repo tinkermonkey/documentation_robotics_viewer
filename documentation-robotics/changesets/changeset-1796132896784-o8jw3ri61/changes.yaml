@@ -1,0 +1,12 @@
+- type: relationship-add
+  elementId: api.operation.get-ws::satisfies::motivation.constraint.dr-cli-server-dependency
+  layerName: api
+  after:
+    source: api.operation.get-ws
+    target: motivation.constraint.dr-cli-server-dependency
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T13:48:17.061Z
+  sequenceNumber: 0

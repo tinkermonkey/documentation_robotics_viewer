@@ -18,8 +18,8 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | ------------------------- | ----- |
 | Elements                  | 32    |
 | Intra-Layer Relationships | 37    |
-| Inter-Layer Relationships | 97    |
-| Inbound Relationships     | 97    |
+| Inter-Layer Relationships | 98    |
+| Inbound Relationships     | 98    |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -105,6 +105,7 @@ flowchart TB
 | `5308e41f-71c9-4ca6-8dfc-11d8b0483ce8-realizes-59d25358-33d1-4c2d-b8fb-2a03ab216ae6`  | `5308e41f-71c9-4ca6-8dfc-11d8b0483ce8`                                                                                              | `59d25358-33d1-4c2d-b8fb-2a03ab216ae6`                              | `motivation` | `realizes`   | unknown      | unknown  |
 | `83c81f34-4376-4ff9-8fb4-98f3ecbc6d68-satisfies-e748118c-b989-43fe-b0d2-9121e931fcd2` | `83c81f34-4376-4ff9-8fb4-98f3ecbc6d68`                                                                                              | `e748118c-b989-43fe-b0d2-9121e931fcd2`                              | `motivation` | `satisfies`  | unknown      | unknown  |
 | `api.operation.satisfies.motivation.requirement`                                      | `api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification`                                    | `motivation.requirement.plan-outcome-reads-as-architecture`         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `api.operation.satisfies.motivation.constraint`                                       | `api.operation.get-ws`                                                                                                              | `motivation.constraint.dr-cli-server-dependency`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`                    | `application.applicationfunction.chat-frame-routing`                                                                                | `motivation.requirement.keep-checkouts-apart-in-one-browser`        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`                    | `application.applicationfunction.checkout-feed-subscription`                                                                        | `motivation.requirement.keep-checkouts-apart-in-one-browser`        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.c4-changeset-diff`                                                                                  | `motivation.requirement.changesets-read-as-architecture-change`     | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -238,6 +239,7 @@ Viewer has no standalone mode; requires a running DR CLI server at localhost:808
 
 | Type        | Related Element                                    | Predicate         | Direction |
 | ----------- | -------------------------------------------------- | ----------------- | --------- |
+| inter-layer | `api.operation.get-ws`                             | `satisfies`       | inbound   |
 | intra-layer | `motivation.requirement.dr-cli-server-integration` | `constrains`      | outbound  |
 | intra-layer | `motivation.stakeholder.dr-cli-server`             | `associated-with` | inbound   |
 
@@ -985,4 +987,4 @@ System dependency: DR CLI server that must be running to serve model data to the
 
 ---
 
-Generated: 2026-12-01T13:16:06.104Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:56:23.542Z | Model Version: 0.1.0

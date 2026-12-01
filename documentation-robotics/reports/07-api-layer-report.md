@@ -18,9 +18,9 @@ REST APIs, operations, endpoints, and API integrations.
 | ------------------------- | ----- |
 | Elements                  | 47    |
 | Intra-Layer Relationships | 41    |
-| Inter-Layer Relationships | 45    |
+| Inter-Layer Relationships | 46    |
 | Inbound Relationships     | 1     |
-| Outbound Relationships    | 44    |
+| Outbound Relationships    | 45    |
 
 **Cross-Layer References**:
 
@@ -137,6 +137,7 @@ flowchart TB
 | `api.operation.requires.security.securitypolicy`                                      | `api.operation.get-api-projects`                                                                 | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`                             | `api.operation.get-ws`                                                                           | `application.applicationservice.web-socket-client`                  | `application` | `references` | many-to-many | medium   |
 | `api.operation.requires.security.securitypolicy`                                      | `api.operation.get-ws`                                                                           | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
+| `api.operation.satisfies.motivation.constraint`                                       | `api.operation.get-ws`                                                                           | `motivation.constraint.dr-cli-server-dependency`                    | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`                             | `api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`   | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`                             | `api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`   | `application.applicationservice.use-annotations`                    | `application` | `references` | many-to-many | medium   |
 | `api.operation.requires.security.securitypolicy`                                      | `api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`   | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
@@ -633,6 +634,7 @@ Returns all JSON Schema files from .dr/schemas/ including layer schemas, relatio
 | ----------- | -------------------------------------------------- | ------------ | --------- |
 | inter-layer | `application.applicationservice.web-socket-client` | `references` | outbound  |
 | inter-layer | `security.securitypolicy.bearer-token-policy`      | `requires`   | outbound  |
+| inter-layer | `motivation.constraint.dr-cli-server-dependency`   | `satisfies`  | outbound  |
 | intra-layer | `api.securityscheme.bearer-auth-scheme`            | `uses`       | outbound  |
 | intra-layer | `api.securityscheme.query-auth-scheme`             | `uses`       | outbound  |
 | intra-layer | `api.pathitem.web-socket-path`                     | `composes`   | inbound   |
@@ -1233,4 +1235,4 @@ Token as ?token= query param; used for WebSocket connection authentication where
 
 ---
 
-Generated: 2026-12-01T13:16:06.104Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:56:23.542Z | Model Version: 0.1.0
