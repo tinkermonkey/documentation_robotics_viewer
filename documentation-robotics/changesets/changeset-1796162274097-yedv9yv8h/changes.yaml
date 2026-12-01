@@ -1,0 +1,35 @@
+- type: update
+  elementId: data-model.objectschema.plan-verification
+  layerName: data-model
+  before:
+    id: fa54cd28-9feb-4038-a669-13a35af46c80
+    path: data-model.objectschema.plan-verification
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Plan Verification
+    description: "The wire shape of Get Changeset Verification, validated before it reaches React (as `tier1.ts` does): the plan and as-built ids, a verdict, per-element and per-relationship verdicts by id, unplanned ids, the extraction summary and counts. Malformed entries are dropped and counted."
+    attributes: &a1
+      type: object
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/planVerification.ts
+          symbol: PlanVerification
+    metadata: &a3
+      created_at: 2026-11-23T16:33:54.248Z
+      updated_at: 2026-11-23T16:33:54.248Z
+      version: 1
+  after:
+    id: fa54cd28-9feb-4038-a669-13a35af46c80
+    path: data-model.objectschema.plan-verification
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Plan Verification
+    description: "The wire shape of Get Changeset Verification, validated before it reaches React (as `tier1.ts` does): the plan and as-built ids, the CLI's confidence (level and what limits it; there is no overall verdict since CLI 0.11.0), per-element and per-relationship verdicts the viewer derives from the report's lists by id, unplanned ids, the notes and counts. Malformed entries are dropped and counted."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-01T21:57:59.389Z
+  sequenceNumber: 0

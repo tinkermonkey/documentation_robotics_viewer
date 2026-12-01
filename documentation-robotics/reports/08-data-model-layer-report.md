@@ -705,7 +705,7 @@ Metadata bag attached to the MetaModel root; includes author, timestamps, parse 
 
 **Type**: `objectschema`
 
-The wire shape of Get Changeset Verification, validated before it reaches React (as `tier1.ts` does): the plan and as-built ids, a verdict, per-element and per-relationship verdicts by id, unplanned ids, the extraction summary and counts. Malformed entries are dropped and counted.
+The wire shape of Get Changeset Verification, validated before it reaches React (as `tier1.ts` does): the plan and as-built ids, the CLI's confidence (level and what limits it; there is no overall verdict since CLI 0.11.0), per-element and per-relationship verdicts the viewer derives from the report's lists by id, unplanned ids, the notes and counts. Malformed entries are dropped and counted.
 
 #### Attributes
 
@@ -1058,4 +1058,4 @@ Branded string type for architecture element IDs (dot-notation format: layer.typ
 
 ---
 
-Generated: 2026-11-29T13:21:34.037Z | Model Version: 0.1.0
+Generated: 2026-12-01T21:58:54.810Z | Model Version: 0.1.0

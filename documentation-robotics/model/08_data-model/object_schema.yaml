@@ -5,9 +5,7 @@ data-model.objectschema.meta-model:
   type: objectschema
   layer_id: data-model
   name: MetaModel
-  description: Root container for the loaded architecture model; holds all layers,
-    cross-layer references, and metadata. Loaded from DR CLI REST API response
-    and stored in modelStore.
+  description: Root container for the loaded architecture model; holds all layers, cross-layer references, and metadata. Loaded from DR CLI REST API response and stored in modelStore.
   attributes:
     type: object
   source_reference:
@@ -26,8 +24,7 @@ data-model.objectschema.layer:
   type: objectschema
   layer_id: data-model
   name: Layer
-  description: Individual architecture layer within the MetaModel; contains a flat
-    list of elements, intra-layer relationships, and visual configuration.
+  description: Individual architecture layer within the MetaModel; contains a flat list of elements, intra-layer relationships, and visual configuration.
   attributes:
     type: object
   source_reference:
@@ -46,9 +43,7 @@ data-model.objectschema.model-element:
   type: objectschema
   layer_id: data-model
   name: ModelElement
-  description: Base element interface for all architecture layer elements; holds
-    the element ID (dot-notation), type, name, properties, visual positioning,
-    and intra-layer relationship references.
+  description: Base element interface for all architecture layer elements; holds the element ID (dot-notation), type, name, properties, visual positioning, and intra-layer relationship references.
   attributes:
     type: object
   source_reference:
@@ -67,9 +62,7 @@ data-model.objectschema.relationship:
   type: objectschema
   layer_id: data-model
   name: Relationship
-  description: Typed relationship between two elements within the same layer;
-    supports 15 ArchiMate and custom relationship types (composition,
-    aggregation, realization, serving, access, data-flow, etc.).
+  description: Typed relationship between two elements within the same layer; supports 15 ArchiMate and custom relationship types (composition, aggregation, realization, serving, access, data-flow, etc.).
   attributes:
     type: object
   source_reference:
@@ -88,9 +81,7 @@ data-model.objectschema.reference:
   type: objectschema
   layer_id: data-model
   name: Reference
-  description: Cross-layer reference connecting an element in one architecture
-    layer to an element in another; carries source/target layer IDs, element
-    IDs, and validation status.
+  description: Cross-layer reference connecting an element in one architecture layer to an element in another; carries source/target layer IDs, element IDs, and validation status.
   attributes:
     type: object
   source_reference:
@@ -109,9 +100,7 @@ data-model.objectschema.model-metadata:
   type: objectschema
   layer_id: data-model
   name: ModelMetadata
-  description: Metadata bag attached to the MetaModel root; includes author,
-    timestamps, parse errors, element/layer counts, and cross-layer reference
-    statistics.
+  description: Metadata bag attached to the MetaModel root; includes author, timestamps, parse errors, element/layer counts, and cross-layer reference statistics.
   attributes:
     type: object
   source_reference:
@@ -130,9 +119,7 @@ data-model.objectschema.extracted-reference:
   type: objectschema
   layer_id: data-model
   name: ExtractedReference
-  description: Raw reference metadata captured during YAML parsing before
-    cross-layer resolution; stores property name, reference type, and target
-    identifier or UUID.
+  description: Raw reference metadata captured during YAML parsing before cross-layer resolution; stores property name, reference type, and target identifier or UUID.
   attributes:
     type: object
   source_reference:
@@ -151,9 +138,7 @@ data-model.objectschema.chat-message:
   type: objectschema
   layer_id: data-model
   name: ChatMessage
-  description: Multi-part chat conversation message; contains a role
-    (user/assistant/system), ordered content parts (text, tool invocations,
-    thinking, usage, errors), and streaming state.
+  description: Multi-part chat conversation message; contains a role (user/assistant/system), ordered content parts (text, tool invocations, thinking, usage, errors), and streaming state.
   attributes:
     type: object
   source_reference:
@@ -172,9 +157,7 @@ data-model.objectschema.tool-invocation-content:
   type: objectschema
   layer_id: data-model
   name: ToolInvocationContent
-  description: Chat content part representing an AI tool invocation; tracks tool
-    name, typed input parameters, and execution status
-    (executing/completed/failed) with result or error.
+  description: Chat content part representing an AI tool invocation; tracks tool name, typed input parameters, and execution status (executing/completed/failed) with result or error.
   attributes:
     type: object
   source_reference:
@@ -193,9 +176,7 @@ data-model.objectschema.json-rpc-request:
   type: objectschema
   layer_id: data-model
   name: JsonRpcRequest
-  description: JSON-RPC 2.0 request envelope used for all chat WebSocket messages;
-    carries jsonrpc version string, method name, typed params, and request ID
-    for correlation.
+  description: JSON-RPC 2.0 request envelope used for all chat WebSocket messages; carries jsonrpc version string, method name, typed params, and request ID for correlation.
   attributes:
     type: object
   source_reference:
@@ -214,8 +195,7 @@ data-model.objectschema.chat-conversation:
   type: objectschema
   layer_id: data-model
   name: ChatConversation
-  description: Chat conversation grouping metadata; holds conversation ID, title,
-    creation/update timestamps, and message count.
+  description: Chat conversation grouping metadata; holds conversation ID, title, creation/update timestamps, and message count.
   attributes:
     type: object
   source_reference:
@@ -234,9 +214,7 @@ data-model.objectschema.annotation:
   type: objectschema
   layer_id: data-model
   name: Annotation
-  description: User annotation attached to a specific architecture model element;
-    includes author, markdown content, resolution state, and an optional thread
-    of replies.
+  description: User annotation attached to a specific architecture model element; includes author, markdown content, resolution state, and an optional thread of replies.
   attributes:
     type: object
   source_reference:
@@ -255,8 +233,7 @@ data-model.objectschema.annotation-create:
   type: objectschema
   layer_id: data-model
   name: AnnotationCreate
-  description: Request payload for creating a new annotation; requires target
-    elementId and content text.
+  description: Request payload for creating a new annotation; requires target elementId and content text.
   attributes:
     type: object
   source_reference:
@@ -275,8 +252,7 @@ data-model.objectschema.web-socket-message:
   type: objectschema
   layer_id: data-model
   name: WebSocketMessage
-  description: Base WebSocket protocol message with discriminating type string;
-    all real-time server messages extend this interface.
+  description: Base WebSocket protocol message with discriminating type string; all real-time server messages extend this interface.
   attributes:
     type: object
   source_reference:
@@ -295,9 +271,7 @@ data-model.objectschema.web-socket-event-map:
   type: objectschema
   layer_id: data-model
   name: WebSocketEventMap
-  description: "Typed event map for all WebSocket client events: connect,
-    disconnect, message, error, close, reconnecting, rest-mode,
-    max-reconnect-attempts."
+  description: "Typed event map for all WebSocket client events: connect, disconnect, message, error, close, reconnecting, rest-mode, max-reconnect-attempts."
   attributes:
     type: object
   source_reference:
@@ -316,9 +290,7 @@ data-model.objectschema.source-reference:
   type: objectschema
   layer_id: data-model
   name: SourceReference
-  description: Tracks where a model element was extracted from; holds provenance
-    type (extracted/manual/inferred/generated), a list of SourceLocation entries
-    (file + optional symbol), and optional repository context (URL + commit SHA)
+  description: Tracks where a model element was extracted from; holds provenance type (extracted/manual/inferred/generated), a list of SourceLocation entries (file + optional symbol), and optional repository context (URL + commit SHA)
   attributes:
     type: object
   source_reference:
@@ -337,10 +309,7 @@ data-model.objectschema.relationship-type:
   type: objectschema
   layer_id: data-model
   name: RelationshipType
-  description: TypeScript enum providing dot-notation access to the full v0.8.3
-    predicate catalog; covers motivation, business, structural, process, data,
-    API, testing, security, and UI/navigation predicates; kept for backwards
-    compatibility alongside the RelationshipTypeValue union type
+  description: TypeScript enum providing dot-notation access to the full v0.8.3 predicate catalog; covers motivation, business, structural, process, data, API, testing, security, and UI/navigation predicates; kept for backwards compatibility alongside the RelationshipTypeValue union type
   attributes:
     type: object
   source_reference:
@@ -359,11 +328,7 @@ data-model.objectschema.predicate-definition:
   type: objectschema
   layer_id: data-model
   name: PredicateDefinition
-  description: Full predicate metadata from the v0.8.3 predicate catalog; carries
-    predicate name, inverse name, category, description, optional ArchiMate
-    alignment, semantic properties
-    (directionality/transitivity/symmetry/reflexivity), default strength, and
-    fieldPaths for dynamic reference discovery
+  description: Full predicate metadata from the v0.8.3 predicate catalog; carries predicate name, inverse name, category, description, optional ArchiMate alignment, semantic properties (directionality/transitivity/symmetry/reflexivity), default strength, and fieldPaths for dynamic reference discovery
   attributes:
     type: object
   source_reference:
@@ -382,10 +347,7 @@ data-model.objectschema.spec-layer-data:
   type: objectschema
   layer_id: data-model
   name: SpecLayerData
-  description: Structured spec data for a single architecture layer loaded from
-    .dr/spec/*.json; contains layer metadata (id, number, name, description), a
-    map of node type name to JSON schema, and an array of SpecNodeRelationship
-    entries
+  description: Structured spec data for a single architecture layer loaded from .dr/spec/*.json; contains layer metadata (id, number, name, description), a map of node type name to JSON schema, and an array of SpecNodeRelationship entries
   attributes:
     type: object
   source_reference:
@@ -404,9 +366,7 @@ data-model.objectschema.spec-node-relationship:
   type: objectschema
   layer_id: data-model
   name: SpecNodeRelationship
-  description: Valid relationship definition between two spec node types;
-    specifies source and destination spec node IDs and their layers, predicate,
-    cardinality, strength, and whether the relationship is required
+  description: Valid relationship definition between two spec node types; specifies source and destination spec node IDs and their layers, predicate, cardinality, strength, and whether the relationship is required
   attributes:
     type: object
   source_reference:
@@ -425,11 +385,7 @@ data-model.objectschema.tier1status:
   type: objectschema
   layer_id: data-model
   name: Tier1Status
-  description: "GET /api/tier1's body: Tier 1 state, provider and model,
-    credential sources (never values), this month's spend against the cap,
-    per-source spend, cache, warnings and reason; the warming fill's progress
-    (state warming), mode and modeReason (stage or suggest), and OpenRouter's
-    routing. toTier1Status keeps each field only in its documented type."
+  description: "GET /api/tier1's body: Tier 1 state, provider and model, credential sources (never values), this month's spend against the cap, per-source spend, cache, warnings and reason; the warming fill's progress (state warming), mode and modeReason (stage or suggest), and OpenRouter's routing. toTier1Status keeps each field only in its documented type."
   attributes:
     type: object
   source_reference:
@@ -448,8 +404,7 @@ data-model.objectschema.change-origin:
   type: objectschema
   layer_id: data-model
   name: ChangeOrigin
-  description: "Who decided a staged change: by (tier0, tier1, agent) with rule,
-    provider, model, upstream, probabilities and confirmation."
+  description: "Who decided a staged change: by (tier0, tier1, agent) with rule, provider, model, upstream, probabilities and confirmation."
   attributes:
     type: object
   source_reference:
@@ -468,13 +423,7 @@ data-model.objectschema.changeset-detail:
   type: objectschema
   layer_id: data-model
   name: ChangesetDetail
-  description: "GET /api/changesets/:id's body: the changeset with its changes,
-    revision, unstaged tombstones, review and delete blockers, its purpose
-    (plan, chat, bootstrap, reconcile, verification), its allowed actions
-    (commit, discard), for a verification record the plan it verifies and its
-    scope (since, codeCommit), and its base drift (state, blocksCommit, message;
-    when the base's hash changed, warnings, baseIndex, the staged changes the
-    base now overlaps and baseChanges)."
+  description: "GET /api/changesets/:id's body: the changeset with its changes, revision, unstaged tombstones, review and delete blockers, its purpose (plan, chat, bootstrap, reconcile, verification), its allowed actions (commit, discard), for a verification record the plan it verifies and its scope (since, codeCommit), and its base drift (state, blocksCommit, message; when the base's hash changed, warnings, baseIndex, the staged changes the base now overlaps and baseChanges)."
   attributes:
     type: object
   source_reference:
@@ -493,8 +442,7 @@ data-model.objectschema.review-decision:
   type: objectschema
   layer_id: data-model
   name: ReviewDecision
-  description: A reviewer's verdict on one change (keep, drop, ask) by sequence,
-    with note, the revision it was given at and when.
+  description: A reviewer's verdict on one change (keep, drop, ask) by sequence, with note, the revision it was given at and when.
   attributes:
     type: object
   source_reference:
@@ -513,8 +461,7 @@ data-model.objectschema.delete-blocker:
   type: objectschema
   layer_id: data-model
   name: DeleteBlocker
-  description: A relationship that still uses an element a staged delete removes;
-    the server refuses Apply unless the links are deleted too.
+  description: A relationship that still uses an element a staged delete removes; the server refuses Apply unless the links are deleted too.
   attributes:
     type: object
   source_reference:
@@ -533,12 +480,7 @@ data-model.objectschema.changeset-summary:
   type: objectschema
   layer_id: data-model
   name: ChangesetSummary
-  description: "One entry of GET /api/changesets's list, as the viewer reads it:
-    id, name, status, created, change count, description, origin, revision,
-    review progress (decided, total, asked), purpose, the actions the server
-    allows, for a verification record the plan it verifies, and the base drift
-    summary (state, blocksCommit, message). Fields a dr CLI doesn't send stay
-    absent."
+  description: "One entry of GET /api/changesets's list, as the viewer reads it: id, name, status, created, change count, description, origin, revision, review progress (decided, total, asked), purpose, the actions the server allows, for a verification record the plan it verifies, and the base drift summary (state, blocksCommit, message). Fields a dr CLI doesn't send stay absent."
   attributes:
     type: object
   source_reference:
@@ -557,11 +499,7 @@ data-model.objectschema.commit-body:
   type: objectschema
   layer_id: data-model
   name: CommitBody
-  description: "POST /api/changesets/:id/commit's optional body, the reviewed
-    Apply: drop (the sequences left out) and deleteBlockedLinks (the deletes
-    whose blocking links go with their elements). The viewer always sends both
-    lists when the server supports review, so the reviewed-commit rules apply;
-    an older dr CLI gets no body."
+  description: "POST /api/changesets/:id/commit's optional body, the reviewed Apply: drop (the sequences left out) and deleteBlockedLinks (the deletes whose blocking links go with their elements). The viewer always sends both lists when the server supports review, so the reviewed-commit rules apply; an older dr CLI gets no body."
   attributes:
     type: object
   source_reference:
@@ -580,10 +518,7 @@ data-model.objectschema.changeset-action-result:
   type: objectschema
   layer_id: data-model
   name: ChangesetActionResult
-  description: "The response of POST /api/changesets/:id/commit and /discard: id,
-    name, status, and for a commit the changes applied, skipped and failed,
-    every sequence left out (dropped, cascades included) and the blocking links
-    deleted with their elements (linksDeleted)."
+  description: "The response of POST /api/changesets/:id/commit and /discard: id, name, status, and for a commit the changes applied, skipped and failed, every sequence left out (dropped, cascades included) and the blocking links deleted with their elements (linksDeleted)."
   attributes:
     type: object
   source_reference:
@@ -602,10 +537,7 @@ data-model.objectschema.c4-model:
   type: objectschema
   layer_id: data-model
   name: C4 Model
-  description: "The C4 reading of a DR model: elements (id, kind, name,
-    technology, description, parent, the dotted ids of their sources, what was
-    folded onto them) and relationships (source, target, predicates with counts,
-    source link ids), plus the model elements no rule placed."
+  description: "The C4 reading of a DR model: elements (id, kind, name, technology, description, parent, the dotted ids of their sources, what was folded onto them) and relationships (source, target, predicates with counts, source link ids), plus the model elements no rule placed."
   attributes:
     type: object
   source_reference:
@@ -624,9 +556,7 @@ data-model.objectschema.c4-view:
   type: objectschema
   layer_id: data-model
   name: C4 View
-  description: "One C4 diagram: level, scope element, the elements in scope, the
-    outside elements linked to them, the aggregated relationships, and the
-    scope's ancestor chain."
+  description: "One C4 diagram: level, scope element, the elements in scope, the outside elements linked to them, the aggregated relationships, and the scope's ancestor chain."
   attributes:
     type: object
   source_reference:
@@ -645,9 +575,7 @@ data-model.objectschema.c4-diff:
   type: objectschema
   layer_id: data-model
   name: C4 Diff
-  description: "The result of `diffC4`: per C4 element a status and the change
-    sequence numbers behind it, per relationship a status, roll-up counts per
-    ancestor, and the changes no diagram shows."
+  description: "The result of `diffC4`: per C4 element a status and the change sequence numbers behind it, per relationship a status, roll-up counts per ancestor, and the changes no diagram shows."
   attributes:
     type: object
   source_reference:
@@ -666,10 +594,7 @@ data-model.objectschema.plan-verification:
   type: objectschema
   layer_id: data-model
   name: Plan Verification
-  description: "The wire shape of Get Changeset Verification, validated before it
-    reaches React (as `tier1.ts` does): the plan and as-built ids, a verdict,
-    per-element and per-relationship verdicts by id, unplanned ids, the
-    extraction summary and counts. Malformed entries are dropped and counted."
+  description: "The wire shape of Get Changeset Verification, validated before it reaches React (as `tier1.ts` does): the plan and as-built ids, the CLI's confidence (level and what limits it; there is no overall verdict since CLI 0.11.0), per-element and per-relationship verdicts the viewer derives from the report's lists by id, unplanned ids, the notes and counts. Malformed entries are dropped and counted."
   attributes:
     type: object
   source_reference:
@@ -688,10 +613,7 @@ data-model.objectschema.c4-plan-comparison:
   type: objectschema
   layer_id: data-model
   name: C4 Plan Comparison
-  description: "The result of `compareC4Plan`: per C4 element and relationship the
-    worst verdict of the model elements and links behind it and the ids behind
-    each verdict, a roll-up of verdict counts per ancestor, the tally, and what
-    no diagram shows (counted, never dropped)."
+  description: "The result of `compareC4Plan`: per C4 element and relationship the worst verdict of the model elements and links behind it and the ids behind each verdict, a roll-up of verdict counts per ancestor, the tally, and what no diagram shows (counted, never dropped)."
   attributes:
     type: object
   source_reference:
@@ -710,11 +632,7 @@ data-model.objectschema.c4-export-mark:
   type: objectschema
   layer_id: data-model
   name: C4 Export Mark
-  description: "What a mark on a drawn box or arrow becomes in an export: its
-    status key (an overlay op or a plan verdict), glyph, words, the chip text
-    and change count drawn on screen, colour and line style. Built by the UI
-    from the same resolution `C4Diagram` draws with, so an export says what the
-    screen says."
+  description: "What a mark on a drawn box or arrow becomes in an export: its status key (an overlay op or a plan verdict), glyph, words, the chip text and change count drawn on screen, colour and line style. Built by the UI from the same resolution `C4Diagram` draws with, so an export says what the screen says."
   attributes:
     type: object
   source_reference:
@@ -733,9 +651,7 @@ data-model.objectschema.checkout-ref:
   type: objectschema
   layer_id: data-model
   name: Checkout Ref
-  description: "{project, checkout}: names one checkout of the central process's
-    farm (the CLI's CheckoutRef). The route, the API paths, query keys, the feed
-    subscription and every DrBot frame carry it."
+  description: "{project, checkout}: names one checkout of the central process's farm (the CLI's CheckoutRef). The route, the API paths, query keys, the feed subscription and every DrBot frame carry it."
   attributes:
     type: object
   source_reference:
@@ -754,14 +670,7 @@ data-model.objectschema.commit-progress:
   type: objectschema
   layer_id: data-model
   name: Commit Progress
-  description: "The dr CLI's changeset.commit.progress WebSocket event
-    (documentation_robotics#1361), a plain {type} frame stamped with project and
-    checkout: changesetId, applied, total (the changes that will land), optional
-    phase (validating, applying, saving, reloading or another the server names)
-    and layer. Validated before it reaches React: a frame missing a string
-    changesetId or non-negative integer applied/total is dropped, applied is
-    clamped to total, an unknown phase is kept as text, a non-string layer is
-    dropped."
+  description: "The dr CLI's changeset.commit.progress WebSocket event (documentation_robotics#1361), a plain {type} frame stamped with project and checkout: changesetId, applied, total (the changes that will land), optional phase (validating, applying, saving, reloading or another the server names) and layer. Validated before it reaches React: a frame missing a string changesetId or non-negative integer applied/total is dropped, applied is clamped to total, an unknown phase is kept as text, a non-string layer is dropped."
   attributes:
     type: object
   source_reference:
@@ -780,10 +689,7 @@ data-model.objectschema.graph-move:
   type: objectschema
   layer_id: data-model
   name: Graph Move
-  description: "uiStore.graphMove: { seq, kind: select | focus | expand | recentre
-    | dwell | fit, target, at }. Written by the UI actions that make a
-    deliberate graph move, in the same store write as the state they change;
-    restore actions (router, back/forward) write none."
+  description: "uiStore.graphMove: { seq, kind: select | focus | expand | recentre | dwell | fit, target, at }. Written by the UI actions that make a deliberate graph move, in the same store write as the state they change; restore actions (router, back/forward) write none."
   attributes:
     type: object
   source_reference:

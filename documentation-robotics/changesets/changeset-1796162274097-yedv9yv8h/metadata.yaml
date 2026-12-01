@@ -1,0 +1,15 @@
+id: changeset-1796162274097-yedv9yv8h
+name: plan-comparison-evidence
+description: Plan comparison reads the CLI's evidence and confidence, not the removed overall verdict (#672). Updates the Plan Verification object schema's description.
+created: 2026-12-01T21:57:54.115Z
+modified: 2026-12-01T21:58:54.805Z
+status: committed
+baseSnapshot: v2:sha256:ac8bfb10479d2664b4ab3ddfc72f9640b3a0923b8d9a5bb83f379146e7cecce6
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 1
+  deletions: 0
+lastSequence: 0
