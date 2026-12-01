@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **UI components stay on the C4 Component diagram** (#671): spec 0.16 models a front-end component in the ux
+  layer, as a view, sub-view or library component, not as an application component. The C4 rules read those as
+  components now, nested by `ux.view composes ux.subview` and `ux.librarycomponent composes ux.librarycomponent`,
+  so a 0.16 model's Component diagram keeps its UI boxes.
+
+### Changed
+- Built on heimdall-ui 0.16 (from 0.14); nothing the viewer draws changes.
+
 ## [0.17.0] - 2026-11-24
 
 Back and Forward now step through how you moved around the graphs, Apply shows how far a commit has got, the C4
