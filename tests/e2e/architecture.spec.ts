@@ -82,21 +82,21 @@ test.describe('Architecture view — C4 diagrams', () => {
   test('restores level and scope from the URL, and the selected box', async ({ page }) => {
     await gotoView(
       page,
-      `${ROUTES.architecture}?level=component&scope=ux.view.model-view&node=ux.subview.page-view`,
+      `${ROUTES.architecture}?level=component&scope=ux.view.changesets-view&node=ux.subview.changeset-inbox`,
     );
     await diagramAt(page, 'component');
-    await expect(page.getByRole('heading', { name: /^Model View/ })).toBeVisible();
-    await expect(card(page, 'Page View')).toHaveClass(/c4-card--selected/);
-    await expect(page.getByTestId('c4-details')).toContainText('Page View');
+    await expect(page.getByRole('heading', { name: /^Changesets View/ })).toBeVisible();
+    await expect(card(page, 'Changeset Inbox')).toHaveClass(/c4-card--selected/);
+    await expect(page.getByTestId('c4-details')).toContainText('Changeset Inbox');
     // The nav tree marks the same scope.
-    await expect(page.getByTestId('nav-c4-ux.view.model-view')).toHaveClass(/nav-item--active/);
+    await expect(page.getByTestId('nav-c4-ux.view.changesets-view')).toHaveClass(/nav-item--active/);
 
     await page.reload();
     await diagramAt(page, 'component');
-    await expect(card(page, 'Page View')).toHaveClass(/c4-card--selected/);
+    await expect(card(page, 'Changeset Inbox')).toHaveClass(/c4-card--selected/);
     const params = hashSearchParams(page.url());
     expect(params.get('level')).toBe('component');
-    expect(params.get('scope')).toBe('ux.view.model-view');
+    expect(params.get('scope')).toBe('ux.view.changesets-view');
   });
 
   test('selecting a box pushes a history entry (#619); a source link opens the element in the Model view', async ({ page }) => {

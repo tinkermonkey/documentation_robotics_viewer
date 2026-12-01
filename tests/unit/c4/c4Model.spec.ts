@@ -131,6 +131,21 @@ describe('c4 model: containment', () => {
     expect(at(shell).parentId).toBe(ref(app));
   });
 
+  it('puts a sub-view several views compose in what holds them all, not under the first', () => {
+    const app = node('ux.uxapplication', 'Web', { channel: 'web' });
+    const model = node('ux.view', 'Model View');
+    const schema = node('ux.view', 'Schema View');
+    const page = node('ux.subview', 'Page View');
+    const inbox = node('ux.subview', 'Inbox');
+    const c4 = buildC4Model(
+      derive([app, model, schema, page, inbox], [link(model, 'composes', page), link(schema, 'composes', page), link(schema, 'composes', inbox)]),
+      { catalog: currentCatalog },
+    );
+    const parentOf = (x: { id: string }) => c4.byId.get(c4.elementOf.get(x.id)!)!.parentId;
+    expect(parentOf(page)).toBe(ref(app));
+    expect(parentOf(inbox)).toBe(ref(schema));
+  });
+
   it('never closes a containment cycle', () => {
     const a = node('application.applicationcomponent', 'A', { type: 'internal' });
     const b = node('application.applicationcomponent', 'B', { type: 'internal' });

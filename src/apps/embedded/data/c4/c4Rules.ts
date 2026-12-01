@@ -100,7 +100,6 @@ export const CONTAINMENT_RULES: readonly ContainmentRule[] = [
     parent: 'source',
     mode: 'strict',
   },
-  { predicate: 'composes', sourceType: 'ux.view', targetType: 'ux.subview', parent: 'source', mode: 'strict' },
   {
     predicate: 'composes',
     sourceType: 'ux.librarycomponent',
@@ -129,6 +128,8 @@ export const CONTAINMENT_RULES: readonly ContainmentRule[] = [
     parent: 'source',
     mode: 'shared',
   },
+  // A sub-view several views compose (a page shared by two views) goes to what holds them all.
+  { predicate: 'composes', sourceType: 'ux.view', targetType: 'ux.subview', parent: 'source', mode: 'shared' },
   {
     predicate: 'realizes',
     sourceType: 'application.applicationfunction',
