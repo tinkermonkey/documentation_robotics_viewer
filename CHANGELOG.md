@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-01
+
+Works with dr CLI 0.11.0: the plan-vs-as-built comparison no longer needs the overall verdict the CLI removed, and the C4
+Component diagram keeps a 0.16 model's UI components. Built on heimdall-ui 0.16.
+
 ### Fixed
 - **Plan vs as built works with dr CLI 0.11.0** (#672): the CLI removed the overall `verdict` and `verdictText`
   from its verification report (documentation_robotics#1579). The viewer no longer reads them, so the comparison
