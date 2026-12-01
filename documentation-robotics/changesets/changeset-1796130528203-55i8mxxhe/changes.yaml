@@ -1,0 +1,1620 @@
+- type: update
+  elementId: api.pathitem.health-path
+  layerName: api
+  before:
+    id: f0b418f2-f159-4814-9104-09adff3d8701
+    path: api.pathitem.health-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Health Path
+    description: Path /health — no authentication required
+    attributes:
+      summary: /health endpoint
+      description: Server health check; no auth required
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+    metadata: &a1
+      created_at: 2026-03-20T12:58:36.885Z
+      updated_at: 2026-03-20T12:58:36.886Z
+      version: 1
+  after:
+    id: f0b418f2-f159-4814-9104-09adff3d8701
+    path: api.pathitem.health-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Health Path
+    description: Path /health — no authentication required
+    attributes:
+      summary: /health endpoint
+      description: Server health check; no auth required
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./health
+    metadata: *a1
+  timestamp: 2026-12-01T13:08:58.398Z
+  sequenceNumber: 0
+- type: update
+  elementId: api.pathitem.spec-path
+  layerName: api
+  before:
+    id: 95d909ce-e678-4f5d-a6d5-d803cc0be997
+    path: api.pathitem.spec-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Spec Path
+    description: Path /api/spec — returns all JSON Schema specification files
+    attributes:
+      summary: /api/spec endpoint
+      description: Retrieve all DR spec JSON Schema files
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+    metadata: &a2
+      created_at: 2026-03-20T12:58:37.977Z
+      updated_at: 2026-03-20T12:58:37.977Z
+      version: 1
+  after:
+    id: 95d909ce-e678-4f5d-a6d5-d803cc0be997
+    path: api.pathitem.spec-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Spec Path
+    description: Path /api/spec — returns all JSON Schema specification files
+    attributes:
+      summary: /api/spec endpoint
+      description: Retrieve all DR spec JSON Schema files
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/spec
+    metadata: *a2
+  timestamp: 2026-12-01T13:08:58.405Z
+  sequenceNumber: 1
+- type: update
+  elementId: api.pathitem.web-socket-path
+  layerName: api
+  before:
+    id: 8448846a-26b3-4dec-99b2-ce2dc89094c4
+    path: api.pathitem.web-socket-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: WebSocket Path
+    description: Path /ws — WebSocket upgrade endpoint for real-time event subscriptions
+    attributes:
+      summary: /ws endpoint
+      description: WebSocket upgrade for real-time model/changeset/annotation events
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+    metadata: &a3
+      created_at: 2026-03-20T12:58:50.807Z
+      updated_at: 2026-03-20T12:58:50.807Z
+      version: 1
+  after:
+    id: 8448846a-26b3-4dec-99b2-ce2dc89094c4
+    path: api.pathitem.web-socket-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: WebSocket Path
+    description: Path /ws — WebSocket upgrade endpoint for real-time event subscriptions
+    attributes:
+      summary: /ws endpoint
+      description: WebSocket upgrade for real-time model/changeset/annotation events
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./ws
+    metadata: *a3
+  timestamp: 2026-12-01T13:08:58.412Z
+  sequenceNumber: 2
+- type: update
+  elementId: api.pathitem.model-path
+  layerName: api
+  before:
+    id: 4de679b4-b0e1-4bf3-bb83-8426090bc170
+    path: api.pathitem.model-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Model Path
+    description: Path /api/model — returns the full architecture model
+    attributes:
+      summary: /api/model endpoint
+      description: Retrieve full architecture model
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+    metadata: &a4
+      created_at: 2026-03-20T12:58:41.078Z
+      updated_at: 2026-03-20T12:58:41.078Z
+      version: 1
+  after:
+    id: 4de679b4-b0e1-4bf3-bb83-8426090bc170
+    path: api.pathitem.model-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Model Path
+    description: Path /api/model — returns the full architecture model
+    attributes:
+      summary: /api/projects/:project/checkouts/:checkout/model endpoint
+      description: Retrieve full architecture model
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/model
+    metadata: *a4
+  timestamp: 2026-12-01T13:08:58.440Z
+  sequenceNumber: 3
+- type: update
+  elementId: api.pathitem.layer-path
+  layerName: api
+  before:
+    id: 841d1dba-7778-466d-aa50-924ec20e6ddf
+    path: api.pathitem.layer-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Layer Path
+    description: Path /api/layers/{layerName} — one model layer
+    attributes:
+      summary: /api/layers/{layerName} endpoint
+      description: Get one model layer
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+    metadata: &a5
+      created_at: 2026-11-12T13:42:29.415Z
+      updated_at: 2026-11-12T13:42:29.415Z
+      version: 1
+  after:
+    id: 841d1dba-7778-466d-aa50-924ec20e6ddf
+    path: api.pathitem.layer-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Layer Path
+    description: Path /api/layers/{layerName} — one model layer
+    attributes:
+      summary: /api/projects/:project/checkouts/:checkout/layers/:layerName endpoint
+      description: Get one model layer
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/layers/:layerName
+    metadata: *a5
+  timestamp: 2026-12-01T13:08:58.450Z
+  sequenceNumber: 4
+- type: update
+  elementId: api.pathitem.changesets-path
+  layerName: api
+  before:
+    id: 2d6aeca0-ebfa-4a25-a05e-0f21c8bd65a8
+    path: api.pathitem.changesets-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changesets Path
+    description: Path /api/changesets — lists all available changesets
+    attributes:
+      summary: /api/changesets endpoint
+      description: List all changesets
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+    metadata: &a6
+      created_at: 2026-03-20T12:58:41.884Z
+      updated_at: 2026-03-20T12:58:41.884Z
+      version: 1
+  after:
+    id: 2d6aeca0-ebfa-4a25-a05e-0f21c8bd65a8
+    path: api.pathitem.changesets-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changesets Path
+    description: Path /api/changesets — lists all available changesets
+    attributes:
+      summary: /api/projects/:project/checkouts/:checkout/changesets endpoint
+      description: List all changesets
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/changesets
+    metadata: *a6
+  timestamp: 2026-12-01T13:08:58.465Z
+  sequenceNumber: 5
+- type: update
+  elementId: api.pathitem.changeset-detail-path
+  layerName: api
+  before:
+    id: 030d4a41-1a02-4359-b7d3-0e6d7d1d170b
+    path: api.pathitem.changeset-detail-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Detail Path
+    description: Path /api/changesets/{changesetId} — retrieves a specific changeset by ID
+    attributes:
+      summary: /api/changesets/{changesetId} endpoint
+      description: Get changeset detail by ID
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+    metadata: &a7
+      created_at: 2026-03-20T12:58:45.194Z
+      updated_at: 2026-03-20T12:58:45.194Z
+      version: 1
+  after:
+    id: 030d4a41-1a02-4359-b7d3-0e6d7d1d170b
+    path: api.pathitem.changeset-detail-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Detail Path
+    description: Path /api/changesets/{changesetId} — retrieves a specific changeset by ID
+    attributes:
+      summary: /api/projects/:project/checkouts/:checkout/changesets/:changesetId endpoint
+      description: Get changeset detail by ID
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/changesets/:changesetId
+    metadata: *a7
+  timestamp: 2026-12-01T13:08:58.483Z
+  sequenceNumber: 6
+- type: update
+  elementId: api.pathitem.changeset-review-path
+  layerName: api
+  before:
+    id: 44253ac6-6ed8-4da8-8ed8-aee487cd6587
+    path: api.pathitem.changeset-review-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Review Path
+    description: A staged changeset's review verdicts.
+    attributes:
+      summary: /api/changesets/:changesetId/review endpoint
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/changesets/:changesetId/review
+    metadata: &a8
+      created_at: 2026-11-18T16:27:42.057Z
+      updated_at: 2026-11-18T16:27:42.057Z
+      version: 1
+  after:
+    id: 44253ac6-6ed8-4da8-8ed8-aee487cd6587
+    path: api.pathitem.changeset-review-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Review Path
+    description: A staged changeset's review verdicts.
+    attributes:
+      summary: /api/projects/:project/checkouts/:checkout/changesets/:changesetId/review endpoint
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/changesets/:changesetId/review
+    metadata: *a8
+  timestamp: 2026-12-01T13:08:58.497Z
+  sequenceNumber: 7
+- type: update
+  elementId: api.pathitem.changeset-verification-path
+  layerName: api
+  before:
+    id: 713e5466-8d29-4ff5-b52c-df682e595270
+    path: api.pathitem.changeset-verification-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Verification Path
+    description: "Path /api/changesets/{changesetId}/verification: a plan compared with an as-built changeset (`?against=`); read-only."
+    metadata: &a9
+      created_at: 2026-11-23T16:34:32.922Z
+      updated_at: 2026-11-23T16:34:32.922Z
+      version: 1
+  after:
+    id: 713e5466-8d29-4ff5-b52c-df682e595270
+    path: api.pathitem.changeset-verification-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Verification Path
+    description: "Path /api/changesets/{changesetId}/verification: a plan compared with an as-built changeset (`?against=`); read-only."
+    metadata: *a9
+    attributes:
+      summary: /api/projects/:project/checkouts/:checkout/changesets/:changesetId/verification endpoint
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/changesets/:changesetId/verification
+  timestamp: 2026-12-01T13:08:58.512Z
+  sequenceNumber: 8
+- type: update
+  elementId: api.pathitem.changeset-commit-path
+  layerName: api
+  before:
+    id: ded1741b-ca17-4c0d-8786-6c4ee7b6b34e
+    path: api.pathitem.changeset-commit-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Commit Path
+    description: Path /api/changesets/{changesetId}/commit — apply a staged changeset
+    attributes:
+      summary: /api/changesets/{changesetId}/commit endpoint
+      description: Apply a staged changeset
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+    metadata: &a10
+      created_at: 2026-11-12T13:42:29.415Z
+      updated_at: 2026-11-12T13:42:29.415Z
+      version: 1
+  after:
+    id: ded1741b-ca17-4c0d-8786-6c4ee7b6b34e
+    path: api.pathitem.changeset-commit-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Commit Path
+    description: Path /api/changesets/{changesetId}/commit — apply a staged changeset
+    attributes:
+      summary: /api/projects/:project/checkouts/:checkout/changesets/:changesetId/commit endpoint
+      description: Apply a staged changeset
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/changesets/:changesetId/commit
+    metadata: *a10
+  timestamp: 2026-12-01T13:08:58.530Z
+  sequenceNumber: 9
+- type: update
+  elementId: api.pathitem.changeset-discard-path
+  layerName: api
+  before:
+    id: 293c8662-566e-4c85-83a3-b65a8d85840b
+    path: api.pathitem.changeset-discard-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Discard Path
+    description: Path /api/changesets/{changesetId}/discard — discard a staged changeset
+    attributes:
+      summary: /api/changesets/{changesetId}/discard endpoint
+      description: Discard a staged changeset
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+    metadata: &a11
+      created_at: 2026-11-12T13:42:29.416Z
+      updated_at: 2026-11-12T13:42:29.416Z
+      version: 1
+  after:
+    id: 293c8662-566e-4c85-83a3-b65a8d85840b
+    path: api.pathitem.changeset-discard-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Discard Path
+    description: Path /api/changesets/{changesetId}/discard — discard a staged changeset
+    attributes:
+      summary: /api/projects/:project/checkouts/:checkout/changesets/:changesetId/discard endpoint
+      description: Discard a staged changeset
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/changesets/:changesetId/discard
+    metadata: *a11
+  timestamp: 2026-12-01T13:08:58.549Z
+  sequenceNumber: 10
+- type: update
+  elementId: api.pathitem.annotations-path
+  layerName: api
+  before:
+    id: 41f1a60f-cee3-46df-a562-7024e1954015
+    path: api.pathitem.annotations-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Annotations Path
+    description: Path /api/annotations — list and create annotations
+    attributes:
+      summary: /api/annotations endpoint
+      description: List and create annotations
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+    metadata: &a12
+      created_at: 2026-03-20T12:58:45.803Z
+      updated_at: 2026-03-20T12:58:45.803Z
+      version: 1
+  after:
+    id: 41f1a60f-cee3-46df-a562-7024e1954015
+    path: api.pathitem.annotations-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Annotations Path
+    description: Path /api/annotations — list and create annotations
+    attributes:
+      summary: /api/projects/:project/checkouts/:checkout/annotations endpoint
+      description: List and create annotations
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/annotations
+    metadata: *a12
+  timestamp: 2026-12-01T13:08:58.578Z
+  sequenceNumber: 11
+- type: update
+  elementId: api.pathitem.annotation-detail-path
+  layerName: api
+  before:
+    id: 00c8c17e-daaf-4e81-a866-a219885d82b5
+    path: api.pathitem.annotation-detail-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Annotation Detail Path
+    description: Path /api/annotations/{annotationId} — update and delete a specific annotation
+    attributes:
+      summary: /api/annotations/{annotationId} endpoint
+      description: Update or delete annotation by ID
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+    metadata: &a13
+      created_at: 2026-03-20T12:58:49.564Z
+      updated_at: 2026-03-20T12:58:49.564Z
+      version: 1
+  after:
+    id: 00c8c17e-daaf-4e81-a866-a219885d82b5
+    path: api.pathitem.annotation-detail-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Annotation Detail Path
+    description: Path /api/annotations/{annotationId} — update and delete a specific annotation
+    attributes:
+      summary: /api/projects/:project/checkouts/:checkout/annotations/:annotationId endpoint
+      description: Update or delete annotation by ID
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/annotations/:annotationId
+    metadata: *a13
+  timestamp: 2026-12-01T13:08:58.605Z
+  sequenceNumber: 12
+- type: update
+  elementId: api.pathitem.annotation-replies-path
+  layerName: api
+  before:
+    id: c1733bb5-8735-42a8-9714-589e65e9f8bb
+    path: api.pathitem.annotation-replies-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Annotation Replies Path
+    description: Path /api/annotations/{annotationId}/replies — list and add replies
+    attributes:
+      summary: /api/annotations/{annotationId}/replies endpoint
+      description: List and add replies to an annotation
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+    metadata: &a14
+      created_at: 2026-11-12T13:42:29.415Z
+      updated_at: 2026-11-12T13:42:29.415Z
+      version: 1
+  after:
+    id: c1733bb5-8735-42a8-9714-589e65e9f8bb
+    path: api.pathitem.annotation-replies-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Annotation Replies Path
+    description: Path /api/annotations/{annotationId}/replies — list and add replies
+    attributes:
+      summary: /api/projects/:project/checkouts/:checkout/annotations/:annotationId/replies endpoint
+      description: List and add replies to an annotation
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/annotations/:annotationId/replies
+    metadata: *a14
+  timestamp: 2026-12-01T13:08:58.633Z
+  sequenceNumber: 13
+- type: update
+  elementId: api.pathitem.tier1-path
+  layerName: api
+  before:
+    id: aafab90c-2087-4301-bee1-c2ecb410d15c
+    path: api.pathitem.tier1-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Tier1 Path
+    description: Tier 1 state and spend; read-only.
+    attributes:
+      summary: /api/tier1 endpoint
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/tier1
+    metadata: &a15
+      created_at: 2026-11-18T16:27:42.057Z
+      updated_at: 2026-11-18T16:27:42.057Z
+      version: 1
+  after:
+    id: aafab90c-2087-4301-bee1-c2ecb410d15c
+    path: api.pathitem.tier1-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Tier1 Path
+    description: Tier 1 state and spend; read-only.
+    attributes:
+      summary: /api/projects/:project/checkouts/:checkout/tier1 endpoint
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/tier1
+    metadata: *a15
+  timestamp: 2026-12-01T13:08:58.662Z
+  sequenceNumber: 14
+- type: update
+  elementId: api.info.dr-cli-visualization-server-api
+  layerName: api
+  before:
+    id: 861a01e2-34ab-4ef8-af6a-1099bd82475d
+    path: api.info.dr-cli-visualization-server-api
+    spec_node_id: api.info
+    type: info
+    layer_id: api
+    name: DR CLI Visualization Server API
+    description: OpenAPI document info for the Documentation Robotics Visualization Server API
+    attributes: &a16
+      title: Documentation Robotics Visualization Server API
+      version: 0.2.3
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+    metadata: &a17
+      created_at: 2026-03-20T12:58:02.389Z
+      updated_at: 2026-03-20T12:58:02.389Z
+      version: 1
+  after:
+    id: 861a01e2-34ab-4ef8-af6a-1099bd82475d
+    path: api.info.dr-cli-visualization-server-api
+    spec_node_id: api.info
+    type: info
+    layer_id: api
+    name: Documentation Robotics Visualization Server API
+    description: OpenAPI document info for the Documentation Robotics Visualization Server API
+    attributes: *a16
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: info
+    metadata: *a17
+  timestamp: 2026-12-01T13:08:58.690Z
+  sequenceNumber: 15
+- type: update
+  elementId: api.openapidocument.dr-cli-visualization-server-open-api-document
+  layerName: api
+  before:
+    id: 5ded6624-e293-4dc7-b0e0-22c33067008f
+    path: api.openapidocument.dr-cli-visualization-server-open-api-document
+    spec_node_id: api.openapidocument
+    type: openapidocument
+    layer_id: api
+    name: DR CLI Visualization Server OpenAPI Document
+    description: Root OpenAPI 3.0 document describing the Documentation Robotics Visualization Server REST and WebSocket API
+    attributes: &a18
+      openapi: 3.0.0
+      info: DR CLI API
+      paths: /
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+    metadata: &a19
+      created_at: 2026-03-20T16:54:07.127Z
+      updated_at: 2026-03-20T16:54:07.127Z
+      version: 1
+  after:
+    id: 5ded6624-e293-4dc7-b0e0-22c33067008f
+    path: api.openapidocument.dr-cli-visualization-server-open-api-document
+    spec_node_id: api.openapidocument
+    type: openapidocument
+    layer_id: api
+    name: DR CLI Visualization Server OpenAPI Document
+    description: Root OpenAPI 3.0 document describing the Documentation Robotics Visualization Server REST and WebSocket API
+    attributes: *a18
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: openapi
+    metadata: *a19
+  timestamp: 2026-12-01T13:08:58.718Z
+  sequenceNumber: 16
+- type: update
+  elementId: technology.systemsoftware.nodejs
+  layerName: technology
+  before:
+    id: 05ec48e0-8d2b-42df-9dd5-bbefa13dc5ef
+    path: technology.systemsoftware.nodejs
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Node.js
+    description: JavaScript runtime environment powering the build toolchain, dev server, and test execution pipeline
+    attributes: &a20
+      softwareType: middleware
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: package.json
+          symbol: dependencies.node
+    metadata: &a21
+      created_at: 2026-03-20T12:37:00.566Z
+      updated_at: 2026-03-24T09:10:00.000Z
+      version: 2
+  after:
+    id: 05ec48e0-8d2b-42df-9dd5-bbefa13dc5ef
+    path: technology.systemsoftware.nodejs
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Node.js
+    description: JavaScript runtime environment powering the build toolchain, dev server, and test execution pipeline
+    attributes: *a20
+    source_reference:
+      provenance: manual
+      locations:
+        - file: .github/workflows/test.yml
+          symbol: node-version
+    metadata: *a21
+  timestamp: 2026-12-01T13:08:58.744Z
+  sequenceNumber: 17
+- type: update
+  elementId: api.pathitem.model-path
+  layerName: api
+  before:
+    id: 4de679b4-b0e1-4bf3-bb83-8426090bc170
+    path: api.pathitem.model-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Model Path
+    description: Path /api/model — returns the full architecture model
+    attributes: &a22
+      summary: /api/projects/:project/checkouts/:checkout/model endpoint
+      description: Retrieve full architecture model
+    source_reference: &a23
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/model
+    metadata: &a24
+      created_at: 2026-03-20T12:58:41.078Z
+      updated_at: 2026-03-20T12:58:41.078Z
+      version: 1
+  after:
+    id: 4de679b4-b0e1-4bf3-bb83-8426090bc170
+    path: api.pathitem.model-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Model Path
+    description: Path /api/projects/:project/checkouts/:checkout/model — returns the full architecture model
+    attributes: *a22
+    source_reference: *a23
+    metadata: *a24
+  timestamp: 2026-12-01T13:09:08.086Z
+  sequenceNumber: 18
+- type: update
+  elementId: api.pathitem.changesets-path
+  layerName: api
+  before:
+    id: 2d6aeca0-ebfa-4a25-a05e-0f21c8bd65a8
+    path: api.pathitem.changesets-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changesets Path
+    description: Path /api/changesets — lists all available changesets
+    attributes: &a25
+      summary: /api/projects/:project/checkouts/:checkout/changesets endpoint
+      description: List all changesets
+    source_reference: &a26
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/changesets
+    metadata: &a27
+      created_at: 2026-03-20T12:58:41.884Z
+      updated_at: 2026-03-20T12:58:41.884Z
+      version: 1
+  after:
+    id: 2d6aeca0-ebfa-4a25-a05e-0f21c8bd65a8
+    path: api.pathitem.changesets-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changesets Path
+    description: Path /api/projects/:project/checkouts/:checkout/changesets — lists all available changesets
+    attributes: *a25
+    source_reference: *a26
+    metadata: *a27
+  timestamp: 2026-12-01T13:09:08.119Z
+  sequenceNumber: 19
+- type: update
+  elementId: api.pathitem.changeset-detail-path
+  layerName: api
+  before:
+    id: 030d4a41-1a02-4359-b7d3-0e6d7d1d170b
+    path: api.pathitem.changeset-detail-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Detail Path
+    description: Path /api/changesets/{changesetId} — retrieves a specific changeset by ID
+    attributes: &a28
+      summary: /api/projects/:project/checkouts/:checkout/changesets/:changesetId endpoint
+      description: Get changeset detail by ID
+    source_reference: &a29
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/changesets/:changesetId
+    metadata: &a30
+      created_at: 2026-03-20T12:58:45.194Z
+      updated_at: 2026-03-20T12:58:45.194Z
+      version: 1
+  after:
+    id: 030d4a41-1a02-4359-b7d3-0e6d7d1d170b
+    path: api.pathitem.changeset-detail-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Detail Path
+    description: Path /api/projects/:project/checkouts/:checkout/changesets/{changesetId} — retrieves a specific changeset by ID
+    attributes: *a28
+    source_reference: *a29
+    metadata: *a30
+  timestamp: 2026-12-01T13:09:08.156Z
+  sequenceNumber: 20
+- type: update
+  elementId: api.pathitem.annotations-path
+  layerName: api
+  before:
+    id: 41f1a60f-cee3-46df-a562-7024e1954015
+    path: api.pathitem.annotations-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Annotations Path
+    description: Path /api/annotations — list and create annotations
+    attributes: &a31
+      summary: /api/projects/:project/checkouts/:checkout/annotations endpoint
+      description: List and create annotations
+    source_reference: &a32
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/annotations
+    metadata: &a33
+      created_at: 2026-03-20T12:58:45.803Z
+      updated_at: 2026-03-20T12:58:45.803Z
+      version: 1
+  after:
+    id: 41f1a60f-cee3-46df-a562-7024e1954015
+    path: api.pathitem.annotations-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Annotations Path
+    description: Path /api/projects/:project/checkouts/:checkout/annotations — list and create annotations
+    attributes: *a31
+    source_reference: *a32
+    metadata: *a33
+  timestamp: 2026-12-01T13:09:08.186Z
+  sequenceNumber: 21
+- type: update
+  elementId: api.pathitem.annotation-detail-path
+  layerName: api
+  before:
+    id: 00c8c17e-daaf-4e81-a866-a219885d82b5
+    path: api.pathitem.annotation-detail-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Annotation Detail Path
+    description: Path /api/annotations/{annotationId} — update and delete a specific annotation
+    attributes: &a34
+      summary: /api/projects/:project/checkouts/:checkout/annotations/:annotationId endpoint
+      description: Update or delete annotation by ID
+    source_reference: &a35
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/annotations/:annotationId
+    metadata: &a36
+      created_at: 2026-03-20T12:58:49.564Z
+      updated_at: 2026-03-20T12:58:49.564Z
+      version: 1
+  after:
+    id: 00c8c17e-daaf-4e81-a866-a219885d82b5
+    path: api.pathitem.annotation-detail-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Annotation Detail Path
+    description: Path /api/projects/:project/checkouts/:checkout/annotations/{annotationId} — update and delete a specific annotation
+    attributes: *a34
+    source_reference: *a35
+    metadata: *a36
+  timestamp: 2026-12-01T13:09:08.217Z
+  sequenceNumber: 22
+- type: update
+  elementId: api.pathitem.annotation-replies-path
+  layerName: api
+  before:
+    id: c1733bb5-8735-42a8-9714-589e65e9f8bb
+    path: api.pathitem.annotation-replies-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Annotation Replies Path
+    description: Path /api/annotations/{annotationId}/replies — list and add replies
+    attributes: &a37
+      summary: /api/projects/:project/checkouts/:checkout/annotations/:annotationId/replies endpoint
+      description: List and add replies to an annotation
+    source_reference: &a38
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/annotations/:annotationId/replies
+    metadata: &a39
+      created_at: 2026-11-12T13:42:29.415Z
+      updated_at: 2026-11-12T13:42:29.415Z
+      version: 1
+  after:
+    id: c1733bb5-8735-42a8-9714-589e65e9f8bb
+    path: api.pathitem.annotation-replies-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Annotation Replies Path
+    description: Path /api/projects/:project/checkouts/:checkout/annotations/{annotationId}/replies — list and add replies
+    attributes: *a37
+    source_reference: *a38
+    metadata: *a39
+  timestamp: 2026-12-01T13:09:08.251Z
+  sequenceNumber: 23
+- type: update
+  elementId: api.pathitem.layer-path
+  layerName: api
+  before:
+    id: 841d1dba-7778-466d-aa50-924ec20e6ddf
+    path: api.pathitem.layer-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Layer Path
+    description: Path /api/layers/{layerName} — one model layer
+    attributes: &a40
+      summary: /api/projects/:project/checkouts/:checkout/layers/:layerName endpoint
+      description: Get one model layer
+    source_reference: &a41
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/layers/:layerName
+    metadata: &a42
+      created_at: 2026-11-12T13:42:29.415Z
+      updated_at: 2026-11-12T13:42:29.415Z
+      version: 1
+  after:
+    id: 841d1dba-7778-466d-aa50-924ec20e6ddf
+    path: api.pathitem.layer-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Layer Path
+    description: Path /api/projects/:project/checkouts/:checkout/layers/{layerName} — one model layer
+    attributes: *a40
+    source_reference: *a41
+    metadata: *a42
+  timestamp: 2026-12-01T13:09:08.285Z
+  sequenceNumber: 24
+- type: update
+  elementId: api.pathitem.changeset-commit-path
+  layerName: api
+  before:
+    id: ded1741b-ca17-4c0d-8786-6c4ee7b6b34e
+    path: api.pathitem.changeset-commit-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Commit Path
+    description: Path /api/changesets/{changesetId}/commit — apply a staged changeset
+    attributes: &a43
+      summary: /api/projects/:project/checkouts/:checkout/changesets/:changesetId/commit endpoint
+      description: Apply a staged changeset
+    source_reference: &a44
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/changesets/:changesetId/commit
+    metadata: &a45
+      created_at: 2026-11-12T13:42:29.415Z
+      updated_at: 2026-11-12T13:42:29.415Z
+      version: 1
+  after:
+    id: ded1741b-ca17-4c0d-8786-6c4ee7b6b34e
+    path: api.pathitem.changeset-commit-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Commit Path
+    description: Path /api/projects/:project/checkouts/:checkout/changesets/{changesetId}/commit — apply a staged changeset
+    attributes: *a43
+    source_reference: *a44
+    metadata: *a45
+  timestamp: 2026-12-01T13:09:08.317Z
+  sequenceNumber: 25
+- type: update
+  elementId: api.pathitem.changeset-discard-path
+  layerName: api
+  before:
+    id: 293c8662-566e-4c85-83a3-b65a8d85840b
+    path: api.pathitem.changeset-discard-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Discard Path
+    description: Path /api/changesets/{changesetId}/discard — discard a staged changeset
+    attributes: &a46
+      summary: /api/projects/:project/checkouts/:checkout/changesets/:changesetId/discard endpoint
+      description: Discard a staged changeset
+    source_reference: &a47
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/changesets/:changesetId/discard
+    metadata: &a48
+      created_at: 2026-11-12T13:42:29.416Z
+      updated_at: 2026-11-12T13:42:29.416Z
+      version: 1
+  after:
+    id: 293c8662-566e-4c85-83a3-b65a8d85840b
+    path: api.pathitem.changeset-discard-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Discard Path
+    description: Path /api/projects/:project/checkouts/:checkout/changesets/{changesetId}/discard — discard a staged changeset
+    attributes: *a46
+    source_reference: *a47
+    metadata: *a48
+  timestamp: 2026-12-01T13:09:08.353Z
+  sequenceNumber: 26
+- type: update
+  elementId: api.pathitem.changeset-verification-path
+  layerName: api
+  before:
+    id: 713e5466-8d29-4ff5-b52c-df682e595270
+    path: api.pathitem.changeset-verification-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Verification Path
+    description: "Path /api/changesets/{changesetId}/verification: a plan compared with an as-built changeset (`?against=`); read-only."
+    attributes: &a49
+      summary: /api/projects/:project/checkouts/:checkout/changesets/:changesetId/verification endpoint
+    source_reference: &a50
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+          symbol: paths./api/projects/:project/checkouts/:checkout/changesets/:changesetId/verification
+    metadata: &a51
+      created_at: 2026-11-23T16:34:32.922Z
+      updated_at: 2026-11-23T16:34:32.922Z
+      version: 1
+  after:
+    id: 713e5466-8d29-4ff5-b52c-df682e595270
+    path: api.pathitem.changeset-verification-path
+    spec_node_id: api.pathitem
+    type: pathitem
+    layer_id: api
+    name: Changeset Verification Path
+    description: "Path /api/projects/:project/checkouts/:checkout/changesets/{changesetId}/verification: a plan compared with an as-built changeset (`?against=`); read-only."
+    attributes: *a49
+    source_reference: *a50
+    metadata: *a51
+  timestamp: 2026-12-01T13:09:08.391Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: api.pathitem.web-socket-path::composes::api.operation.get-ws
+  layerName: api
+  after:
+    source: api.pathitem.web-socket-path
+    target: api.operation.get-ws
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-01T13:09:16.696Z
+  sequenceNumber: 28
+- type: relationship-add
+  elementId: api.operation.get-ws::uses::api.securityscheme.query-auth-scheme
+  layerName: api
+  after:
+    source: api.operation.get-ws
+    target: api.securityscheme.query-auth-scheme
+    predicate: uses
+    layer: api
+    category: structural
+  timestamp: 2026-12-01T13:09:16.696Z
+  sequenceNumber: 29
+- type: delete
+  elementId: api.operation.web-socket-real-time-updates
+  layerName: api
+  before:
+    id: b66b613e-27b6-4d90-909f-3aa81570de15
+    path: api.operation.web-socket-real-time-updates
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: WebSocket Real-time Updates
+    description: Persistent WebSocket connection for subscribing to model/changeset/annotation real-time events via JSON message protocol
+    attributes:
+      operationId: connectWebSocket
+      summary: Connect to real-time update stream
+      tags: WebSocket
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: docs/api-spec.yaml
+    metadata:
+      created_at: 2026-03-20T12:57:58.551Z
+      updated_at: 2026-03-20T12:57:58.551Z
+      version: 1
+  timestamp: 2026-12-01T13:09:17.137Z
+  sequenceNumber: 30
+- type: relationship-delete
+  elementId: api.pathitem.web-socket-path::composes::api.operation.web-socket-real-time-updates
+  layerName: api
+  before:
+    source: api.pathitem.web-socket-path
+    target: api.operation.web-socket-real-time-updates
+    predicate: composes
+    layer: api
+    properties:
+      source_provenance: inferred
+      confidence: high
+  timestamp: 2026-12-01T13:09:17.159Z
+  sequenceNumber: 31
+- type: relationship-delete
+  elementId: api.operation.web-socket-real-time-updates::uses::api.securityscheme.query-auth-scheme
+  layerName: api
+  before:
+    source: api.operation.web-socket-real-time-updates
+    target: api.securityscheme.query-auth-scheme
+    predicate: uses
+    layer: api
+    properties:
+      source_provenance: inferred
+      confidence: high
+  timestamp: 2026-12-01T13:09:17.178Z
+  sequenceNumber: 32
+- type: relationship-delete
+  elementId: b66b613e-27b6-4d90-909f-3aa81570de15::references::b7775f1a-2418-4c7a-84aa-997efd658a97
+  layerName: api
+  before:
+    source: b66b613e-27b6-4d90-909f-3aa81570de15
+    target: b7775f1a-2418-4c7a-84aa-997efd658a97
+    predicate: references
+    layer: api
+    targetLayer: application
+    properties:
+      source_provenance: inferred
+      confidence: high
+      basis: domain-pattern
+  timestamp: 2026-12-01T13:09:17.203Z
+  sequenceNumber: 33
+- type: relationship-delete
+  elementId: b66b613e-27b6-4d90-909f-3aa81570de15::satisfies::fc86a033-81bd-4933-abb8-b24076577123
+  layerName: api
+  before:
+    source: b66b613e-27b6-4d90-909f-3aa81570de15
+    target: fc86a033-81bd-4933-abb8-b24076577123
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    properties:
+      source_provenance: inferred
+      confidence: high
+      basis: domain-pattern
+  timestamp: 2026-12-01T13:09:17.224Z
+  sequenceNumber: 34
+- type: delete
+  elementId: testing.testcasesketch.nav-tree-groups-use-the-short-plural-label
+  layerName: testing
+  before:
+    id: 7ce59589-f622-43e5-b848-c051ad4a6cd3
+    path: testing.testcasesketch.nav-tree-groups-use-the-short-plural-label
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: nav tree groups use the short plural label
+    attributes:
+      status: draft
+      implementationFormat: automated
+      description: A Model layer's type groups are named with the short plural ("Components" in Application), their count in NavItem's badge like the layer rows, sorted by that label; the accessible name says "Components, 37 elements".
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/unit/navTreeGroups.spec.ts
+          symbol: Nav Tree Groups > groups a layer's elements by type with counts, sorted
+    metadata:
+      created_at: 2026-11-20T14:04:49.110Z
+      updated_at: 2026-11-20T14:04:49.110Z
+      version: 1
+  timestamp: 2026-12-01T13:09:36.283Z
+  sequenceNumber: 35
+- type: relationship-delete
+  elementId: testing.testcasesketch.nav-tree-groups-use-the-short-plural-label::tests::application.applicationservice.nav-tree-groups
+  layerName: testing
+  before:
+    source: testing.testcasesketch.nav-tree-groups-use-the-short-plural-label
+    target: application.applicationservice.nav-tree-groups
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-12-01T13:09:36.332Z
+  sequenceNumber: 36
+- type: delete
+  elementId: testing.testcasesketch.impact-group-nodes-use-the-full-plural-label
+  layerName: testing
+  before:
+    id: a1610f9d-58f0-4ce0-9d48-30554dbcc9a8
+    path: testing.testcasesketch.impact-group-nodes-use-the-full-plural-label
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: impact group nodes use the full plural label
+    attributes:
+      status: draft
+      implementationFormat: automated
+      description: A grouped large lane's group node reads "Application Components · 12" from the spec title, not the raw type id.
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/unit/changesetImpact.spec.ts
+          symbol: impact filters, search and grouped lanes > folds a large lane by type, keeping what it is told to and merging links
+    metadata:
+      created_at: 2026-11-20T14:04:49.110Z
+      updated_at: 2026-11-20T14:04:49.110Z
+      version: 1
+  timestamp: 2026-12-01T13:09:36.810Z
+  sequenceNumber: 37
+- type: relationship-delete
+  elementId: testing.testcasesketch.impact-group-nodes-use-the-full-plural-label::tests::application.applicationservice.changeset-impact-analysis
+  layerName: testing
+  before:
+    source: testing.testcasesketch.impact-group-nodes-use-the-full-plural-label
+    target: application.applicationservice.changeset-impact-analysis
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-12-01T13:09:36.828Z
+  sequenceNumber: 38
+- type: delete
+  elementId: testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name
+  layerName: testing
+  before:
+    id: 6cbdf2cb-fd2e-47c6-9dfe-1f9d37ab0eb9
+    path: testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: toReviewItems names element and link-end types by their display name
+    attributes:
+      status: draft
+      implementationFormat: automated
+      description: A review item's type line reads 'application · Application Service' and its summary 'Adds this Application Service'; a link end keeps its type id and adds typeName; a caller's typeNameOf (the spec's title) wins over splitting the id.
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/unit/changesetReview.spec.ts
+          symbol: names element and link-end types by their display name (#605)
+    metadata:
+      created_at: 2026-11-20T14:49:13.812Z
+      updated_at: 2026-11-20T14:49:13.812Z
+      version: 1
+  timestamp: 2026-12-01T13:09:37.282Z
+  sequenceNumber: 39
+- type: relationship-delete
+  elementId: testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name::tests::application.applicationservice.changeset-review-model
+  layerName: testing
+  before:
+    source: testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name
+    target: application.applicationservice.changeset-review-model
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-12-01T13:09:37.302Z
+  sequenceNumber: 40
+- type: delete
+  elementId: testing.testcasesketch.c4-export-writes-a-valid-svg-of-the-laid-out-view-with-its-marks
+  layerName: testing
+  before:
+    id: 34481ccc-bf48-4a45-9d45-aa8f31383254
+    path: testing.testcasesketch.c4-export-writes-a-valid-svg-of-the-laid-out-view-with-its-marks
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: c4Export writes a valid SVG of the laid-out view with its marks
+    description: "Planned unit test, tests/unit/c4/c4Export.spec.ts: boundary, cards, arrows, escaped text, marks."
+    attributes:
+      status: draft
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/unit/c4/c4Export.spec.ts
+    metadata:
+      created_at: 2026-11-23T23:18:18.912Z
+      updated_at: 2026-11-23T23:18:18.912Z
+      version: 1
+  timestamp: 2026-12-01T13:09:37.816Z
+  sequenceNumber: 41
+- type: relationship-delete
+  elementId: testing.testcasesketch.c4-export-writes-a-valid-svg-of-the-laid-out-view-with-its-marks::tests::application.applicationservice.c4-diagram-export
+  layerName: testing
+  before:
+    source: testing.testcasesketch.c4-export-writes-a-valid-svg-of-the-laid-out-view-with-its-marks
+    target: application.applicationservice.c4-diagram-export
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-12-01T13:09:37.850Z
+  sequenceNumber: 42
+- type: delete
+  elementId: testing.testcasesketch.c4-export-writes-c4-plant-uml-for-each-level
+  layerName: testing
+  before:
+    id: 9840a775-635b-4b8b-a7c1-607adbcc9161
+    path: testing.testcasesketch.c4-export-writes-c4-plant-uml-for-each-level
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: c4Export writes C4-PlantUML for each level
+    description: "Planned unit test, tests/unit/c4/c4Export.spec.ts: element macros per kind, boundaries, Rel labels, identifiers, $tags legend."
+    attributes:
+      status: draft
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/unit/c4/c4Export.spec.ts
+    metadata:
+      created_at: 2026-11-23T23:18:18.912Z
+      updated_at: 2026-11-23T23:18:18.912Z
+      version: 1
+  timestamp: 2026-12-01T13:09:38.322Z
+  sequenceNumber: 43
+- type: relationship-delete
+  elementId: testing.testcasesketch.c4-export-writes-c4-plant-uml-for-each-level::tests::application.applicationservice.c4-diagram-export
+  layerName: testing
+  before:
+    source: testing.testcasesketch.c4-export-writes-c4-plant-uml-for-each-level
+    target: application.applicationservice.c4-diagram-export
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-12-01T13:09:38.344Z
+  sequenceNumber: 44
+- type: delete
+  elementId: testing.testcasesketch.c4-export-writes-a-structurizr-dsl-workspace-for-each-level
+  layerName: testing
+  before:
+    id: 89b91d48-013f-4c48-ade5-07004ad18b06
+    path: testing.testcasesketch.c4-export-writes-a-structurizr-dsl-workspace-for-each-level
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: c4Export writes a Structurizr DSL workspace for each level
+    description: "Planned unit test, tests/unit/c4/c4Export.spec.ts: model nesting, one view of the right kind including exactly the drawn elements, tags."
+    attributes:
+      status: draft
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/unit/c4/c4Export.spec.ts
+    metadata:
+      created_at: 2026-11-23T23:18:18.912Z
+      updated_at: 2026-11-23T23:18:18.912Z
+      version: 1
+  timestamp: 2026-12-01T13:09:38.886Z
+  sequenceNumber: 45
+- type: relationship-delete
+  elementId: testing.testcasesketch.c4-export-writes-a-structurizr-dsl-workspace-for-each-level::tests::application.applicationservice.c4-diagram-export
+  layerName: testing
+  before:
+    source: testing.testcasesketch.c4-export-writes-a-structurizr-dsl-workspace-for-each-level
+    target: application.applicationservice.c4-diagram-export
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-12-01T13:09:38.919Z
+  sequenceNumber: 46
+- type: delete
+  elementId: testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe
+  layerName: testing
+  before:
+    id: 01f1ac16-7636-41c8-8ecd-f558d36837f2
+    path: testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Architecture view exports each format and the menu passes axe
+    description: "Planned E2E test, tests/e2e/architecture.spec.ts: a download per format, with and without an overlay; axe on the open menu."
+    attributes:
+      status: draft
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/e2e/architecture.spec.ts
+    metadata:
+      created_at: 2026-11-23T23:18:18.912Z
+      updated_at: 2026-11-23T23:18:18.912Z
+      version: 1
+  timestamp: 2026-12-01T13:09:39.644Z
+  sequenceNumber: 47
+- type: relationship-delete
+  elementId: testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe::tests::ux.view.architecture-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe
+    target: ux.view.architecture-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+  timestamp: 2026-12-01T13:09:39.705Z
+  sequenceNumber: 48
+- type: relationship-delete
+  elementId: testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe::tests::product.feature.c4-diagram-export
+  layerName: testing
+  before:
+    source: testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe
+    target: product.feature.c4-diagram-export
+    predicate: tests
+    layer: testing
+    targetLayer: product
+  timestamp: 2026-12-01T13:09:39.740Z
+  sequenceNumber: 49
+- type: add
+  elementId: testing.testcasesketch.changeset-drift-reads-a-missing-blocks-commit-deprecated-as-false-but-drops-a-non-boolean-one
+  layerName: testing
+  after:
+    id: 08ea1d4f-6e7d-4564-a295-8f2ec9ee9bcd
+    path: testing.testcasesketch.changeset-drift-reads-a-missing-blocks-commit-deprecated-as-false-but-drops-a-non-boolean-one
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: changesetDrift > reads a missing blocksCommit (deprecated) as false, but drops a non-boolean one
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/changesetDrift.spec.ts
+          symbol: changesetDrift > reads a missing blocksCommit (deprecated) as false, but drops a non-boolean one
+    metadata:
+      created_at: 2026-12-01T13:09:40.354Z
+      updated_at: 2026-12-01T13:09:40.354Z
+      version: 1
+  timestamp: 2026-12-01T13:09:40.383Z
+  sequenceNumber: 50
+- type: add
+  elementId: testing.testcasesketch.changeset-drift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-not-checked-the-page-8489ed02
+  layerName: testing
+  after:
+    id: fd53dcab-209a-4f02-9e2f-345a17e08dff
+    path: testing.testcasesketch.changeset-drift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-not-checked-the-page-8489ed02
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "changesetDrift > reads a newer dr CLI: consequence and resolve per overlap, notChecked, the page; drifted lands over its overlaps"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/changesetDrift.spec.ts
+          symbol: "changesetDrift > reads a newer dr CLI: consequence and resolve per overlap, notChecked, the page; drifted lands over its overlaps"
+    metadata:
+      created_at: 2026-12-01T13:09:40.355Z
+      updated_at: 2026-12-01T13:09:40.355Z
+      version: 1
+  timestamp: 2026-12-01T13:09:40.383Z
+  sequenceNumber: 51
+- type: relationship-add
+  elementId: testing.testcasesketch.changeset-drift-reads-a-missing-blocks-commit-deprecated-as-false-but-drops-a-non-boolean-one::tests::application.applicationservice.changeset-drift
+  layerName: testing
+  after:
+    source: testing.testcasesketch.changeset-drift-reads-a-missing-blocks-commit-deprecated-as-false-but-drops-a-non-boolean-one
+    target: application.applicationservice.changeset-drift
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T13:09:40.383Z
+  sequenceNumber: 52
+- type: relationship-add
+  elementId: testing.testcasesketch.changeset-drift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-not-checked-the-page-8489ed02::tests::application.applicationservice.changeset-drift
+  layerName: testing
+  after:
+    source: testing.testcasesketch.changeset-drift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-not-checked-the-page-8489ed02
+    target: application.applicationservice.changeset-drift
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T13:09:40.383Z
+  sequenceNumber: 53
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification::satisfies::motivation.requirement.plan-outcome-reads-as-architecture
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification
+    target: motivation.requirement.plan-outcome-reads-as-architecture
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T13:10:06.084Z
+  sequenceNumber: 54
+- type: relationship-add
+  elementId: api.pathitem.changeset-verification-path::composes::api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification
+  layerName: api
+  after:
+    source: api.pathitem.changeset-verification-path
+    target: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-01T13:10:06.084Z
+  sequenceNumber: 55
+- type: delete
+  elementId: api.operation.get-changeset-verification
+  layerName: api
+  before:
+    id: a0fbf531-d1f6-49a6-aa0e-df3d4063538c
+    path: api.operation.get-changeset-verification
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Changeset Verification
+    description: "The per-element result of `changeset_verify` for a plan against an as-built changeset: matched, probable, divergent, missing, unverifiable and unplanned elements and relationships, with their ids, the extraction summary and the counts. Read-only; served by the dr CLI's `dr visualize` (documentation_robotics). An older CLI answers 404."
+    attributes:
+      operationId: getChangesetVerification
+      summary: Compare a plan changeset with an as-built changeset
+      tags: Changesets
+      http_method: GET
+      http_path: /api/changesets/{changesetId}/verification
+    metadata:
+      created_at: 2026-11-23T16:33:54.245Z
+      updated_at: 2026-11-23T16:33:54.245Z
+      version: 1
+  timestamp: 2026-12-01T13:10:06.663Z
+  sequenceNumber: 56
+- type: relationship-delete
+  elementId: api.operation.get-changeset-verification::uses::api.securityscheme.bearer-auth-scheme
+  layerName: api
+  before:
+    source: api.operation.get-changeset-verification
+    target: api.securityscheme.bearer-auth-scheme
+    predicate: uses
+    layer: api
+  timestamp: 2026-12-01T13:10:06.708Z
+  sequenceNumber: 57
+- type: relationship-delete
+  elementId: api.operation.get-changeset-verification::references::application.applicationservice.plan-verification
+  layerName: api
+  before:
+    source: api.operation.get-changeset-verification
+    target: application.applicationservice.plan-verification
+    predicate: references
+    layer: api
+    targetLayer: application
+  timestamp: 2026-12-01T13:10:06.744Z
+  sequenceNumber: 58
+- type: relationship-delete
+  elementId: api.operation.get-changeset-verification::exposes::product.feature.c4-plan-vs-as-built
+  layerName: api
+  before:
+    source: api.operation.get-changeset-verification
+    target: product.feature.c4-plan-vs-as-built
+    predicate: exposes
+    layer: api
+    targetLayer: product
+  timestamp: 2026-12-01T13:10:06.770Z
+  sequenceNumber: 59
+- type: relationship-delete
+  elementId: api.operation.get-changeset-verification::satisfies::motivation.requirement.plan-outcome-reads-as-architecture
+  layerName: api
+  before:
+    source: api.operation.get-changeset-verification
+    target: motivation.requirement.plan-outcome-reads-as-architecture
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+  timestamp: 2026-12-01T13:10:06.794Z
+  sequenceNumber: 60
+- type: relationship-delete
+  elementId: api.pathitem.changeset-verification-path::composes::api.operation.get-changeset-verification
+  layerName: api
+  before:
+    source: api.pathitem.changeset-verification-path
+    target: api.operation.get-changeset-verification
+    predicate: composes
+    layer: api
+  timestamp: 2026-12-01T13:10:06.820Z
+  sequenceNumber: 61
+- type: relationship-delete
+  elementId: api.operation.get-changeset-verification::requires::security.securitypolicy.bearer-token-policy
+  layerName: api
+  before:
+    source: api.operation.get-changeset-verification
+    target: security.securitypolicy.bearer-token-policy
+    predicate: requires
+    layer: api
+    targetLayer: security
+  timestamp: 2026-12-01T13:10:06.849Z
+  sequenceNumber: 62

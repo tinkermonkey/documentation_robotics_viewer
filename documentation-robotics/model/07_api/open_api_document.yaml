@@ -5,8 +5,7 @@ api.openapidocument.dr-cli-visualization-server-open-api-document:
   type: openapidocument
   layer_id: api
   name: DR CLI Visualization Server OpenAPI Document
-  description: Root OpenAPI 3.0 document describing the Documentation Robotics
-    Visualization Server REST and WebSocket API
+  description: Root OpenAPI 3.0 document describing the Documentation Robotics Visualization Server REST and WebSocket API
   attributes:
     openapi: 3.0.0
     info: DR CLI API
@@ -15,6 +14,7 @@ api.openapidocument.dr-cli-visualization-server-open-api-document:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
+        symbol: openapi
   metadata:
     created_at: 2026-03-20T16:54:07.127Z
     updated_at: 2026-03-20T16:54:07.127Z

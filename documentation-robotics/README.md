@@ -4,12 +4,12 @@
 
 | Metric              | Value                    |
 | ------------------- | ------------------------ |
-| Total Elements      | 1576                     |
-| Total Relationships | 2556                     |
+| Total Elements      | 1554                     |
+| Total Relationships | 2341                     |
 | Populated Layers    | 13                       |
-| Last Updated        | 2026-11-25T14:21:11.197Z |
-| CLI Version         | 0.8.0                    |
-| Spec Version        | 0.15.0                   |
+| Last Updated        | 2026-12-01T13:56:23.539Z |
+| CLI Version         | 0.9.0                    |
+| Spec Version        | 0.16.0                   |
 
 ## Project Summary
 
@@ -59,16 +59,16 @@ Each layer is independently managed but interconnected, allowing elements in hig
 | Business    | 14       | [02-business-layer-report.md](./reports/02-business-layer-report.md)       |
 | Product     | 34       | [03-product-layer-report.md](./reports/03-product-layer-report.md)         |
 | Security    | 12       | [04-security-layer-report.md](./reports/04-security-layer-report.md)       |
-| Application | 117      | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
+| Application | 76       | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
 | Technology  | 26       | [06-technology-layer-report.md](./reports/06-technology-layer-report.md)   |
-| API         | 49       | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
+| API         | 47       | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
 | Data Model  | 40       | [08-data-model-layer-report.md](./reports/08-data-model-layer-report.md)   |
 | Data Store  | 8        | [09-data-store-layer-report.md](./reports/09-data-store-layer-report.md)   |
-| UX          | 25       | [10-ux-layer-report.md](./reports/10-ux-layer-report.md)                   |
+| UX          | 50       | [10-ux-layer-report.md](./reports/10-ux-layer-report.md)                   |
 | Navigation  | 12       | [11-navigation-layer-report.md](./reports/11-navigation-layer-report.md)   |
 | APM         | 7        | [12-apm-layer-report.md](./reports/12-apm-layer-report.md)                 |
-| Testing     | 1200     | [13-testing-layer-report.md](./reports/13-testing-layer-report.md)         |
+| Testing     | 1196     | [13-testing-layer-report.md](./reports/13-testing-layer-report.md)         |
 
 ---
 
-Generated: 2026-11-25T14:21:11.200Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:56:23.542Z | Model Version: 0.1.0

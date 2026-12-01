@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 1200  |
+| Elements                  | 1196  |
 | Intra-Layer Relationships | 5     |
-| Inter-Layer Relationships | 1482  |
+| Inter-Layer Relationships | 1532  |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 1482  |
+| Outbound Relationships    | 1532  |
 
 **Cross-Layer References**:
 
@@ -64,7 +64,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.architecture-view-c4-diagrams-changeset-overlay-changeset-the-changesets-views-open-in-architecture-729ce8a0`                    | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-c4-diagrams-changeset-overlay-changeset-the-overlaid-container-diagram-passes-axe-4a208b4c`                    | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-c4-diagrams-changeset-overlay-changeset-the-picker-sets-and-clears-changeset-as-e38c47e8`                      | `testcasesketch`      | 0             |
-| `testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-ef259c90`                     | `testcasesketch`      | 0             |
+| `testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf`                     | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-c4-diagrams-export-downloads-each-format-named-after-the-diagram-overlaid-with-e3a85da6`                       | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-c4-diagrams-export-the-open-export-menu-passes-axe-wcag-2-1-aa-on-the-tone-canvas`                             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-c4-diagrams-plan-vs-as-built-changeset-built-draws-the-plan-with-each-box-marked-2b95f6b0`                     | `testcasesketch`      | 0             |
@@ -73,7 +73,6 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.architecture-view-c4-diagrams-selecting-a-box-pushes-a-history-entry-619-a-source-link-opens-the-9912d25c`                       | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-c4-diagrams-the-architecture-section-of-the-nav-tree-opens-the-diagrams`                                       | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-c4-diagrams-the-container-diagram-shows-the-people-the-viewer-app-its-storage-and-2589fb8a`                    | `testcasesketch`      | 0             |
-| `testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe`                                                                   | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-plan-vs-as-built-passes-axe-in-light-and-dark`                                                                 | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-state-c4-level-scope-selected-box-does-not-persist-the-c4-level-scope-or-9202dcca`                             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-state-c4-level-scope-selected-box-keeps-a-scope-only-at-the-component-level`                                   | `testcasesketch`      | 0             |
@@ -175,9 +174,6 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.c4-export-svg-escapes-the-text-it-draws`                                                                                         | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-export-svg-has-no-boundary-on-a-context-diagram`                                                                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-export-svg-wraps-a-long-name-at-words-and-ends-what-is-left-over-with-an-ellipsis`                                            | `testcasesketch`      | 0             |
-| `testing.testcasesketch.c4-export-writes-a-structurizr-dsl-workspace-for-each-level`                                                                     | `testcasesketch`      | 0             |
-| `testing.testcasesketch.c4-export-writes-a-valid-svg-of-the-laid-out-view-with-its-marks`                                                                | `testcasesketch`      | 0             |
-| `testing.testcasesketch.c4-export-writes-c4-plant-uml-for-each-level`                                                                                    | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-layout-a-marked-arrow-label-cuts-the-glyph-and-labels-never-the-count`                                                        | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-layout-a-marked-arrow-label-widens-the-label-background-to-fit-the-drawn-text-never-narrower-81a94b87`                        | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-layout-draws-a-context-diagram-without-a-boundary`                                                                            | `testcasesketch`      | 0             |
@@ -193,6 +189,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.c4-model-containment-nests-components-by-composes-and-puts-unowned-ones-in-the-app-container`                                    | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-model-containment-never-closes-a-containment-cycle`                                                                           | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-model-containment-puts-an-element-several-parents-claim-under-their-nearest-common-ancestor`                                  | `testcasesketch`      | 0             |
+| `testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc`                           | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-model-containment-stands-in-a-container-when-the-model-has-none-and-says-so`                                                  | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-model-elements-and-identity-gives-a-container-its-technology-from-the-model-and-a-component-the-ef081318`                     | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-model-elements-and-identity-merges-a-persona-and-its-business-role-into-one-person`                                           | `testcasesketch`      | 0             |
@@ -316,6 +313,8 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.changeset-canvas-purpose-leads-a-verification-record-with-the-plan-it-verifies-and-what-extraction-read`                         | `testcasesketch`      | 0             |
 | `testing.testcasesketch.changeset-canvas-purpose-says-a-changeset-is-gone-when-the-server-no-longer-has-it`                                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.changeset-drift-keeps-the-details-overlaps-and-base-changes-dropping-malformed-entries`                                          | `testcasesketch`      | 0             |
+| `testing.testcasesketch.changeset-drift-reads-a-missing-blocks-commit-deprecated-as-false-but-drops-a-non-boolean-one`                                   | `testcasesketch`      | 0             |
+| `testing.testcasesketch.changeset-drift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-not-checked-the-page-8489ed02`                          | `testcasesketch`      | 0             |
 | `testing.testcasesketch.changeset-drift-reads-no-drift-from-an-older-dr-cli`                                                                             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.changeset-drift-reads-the-summary-and-drops-a-malformed-drift`                                                                   | `testcasesketch`      | 0             |
 | `testing.testcasesketch.changeset-drift-tells-a-blocking-drift-from-a-quiet-note-and-an-unchecked-one`                                                   | `testcasesketch`      | 0             |
@@ -556,7 +555,6 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.impact-filters-search-and-grouped-lanes-folds-a-large-lane-by-type-keeping-what-it-is-told-to-and-e41db012`                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.impact-filters-search-and-grouped-lanes-leaves-small-lanes-and-opened-groups-alone`                                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.impact-filters-search-and-grouped-lanes-shows-everything-with-no-filter-and-only-changes-with-1a772d3d`                          | `testcasesketch`      | 0             |
-| `testing.testcasesketch.impact-group-nodes-use-the-full-plural-label`                                                                                    | `testcasesketch`      | 0             |
 | `testing.testcasesketch.inline-tokens-leaves-snake-case-and-lone-asterisks-as-text`                                                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.inline-tokens-splits-code-spans-strong-emphasis-and-keeps-only-a-link-text`                                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.inspector-annotations-section-mounting-does-not-mount-the-annotations-section-for-a-schema-node`                                 | `testcasesketch`      | 0             |
@@ -735,7 +733,6 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.nav-tree-groups-groups-a-layers-elements-by-type-with-counts-sorted`                                                             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.nav-tree-groups-keys-a-group-by-the-spec-node-id-of-its-type`                                                                    | `testcasesketch`      | 0             |
 | `testing.testcasesketch.nav-tree-groups-labels-every-group-by-its-type-id-without-a-spec-and-groups-nothing-for-an-empty-5e53dde6`                       | `testcasesketch`      | 0             |
-| `testing.testcasesketch.nav-tree-groups-use-the-short-plural-label`                                                                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.nav-tree-model-layers-each-model-layer-row-shows-its-live-element-count`                                                         | `testcasesketch`      | 0             |
 | `testing.testcasesketch.nav-tree-model-layers-expands-a-layer-to-reveal-its-element-leaves`                                                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.nav-tree-model-layers-expands-the-model-section-into-12-layer-rows`                                                              | `testcasesketch`      | 0             |
@@ -1111,7 +1108,6 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.to-review-items-keeps-an-identity-changing-update-out-of-the-bulk-keep`                                                          | `testcasesketch`      | 0             |
 | `testing.testcasesketch.to-review-items-leaves-the-cancelled-pairs-out`                                                                                  | `testcasesketch`      | 0             |
 | `testing.testcasesketch.to-review-items-marks-link-ends-new-to-the-changeset-on-the-ends-not-as-chips`                                                   | `testcasesketch`      | 0             |
-| `testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name`                                                          | `testcasesketch`      | 0             |
 | `testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name-605`                                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.to-review-items-names-the-changed-field-and-flags-a-type-only-change`                                                            | `testcasesketch`      | 0             |
 | `testing.testcasesketch.to-review-items-puts-a-delete-with-blockers-in-blocked-deletes-one-without-in-removals`                                          | `testcasesketch`      | 0             |
@@ -1275,56 +1271,50 @@ flowchart TB
 | `de956804-eabb-4548-8389-73cb6c63ef2f-satisfies-e748118c-b989-43fe-b0d2-9121e931fcd2` | `de956804-eabb-4548-8389-73cb6c63ef2f`                                                                                                                   | `e748118c-b989-43fe-b0d2-9121e931fcd2`                             | `motivation`  | `satisfies` | unknown      | unknown  |
 | `de956804-eabb-4548-8389-73cb6c63ef2f-supports-462e2931-4c7c-4051-a9ac-8817c270d650`  | `de956804-eabb-4548-8389-73cb6c63ef2f`                                                                                                                   | `462e2931-4c7c-4051-a9ac-8817c270d650`                             | `motivation`  | `supports`  | unknown      | unknown  |
 | `de956804-eabb-4548-8389-73cb6c63ef2f-supports-ef84b64d-883c-4471-9b56-a58574bac2b9`  | `de956804-eabb-4548-8389-73cb6c63ef2f`                                                                                                                   | `ef84b64d-883c-4471-9b56-a58574bac2b9`                             | `motivation`  | `supports`  | unknown      | unknown  |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.accessibility-axe-wcag-2-1-aa-page-view-mode-view-name-view-page-mode-tone-canvas-zero-serious-80c4c060`                         | `application.applicationcomponent.app-shell`                       | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.accessibility-axe-wcag-2-1-aa-page-view-mode-view-name-view-page-mode-tone-canvas-zero-serious-80c4c060`                         | `ux.librarycomponent.app-shell`                                    | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.accessibility-axe-wcag-2-1-aa-topbar-search-open-topbar-search-with-results-open-tone-canvas-zero-e9283739`                      | `motivation.requirement.wcag-21-aa-compliance`                     | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.accessibility-axe-wcag-2-1-aa-topbar-search-open-topbar-search-with-results-open-tone-canvas-zero-e9283739`                      | `application.applicationcomponent.topbar-search`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.accessibility-axe-wcag-2-1-aa-topbar-search-open-topbar-search-with-results-open-tone-canvas-zero-e9283739`                      | `ux.view.topbar-search`                                            | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.accessibility-axe-wcag-2-1-aa-view-name-view-tone-canvas-no-serious-critical-violations-except-f5cdbb26`                         | `application.applicationcomponent.app-shell`                       | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.accessibility-axe-wcag-2-1-aa-view-name-view-tone-canvas-no-serious-critical-violations-except-f5cdbb26`                         | `ux.librarycomponent.app-shell`                                    | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.accessibility-axe-wcag-2-1-aa-view-name-view-tone-canvas-no-serious-critical-violations-except-f5cdbb26`                         | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.annotations-create-edit-reply-resolve-delete-an-annotation`                                                                      | `application.applicationcomponent.annotations-section`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.annotations-create-edit-reply-resolve-delete-an-annotation`                                                                      | `ux.subview.annotations-section`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.annotations-mutations-invalidate-refetch-create-adds-an-annotation-and-the-element-list-refetches-2bad9889`                      | `application.applicationservice.use-annotations`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.annotations-mutations-invalidate-refetch-create-adds-an-annotation-and-the-element-list-refetches-2bad9889`                      | `business.businessservice.model-annotation`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.annotations-mutations-invalidate-refetch-delete-removes-an-annotation-and-the-list-refetches-cdc2828e`                           | `application.applicationservice.use-annotations`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.annotations-mutations-invalidate-refetch-delete-removes-an-annotation-and-the-list-refetches-cdc2828e`                           | `business.businessservice.model-annotation`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.annotations-mutations-invalidate-refetch-patch-updates-content-resolved-and-the-list-reflects-it-accf90b4`                       | `application.applicationservice.use-annotations`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.annotations-mutations-invalidate-refetch-patch-updates-content-resolved-and-the-list-reflects-it-accf90b4`                       | `business.businessservice.model-annotation`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.annotations-section-add-adds-an-annotation-via-post-and-it-appears-in-the-list`                                                  | `application.applicationcomponent.annotations-section`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.annotations-section-delete-deletes-via-a-confirm-dialog-delete-and-removes-the-annotation`                                       | `application.applicationcomponent.annotations-section`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.annotations-section-edit-edits-an-annotation-via-patch-and-the-new-content-renders`                                              | `application.applicationcomponent.annotations-section`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.annotations-section-list-empty-state-lists-the-seeded-annotations-for-the-element-with-a-count`                                  | `application.applicationcomponent.annotations-section`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.annotations-section-list-empty-state-shows-the-empty-state-for-an-element-with-no-annotations`                                   | `application.applicationcomponent.annotations-section`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.annotations-section-replies-lazily-loads-posts-a-reply-via-the-disclosure`                                                       | `application.applicationcomponent.annotations-section`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.annotations-section-resolve-resolves-an-open-annotation-via-patch-and-shows-the-resolved-chip`                                   | `application.applicationcomponent.annotations-section`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.architecture-canvas-changeset-picker-lists-staged-changesets-before-applied-ones-with-none-first-83d2275f`                       | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.architecture-canvas-changeset-picker-selecting-a-changeset-overlays-it-a-navigation-and-keeps-the-cbf3ccc1`                      | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.architecture-canvas-changeset-picker-still-shows-a-changeset-the-list-does-not-hold-by-its-id`                                   | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.architecture-canvas-closes-the-details-from-their-close-button`                                                                  | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.architecture-canvas-drills-from-a-container-into-its-components-and-back`                                                        | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.annotations-section-add-adds-an-annotation-via-post-and-it-appears-in-the-list`                                                  | `ux.subview.annotations-section`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.annotations-section-delete-deletes-via-a-confirm-dialog-delete-and-removes-the-annotation`                                       | `ux.subview.annotations-section`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.annotations-section-edit-edits-an-annotation-via-patch-and-the-new-content-renders`                                              | `ux.subview.annotations-section`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.annotations-section-list-empty-state-lists-the-seeded-annotations-for-the-element-with-a-count`                                  | `ux.subview.annotations-section`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.annotations-section-list-empty-state-shows-the-empty-state-for-an-element-with-no-annotations`                                   | `ux.subview.annotations-section`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.annotations-section-replies-lazily-loads-posts-a-reply-via-the-disclosure`                                                       | `ux.subview.annotations-section`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.annotations-section-resolve-resolves-an-open-annotation-via-patch-and-shows-the-resolved-chip`                                   | `ux.subview.annotations-section`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-canvas-changeset-picker-lists-staged-changesets-before-applied-ones-with-none-first-83d2275f`                       | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-canvas-changeset-picker-selecting-a-changeset-overlays-it-a-navigation-and-keeps-the-cbf3ccc1`                      | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-canvas-changeset-picker-still-shows-a-changeset-the-list-does-not-hold-by-its-id`                                   | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-canvas-closes-the-details-from-their-close-button`                                                                  | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.architecture-canvas-drills-from-a-container-into-its-components-and-back`                                                        | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.architecture-canvas-drills-from-a-container-into-its-components-and-back`                                                        | `product.feature.c4-architecture-diagrams`                         | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-canvas-drills-from-a-container-into-its-components-and-back`                                                        | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.architecture-canvas-opens-on-the-system-context-the-system-as-one-box-with-who-and-what-is-around-it`                            | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.architecture-canvas-opens-on-the-system-context-the-system-as-one-box-with-who-and-what-is-around-it`                            | `application.applicationservice.use-c4model`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.architecture-canvas-opens-the-details-of-a-selected-box-and-a-model-element-from-them`                                           | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.architecture-canvas-shows-the-default-container-when-the-components-level-has-no-scope`                                          | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-canvas-opens-the-details-of-a-selected-box-and-a-model-element-from-them`                                           | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.architecture-canvas-shows-the-default-container-when-the-components-level-has-no-scope`                                          | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.architecture-canvas-switches-level-from-the-header-control`                                                                      | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-ef259c90`                     | `product.feature.c4-architecture-diagrams`                         | `product`     | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-canvas-shows-the-default-container-when-the-components-level-has-no-scope`                                          | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-canvas-switches-level-from-the-header-control`                                                                      | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf`                     | `product.feature.c4-architecture-diagrams`                         | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.architecture-view-c4-diagrams-export-downloads-each-format-named-after-the-diagram-overlaid-with-e3a85da6`                       | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.architecture-view-c4-diagrams-export-the-open-export-menu-passes-axe-wcag-2-1-aa-on-the-tone-canvas`                             | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.architecture-view-c4-diagrams-plan-vs-as-built-changeset-built-draws-the-plan-with-each-box-marked-2b95f6b0`                     | `application.applicationservice.c4-plan-comparison`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.architecture-view-c4-diagrams-plan-vs-as-built-changeset-built-the-compared-component-diagram-7d7d8a3a`                          | `application.applicationservice.c4-plan-comparison`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.navigation.route`                                       | `testing.testcasesketch.architecture-view-c4-diagrams-restores-level-and-scope-from-the-url-and-the-selected-box`                                        | `navigation.route.app-shell-sectionview-route`                     | `navigation`  | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-view-c4-diagrams-restores-level-and-scope-from-the-url-and-the-selected-box`                                        | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.architecture-view-c4-diagrams-selecting-a-box-pushes-a-history-entry-619-a-source-link-opens-the-9912d25c`                       | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.architecture-view-c4-diagrams-selecting-a-box-pushes-a-history-entry-619-a-source-link-opens-the-9912d25c`                       | `application.applicationservice.history-policy`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.architecture-view-c4-diagrams-the-architecture-section-of-the-nav-tree-opens-the-diagrams`                                       | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-view-c4-diagrams-selecting-a-box-pushes-a-history-entry-619-a-source-link-opens-the-9912d25c`                       | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.architecture-view-c4-diagrams-the-architecture-section-of-the-nav-tree-opens-the-diagrams`                                       | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-view-c4-diagrams-the-architecture-section-of-the-nav-tree-opens-the-diagrams`                                       | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.architecture-view-c4-diagrams-the-container-diagram-shows-the-people-the-viewer-app-its-storage-and-2589fb8a`                    | `product.feature.c4-architecture-diagrams`                         | `product`     | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe`                                                                   | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe`                                                                   | `product.feature.c4-diagram-export`                                | `product`     | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe`                                                                   | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.architecture-view-plan-vs-as-built-passes-axe-in-light-and-dark`                                                                 | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.architecture-view-plan-vs-as-built-passes-axe-in-light-and-dark`                                                                 | `product.feature.c4-plan-vs-as-built`                              | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-view-plan-vs-as-built-passes-axe-in-light-and-dark`                                                                 | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.architecture-view-state-c4-level-scope-selected-box-does-not-persist-the-c4-level-scope-or-9202dcca`                             | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
@@ -1380,16 +1370,16 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.build-review-model-re-opens-a-kept-delete-that-gained-a-blocker-since-it-was-kept-here`                                          | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.build-review-model-sends-kept-blocked-deletes-as-delete-blocked-links-and-counts-their-links`                                    | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.build-review-model-tallies-decisions-and-is-not-ready-while-changes-are-undecided`                                               | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-changeset-overlay-applied-changeset-shown-reverted-opens-no-model-view-link-from-a-box-whose-c399f26f`                        | `application.applicationcomponent.c4-diagram`                      | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-changeset-overlay-applied-changeset-shown-reverted-opens-no-model-view-link-from-a-box-whose-c399f26f`                        | `application.applicationservice.use-c4model`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-draws-the-removed-box-as-a-ghost-that-can-be-selected-but-not-2c0926c4`                    | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-lets-go-of-a-selected-box-once-the-overlay-that-drew-it-is-ecf03bfc`                       | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-lists-the-arrows-with-their-status-for-assistive-technology`                               | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-marks-the-added-box-where-it-lands`                                                        | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-marks-the-changed-box-with-an-outline-and-a-chip-and-rolls-up-eb3c2150`                    | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-says-how-many-changes-are-inside-the-drawn-scope-the-number-65a1841e`                      | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-says-in-the-drawer-that-a-boxs-roll-up-counts-each-change-b4d602cf`                        | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-the-bar-names-the-changeset-and-says-what-differs-with-a-eb32f079`                         | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.c4-changeset-overlay-applied-changeset-shown-reverted-opens-no-model-view-link-from-a-box-whose-c399f26f`                        | `ux.subview.c4-diagram`                                            | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-draws-the-removed-box-as-a-ghost-that-can-be-selected-but-not-2c0926c4`                    | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-lets-go-of-a-selected-box-once-the-overlay-that-drew-it-is-ecf03bfc`                       | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-lists-the-arrows-with-their-status-for-assistive-technology`                               | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-marks-the-added-box-where-it-lands`                                                        | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-marks-the-changed-box-with-an-outline-and-a-chip-and-rolls-up-eb3c2150`                    | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-says-how-many-changes-are-inside-the-drawn-scope-the-number-65a1841e`                      | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-says-in-the-drawer-that-a-boxs-roll-up-counts-each-change-b4d602cf`                        | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-the-bar-names-the-changeset-and-says-what-differs-with-a-eb32f079`                         | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-diagram-marks-a-comparison-marks-a-card-with-its-verdict-and-wins-over-an-overlay`                                            | `application.applicationservice.c4-diagram-marks`                  | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-diagram-marks-an-overlay-gives-an-arrow-its-op-colour-and-for-an-export-the-dash-the-canvas-d055955e`                         | `application.applicationservice.c4-diagram-marks`                  | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-diagram-marks-an-overlay-marks-a-card-with-its-op-outline-glyph-and-words-and-a-box-whose-parts-954d6db6`                     | `application.applicationservice.c4-diagram-marks`                  | `application` | `tests`     | many-to-many | medium   |
@@ -1413,13 +1403,13 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-c4-plant-uml-puts-a-container-diagram-inside-the-system-boundary-with-a-data-store-and-an-f56309ca`                    | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-c4-plant-uml-writes-a-context-diagram-with-the-level-include-each-element-by-kind-and-no-9800b42e`                     | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-c4-plant-uml-writes-a-context-diagram-with-the-level-include-each-element-by-kind-and-no-9800b42e`                     | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-export-menu-downloads-an-svg-named-after-the-diagram-holding-exactly-the-drawn-boxes`                                         | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-export-menu-downloads-each-format-named-after-the-diagram`                                                                    | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-export-menu-downloads-an-svg-named-after-the-diagram-holding-exactly-the-drawn-boxes`                                         | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.c4-export-menu-downloads-each-format-named-after-the-diagram`                                                                    | `ux.subview.c4-export-menu`                                        | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-export-menu-downloads-the-text-formats-and-a-2x-png`                                                                          | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-export-menu-is-operated-from-the-keyboard-the-trigger-opens-it-and-arrows-move-between-the-items`                             | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-export-menu-offers-the-four-formats-all-disabled-until-the-diagram-is-laid-out`                                               | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-export-menu-says-so-when-an-export-fails-and-downloads-nothing`                                                               | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-export-menu-downloads-each-format-named-after-the-diagram`                                                                    | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-export-menu-downloads-the-text-formats-and-a-2x-png`                                                                          | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-export-menu-is-operated-from-the-keyboard-the-trigger-opens-it-and-arrows-move-between-the-items`                             | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-export-menu-offers-the-four-formats-all-disabled-until-the-diagram-is-laid-out`                                               | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-export-menu-says-so-when-an-export-fails-and-downloads-nothing`                                                               | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-names-and-colours-draws-a-png-at-2x-or-smaller-when-that-canvas-would-be-too-large-for-a-e88df82f`                     | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-names-and-colours-names-a-file-after-the-diagram`                                                                      | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-names-and-colours-names-a-file-after-the-diagram`                                                                      | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
@@ -1445,9 +1435,6 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-svg-has-no-boundary-on-a-context-diagram`                                                                              | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-svg-has-no-boundary-on-a-context-diagram`                                                                              | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-svg-wraps-a-long-name-at-words-and-ends-what-is-left-over-with-an-ellipsis`                                            | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-writes-a-structurizr-dsl-workspace-for-each-level`                                                                     | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-writes-a-valid-svg-of-the-laid-out-view-with-its-marks`                                                                | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-writes-c4-plant-uml-for-each-level`                                                                                    | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-a-marked-arrow-label-cuts-the-glyph-and-labels-never-the-count`                                                        | `application.applicationservice.c4-diagram-layout`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-a-marked-arrow-label-widens-the-label-background-to-fit-the-drawn-text-never-narrower-81a94b87`                        | `application.applicationservice.c4-diagram-layout`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-draws-a-context-diagram-without-a-boundary`                                                                            | `application.applicationservice.c4-diagram-layout`                 | `application` | `tests`     | many-to-many | medium   |
@@ -1467,6 +1454,7 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-containment-nests-components-by-composes-and-puts-unowned-ones-in-the-app-container`                                    | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-containment-never-closes-a-containment-cycle`                                                                           | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-containment-puts-an-element-several-parents-claim-under-their-nearest-common-ancestor`                                  | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc`                           | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-containment-stands-in-a-container-when-the-model-has-none-and-says-so`                                                  | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-elements-and-identity-gives-a-container-its-technology-from-the-model-and-a-component-the-ef081318`                     | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-elements-and-identity-merges-a-persona-and-its-business-role-into-one-person`                                           | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
@@ -1478,15 +1466,15 @@ flowchart TB
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.c4-model-relationships-keeps-the-source-ids-of-every-element-and-relationship`                                                   | `motivation.requirement.architecture-reads-as-c4-diagrams`         | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-relationships-keeps-the-source-ids-of-every-element-and-relationship`                                                   | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-relationships-turns-serves-round-so-every-arrow-reads-as-a-use`                                                         | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-plan-comparison-bar-tallies-verdicts-and-cards-carry-glyphs`                                                                  | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.c4-plan-comparison-bar-tallies-verdicts-and-cards-carry-glyphs`                                                                  | `ux.subview.c4-plan-comparison-bar`                                | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-plan-comparison-marks-every-touched-card-with-a-glyph-and-words-never-colour-alone-and-says-it-45cc0787`                      | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-plan-comparison-bar-tallies-verdicts-and-cards-carry-glyphs`                                                                  | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-plan-comparison-marks-every-touched-card-with-a-glyph-and-words-never-colour-alone-and-says-it-45cc0787`                      | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-plan-comparison-never-offers-to-compare-a-plan-with-an-as-built-changeset-that-isnt-its-own-69e914fd`                         | `application.applicationservice.c4-plan-comparison`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-plan-comparison-rolls-the-verdicts-up-onto-the-box-that-holds-them-one-level-up`                                              | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-plan-comparison-the-bar-names-the-pair-says-the-verdict-and-tallies-it-with-a-legend`                                         | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-plan-comparison-rolls-the-verdicts-up-onto-the-box-that-holds-them-one-level-up`                                              | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-plan-comparison-the-bar-names-the-pair-says-the-verdict-and-tallies-it-with-a-legend`                                         | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-plan-comparison-the-changeset-bar-offers-the-comparison-for-a-plan-with-a-verification-record-a60e1aaa`                       | `application.applicationservice.c4-plan-comparison`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-plan-comparison-the-drawer-lists-the-verdicts-behind-the-selected-box`                                                        | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4-plan-comparison-with-a-dr-cli-that-has-no-verification-route-says-so-and-draws-the-plan-without-a13fb022`                     | `application.applicationcomponent.architecture-canvas`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-plan-comparison-the-drawer-lists-the-verdicts-behind-the-selected-box`                                                        | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-plan-comparison-with-a-dr-cli-that-has-no-verification-route-says-so-and-draws-the-plan-without-a13fb022`                     | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded`                                                             | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-19cafe14`                      | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out`                            | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
@@ -1504,85 +1492,138 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-views-scope-keys-a-view-by-its-content`                                                                                       | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-views-scope-lists-every-element-with-parts-for-the-nav-tree-nested-as-the-model-nests-them`                                   | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-views-scope-names-a-level-by-its-scope-and-parses-a-level-from-a-url`                                                         | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4diagram-drawing-draws-no-boundary-on-a-context-diagram`                                                                        | `application.applicationcomponent.c4-diagram`                      | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4diagram-drawing-draws-no-boundary-on-a-context-diagram`                                                                        | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4diagram-drawing-draws-the-boundary-a-card-per-element-and-a-labelled-edge-per-relationship`                                    | `application.applicationcomponent.c4-diagram`                      | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.c4diagram-drawing-draws-no-boundary-on-a-context-diagram`                                                                        | `ux.subview.c4-diagram`                                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4diagram-drawing-draws-the-boundary-a-card-per-element-and-a-labelled-edge-per-relationship`                                    | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4diagram-drawing-marks-the-selected-card-and-the-arrows-that-touch-it`                                                          | `application.applicationcomponent.c4-diagram`                      | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.c4diagram-drawing-draws-the-boundary-a-card-per-element-and-a-labelled-edge-per-relationship`                                    | `ux.subview.c4-diagram`                                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4diagram-drawing-marks-the-selected-card-and-the-arrows-that-touch-it`                                                          | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4diagram-drawing-selects-a-card-on-click-clears-it-on-a-second-click-and-opens-one-from-its-parts-0c452f03`                     | `application.applicationcomponent.c4-diagram`                      | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.c4diagram-drawing-marks-the-selected-card-and-the-arrows-that-touch-it`                                                          | `ux.subview.c4-diagram`                                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4diagram-drawing-selects-a-card-on-click-clears-it-on-a-second-click-and-opens-one-from-its-parts-0c452f03`                     | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4diagram-keyboard-clears-the-selection-with-escape`                                                                             | `application.applicationcomponent.c4-diagram`                      | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.c4diagram-drawing-selects-a-card-on-click-clears-it-on-a-second-click-and-opens-one-from-its-parts-0c452f03`                     | `ux.subview.c4-diagram`                                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4diagram-keyboard-clears-the-selection-with-escape`                                                                             | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4diagram-keyboard-keeps-the-cards-to-one-tab-stop`                                                                              | `application.applicationcomponent.c4-diagram`                      | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.c4diagram-keyboard-clears-the-selection-with-escape`                                                                             | `ux.subview.c4-diagram`                                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4diagram-keyboard-keeps-the-cards-to-one-tab-stop`                                                                              | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.c4diagram-keyboard-keeps-the-cards-to-one-tab-stop`                                                                              | `ux.subview.c4-diagram`                                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.c4diagram-keyboard-moves-between-cards-with-the-arrow-keys-and-drills-in-with-enter`                                             | `motivation.requirement.wcag-21-aa-compliance`                     | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.c4diagram-keyboard-moves-between-cards-with-the-arrow-keys-and-drills-in-with-enter`                                             | `application.applicationcomponent.c4-diagram`                      | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4diagram-keyboard-moves-between-cards-with-the-arrow-keys-and-drills-in-with-enter`                                             | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.c4diagram-keyboard-moves-between-cards-with-the-arrow-keys-and-drills-in-with-enter`                                             | `ux.subview.c4-diagram`                                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4diagram-keyboard-moves-between-cards-with-the-arrow-keys-and-drills-in-with-enter`                                             | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.cancel-pairs-folds-an-element-add-and-its-delete-an-update-between-stays-a-change-to-decide`                                     | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.cancel-pairs-leaves-a-delete-of-a-model-element-no-earlier-add-alone`                                                            | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.cancel-pairs-never-folds-a-delete-that-has-blockers-it-stays-a-blocked-delete-to-resolve`                                        | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.cancel-pairs-pairs-the-fixtures-four-link-adds-that-a-later-link-delete-removes`                                                 | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-background-click-deselects-inspector-auto-hide-reachable-clicking-the-graph-background-cd2f7c86`                          | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-clicking-a-card-node-selects-it-and-af7cd081`                      | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-model-view-pill-mode-nodes-show-the-a652750f`                      | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-renders-model-view-nodes-as-cards-by-4b53099b`                     | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-schema-view-always-renders-the-567be1ea`                           | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-schema-view-pill-nodes-show-the-node-8f1d1e84`                     | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-switching-display-to-pill-re-renders-c2879f33`                     | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-the-display-control-is-shown-in-model-18cdba76`                    | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-edge-selection-highlighting-and-the-edge-inspector-clicking-a-cross-layer-relationship-1fd1c5bd`                          | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-edge-selection-highlighting-and-the-edge-inspector-clicking-an-edge-predicate-selects-it-05f6330f`                        | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-edge-selection-highlighting-and-the-edge-inspector-clicking-the-graph-background-clears-an-b1fc08a0`                      | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-edge-selection-highlighting-and-the-edge-inspector-selecting-a-node-clears-an-edge-selection-b4f82fc6`                    | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-empty-state-shows-the-model-empty-hint-when-no-layer-is-selected`                                                         | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-first-load-in-the-schema-view-waits-on-the-spec-loading-and-no-node-type-count-until-it-a506272e`                         | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-background-click-deselects-inspector-auto-hide-reachable-clicking-the-graph-background-cd2f7c86`                          | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-background-click-deselects-inspector-auto-hide-reachable-clicking-the-graph-background-cd2f7c86`                          | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-clicking-a-card-node-selects-it-and-af7cd081`                      | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-clicking-a-card-node-selects-it-and-af7cd081`                      | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-model-view-pill-mode-nodes-show-the-a652750f`                      | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-model-view-pill-mode-nodes-show-the-a652750f`                      | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-renders-model-view-nodes-as-cards-by-4b53099b`                     | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-renders-model-view-nodes-as-cards-by-4b53099b`                     | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-schema-view-always-renders-the-567be1ea`                           | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-schema-view-always-renders-the-567be1ea`                           | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-schema-view-pill-nodes-show-the-node-8f1d1e84`                     | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-schema-view-pill-nodes-show-the-node-8f1d1e84`                     | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-switching-display-to-pill-re-renders-c2879f33`                     | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-switching-display-to-pill-re-renders-c2879f33`                     | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-the-display-control-is-shown-in-model-18cdba76`                    | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-card-node-presentation-default-vs-pill-display-control-the-display-control-is-shown-in-model-18cdba76`                    | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-edge-selection-highlighting-and-the-edge-inspector-clicking-a-cross-layer-relationship-1fd1c5bd`                          | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-edge-selection-highlighting-and-the-edge-inspector-clicking-a-cross-layer-relationship-1fd1c5bd`                          | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-edge-selection-highlighting-and-the-edge-inspector-clicking-an-edge-predicate-selects-it-05f6330f`                        | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-edge-selection-highlighting-and-the-edge-inspector-clicking-an-edge-predicate-selects-it-05f6330f`                        | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-edge-selection-highlighting-and-the-edge-inspector-clicking-the-graph-background-clears-an-b1fc08a0`                      | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-edge-selection-highlighting-and-the-edge-inspector-clicking-the-graph-background-clears-an-b1fc08a0`                      | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-edge-selection-highlighting-and-the-edge-inspector-selecting-a-node-clears-an-edge-selection-b4f82fc6`                    | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-edge-selection-highlighting-and-the-edge-inspector-selecting-a-node-clears-an-edge-selection-b4f82fc6`                    | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-empty-state-shows-the-model-empty-hint-when-no-layer-is-selected`                                                         | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-empty-state-shows-the-model-empty-hint-when-no-layer-is-selected`                                                         | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.canvas-first-load-in-the-schema-view-waits-on-the-spec-loading-and-no-node-type-count-until-it-a506272e`                         | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-first-load-keeps-its-graph-and-count-through-a-background-refetch-no-flash-back-to-loading`                               | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-first-load-in-the-schema-view-waits-on-the-spec-loading-and-no-node-type-count-until-it-a506272e`                         | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-first-load-in-the-schema-view-waits-on-the-spec-loading-and-no-node-type-count-until-it-a506272e`                         | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.canvas-first-load-keeps-its-graph-and-count-through-a-background-refetch-no-flash-back-to-loading`                               | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-first-load-says-the-model-could-not-be-loaded-when-its-first-read-fails`                                                  | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-first-load-keeps-its-graph-and-count-through-a-background-refetch-no-flash-back-to-loading`                               | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-first-load-keeps-its-graph-and-count-through-a-background-refetch-no-flash-back-to-loading`                               | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.canvas-first-load-says-the-model-could-not-be-loaded-when-its-first-read-fails`                                                  | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-first-load-says-the-spec-could-not-be-loaded-when-the-schema-views-first-read-fails`                                      | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-first-load-says-the-model-could-not-be-loaded-when-its-first-read-fails`                                                  | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-first-load-says-the-model-could-not-be-loaded-when-its-first-read-fails`                                                  | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.canvas-first-load-says-the-spec-could-not-be-loaded-when-the-schema-views-first-read-fails`                                      | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-first-load-shows-loading-and-no-element-count-until-the-model-answers`                                                    | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-first-load-says-the-spec-could-not-be-loaded-when-the-schema-views-first-read-fails`                                      | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-first-load-says-the-spec-could-not-be-loaded-when-the-schema-views-first-read-fails`                                      | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.canvas-first-load-shows-loading-and-no-element-count-until-the-model-answers`                                                    | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-first-load-shows-loading-in-page-mode-instead-of-a-page-built-from-nothing`                                               | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-first-load-shows-loading-and-no-element-count-until-the-model-answers`                                                    | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-first-load-shows-loading-and-no-element-count-until-the-model-answers`                                                    | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.canvas-first-load-shows-loading-in-page-mode-instead-of-a-page-built-from-nothing`                                               | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-graph-controls-flyout-keyboard-click-activation-escape-closes-the-panel-and-returns-focus-to-14b9637b`                    | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-graph-controls-flyout-keyboard-click-activation-the-toggle-button-itself-opens-the-panel-on-cd02a9a6`                     | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-graph-layout-display-control-strip-clicking-each-segmented-control-option-updates-the-975ca64c`                           | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-graph-layout-display-control-strip-collapses-to-a-transparent-icon-by-default-and-expands-a002a4fb`                       | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-graph-layout-display-control-strip-floats-graph-controls-over-the-graph-absolutely-28eee1a4`                              | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-graph-layout-display-control-strip-is-hidden-with-no-layer-selected-and-in-page-mode`                                     | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-graph-layout-display-control-strip-keeps-display-and-node-margin-in-the-settings-flyout-with-baab0b26`                    | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-graph-layout-display-control-strip-pins-the-built-in-graph-toolbar-bottom-left-not-bottom-71aea5e1`                       | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-graph-layout-display-control-strip-puts-layout-relations-and-inter-layer-in-the-page-header-ae017541`                     | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-graph-layout-display-control-strip-stays-expanded-while-focus-moves-onto-a-control-inside-87092302`                       | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-graph-page-mode-toggle-clicking-the-page-segment-swaps-graph-canvas-for-the-page-view-04041e08`                           | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-graph-page-mode-toggle-layer-focus-page-mode-overrides-the-header-with-the-layer-page-data-105ec488`                      | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-graph-page-mode-toggle-mode-persists-across-a-layer-switch-design-mode-toggle-persists-dd0eefb2`                          | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-graph-page-mode-toggle-node-focus-page-mode-a-selected-model-element-renders-the-element-3b254150`                        | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-graph-page-mode-toggle-page-mode-with-a-layer-selected-but-no-node-focused-shows-the-select-363158ec`                     | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-heimdall-ui-0-7-0-prop-wiring-passes-center-on-select-and-a-fullscreen-container-ref-ce9665bc`                            | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-heimdall-ui-0-7-0-prop-wiring-shows-the-edge-predicate-card-only-after-3s-of-hover-in-our-b31527f8`                       | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-heimdall-ui-0-7-0-prop-wiring-turns-center-on-select-off-for-a-click-on-a-graph-node-and-7c973b0d`                        | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-inter-layer-nodes-control-dark-and-light-canvas-modes-both-render-foreign-nodes-correctly`                                | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-inter-layer-nodes-control-foreign-nodes-render-with-distinct-styling-without-fading-their-66cf3649`                       | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-inter-layer-nodes-control-foreign-nodes-respect-show-all-relations-filter-exclude-orphans-b20714d2`                       | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-inter-layer-nodes-control-shows-the-inter-layer-toggle-only-in-model-view`                                                | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-inter-layer-nodes-control-switching-layouts-preserves-inter-layer-nodes-c8d03f6e`                                         | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-inter-layer-nodes-control-toggles-inter-layer-nodes-on-and-off`                                                           | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-inter-layer-nodes-control-toggling-inter-layer-nodes-on-and-off-updates-the-graph-composition`                            | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-keyed-remount-on-view-layer-switch-switching-modelschema-for-one-layer-swaps-instances-for-b6ea5719`                      | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-keyed-remount-on-view-layer-switch-switching-the-layer-swaps-the-rendered-node-set`                                       | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-model-view-by-type-594-offers-no-view-control-in-the-schema-view`                                                         | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-model-view-page-header-renders-instance-model-eyebrow-layer-title-id-chip-and-element-meta`                               | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-model-view-page-header-renders-the-selected-layer-graph-nodes`                                                            | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-relations-toggle-actually-filters-rendered-edges-structural-hides-non-structural-edges-all-5d627845`                      | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-schema-view-page-header-renders-meta-model-eyebrow-layer-schema-title-and-node-type-meta`                                 | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-settings-flyout-hover-path-regression-it-closed-before-the-pointer-reached-it-keeps-working-509d4bba`                     | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.canvas-settings-flyout-hover-path-regression-it-closed-before-the-pointer-reached-it-stays-open-1df0bf29`                        | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-first-load-shows-loading-in-page-mode-instead-of-a-page-built-from-nothing`                                               | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-first-load-shows-loading-in-page-mode-instead-of-a-page-built-from-nothing`                                               | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-controls-flyout-keyboard-click-activation-escape-closes-the-panel-and-returns-focus-to-14b9637b`                    | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-controls-flyout-keyboard-click-activation-escape-closes-the-panel-and-returns-focus-to-14b9637b`                    | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-controls-flyout-keyboard-click-activation-the-toggle-button-itself-opens-the-panel-on-cd02a9a6`                     | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-controls-flyout-keyboard-click-activation-the-toggle-button-itself-opens-the-panel-on-cd02a9a6`                     | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-clicking-each-segmented-control-option-updates-the-975ca64c`                           | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-clicking-each-segmented-control-option-updates-the-975ca64c`                           | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-collapses-to-a-transparent-icon-by-default-and-expands-a002a4fb`                       | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-collapses-to-a-transparent-icon-by-default-and-expands-a002a4fb`                       | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-floats-graph-controls-over-the-graph-absolutely-28eee1a4`                              | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-floats-graph-controls-over-the-graph-absolutely-28eee1a4`                              | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-is-hidden-with-no-layer-selected-and-in-page-mode`                                     | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-is-hidden-with-no-layer-selected-and-in-page-mode`                                     | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-keeps-display-and-node-margin-in-the-settings-flyout-with-baab0b26`                    | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-keeps-display-and-node-margin-in-the-settings-flyout-with-baab0b26`                    | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-pins-the-built-in-graph-toolbar-bottom-left-not-bottom-71aea5e1`                       | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-pins-the-built-in-graph-toolbar-bottom-left-not-bottom-71aea5e1`                       | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-puts-layout-relations-and-inter-layer-in-the-page-header-ae017541`                     | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-puts-layout-relations-and-inter-layer-in-the-page-header-ae017541`                     | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-stays-expanded-while-focus-moves-onto-a-control-inside-87092302`                       | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-layout-display-control-strip-stays-expanded-while-focus-moves-onto-a-control-inside-87092302`                       | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-page-mode-toggle-clicking-the-page-segment-swaps-graph-canvas-for-the-page-view-04041e08`                           | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-page-mode-toggle-clicking-the-page-segment-swaps-graph-canvas-for-the-page-view-04041e08`                           | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-page-mode-toggle-layer-focus-page-mode-overrides-the-header-with-the-layer-page-data-105ec488`                      | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-page-mode-toggle-layer-focus-page-mode-overrides-the-header-with-the-layer-page-data-105ec488`                      | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-page-mode-toggle-mode-persists-across-a-layer-switch-design-mode-toggle-persists-dd0eefb2`                          | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-page-mode-toggle-mode-persists-across-a-layer-switch-design-mode-toggle-persists-dd0eefb2`                          | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-page-mode-toggle-node-focus-page-mode-a-selected-model-element-renders-the-element-3b254150`                        | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-page-mode-toggle-node-focus-page-mode-a-selected-model-element-renders-the-element-3b254150`                        | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-page-mode-toggle-page-mode-with-a-layer-selected-but-no-node-focused-shows-the-select-363158ec`                     | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-graph-page-mode-toggle-page-mode-with-a-layer-selected-but-no-node-focused-shows-the-select-363158ec`                     | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-heimdall-ui-0-7-0-prop-wiring-passes-center-on-select-and-a-fullscreen-container-ref-ce9665bc`                            | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-heimdall-ui-0-7-0-prop-wiring-passes-center-on-select-and-a-fullscreen-container-ref-ce9665bc`                            | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-heimdall-ui-0-7-0-prop-wiring-shows-the-edge-predicate-card-only-after-3s-of-hover-in-our-b31527f8`                       | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-heimdall-ui-0-7-0-prop-wiring-shows-the-edge-predicate-card-only-after-3s-of-hover-in-our-b31527f8`                       | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-heimdall-ui-0-7-0-prop-wiring-turns-center-on-select-off-for-a-click-on-a-graph-node-and-7c973b0d`                        | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-heimdall-ui-0-7-0-prop-wiring-turns-center-on-select-off-for-a-click-on-a-graph-node-and-7c973b0d`                        | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-inter-layer-nodes-control-dark-and-light-canvas-modes-both-render-foreign-nodes-correctly`                                | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-inter-layer-nodes-control-dark-and-light-canvas-modes-both-render-foreign-nodes-correctly`                                | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-inter-layer-nodes-control-foreign-nodes-render-with-distinct-styling-without-fading-their-66cf3649`                       | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-inter-layer-nodes-control-foreign-nodes-render-with-distinct-styling-without-fading-their-66cf3649`                       | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-inter-layer-nodes-control-foreign-nodes-respect-show-all-relations-filter-exclude-orphans-b20714d2`                       | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-inter-layer-nodes-control-foreign-nodes-respect-show-all-relations-filter-exclude-orphans-b20714d2`                       | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-inter-layer-nodes-control-shows-the-inter-layer-toggle-only-in-model-view`                                                | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-inter-layer-nodes-control-shows-the-inter-layer-toggle-only-in-model-view`                                                | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-inter-layer-nodes-control-switching-layouts-preserves-inter-layer-nodes-c8d03f6e`                                         | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-inter-layer-nodes-control-switching-layouts-preserves-inter-layer-nodes-c8d03f6e`                                         | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-inter-layer-nodes-control-toggles-inter-layer-nodes-on-and-off`                                                           | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-inter-layer-nodes-control-toggles-inter-layer-nodes-on-and-off`                                                           | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-inter-layer-nodes-control-toggling-inter-layer-nodes-on-and-off-updates-the-graph-composition`                            | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-inter-layer-nodes-control-toggling-inter-layer-nodes-on-and-off-updates-the-graph-composition`                            | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-keyed-remount-on-view-layer-switch-switching-modelschema-for-one-layer-swaps-instances-for-b6ea5719`                      | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-keyed-remount-on-view-layer-switch-switching-modelschema-for-one-layer-swaps-instances-for-b6ea5719`                      | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-keyed-remount-on-view-layer-switch-switching-the-layer-swaps-the-rendered-node-set`                                       | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-keyed-remount-on-view-layer-switch-switching-the-layer-swaps-the-rendered-node-set`                                       | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-model-view-by-type-594-offers-no-view-control-in-the-schema-view`                                                         | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-model-view-by-type-594-offers-no-view-control-in-the-schema-view`                                                         | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-model-view-page-header-renders-instance-model-eyebrow-layer-title-id-chip-and-element-meta`                               | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-model-view-page-header-renders-instance-model-eyebrow-layer-title-id-chip-and-element-meta`                               | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-model-view-page-header-renders-the-selected-layer-graph-nodes`                                                            | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-model-view-page-header-renders-the-selected-layer-graph-nodes`                                                            | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-relations-toggle-actually-filters-rendered-edges-structural-hides-non-structural-edges-all-5d627845`                      | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-relations-toggle-actually-filters-rendered-edges-structural-hides-non-structural-edges-all-5d627845`                      | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-schema-view-page-header-renders-meta-model-eyebrow-layer-schema-title-and-node-type-meta`                                 | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-schema-view-page-header-renders-meta-model-eyebrow-layer-schema-title-and-node-type-meta`                                 | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-settings-flyout-hover-path-regression-it-closed-before-the-pointer-reached-it-keeps-working-509d4bba`                     | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-settings-flyout-hover-path-regression-it-closed-before-the-pointer-reached-it-keeps-working-509d4bba`                     | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-settings-flyout-hover-path-regression-it-closed-before-the-pointer-reached-it-stays-open-1df0bf29`                        | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.canvas-settings-flyout-hover-path-regression-it-closed-before-the-pointer-reached-it-stays-open-1df0bf29`                        | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.cap-bands-always-keeps-the-selection-and-shows-a-whole-lane-once-it-is-expanded`                                                 | `application.applicationservice.type-bands`                        | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.cap-bands-folds-a-lane-over-the-cap-into-a-n-more-node-keeping-the-most-linked`                                                  | `application.applicationservice.type-bands`                        | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.card-short-card-shortj-j`                                                                                                        | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
@@ -1598,11 +1639,11 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-action-error-message-falls-back-to-the-raw-body-then-the-error-message`                                                | `application.applicationservice.use-changesets`                    | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-action-error-message-returns-the-servers-error-message`                                                                | `application.applicationservice.generated-api-client`              | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-action-error-message-returns-the-servers-error-message`                                                                | `application.applicationservice.use-changesets`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-canvas-a-changeset-that-fails-to-load-says-why-instead-of-loading-changeset-forever-845ed2cf`                          | `application.applicationcomponent.changeset-canvas`                | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.changeset-canvas-a-changeset-that-fails-to-load-says-why-instead-of-loading-changeset-forever-845ed2cf`                          | `ux.view.changesets-view`                                          | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-canvas-header-op-rows-lists-the-committed-changeset-read-only-30-changes-to-review-4-3a85b24b`                         | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-canvas-header-op-rows-marks-the-changed-field-of-an-update-and-its-op`                                                 | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-canvas-header-op-rows-renders-a-markdown-description-and-folds-a-long-one`                                             | `application.applicationcomponent.changeset-canvas`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-canvas-header-op-rows-renders-a-markdown-description-and-folds-a-long-one`                                             | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.changeset-canvas-header-op-rows-renders-a-markdown-description-and-folds-a-long-one`                                             | `ux.view.changesets-view`                                          | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-canvas-header-op-rows-shows-the-changeset-name-status-chip-and-change-count-in-the-header`                             | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-canvas-impact-tab-shares-its-follow-depth-with-the-model-inspector`                                                    | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-canvas-impact-tab-switches-from-the-change-list-to-the-impact-lanes-and-back`                                          | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
@@ -1610,13 +1651,15 @@ flowchart TB
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-canvas-open-in-architecture-is-not-offered-for-a-staged-changeset-with-no-changes`                                     | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-canvas-open-in-architecture-is-offered-for-a-staged-changeset`                                                         | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-canvas-open-in-architecture-opens-an-applied-changeset-on-the-context-diagram-as-the-b15183bf`                         | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-canvas-purpose-leads-a-verification-record-with-the-plan-it-verifies-and-what-extraction-read`                         | `application.applicationcomponent.changeset-canvas`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-canvas-purpose-leads-a-verification-record-with-the-plan-it-verifies-and-what-extraction-read`                         | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-canvas-purpose-leads-a-verification-record-with-the-plan-it-verifies-and-what-extraction-read`                         | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-canvas-purpose-says-a-changeset-is-gone-when-the-server-no-longer-has-it`                                              | `application.applicationcomponent.changeset-canvas`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-canvas-purpose-says-a-changeset-is-gone-when-the-server-no-longer-has-it`                                              | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-canvas-purpose-leads-a-verification-record-with-the-plan-it-verifies-and-what-extraction-read`                         | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.changeset-canvas-purpose-leads-a-verification-record-with-the-plan-it-verifies-and-what-extraction-read`                         | `ux.view.changesets-view`                                          | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-canvas-purpose-says-a-changeset-is-gone-when-the-server-no-longer-has-it`                                              | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-canvas-purpose-says-a-changeset-is-gone-when-the-server-no-longer-has-it`                                              | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.changeset-canvas-purpose-says-a-changeset-is-gone-when-the-server-no-longer-has-it`                                              | `ux.view.changesets-view`                                          | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-drift-keeps-the-details-overlaps-and-base-changes-dropping-malformed-entries`                                          | `application.applicationservice.changeset-drift`                   | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-drift-reads-a-missing-blocks-commit-deprecated-as-false-but-drops-a-non-boolean-one`                                   | `application.applicationservice.changeset-drift`                   | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-drift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-not-checked-the-page-8489ed02`                          | `application.applicationservice.changeset-drift`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-drift-reads-no-drift-from-an-older-dr-cli`                                                                             | `application.applicationservice.changeset-drift`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-drift-reads-the-summary-and-drops-a-malformed-drift`                                                                   | `application.applicationservice.changeset-drift`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-drift-tells-a-blocking-drift-from-a-quiet-note-and-an-unchecked-one`                                                   | `application.applicationservice.changeset-drift`                   | `application` | `tests`     | many-to-many | medium   |
@@ -1637,26 +1680,26 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-impact-reach-and-blast-radius-reaches-further-as-follow-grows-and-direct-still-reaches-aa2d8c08`                       | `application.applicationservice.changeset-impact-analysis`         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-impact-reach-and-blast-radius-returns-only-the-reached-subgraph-every-node-reached-every-0780aa71`                     | `application.applicationservice.changeset-impact-analysis`         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-impact-reach-and-blast-radius-summarizes-reached-elements-outside-the-changeset-per-layer-40c51d6e`                    | `application.applicationservice.changeset-impact-analysis`         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-inbox-badges-a-drifted-plan-on-its-card-and-not-a-record-or-content-free-drift`                                        | `application.applicationcomponent.changeset-inbox`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-inbox-badges-a-drifted-plan-on-its-card-and-not-a-record-or-content-free-drift`                                        | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-inbox-badges-a-drifted-plan-on-its-card-and-not-a-record-or-content-free-drift`                                        | `ux.subview.changeset-inbox`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-inbox-counts-verdicts-kept-in-this-browser-for-an-older-dr-cli-by-the-shared-definition`                               | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-inbox-keeps-a-verification-record-out-of-waiting-on-you-and-pairs-it-with-its-plan`                                    | `application.applicationcomponent.changeset-inbox`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-inbox-keeps-a-verification-record-out-of-waiting-on-you-and-pairs-it-with-its-plan`                                    | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-inbox-lists-an-upgrade-record-under-its-own-heading-never-under-waiting-on-you`                                        | `application.applicationcomponent.changeset-inbox`                 | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-inbox-keeps-a-verification-record-out-of-waiting-on-you-and-pairs-it-with-its-plan`                                    | `ux.subview.changeset-inbox`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-inbox-lists-an-upgrade-record-under-its-own-heading-never-under-waiting-on-you`                                        | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-inbox-lists-an-upgrade-record-under-its-own-heading-never-under-waiting-on-you`                                        | `ux.subview.changeset-inbox`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-inbox-opens-a-changeset-from-its-card`                                                                                 | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-inbox-shows-a-newer-dr-clis-drifted-plan-which-lands-over-its-overlaps-with-an-amber-cabd893f`                         | `application.applicationcomponent.changeset-inbox`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-inbox-shows-a-newer-dr-clis-drifted-plan-which-lands-over-its-overlaps-with-an-amber-cabd893f`                         | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-inbox-shows-a-one-paragraph-inline-excerpt-of-a-markdown-description-on-the-card`                                      | `application.applicationcomponent.changeset-inbox`                 | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-inbox-shows-a-newer-dr-clis-drifted-plan-which-lands-over-its-overlaps-with-an-amber-cabd893f`                         | `ux.subview.changeset-inbox`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-inbox-shows-a-one-paragraph-inline-excerpt-of-a-markdown-description-on-the-card`                                      | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-inbox-shows-each-changesets-purpose-in-the-history`                                                                    | `application.applicationcomponent.changeset-inbox`                 | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-inbox-shows-a-one-paragraph-inline-excerpt-of-a-markdown-description-on-the-card`                                      | `ux.subview.changeset-inbox`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-inbox-shows-each-changesets-purpose-in-the-history`                                                                    | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-inbox-shows-each-changesets-purpose-in-the-history`                                                                    | `ux.subview.changeset-inbox`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-inbox-sorts-staged-changesets-into-waiting-on-you-and-on-dr-bot-with-the-history-below`                                | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-inspector-blast-radius-keeps-its-scrolling-body-reachable-by-keyboard`                                                 | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-inspector-blast-radius-summarizes-what-the-changeset-reaches-outside-itself-per-layer`                                 | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-inspector-stat-tiles-status-pill-shows-additions-modifications-deletions-stat-tiles-from-fb524050`                     | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-inspector-stat-tiles-status-pill-shows-the-committed-status-label`                                                     | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changeset-inspector-stat-tiles-status-pill-shows-the-empty-state-when-no-changeset-is-selected`                                  | `application.applicationcomponent.changeset-canvas`                | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-inspector-blast-radius-keeps-its-scrolling-body-reachable-by-keyboard`                                                 | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-inspector-blast-radius-summarizes-what-the-changeset-reaches-outside-itself-per-layer`                                 | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-inspector-stat-tiles-status-pill-shows-additions-modifications-deletions-stat-tiles-from-fb524050`                     | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-inspector-stat-tiles-status-pill-shows-the-committed-status-label`                                                     | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.changeset-inspector-stat-tiles-status-pill-shows-the-empty-state-when-no-changeset-is-selected`                                  | `ux.view.changesets-view`                                          | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-purpose-keeps-known-actions-drops-unknown-ones-and-reads-no-array-as-an-older-dr-cli`                                  | `application.applicationservice.changeset-purpose`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-purpose-offers-apply-and-discard-from-the-servers-actions-or-from-a-staged-status-on-an-older-dr-cli`                  | `application.applicationservice.changeset-purpose`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-purpose-reads-a-known-purpose-and-ignores-an-unknown-one`                                                              | `application.applicationservice.changeset-purpose`                 | `application` | `tests`     | many-to-many | medium   |
@@ -1664,23 +1707,23 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-purpose-sorts-the-inbox-by-purpose-and-pairs-each-verification-record-with-its-plan`                                   | `application.applicationservice.changeset-purpose`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-summary-falls-back-to-the-name-when-stats-are-missing`                                                                 | `application.applicationservice.changeset-op-rows`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-summary-renders-the-additions-modifications-deletions-sentence`                                                        | `application.applicationservice.changeset-op-rows`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changesets-opens-on-the-inbox-a-changeset-shows-review-rows-and-stat-tiles-matching-the-api-stats`                               | `application.applicationcomponent.changeset-canvas`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.changesets-switching-changesets-updates-the-content`                                                                             | `application.applicationcomponent.changeset-canvas`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.chat-panel-composer-scope-label-falls-back-to-layer-layer-when-only-a-layer-is-selected`                                         | `application.applicationcomponent.chat-panel`                      | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.chat-panel-composer-scope-label-reflects-the-selected-element-name-from-the-ui-store`                                            | `application.applicationcomponent.chat-panel`                      | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.chat-panel-composer-submit-clicking-a-suggestion-sends-it`                                                                       | `application.applicationcomponent.chat-panel`                      | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.chat-panel-composer-submit-sends-what-the-user-has-open-layer-selected-element-with-the-question`                                | `application.applicationcomponent.chat-panel`                      | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.chat-panel-composer-submit-submitting-the-composer-calls-chat-service-send-message-with-the-text`                                | `application.applicationcomponent.chat-panel`                      | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.chat-panel-composer-submit-surfaces-the-sdk-unavailable-error-from-the-store`                                                    | `application.applicationcomponent.chat-panel`                      | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.changesets-opens-on-the-inbox-a-changeset-shows-review-rows-and-stat-tiles-matching-the-api-stats`                               | `ux.view.changesets-view`                                          | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.changesets-switching-changesets-updates-the-content`                                                                             | `ux.view.changesets-view`                                          | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.chat-panel-composer-scope-label-falls-back-to-layer-layer-when-only-a-layer-is-selected`                                         | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.chat-panel-composer-scope-label-reflects-the-selected-element-name-from-the-ui-store`                                            | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.chat-panel-composer-submit-clicking-a-suggestion-sends-it`                                                                       | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.chat-panel-composer-submit-sends-what-the-user-has-open-layer-selected-element-with-the-question`                                | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.chat-panel-composer-submit-submitting-the-composer-calls-chat-service-send-message-with-the-text`                                | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.chat-panel-composer-submit-surfaces-the-sdk-unavailable-error-from-the-store`                                                    | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.chat-panel-layout-597-fills-an-area-under-720px-and-hides-an-open-drawer`                                                        | `application.applicationservice.chat-panel-layout`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.chat-panel-layout-597-leaves-240px-of-graph-and-fits-the-area-height`                                                            | `application.applicationservice.chat-panel-layout`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.chat-panel-layout-597-sits-at-the-top-right-with-no-drawer`                                                                      | `application.applicationservice.chat-panel-layout`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.chat-panel-layout-597-steps-left-of-an-open-drawer-when-panel-drawer-240px-fit`                                                  | `application.applicationservice.chat-panel-layout`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.chat-panel-layout-597-takes-the-drawers-place-when-they-dont-fit`                                                                | `application.applicationservice.chat-panel-layout`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.chat-panel-message-rendering-via-the-adapter-renders-a-user-bubble-and-a-bot-markdown-body`                                      | `application.applicationcomponent.chat-panel`                      | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.chat-panel-message-rendering-via-the-adapter-renders-tool-and-thinking-blocks-from-interleaved-bot-60c713b7`                     | `application.applicationcomponent.chat-panel`                      | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.chat-panel-suggestions-gating-hides-suggestions-once-the-thread-has-more-than-one-message`                                       | `application.applicationcomponent.chat-panel`                      | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.chat-panel-suggestions-gating-shows-suggestions-when-the-thread-is-empty-1-message`                                              | `application.applicationcomponent.chat-panel`                      | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.chat-panel-message-rendering-via-the-adapter-renders-a-user-bubble-and-a-bot-markdown-body`                                      | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.chat-panel-message-rendering-via-the-adapter-renders-tool-and-thinking-blocks-from-interleaved-bot-60c713b7`                     | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.chat-panel-suggestions-gating-hides-suggestions-once-the-thread-has-more-than-one-message`                                       | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.chat-panel-suggestions-gating-shows-suggestions-when-the-thread-is-empty-1-message`                                              | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.chat-service-chat-error-sets-the-store-error-stops-streaming-and-appends-an-error-part`                                          | `application.applicationservice.chat-service`                      | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.chat-service-chat-response-chunk-appends-streamed-text-to-the-current-streaming-assistant-message`                               | `application.applicationservice.chat-service`                      | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.chat-service-chat-response-chunk-does-not-throw-when-no-streaming-message-exists-logs-a-warning-f9e38281`                        | `application.applicationservice.chat-service`                      | `application` | `tests`     | many-to-many | medium   |
@@ -1706,7 +1749,7 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.chat-service-send-message-32001-sdk-unavailable-path-surfaces-gracefully-sets-store-error-stops-6aada0d7`                        | `application.applicationservice.chat-service`                      | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.chat-service-send-message-success-path-clears-the-assistant-is-streaming-flag-and-store-is-dd0f6815`                             | `application.applicationservice.chat-service`                      | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.chat-service-viewer-context-sends-the-context-with-the-question-but-shows-only-the-question-in-the-ae72b4ff`                     | `application.applicationservice.chat-service`                      | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.chat-streamed-answer-renders-exactly-once-double-emit-regression`                                                                | `application.applicationcomponent.chat-panel`                      | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.chat-streamed-answer-renders-exactly-once-double-emit-regression`                                                                | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.navigation.navigationtransition`                        | `testing.testcasesketch.checkout-links-carries-an-old-unscoped-link-through-the-picker-without-its-token`                                                | `navigation.navigationtransition.cli-deep-link-transition`         | `navigation`  | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.navigation.navigationtransition`                        | `testing.testcasesketch.checkout-links-encodes-each-name-of-the-checkout-route`                                                                          | `navigation.navigationtransition.cli-deep-link-transition`         | `navigation`  | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.navigation.navigationtransition`                        | `testing.testcasesketch.checkout-links-reads-the-changeset-and-element-link-forms-and-nothing-else`                                                      | `navigation.navigationtransition.cli-deep-link-transition`         | `navigation`  | `tests`     | many-to-many | medium   |
@@ -1732,14 +1775,14 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.comparison-model-the-model-a-comparison-is-drawn-on-applies-a-staged-plan-then-lays-a-staged-as-c4277a89`                        | `application.applicationservice.c4-plan-comparison`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.comparison-model-the-model-a-comparison-is-drawn-on-applies-a-staged-plan-then-lays-a-staged-as-c4277a89`                        | `application.applicationservice.use-c4model`                       | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.comparison-model-the-model-a-comparison-is-drawn-on-leaves-an-applied-plan-and-an-applied-as-built-886c406f`                     | `application.applicationservice.use-c4model`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.compute-tooltip-position-clamps-left-within-the-viewport-margin-near-the-left-edge`                                              | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.compute-tooltip-position-clamps-left-within-the-viewport-margin-near-the-right-edge`                                             | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.compute-tooltip-position-does-not-flag-overlaps-anchor-for-a-normal-placement`                                                   | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.compute-tooltip-position-falls-back-to-a-perpendicular-side-when-neither-top-nor-bottom-fits`                                    | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.compute-tooltip-position-flags-overlaps-anchor-when-no-side-fits-and-clamping-covers-the-trigger`                                | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.compute-tooltip-position-flips-to-bottom-when-top-has-no-room`                                                                   | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.compute-tooltip-position-flips-to-top-when-bottom-has-no-room`                                                                   | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.compute-tooltip-position-places-the-card-above-the-anchor-for-the-preferred-top-placement-when-it-c2af8640`                      | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.compute-tooltip-position-clamps-left-within-the-viewport-margin-near-the-left-edge`                                              | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.compute-tooltip-position-clamps-left-within-the-viewport-margin-near-the-right-edge`                                             | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.compute-tooltip-position-does-not-flag-overlaps-anchor-for-a-normal-placement`                                                   | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.compute-tooltip-position-falls-back-to-a-perpendicular-side-when-neither-top-nor-bottom-fits`                                    | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.compute-tooltip-position-flags-overlaps-anchor-when-no-side-fits-and-clamping-covers-the-trigger`                                | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.compute-tooltip-position-flips-to-bottom-when-top-has-no-room`                                                                   | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.compute-tooltip-position-flips-to-top-when-bottom-has-no-room`                                                                   | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.compute-tooltip-position-places-the-card-above-the-anchor-for-the-preferred-top-placement-when-it-c2af8640`                      | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.decide-history-step-coalesces-a-recentre-after-a-pushed-recentre-onto-the-same-node-within-the-cba6e260`                         | `application.applicationservice.history-policy`                    | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.decide-history-step-coalesces-a-recentre-onto-the-node-the-entry-already-selects`                                                | `application.applicationservice.history-policy`                    | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.decide-history-step-coalesces-a-recentre-that-follows-the-push-of-its-own-selection`                                             | `application.applicationservice.history-policy`                    | `application` | `tests`     | many-to-many | medium   |
@@ -1754,10 +1797,10 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.decide-history-step-pushes-the-same-move-again-once-the-double-click-window-has-passed`                                          | `application.applicationservice.history-policy`                    | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.decide-history-step-replaces-a-change-with-no-move-a-restore-a-stale-selection-dropped`                                          | `application.applicationservice.history-policy`                    | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.decide-history-step-replaces-a-s-panning-alone-adds-no-entry`                                                                    | `application.applicationservice.history-policy`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.description-excerpt-reads-plain-text-unchanged-single-newlines-folded`                                                           | `application.applicationcomponent.markdown-text`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.description-excerpt-reads-plain-text-unchanged-single-newlines-folded`                                                           | `application.applicationservice.markdown-excerpt`                  | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.description-excerpt-takes-only-the-first-paragraph-and-drops-list-and-heading-markup`                                            | `application.applicationcomponent.markdown-text`                   | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.description-excerpt-reads-plain-text-unchanged-single-newlines-folded`                                                           | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.description-excerpt-takes-only-the-first-paragraph-and-drops-list-and-heading-markup`                                            | `application.applicationservice.markdown-excerpt`                  | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.description-excerpt-takes-only-the-first-paragraph-and-drops-list-and-heading-markup`                                            | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.diff-c4-changes-no-diagram-shows-counts-a-change-to-an-element-no-rule-places`                                                   | `application.applicationservice.c4-changeset-diff`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.diff-c4-changes-no-diagram-shows-counts-a-change-to-an-element-no-rule-places`                                                   | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.diff-c4-changes-no-diagram-shows-counts-a-change-to-an-element-no-rule-places`                                                   | `application.applicationservice.changeset-model-overlay`           | `application` | `tests`     | many-to-many | medium   |
@@ -1807,20 +1850,20 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.dotted-id-drops-dots-in-the-name-segment-2-1-21`                                                                                 | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.dotted-id-matches-slugify-name-for-the-name-segment-on-every-fixture-node`                                                       | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.accesses.data-store.collection`                               | `testing.testcasesketch.drbot-panel-resizes-from-its-edge-and-docks-as-a-column`                                                                         | `data-store.collection.ui-preferences`                             | `data-store`  | `accesses`  | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.drbot-panel-resizes-from-its-edge-and-docks-as-a-column-docks-as-a-resizable-column-that-collapses-a85a6ed4`                     | `application.applicationcomponent.chat-drawer`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.drbot-panel-resizes-from-its-edge-and-docks-as-a-column`                                                                         | `application.applicationcomponent.chat-drawer`                     | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.drbot-panel-resizes-from-its-edge-and-docks-as-a-column-docks-as-a-resizable-column-that-collapses-a85a6ed4`                     | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.drbot-panel-resizes-from-its-edge-and-docks-as-a-column`                                                                         | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.drbot-panel-steps-left-of-an-open-inspector-drawer-follows-the-drawer-when-it-is-resized`                                        | `application.applicationservice.chat-anchor`                       | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.drbot-panel-steps-left-of-an-open-inspector-drawer`                                                                              | `motivation.requirement.dr-bot-opens-without-reflowing-the-canvas` | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.drbot-panel-steps-left-of-an-open-inspector-drawer`                                                                              | `application.applicationcomponent.chat-drawer`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.drbot-panel-takes-the-drawers-place-when-both-dont-fit-fills-a-graph-area-under-720px`                                           | `application.applicationcomponent.chat-drawer`                     | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.drbot-panel-steps-left-of-an-open-inspector-drawer`                                                                              | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.drbot-panel-takes-the-drawers-place-when-both-dont-fit-fills-a-graph-area-under-720px`                                           | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.drbot-panel-takes-the-drawers-place-when-both-dont-fit`                                                                          | `motivation.requirement.dr-bot-opens-without-reflowing-the-canvas` | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.drbot-panel-takes-the-drawers-place-when-both-dont-fit`                                                                          | `application.applicationcomponent.chat-drawer`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.edge-inspector-cross-view-navigation-clicking-the-destination-kind-badge-navigates-to-that-types-de9439b0`                       | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.edge-inspector-cross-view-navigation-clicking-the-predicate-badge-navigates-to-the-edges-source-acb06194`                        | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.edge-inspector-cross-view-navigation-clicking-the-source-kind-badge-navigates-to-that-types-schema-c007cb73`                     | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.edge-inspector-node-type-tooltips-on-source-destination-kind-badges-shows-the-destination-element-f7a73fef`                      | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.edge-inspector-node-type-tooltips-on-source-destination-kind-badges-shows-the-source-element-type-473a48f0`                      | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.edge-inspector-predicate-tooltip-on-the-edge-badge-shows-the-predicate-tooltip-with-the-known-b4883951`                          | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.drbot-panel-takes-the-drawers-place-when-both-dont-fit`                                                                          | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.edge-inspector-cross-view-navigation-clicking-the-destination-kind-badge-navigates-to-that-types-de9439b0`                       | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.edge-inspector-cross-view-navigation-clicking-the-predicate-badge-navigates-to-the-edges-source-acb06194`                        | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.edge-inspector-cross-view-navigation-clicking-the-source-kind-badge-navigates-to-that-types-schema-c007cb73`                     | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.edge-inspector-node-type-tooltips-on-source-destination-kind-badges-shows-the-destination-element-f7a73fef`                      | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.edge-inspector-node-type-tooltips-on-source-destination-kind-badges-shows-the-source-element-type-473a48f0`                      | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.edge-inspector-predicate-tooltip-on-the-edge-badge-shows-the-predicate-tooltip-with-the-known-b4883951`                          | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.edge-metadata-leaves-spec-relationship-undefined-when-no-spec-relationship-schema-matches`                                       | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.edge-metadata-resolves-a-cross-layer-edge-whose-spec-relationship-is-declared-in-the-source-layer-847b57ae`                      | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.edge-metadata-resolves-a-real-edge-to-source-target-identity-type-predicate`                                                     | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
@@ -1828,9 +1871,12 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.edge-metadata-returns-undefined-for-an-unknown-edge-id`                                                                          | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.edge-metadata-returns-undefined-when-an-endpoint-fails-to-resolve`                                                               | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.edge-metadata-works-with-an-undefined-spec-payload-spec-relationship-stays-undefined`                                            | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.edge-tooltip-anchor-rect-anchors-to-the-edges-own-predicate-label-found-by-exact-id`                                             | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.edge-tooltip-anchor-rect-falls-back-to-the-middle-of-the-edge-line-when-there-is-no-label`                                       | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.edge-tooltip-anchor-rect-returns-null-for-an-edge-that-is-not-rendered`                                                          | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.edge-tooltip-anchor-rect-anchors-to-the-edges-own-predicate-label-found-by-exact-id`                                             | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.edge-tooltip-anchor-rect-anchors-to-the-edges-own-predicate-label-found-by-exact-id`                                             | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.edge-tooltip-anchor-rect-falls-back-to-the-middle-of-the-edge-line-when-there-is-no-label`                                       | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.edge-tooltip-anchor-rect-falls-back-to-the-middle-of-the-edge-line-when-there-is-no-label`                                       | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.edge-tooltip-anchor-rect-returns-null-for-an-edge-that-is-not-rendered`                                                          | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.edge-tooltip-anchor-rect-returns-null-for-an-edge-that-is-not-rendered`                                                          | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.edges-for-layer-edge-count-intra-rel-count-minus-self-loops`                                                                     | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.edges-for-layer-excludes-cross-layer-links-from-the-layer-graph`                                                                 | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.edges-for-layer-includes-an-edge-only-when-both-endpoints-resolve-into-the-layer`                                                | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
@@ -1849,10 +1895,10 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.element-reach-link-direction-and-bundling-synthetic-models-reads-an-incoming-link-from-the-via-ff8cabf9`                         | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.element-reach-returns-nothing-for-an-unknown-element-id`                                                                         | `application.applicationservice.layered-reach`                     | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.element-reach-sorts-rows-nearest-hop-first-then-by-layer-order`                                                                  | `application.applicationservice.layered-reach`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.error-boundary-gets-a-fresh-try-when-its-key-changes`                                                                            | `application.applicationcomponent.error-boundary`                  | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.error-boundary-renders-its-children-when-nothing-throws`                                                                         | `application.applicationcomponent.error-boundary`                  | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.error-boundary-shows-what-failed-in-place-and-keeps-the-rest-of-the-view`                                                        | `application.applicationcomponent.error-boundary`                  | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.escape-inside-the-drbot-panel-closes-it-and-returns-focus-to-the-launcher-escape-on-the-canvas-does-de74dc86`                    | `application.applicationcomponent.chat-drawer`                     | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.error-boundary-gets-a-fresh-try-when-its-key-changes`                                                                            | `ux.librarycomponent.error-boundary`                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.error-boundary-renders-its-children-when-nothing-throws`                                                                         | `ux.librarycomponent.error-boundary`                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.error-boundary-shows-what-failed-in-place-and-keeps-the-rest-of-the-view`                                                        | `ux.librarycomponent.error-boundary`                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.escape-inside-the-drbot-panel-closes-it-and-returns-focus-to-the-launcher-escape-on-the-canvas-does-de74dc86`                    | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.escape-inside-the-drbot-panel-closes-it-and-returns-focus-to-the-launcher`                                                       | `motivation.requirement.wcag-21-aa-compliance`                     | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.escape-inside-the-drbot-panel-closes-it-and-returns-focus-to-the-launcher`                                                       | `ux.view.dr-bot-chat-drawer`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.filter-structural-inter-layer-filters-out-edges-whose-nodes-were-removed`                                                        | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
@@ -1870,8 +1916,8 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.focus-page-view-target-layer-overview-vs-node-detail-select-node-select-graph-node-navigate-to-6a261bdc`                         | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.focus-page-view-target-layer-overview-vs-node-detail-starts-as-layer`                                                            | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.focus-page-view-target-layer-overview-vs-node-detail-toggle-layer-sets-focus-to-layer-when-ba1fdca1`                             | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.foldable-markdown-text-folds-a-long-text-behind-show-more-and-toggles-it-with-aria-expanded`                                     | `application.applicationcomponent.markdown-text`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.foldable-markdown-text-shows-a-short-text-whole-with-no-button`                                                                  | `application.applicationcomponent.markdown-text`                   | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.foldable-markdown-text-folds-a-long-text-behind-show-more-and-toggles-it-with-aria-expanded`                                     | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.foldable-markdown-text-shows-a-short-text-whole-with-no-button`                                                                  | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.generated-api-client-auth-token-still-prefers-a-token-set-explicitly-with-set-token`                                             | `application.applicationservice.generated-api-client`              | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.generated-api-client-auth-token-uses-a-token-stored-after-the-module-was-imported`                                               | `application.applicationservice.generated-api-client`              | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.graph-canvas-key-changes-with-every-input-that-remounts-the-canvas`                                                              | `application.applicationservice.graph-viewport-key`                | `application` | `tests`     | many-to-many | medium   |
@@ -1908,30 +1954,29 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.impact-filters-search-and-grouped-lanes-folds-a-large-lane-by-type-keeping-what-it-is-told-to-and-e41db012`                      | `application.applicationservice.node-type-label`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.impact-filters-search-and-grouped-lanes-leaves-small-lanes-and-opened-groups-alone`                                              | `application.applicationservice.changeset-impact-analysis`         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.impact-filters-search-and-grouped-lanes-shows-everything-with-no-filter-and-only-changes-with-1a772d3d`                          | `application.applicationservice.changeset-impact-analysis`         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.impact-group-nodes-use-the-full-plural-label`                                                                                    | `application.applicationservice.changeset-impact-analysis`         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inline-tokens-leaves-snake-case-and-lone-asterisks-as-text`                                                                      | `application.applicationcomponent.markdown-text`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inline-tokens-splits-code-spans-strong-emphasis-and-keeps-only-a-link-text`                                                      | `application.applicationcomponent.markdown-text`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-annotations-section-mounting-does-not-mount-the-annotations-section-for-a-schema-node`                                 | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-annotations-section-mounting-does-not-mount-the-annotations-section-when-nothing-is-724ec8a2`                          | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-annotations-section-mounting-mounts-the-annotations-section-for-a-selected-model-element`                              | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-2-layers-adds-rows-carrying-a-2-hop-badge`                               | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-clicking-a-followed-row-navigates-to-that-65384139`                      | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-draws-a-reach-strip-with-one-segment-per-4502fbdc`                       | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-gives-followed-rows-an-accessible-name-with-eb6c5f4a`                    | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-is-not-shown-for-a-schema-node`                                          | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-lists-a-hop-2-element-with-its-1-badge-a-f56cff95`                       | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-names-the-other-layer-on-direct-cross-layer-e7907a84`                    | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-shows-nothing-further-across-layers-outside-97d7340f`                    | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-switching-follow-to-direct-empties-the-305d2dd2`                         | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-kind-badge-cross-view-navigation-clicking-the-kind-badge-navigates-to-the-node-types-b00e3fe9`                         | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-model-element-detail-renders-outgoing-incoming-relationship-rows`                                                      | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-model-element-detail-renders-the-element-title-id-and-a-curated-properties-grid`                                       | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-model-kind-badge-node-type-tooltip-does-not-duplicate-the-plain-kind-badge-graph-cc447a60`                             | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-model-kind-badge-node-type-tooltip-shows-the-rich-node-type-tooltip-on-hover-focus-of-the-49a8d91b`                    | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-relationship-navigation-clicking-a-cross-layer-relationship-target-navigates-switches-5cd2039e`                        | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-relationship-navigation-shows-the-rich-predicate-tooltip-on-hover-focus-of-relationship-40d419e9`                      | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-stale-edge-selection-guard-clears-selected-edge-id-once-the-model-has-loaded-and-the-id-d9d8262c`                      | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.inspector-stale-edge-selection-guard-leaves-a-resolvable-selected-edge-id-untouched`                                             | `application.applicationcomponent.inspector-drawer`                | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.inline-tokens-leaves-snake-case-and-lone-asterisks-as-text`                                                                      | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.inline-tokens-splits-code-spans-strong-emphasis-and-keeps-only-a-link-text`                                                      | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-annotations-section-mounting-does-not-mount-the-annotations-section-for-a-schema-node`                                 | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-annotations-section-mounting-does-not-mount-the-annotations-section-when-nothing-is-724ec8a2`                          | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-annotations-section-mounting-mounts-the-annotations-section-for-a-selected-model-element`                              | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-2-layers-adds-rows-carrying-a-2-hop-badge`                               | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-clicking-a-followed-row-navigates-to-that-65384139`                      | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-draws-a-reach-strip-with-one-segment-per-4502fbdc`                       | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-gives-followed-rows-an-accessible-name-with-eb6c5f4a`                    | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-is-not-shown-for-a-schema-node`                                          | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-lists-a-hop-2-element-with-its-1-badge-a-f56cff95`                       | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-names-the-other-layer-on-direct-cross-layer-e7907a84`                    | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-shows-nothing-further-across-layers-outside-97d7340f`                    | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-followed-across-layers-heimdall-ui-0-10-reach-switching-follow-to-direct-empties-the-305d2dd2`                         | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-kind-badge-cross-view-navigation-clicking-the-kind-badge-navigates-to-the-node-types-b00e3fe9`                         | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-model-element-detail-renders-outgoing-incoming-relationship-rows`                                                      | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-model-element-detail-renders-the-element-title-id-and-a-curated-properties-grid`                                       | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-model-kind-badge-node-type-tooltip-does-not-duplicate-the-plain-kind-badge-graph-cc447a60`                             | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-model-kind-badge-node-type-tooltip-shows-the-rich-node-type-tooltip-on-hover-focus-of-the-49a8d91b`                    | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-relationship-navigation-clicking-a-cross-layer-relationship-target-navigates-switches-5cd2039e`                        | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-relationship-navigation-shows-the-rich-predicate-tooltip-on-hover-focus-of-relationship-40d419e9`                      | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-stale-edge-selection-guard-clears-selected-edge-id-once-the-model-has-loaded-and-the-id-d9d8262c`                      | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-stale-edge-selection-guard-leaves-a-resolvable-selected-edge-id-untouched`                                             | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.inter-layer-nodes-and-edges-assigns-each-foreign-node-its-own-layers-domain-color-not-the-active-ee72e1e3`                       | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.inter-layer-nodes-and-edges-covers-both-incoming-and-outgoing-cross-layer-links`                                                 | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.inter-layer-nodes-and-edges-cross-layer-edges-carry-opacity-0-4-and-stroke-dash-6-4`                                             | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
@@ -1990,18 +2035,18 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.layer-page-data-spec-node-types-table-has-one-row-per-node-schemas-entry-navigating-to-the-spec-node`                            | `application.applicationservice.page-data-builder`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.layer-standard-resolves-the-inspiring-standard-for-a-known-slug`                                                                 | `application.applicationservice.layer-domain-palette`              | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.layer-standard-returns-empty-string-for-unknown-slugs`                                                                           | `application.applicationservice.layer-domain-palette`              | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.left-rail-and-status-bar-first-load-keep-their-versions-and-counts-through-a-background-refetch-no-bb756a30`                     | `application.applicationcomponent.left-rail`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.left-rail-and-status-bar-first-load-keep-their-versions-and-counts-through-a-background-refetch-no-bb756a30`                     | `application.applicationcomponent.status-bar`                      | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.left-rail-and-status-bar-first-load-keep-their-versions-and-counts-through-a-background-refetch-no-bb756a30`                     | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.left-rail-and-status-bar-first-load-keeps-for-a-health-that-sends-no-cli-version-once-it-has-bff08bac`                           | `application.applicationcomponent.left-rail`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.left-rail-and-status-bar-first-load-keeps-for-a-health-that-sends-no-cli-version-once-it-has-bff08bac`                           | `application.applicationcomponent.status-bar`                      | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.left-rail-and-status-bar-first-load-keep-their-versions-and-counts-through-a-background-refetch-no-bb756a30`                     | `ux.librarycomponent.left-rail`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.left-rail-and-status-bar-first-load-keep-their-versions-and-counts-through-a-background-refetch-no-bb756a30`                     | `ux.librarycomponent.status-bar`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.left-rail-and-status-bar-first-load-keeps-for-a-health-that-sends-no-cli-version-once-it-has-bff08bac`                           | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.left-rail-and-status-bar-first-load-say-until-api-spec-api-model-and-health-answer-then-the-real-9b7042f4`                       | `application.applicationcomponent.left-rail`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.left-rail-and-status-bar-first-load-say-until-api-spec-api-model-and-health-answer-then-the-real-9b7042f4`                       | `application.applicationcomponent.status-bar`                      | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.left-rail-and-status-bar-first-load-keeps-for-a-health-that-sends-no-cli-version-once-it-has-bff08bac`                           | `ux.librarycomponent.left-rail`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.left-rail-and-status-bar-first-load-keeps-for-a-health-that-sends-no-cli-version-once-it-has-bff08bac`                           | `ux.librarycomponent.status-bar`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.left-rail-and-status-bar-first-load-say-until-api-spec-api-model-and-health-answer-then-the-real-9b7042f4`                       | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.left-rail-and-status-bar-first-load-show-and-model-unavailable-when-their-first-reads-fail-never-0`                              | `application.applicationcomponent.left-rail`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.left-rail-and-status-bar-first-load-show-and-model-unavailable-when-their-first-reads-fail-never-0`                              | `application.applicationcomponent.status-bar`                      | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.left-rail-and-status-bar-first-load-say-until-api-spec-api-model-and-health-answer-then-the-real-9b7042f4`                       | `ux.librarycomponent.left-rail`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.left-rail-and-status-bar-first-load-say-until-api-spec-api-model-and-health-answer-then-the-real-9b7042f4`                       | `ux.librarycomponent.status-bar`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.left-rail-and-status-bar-first-load-show-and-model-unavailable-when-their-first-reads-fail-never-0`                              | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.left-rail-and-status-bar-first-load-show-and-model-unavailable-when-their-first-reads-fail-never-0`                              | `ux.librarycomponent.left-rail`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.left-rail-and-status-bar-first-load-show-and-model-unavailable-when-their-first-reads-fail-never-0`                              | `ux.librarycomponent.status-bar`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.live-canvas-key-changes-with-the-impact-focus-so-a-viewport-never-crosses-foci`                                                  | `application.applicationservice.graph-viewport-key`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.live-canvas-key-is-the-c4-diagram-in-architecture-ignoring-a-scope-the-level-ignores`                                            | `application.applicationservice.graph-viewport-key`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.live-canvas-key-is-the-graph-key-in-model-and-schema`                                                                            | `application.applicationservice.graph-viewport-key`                | `application` | `tests`     | many-to-many | medium   |
@@ -2012,14 +2057,14 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.local-storage-persistence-canvas-theme-light-by-default-persists-across-a-reload`                                                | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.local-storage-persistence-dr-bot-open-closed-state-persists-across-a-reload`                                                     | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.local-storage-persistence-graph-layout-setting-persists-across-a-reload`                                                         | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.markdown-excerpt-never-renders-raw-html-or-a-list-or-heading-block`                                                              | `application.applicationcomponent.markdown-text`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.markdown-excerpt-reads-a-plain-text-description-as-before-and-renders-nothing-for-none`                                          | `application.applicationcomponent.markdown-text`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.markdown-excerpt-renders-the-first-paragraph-inline-code-spans-and-emphasis-links-as-plain-text`                                 | `application.applicationcomponent.markdown-text`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.markdown-text-never-turns-raw-html-in-the-text-into-markup`                                                                      | `application.applicationcomponent.markdown-text`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.markdown-text-reads-plain-text-as-one-paragraph-as-before`                                                                       | `application.applicationcomponent.markdown-text`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.markdown-text-renders-headings-lists-code-and-links-shows-raw-html-as-text-and-plain-text-as-one-paragraph`                      | `application.applicationcomponent.markdown-text`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.markdown-text-renders-nothing-for-empty-or-whitespace-only-text`                                                                 | `application.applicationcomponent.markdown-text`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.markdown-text-strips-a-javascript-link-target`                                                                                   | `application.applicationcomponent.markdown-text`                   | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.markdown-excerpt-never-renders-raw-html-or-a-list-or-heading-block`                                                              | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.markdown-excerpt-reads-a-plain-text-description-as-before-and-renders-nothing-for-none`                                          | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.markdown-excerpt-renders-the-first-paragraph-inline-code-spans-and-emphasis-links-as-plain-text`                                 | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.markdown-text-never-turns-raw-html-in-the-text-into-markup`                                                                      | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.markdown-text-reads-plain-text-as-one-paragraph-as-before`                                                                       | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.markdown-text-renders-headings-lists-code-and-links-shows-raw-html-as-text-and-plain-text-as-one-paragraph`                      | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.markdown-text-renders-nothing-for-empty-or-whitespace-only-text`                                                                 | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.markdown-text-strips-a-javascript-link-target`                                                                                   | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.merge-commit-progress-ignores-another-changeset-when-following-one`                                                              | `application.applicationservice.commit-progress`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.merge-commit-progress-never-moves-applied-backwards-within-a-phase-but-follows-a-new-phase-or-a-new-2f8c4e80`                    | `application.applicationservice.commit-progress`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.metadata-for-element-curates-a-fixed-properties-set-layer-type-provenance-source-no-attribute-spread`                            | `application.applicationservice.relationship-derivation`           | `application` | `tests`     | many-to-many | medium   |
@@ -2028,16 +2073,16 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.metadata-for-element-works-on-a-real-fixture-node-provenance-source-resolve`                                                     | `application.applicationservice.relationship-derivation`           | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.mode-graph-page-toggle-persists-across-a-layer-node-selection-design-mode-toggle-persists-across-3ccf9f32`                       | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.mode-graph-page-toggle-set-mode-switches-the-mode`                                                                               | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-card-node-connection-counts-caps-enumeration-at-5-and-shows-a-overflow-indicator-beyond-that`                              | `application.applicationcomponent.model-card-node`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-card-node-connection-counts-enumerates-some-5-inter-layer-connections-with-no-overflow-78c270b8`                           | `application.applicationcomponent.model-card-node`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-card-node-connection-counts-renders-0-inter-layer-connections-with-no-cross-links-section`                                 | `application.applicationcomponent.model-card-node`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-card-node-connection-counts-renders-with-no-card-data-at-all-defaults-to-zero-counts-no-cross-ec32c80f`                    | `application.applicationcomponent.model-card-node`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-card-node-kind-badge-node-type-tooltip-phase-5-renders-the-plain-kind-badge-no-tooltip-when-3c8225f1`                      | `application.applicationcomponent.model-card-node`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-card-node-kind-badge-node-type-tooltip-phase-5-shows-the-node-type-tooltip-on-hover-of-the-08af4dba`                       | `application.applicationcomponent.model-card-node`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-card-node-selection-accessibility-parity-with-the-pill-graph-node-clicking-the-card-calls-on-3d529f5a`                     | `application.applicationcomponent.model-card-node`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-card-node-selection-accessibility-parity-with-the-pill-graph-node-has-no-role-tab-index-when-e65d7473`                     | `application.applicationcomponent.model-card-node`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-card-node-selection-accessibility-parity-with-the-pill-graph-node-is-a-keyboard-focusable-e717918e`                        | `application.applicationcomponent.model-card-node`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-card-node-selection-accessibility-parity-with-the-pill-graph-node-reflects-selected-state-via-191c1f99`                    | `application.applicationcomponent.model-card-node`                 | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.model-card-node-connection-counts-caps-enumeration-at-5-and-shows-a-overflow-indicator-beyond-that`                              | `ux.librarycomponent.model-card-node`                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.model-card-node-connection-counts-enumerates-some-5-inter-layer-connections-with-no-overflow-78c270b8`                           | `ux.librarycomponent.model-card-node`                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.model-card-node-connection-counts-renders-0-inter-layer-connections-with-no-cross-links-section`                                 | `ux.librarycomponent.model-card-node`                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.model-card-node-connection-counts-renders-with-no-card-data-at-all-defaults-to-zero-counts-no-cross-ec32c80f`                    | `ux.librarycomponent.model-card-node`                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.model-card-node-kind-badge-node-type-tooltip-phase-5-renders-the-plain-kind-badge-no-tooltip-when-3c8225f1`                      | `ux.librarycomponent.model-card-node`                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.model-card-node-kind-badge-node-type-tooltip-phase-5-shows-the-node-type-tooltip-on-hover-of-the-08af4dba`                       | `ux.librarycomponent.model-card-node`                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.model-card-node-selection-accessibility-parity-with-the-pill-graph-node-clicking-the-card-calls-on-3d529f5a`                     | `ux.librarycomponent.model-card-node`                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.model-card-node-selection-accessibility-parity-with-the-pill-graph-node-has-no-role-tab-index-when-e65d7473`                     | `ux.librarycomponent.model-card-node`                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.model-card-node-selection-accessibility-parity-with-the-pill-graph-node-is-a-keyboard-focusable-e717918e`                        | `ux.librarycomponent.model-card-node`                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.model-card-node-selection-accessibility-parity-with-the-pill-graph-node-reflects-selected-state-via-191c1f99`                    | `ux.librarycomponent.model-card-node`                              | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.model-element-neighborhood-graph-center-element-appears-exactly-once-even-with-self-referential-8e12388b`                        | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.model-element-neighborhood-graph-center-element-appears-exactly-once-even-with-self-referential-8e12388b`                        | `application.applicationservice.neighborhood-graph`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.model-element-neighborhood-graph-creates-edges-for-each-incoming-relationship`                                                   | `application.applicationservice.neighborhood-graph`                | `application` | `tests`     | many-to-many | medium   |
@@ -2064,61 +2109,63 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.model-overlay-apply-keeps-a-link-that-names-a-renamed-element-by-its-dotted-id`                                                  | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.model-overlay-revert-brings-a-deleted-element-back-from-its-before-with-its-uuid`                                                | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.model-overlay-revert-is-the-inverse-of-apply-applying-then-reverting-gives-the-model-back`                                       | `application.applicationservice.model-graph-transform`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-view-clicking-a-cross-layer-relationship-target-switches-layer-and-selects-the-target`                                     | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-view-clicking-a-node-populates-the-inspector-and-highlights-it`                                                            | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-view-control-switches-between-graph-lanes-and-hive-and-persists`                                                           | `application.applicationcomponent.type-hive-view`                  | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-view-control-switches-between-graph-lanes-and-hive-and-persists`                                                           | `application.applicationcomponent.type-lanes-view`                 | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.model-view-clicking-a-cross-layer-relationship-target-switches-layer-and-selects-the-target`                                     | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.model-view-clicking-a-cross-layer-relationship-target-switches-layer-and-selects-the-target`                                     | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.model-view-clicking-a-node-populates-the-inspector-and-highlights-it`                                                            | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.model-view-clicking-a-node-populates-the-inspector-and-highlights-it`                                                            | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.model-view-control-switches-between-graph-lanes-and-hive-and-persists`                                                           | `product.feature.model-view-by-type`                               | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.model-view-control-switches-between-graph-lanes-and-hive-and-persists`                                                           | `ux.subview.hive-by-type`                                          | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.model-view-control-switches-between-graph-lanes-and-hive-and-persists`                                                           | `ux.subview.lanes-by-type`                                         | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.model-view-control-switches-between-graph-lanes-and-hive-and-persists`                                                           | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-view-graph-nodes-render-with-the-layer-domain-color-data-model-swatch-2dd4bf`                                              | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-view-hovering-an-edge-predicate-for-3s-explains-it-beside-the-label-not-on-top-of-it`                                      | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.model-view-settings-flyout-stays-open-on-a-slow-move-from-the-gear-to-the-panel-before-and-after-91e8f948`                       | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-architecture-section-counts-the-diagrams-on-the-section-row`                                                            | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-architecture-section-lists-the-c4-diagrams-and-opens-one-from-its-row`                                                  | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.model-view-graph-nodes-render-with-the-layer-domain-color-data-model-swatch-2dd4bf`                                              | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.model-view-graph-nodes-render-with-the-layer-domain-color-data-model-swatch-2dd4bf`                                              | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.model-view-hovering-an-edge-predicate-for-3s-explains-it-beside-the-label-not-on-top-of-it`                                      | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.model-view-hovering-an-edge-predicate-for-3s-explains-it-beside-the-label-not-on-top-of-it`                                      | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.model-view-settings-flyout-stays-open-on-a-slow-move-from-the-gear-to-the-panel-before-and-after-91e8f948`                       | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.model-view-settings-flyout-stays-open-on-a-slow-move-from-the-gear-to-the-panel-before-and-after-91e8f948`                       | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-architecture-section-counts-the-diagrams-on-the-section-row`                                                            | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-architecture-section-lists-the-c4-diagrams-and-opens-one-from-its-row`                                                  | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.nav-tree-changeset-groups-a-selected-closed-changeset-opens-closed-and-reveals-its-row`                                          | `product.feature.nav-tree-changeset-groups`                        | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.nav-tree-changeset-groups-an-empty-group-is-hidden`                                                                              | `product.feature.nav-tree-changeset-groups`                        | `product`     | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-changeset-groups-keeps-the-purpose-in-a-rows-accessible-name`                                                           | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-changeset-groups-open-starts-expanded-and-closed-collapsed-each-with-its-count`                                         | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-changeset-groups-keeps-the-purpose-in-a-rows-accessible-name`                                                           | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.nav-tree-changeset-groups-open-starts-expanded-and-closed-collapsed-each-with-its-count`                                         | `product.feature.nav-tree-changeset-groups`                        | `product`     | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-changeset-groups-shows-the-empty-hint-and-no-groups-with-no-changesets-at-all`                                          | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-clicks-drive-the-ui-store-clicking-a-changeset-leaf-selects-it-and-switches-to-the-6d6cf0ee`                            | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-clicks-drive-the-ui-store-clicking-a-layer-row-sets-layer-id-selects-no-node`                                           | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-clicks-drive-the-ui-store-clicking-a-leaf-under-a-different-layer-switches-to-that-layer`                               | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-clicks-drive-the-ui-store-clicking-a-model-leaf-navigates-to-that-element-with-full-c1acae56`                           | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-clicks-drive-the-ui-store-clicking-a-schema-leaf-navigates-to-that-node-type-with-full-5867a3be`                        | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-clicks-drive-the-ui-store-clicking-the-schema-section-switches-the-view-to-spec`                                        | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-first-load-keeps-its-counts-through-a-background-refetch-no-flash-back-to-loading`                                      | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-changeset-groups-open-starts-expanded-and-closed-collapsed-each-with-its-count`                                         | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-changeset-groups-shows-the-empty-hint-and-no-groups-with-no-changesets-at-all`                                          | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-clicks-drive-the-ui-store-clicking-a-changeset-leaf-selects-it-and-switches-to-the-6d6cf0ee`                            | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-clicks-drive-the-ui-store-clicking-a-layer-row-sets-layer-id-selects-no-node`                                           | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-clicks-drive-the-ui-store-clicking-a-leaf-under-a-different-layer-switches-to-that-layer`                               | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-clicks-drive-the-ui-store-clicking-a-model-leaf-navigates-to-that-element-with-full-c1acae56`                           | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-clicks-drive-the-ui-store-clicking-a-schema-leaf-navigates-to-that-node-type-with-full-5867a3be`                        | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-clicks-drive-the-ui-store-clicking-the-schema-section-switches-the-view-to-spec`                                        | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.nav-tree-first-load-keeps-its-counts-through-a-background-refetch-no-flash-back-to-loading`                                      | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-first-load-says-a-failed-model-read-once-per-section-as-plain-text-never-as-an-alert`                                   | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-first-load-keeps-its-counts-through-a-background-refetch-no-flash-back-to-loading`                                      | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.nav-tree-first-load-says-a-failed-model-read-once-per-section-as-plain-text-never-as-an-alert`                                   | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-first-load-says-loading-once-per-section-however-many-of-its-layers-are-open`                                           | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-first-load-says-a-failed-model-read-once-per-section-as-plain-text-never-as-an-alert`                                   | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.nav-tree-first-load-says-loading-once-per-section-however-many-of-its-layers-are-open`                                           | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-first-load-says-loading-with-no-counts-until-the-reads-answer-then-shows-the-real-counts`                               | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-first-load-says-loading-once-per-section-however-many-of-its-layers-are-open`                                           | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.nav-tree-first-load-says-loading-with-no-counts-until-the-reads-answer-then-shows-the-real-counts`                               | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-first-load-shows-a-failed-first-changesets-read-as-an-error-never-no-changesets`                                        | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-first-load-says-loading-with-no-counts-until-the-reads-answer-then-shows-the-real-counts`                               | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.nav-tree-first-load-shows-a-failed-first-changesets-read-as-an-error-never-no-changesets`                                        | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-first-load-shows-no-architecture-or-containers-count-until-the-model-and-spec-answer`                                   | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-first-load-shows-a-failed-first-changesets-read-as-an-error-never-no-changesets`                                        | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.nav-tree-first-load-shows-no-architecture-or-containers-count-until-the-model-and-spec-answer`                                   | `application.applicationservice.load-state`                        | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-first-load-shows-no-architecture-or-containers-count-until-the-model-and-spec-answer`                                   | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.nav-tree-groups-groups-a-layers-elements-by-type-with-counts-sorted`                                                             | `application.applicationservice.nav-tree-groups`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.nav-tree-groups-keys-a-group-by-the-spec-node-id-of-its-type`                                                                    | `application.applicationservice.nav-tree-groups`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.nav-tree-groups-labels-every-group-by-its-type-id-without-a-spec-and-groups-nothing-for-an-empty-5e53dde6`                       | `application.applicationservice.nav-tree-groups`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.nav-tree-groups-use-the-short-plural-label`                                                                                      | `application.applicationservice.nav-tree-groups`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-model-layers-each-model-layer-row-shows-its-live-element-count`                                                         | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-model-layers-expands-a-layer-to-reveal-its-element-leaves`                                                              | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-model-layers-expands-the-model-section-into-12-layer-rows`                                                              | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-reveals-the-selection-scrolls-to-a-deep-linked-leaf-once-the-model-loads-not-just-its-layer`                            | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-schema-counts-differ-from-model-collapses-sibling-sections-on-a-url-driven-view-change-and-6c119aef`                    | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-schema-counts-differ-from-model-opens-one-section-at-a-time-and-reports-it-with-aria-89a421e8`                          | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-schema-counts-differ-from-model-schema-layer-counts-come-from-spec-node-types-data-model-9b436e7e`                      | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-sections-renders-all-four-sections-architecture-model-schema-changesets`                                                | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-sections-shows-the-specs-layer-count-on-the-model-section-and-the-live-changeset-count-on-5de3bf67`                     | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-type-groups-a-layer-opens-onto-collapsed-groups-and-a-group-opens-without-history`                                      | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-model-layers-each-model-layer-row-shows-its-live-element-count`                                                         | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-model-layers-expands-a-layer-to-reveal-its-element-leaves`                                                              | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-model-layers-expands-the-model-section-into-12-layer-rows`                                                              | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-reveals-the-selection-scrolls-to-a-deep-linked-leaf-once-the-model-loads-not-just-its-layer`                            | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-schema-counts-differ-from-model-collapses-sibling-sections-on-a-url-driven-view-change-and-6c119aef`                    | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-schema-counts-differ-from-model-opens-one-section-at-a-time-and-reports-it-with-aria-89a421e8`                          | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-schema-counts-differ-from-model-schema-layer-counts-come-from-spec-node-types-data-model-9b436e7e`                      | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-sections-renders-all-four-sections-architecture-model-schema-changesets`                                                | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-sections-shows-the-specs-layer-count-on-the-model-section-and-the-live-changeset-count-on-5de3bf67`                     | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.nav-tree-type-groups-a-layer-opens-onto-collapsed-groups-and-a-group-opens-without-history`                                      | `product.feature.nav-tree-type-groups`                             | `product`     | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-type-groups-a-selection-made-elsewhere-opens-its-group-and-reveals-its-row`                                             | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-type-groups-a-layer-opens-onto-collapsed-groups-and-a-group-opens-without-history`                                      | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.nav-tree-type-groups-a-selection-made-elsewhere-opens-its-group-and-reveals-its-row`                                             | `product.feature.nav-tree-type-groups`                             | `product`     | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.nav-tree-type-groups-a-type-with-a-single-element-still-gets-its-own-group`                                                      | `application.applicationcomponent.nav-tree`                        | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-type-groups-a-selection-made-elsewhere-opens-its-group-and-reveals-its-row`                                             | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-type-groups-a-type-with-a-single-element-still-gets-its-own-group`                                                      | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.navigate-to-element-cross-layer-navigation-same-layer-navigation-keeps-the-expanded-layers-set-c59270be`                         | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.navigate-to-element-cross-layer-navigation-switches-layer-id-keeps-the-model-view-and-expands-the-58e03b42`                      | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.navigate-to-element-with-edge-cross-view-navigation-from-a-predicate-click-behaves-like-navigate-to-0232fbdd`                    | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
@@ -2126,29 +2173,29 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.navigate-to-spec-node-cross-layer-navigation-in-schema-view-stays-in-the-schema-view-and-switches-99f64adb`                      | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.neighborhood-graph-integration-with-page-data-model-element-page-data-includes-neighborhood-graph`                               | `application.applicationservice.neighborhood-graph`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.neighborhood-graph-integration-with-page-data-spec-node-page-data-includes-neighborhood-graph`                                   | `application.applicationservice.neighborhood-graph`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.neighborhood-graph-view-incoming-and-outgoing-edges-renders-edges-in-both-directions-correctly`                                  | `application.applicationcomponent.neighborhood-graph-view`         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.neighborhood-graph-view-navigation-on-neighbor-click-does-not-navigate-when-clicking-the-center-node`                            | `application.applicationcomponent.neighborhood-graph-view`         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.neighborhood-graph-view-navigation-on-neighbor-click-does-not-navigate-when-node-id-not-found`                                   | `application.applicationcomponent.neighborhood-graph-view`         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.neighborhood-graph-view-navigation-on-neighbor-click-navigates-to-a-neighbor-element-in-model-view`                              | `application.applicationcomponent.neighborhood-graph-view`         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.neighborhood-graph-view-navigation-on-neighbor-click-navigates-to-a-neighbor-spec-node-in-spec-view`                             | `application.applicationcomponent.neighborhood-graph-view`         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.neighborhood-graph-view-rendering-behavior-renders-an-empty-state-when-neighborhood-is-empty`                                    | `application.applicationcomponent.neighborhood-graph-view`         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.neighborhood-graph-view-rendering-behavior-renders-the-graph-container-when-neighborhood-has-nodes`                              | `application.applicationcomponent.neighborhood-graph-view`         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.neighborhood-graph-view-styling-and-accessibility-keeps-the-graph-in-normal-flow-inside-a-box-no-d897e125`                       | `application.applicationcomponent.neighborhood-graph-view`         | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.neighborhood-graph-view-incoming-and-outgoing-edges-renders-edges-in-both-directions-correctly`                                  | `ux.librarycomponent.neighborhood-graph-view`                      | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.neighborhood-graph-view-navigation-on-neighbor-click-does-not-navigate-when-clicking-the-center-node`                            | `ux.librarycomponent.neighborhood-graph-view`                      | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.neighborhood-graph-view-navigation-on-neighbor-click-does-not-navigate-when-node-id-not-found`                                   | `ux.librarycomponent.neighborhood-graph-view`                      | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.neighborhood-graph-view-navigation-on-neighbor-click-navigates-to-a-neighbor-element-in-model-view`                              | `ux.librarycomponent.neighborhood-graph-view`                      | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.neighborhood-graph-view-navigation-on-neighbor-click-navigates-to-a-neighbor-spec-node-in-spec-view`                             | `ux.librarycomponent.neighborhood-graph-view`                      | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.neighborhood-graph-view-rendering-behavior-renders-an-empty-state-when-neighborhood-is-empty`                                    | `ux.librarycomponent.neighborhood-graph-view`                      | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.neighborhood-graph-view-rendering-behavior-renders-the-graph-container-when-neighborhood-has-nodes`                              | `ux.librarycomponent.neighborhood-graph-view`                      | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.neighborhood-graph-view-styling-and-accessibility-keeps-the-graph-in-normal-flow-inside-a-box-no-d897e125`                       | `ux.librarycomponent.neighborhood-graph-view`                      | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.net-stats-leaves-the-stats-alone-when-nothing-cancels-out`                                                                       | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.net-stats-takes-each-cancel-out-pair-off-additions-and-deletions-as-the-review-counts-do`                                        | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-page-accessibility-axe-wcag-2-1-aa-view-name-node-page-tone-canvas-no-serious-critical-123b5d26`                            | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-page-e2e-navigation-graph-clicking-a-neighbor-in-the-connections-graph-navigates-to-that-78810ff7`                          | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-page-e2e-navigation-graph-model-node-page-graph-and-table-rows-are-navigable-and-styled`                                    | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-page-e2e-navigation-graph-navigating-from-layer-page-link-into-node-page-continues-to-work`                                 | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-page-e2e-navigation-graph-node-page-without-connections-graph-empty-neighborhood-doesnt-crash`                              | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-page-e2e-navigation-graph-schema-node-page-graph-and-table-rows-are-navigable-and-styled`                                   | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-page-e2e-navigation-graph-sidebar-click-model-element-node-page-renders-with-neighborhood-graph`                            | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-page-e2e-navigation-graph-sidebar-click-schema-node-type-node-page-renders-with-neighborhood-288eddb3`                      | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-page-graph-table-row-click-flow-from-sidebar-node-page-neighborhood-click-neighbor-page-back-5a8a652e`                      | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-page-graph-table-row-click-flow-table-row-navigation-from-node-page-opens-target-node-page`                                 | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-type-badge-renders-the-trigger-unwrapped-no-tooltip-when-the-type-is-unknown-to-the-spec`                                   | `application.applicationcomponent.node-type-badge`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-type-badge-renders-the-trigger-unwrapped-when-spec-is-undefined`                                                            | `application.applicationcomponent.node-type-badge`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-type-badge-wraps-the-trigger-in-a-node-type-tooltip-resolved-from-the-spec`                                                 | `application.applicationcomponent.node-type-badge`                 | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.node-page-accessibility-axe-wcag-2-1-aa-view-name-node-page-tone-canvas-no-serious-critical-123b5d26`                            | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.node-page-e2e-navigation-graph-clicking-a-neighbor-in-the-connections-graph-navigates-to-that-78810ff7`                          | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.node-page-e2e-navigation-graph-model-node-page-graph-and-table-rows-are-navigable-and-styled`                                    | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.node-page-e2e-navigation-graph-navigating-from-layer-page-link-into-node-page-continues-to-work`                                 | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.node-page-e2e-navigation-graph-node-page-without-connections-graph-empty-neighborhood-doesnt-crash`                              | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.node-page-e2e-navigation-graph-schema-node-page-graph-and-table-rows-are-navigable-and-styled`                                   | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.node-page-e2e-navigation-graph-sidebar-click-model-element-node-page-renders-with-neighborhood-graph`                            | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.node-page-e2e-navigation-graph-sidebar-click-schema-node-type-node-page-renders-with-neighborhood-288eddb3`                      | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.node-page-graph-table-row-click-flow-from-sidebar-node-page-neighborhood-click-neighbor-page-back-5a8a652e`                      | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.node-page-graph-table-row-click-flow-table-row-navigation-from-node-page-opens-target-node-page`                                 | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.node-type-badge-renders-the-trigger-unwrapped-no-tooltip-when-the-type-is-unknown-to-the-spec`                                   | `ux.librarycomponent.node-type-badge`                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.node-type-badge-renders-the-trigger-unwrapped-when-spec-is-undefined`                                                            | `ux.librarycomponent.node-type-badge`                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.node-type-badge-wraps-the-trigger-in-a-node-type-tooltip-resolved-from-the-spec`                                                 | `ux.librarycomponent.node-type-badge`                              | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.node-type-connections-inbound-entries-carry-the-source-type`                                                                     | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.node-type-connections-outbound-entries-carry-the-raw-predicate-no-cardinality-suffix-the-7e4da5c7`                               | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.node-type-connections-returns-empty-lists-for-a-node-type-with-no-relationship-schemas`                                          | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
@@ -2162,13 +2209,13 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.node-type-label-splits-pluralizes-and-drops-the-layer-word-reads-a-title-from-the-layer-spec-info-80053bec`                      | `application.applicationservice.node-type-label`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.node-type-label-splits-pluralizes-and-drops-the-layer-word-splits-a-multi-word-title-makes-it-772b8a24`                          | `application.applicationservice.node-type-label`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.node-type-label-splits-pluralizes-and-drops-the-layer-word`                                                                      | `application.applicationservice.node-type-label`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-type-tooltip-caps-the-connection-list-and-folds-the-remainder-into-a-n-more-row`                                            | `application.applicationcomponent.node-type-tooltip`               | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.node-type-tooltip-caps-the-connection-list-and-folds-the-remainder-into-a-n-more-row`                                            | `ux.librarycomponent.node-type-tooltip`                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.node-type-tooltip-data-resolves-specifier-title-description-connections-for-a-known-node-type`                                   | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.node-type-tooltip-data-returns-null-for-an-undefined-spec`                                                                       | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.node-type-tooltip-data-returns-null-for-an-unpublished-node-type`                                                                | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-type-tooltip-enumerates-connections-up-to-the-cap-with-no-overflow-indicator-when-within-it`                                | `application.applicationcomponent.node-type-tooltip`               | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-type-tooltip-renders-the-specifier-title-and-description`                                                                   | `application.applicationcomponent.node-type-tooltip`               | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.node-type-tooltip-shows-an-empty-state-message-when-a-direction-has-no-connection-types`                                         | `application.applicationcomponent.node-type-tooltip`               | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.node-type-tooltip-enumerates-connections-up-to-the-cap-with-no-overflow-indicator-when-within-it`                                | `ux.librarycomponent.node-type-tooltip`                            | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.node-type-tooltip-renders-the-specifier-title-and-description`                                                                   | `ux.librarycomponent.node-type-tooltip`                            | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.node-type-tooltip-shows-an-empty-state-message-when-a-direction-has-no-connection-types`                                         | `ux.librarycomponent.node-type-tooltip`                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.node-types-for-layer-uses-node-schemas-even-when-layer-node-types-is-data-model-has-an-empty-layer-f8e2471c`                     | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.node-types-for-layer-uses-node-schemas-even-when-layer-node-types-is-id-is-slug-shortname-label-is-b935f9f8`                     | `application.applicationservice.node-type-label`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.node-types-for-layer-uses-node-schemas-even-when-layer-node-types-is-id-is-slug-shortname-label-is-b935f9f8`                     | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
@@ -2194,64 +2241,63 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.op-row-counts-reconcile-with-stats-relationship-folded-folded-add-update-delete-counts-equal-stats-858c257f`                     | `application.applicationservice.changeset-op-rows`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.op-row-counts-reconcile-with-stats-relationship-folded-the-fixture-has-the-pr-497-style-mix-12-add-7c541989`                     | `application.applicationservice.changeset-op-rows`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.op-row-counts-reconcile-with-stats-relationship-folded-to-change-rowsundefined-is`                                               | `application.applicationservice.changeset-op-rows`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.origin-badges-gives-the-same-details-in-the-change-inspector`                                                                    | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.origin-badges-gives-the-same-details-in-the-change-inspector`                                                                    | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.origin-badges-leaves-the-inspector-section-out-for-a-change-without-an-origin`                                                   | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.origin-badges-gives-the-same-details-in-the-change-inspector`                                                                    | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.origin-badges-leaves-the-inspector-section-out-for-a-change-without-an-origin`                                                   | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.origin-badges-marks-who-decided-each-change-and-nothing-on-a-change-without-an-origin`                                           | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.origin-badges-leaves-the-inspector-section-out-for-a-change-without-an-origin`                                                   | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.origin-badges-marks-who-decided-each-change-and-nothing-on-a-change-without-an-origin`                                           | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.origin-badges-shows-a-tier-0-rule-on-hover`                                                                                      | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.origin-badges-marks-who-decided-each-change-and-nothing-on-a-change-without-an-origin`                                           | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.origin-badges-shows-a-tier-0-rule-on-hover`                                                                                      | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.origin-badges-shows-the-model-probabilities-rule-upstream-and-confirmation-on-hover`                                             | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.origin-badges-shows-a-tier-0-rule-on-hover`                                                                                      | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.origin-badges-shows-the-model-probabilities-rule-upstream-and-confirmation-on-hover`                                             | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.origin-badges-shows-the-model-probabilities-rule-upstream-and-confirmation-on-hover`                                             | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.origin-details-formats-probabilities-as-whole-percentages-clamped-to-0100`                                                       | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.origin-details-lists-rule-provider-model-upstream-probabilities-and-confirmation-in-order`                                       | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.origin-details-says-the-type-was-not-asked-when-its-probability-is-null`                                                         | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.origin-details-shows-only-what-a-tier-0-origin-carries`                                                                          | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.origin-filter-and-the-since-your-review-section-counts-only-the-changes-the-filter-shows-and-says-6ce4e8a2`                      | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.origin-filter-and-the-since-your-review-section-counts-only-the-changes-the-filter-shows-and-says-6ce4e8a2`                      | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.origin-filter-and-the-since-your-review-section-counts-only-the-changes-the-filter-shows-and-says-6ce4e8a2`                      | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.origin-filter-cuts-a-long-decider-name-short-in-the-filter`                                                                      | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.origin-filter-is-not-offered-and-no-badge-shows-when-no-change-carries-an-origin`                                                | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.origin-filter-is-not-offered-and-no-badge-shows-when-no-change-carries-an-origin`                                                | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.origin-filter-is-not-offered-and-no-badge-shows-when-no-change-carries-an-origin`                                                | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.origin-filter-keeps-deciders-named-all-or-none-apart-from-the-fixed-keys`                                                        | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.origin-filter-keeps-in-bulk-only-the-routine-changes-the-filter-shows`                                                           | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.origin-filter-keeps-in-bulk-only-the-routine-changes-the-filter-shows`                                                           | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.origin-filter-keeps-in-bulk-only-the-routine-changes-the-filter-shows`                                                           | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.origin-filter-matches-by-decider-or-the-changes-without-one`                                                                     | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.origin-filter-narrows-the-list-to-one-decider-and-back`                                                                          | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.origin-filter-narrows-the-list-to-one-decider-and-back`                                                                          | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.origin-filter-narrows-the-list-to-one-decider-and-back`                                                                          | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.origin-filter-offers-all-the-deciders-in-a-fixed-order-then-no-origin-with-counts`                                               | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.origin-filter-offers-each-decider-with-its-count-and-no-origin`                                                                  | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.origin-filter-offers-each-decider-with-its-count-and-no-origin`                                                                  | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.origin-filter-offers-each-decider-with-its-count-and-no-origin`                                                                  | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.origin-filter-offers-nothing-when-no-change-carries-an-origin`                                                                   | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.origin-of-drops-every-field-that-is-not-of-its-documented-type`                                                                  | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.origin-of-keeps-a-numeric-layer-probability-with-a-null-or-bad-type-probability-as-not-asked`                                    | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.origin-of-keeps-an-origin-from-a-newer-cli-under-its-own-name`                                                                   | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.origin-of-reads-a-well-formed-origin-and-ignores-a-missing-or-malformed-one`                                                     | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.origin-robustness-a-click-in-the-tooltip-card-does-not-select-or-deselect-the-row`                                               | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.origin-robustness-a-click-in-the-tooltip-card-does-not-select-or-deselect-the-row`                                               | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.origin-robustness-cuts-a-long-unknown-decider-name-short-in-the-badge`                                                           | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.origin-robustness-a-click-in-the-tooltip-card-does-not-select-or-deselect-the-row`                                               | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.origin-robustness-cuts-a-long-unknown-decider-name-short-in-the-badge`                                                           | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.origin-robustness-renders-a-hand-edited-origin-with-fields-of-the-wrong-type-keeping-only-what-is-dec2784c`                      | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.origin-robustness-cuts-a-long-unknown-decider-name-short-in-the-badge`                                                           | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.origin-robustness-renders-a-hand-edited-origin-with-fields-of-the-wrong-type-keeping-only-what-is-dec2784c`                      | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-accessible-structure-tables-expose-aria-table-row-columnheader-cell-roles-for-header-to-2286fcf9`                      | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-accessible-structure-wraps-the-breadcrumb-in-a-labeled-nav-landmark`                                                   | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-breadcrumb-navigation-clicking-a-layer-crumb-calls-set-view-select-layer`                                              | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-breadcrumb-navigation-clicking-a-section-crumb-calls-set-view`                                                         | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-breadcrumb-navigation-the-current-terminal-crumb-has-no-target-and-renders-as-plain-text-e07a5fed`                     | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-a-rows-remaining-plain-cell-still-5272f0b7`                      | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-clicking-a-node-type-cell-navigates-46d00779`                    | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-clicking-a-predicate-cell-backed-by-09004ddc`                    | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-the-highlight-from-a-predicate-95568654`                         | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-description-section-593-shows-a-layer-summary-as-plain-text-above-the-description`                                     | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-description-section-593-shows-no-description-section-when-there-is-no-description`                                     | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-cell-without-tooltip-metadata-renders-as-plain-non-aa6c2af9`                       | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-node-type-cell-triggers-the-rich-node-type-tooltip-on-af1188a9`                    | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-predicate-cell-triggers-the-rich-predicate-tooltip-on-88492b13`                    | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-shows-the-description-above-the-facts-as-markdown-and-leaves-it-out-of-the-facts-grid`                                 | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.origin-robustness-renders-a-hand-edited-origin-with-fields-of-the-wrong-type-keeping-only-what-is-dec2784c`                      | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-accessible-structure-tables-expose-aria-table-row-columnheader-cell-roles-for-header-to-2286fcf9`                      | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-accessible-structure-wraps-the-breadcrumb-in-a-labeled-nav-landmark`                                                   | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-breadcrumb-navigation-clicking-a-layer-crumb-calls-set-view-select-layer`                                              | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-breadcrumb-navigation-clicking-a-section-crumb-calls-set-view`                                                         | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-breadcrumb-navigation-the-current-terminal-crumb-has-no-target-and-renders-as-plain-text-e07a5fed`                     | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-a-rows-remaining-plain-cell-still-5272f0b7`                      | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-clicking-a-node-type-cell-navigates-46d00779`                    | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-clicking-a-predicate-cell-backed-by-09004ddc`                    | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-the-highlight-from-a-predicate-95568654`                         | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-description-section-593-shows-a-layer-summary-as-plain-text-above-the-description`                                     | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-description-section-593-shows-no-description-section-when-there-is-no-description`                                     | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-cell-without-tooltip-metadata-renders-as-plain-non-aa6c2af9`                       | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-node-type-cell-triggers-the-rich-node-type-tooltip-on-af1188a9`                    | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-predicate-cell-triggers-the-rich-predicate-tooltip-on-88492b13`                    | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-shows-the-description-above-the-facts-as-markdown-and-leaves-it-out-of-the-facts-grid`                                 | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-table-row-navigation-a-row-without-a-target-renders-as-plain-text-not-an-interactive-row`                              | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-table-row-navigation-clicking-a-node-type-cell-calls-navigate-to-spec-node-using-its-own-5450ce17`                     | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.page-view-table-row-navigation-clicking-a-rows-fallback-cell-calls-navigate-to-element-using-the-7ea3282d`                       | `application.applicationcomponent.page-view`                       | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-table-row-navigation-a-row-without-a-target-renders-as-plain-text-not-an-interactive-row`                              | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-table-row-navigation-clicking-a-node-type-cell-calls-navigate-to-spec-node-using-its-own-5450ce17`                     | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.page-view-table-row-navigation-clicking-a-rows-fallback-cell-calls-navigate-to-element-using-the-7ea3282d`                       | `ux.subview.page-view`                                             | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.persist-hydration-validates-graph-layout-node-margin-preset-show-inter-layer-nodes-falls-back-to-98f0a96f`                       | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.persist-hydration-validates-graph-layout-node-margin-preset-show-inter-layer-nodes-falls-back-to-a76359d4`                       | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.persist-hydration-validates-graph-layout-node-margin-preset-show-inter-layer-nodes-keeps-a-09783d4e`                             | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
@@ -2261,14 +2307,14 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.persist-hydration-validates-model-view-falls-back-to-the-graph-for-an-invalid-stored-value-s`                                    | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.persist-hydration-validates-model-view-keeps-a-valid-stored-view-s`                                                              | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.persist-hydration-validates-model-view-persists-the-choice`                                                                      | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.pill-node-kind-label-node-type-tooltip-renders-no-kind-label-at-all-when-kind-is-omitted`                                        | `application.applicationcomponent.pill-node`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.pill-node-kind-label-node-type-tooltip-renders-the-plain-kind-label-no-tooltip-when-spec-is-not-444f17d5`                        | `application.applicationcomponent.pill-node`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.pill-node-kind-label-node-type-tooltip-shows-the-node-type-tooltip-on-hover-using-kind-as-the-type-03cdd7bb`                     | `application.applicationcomponent.pill-node`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.pill-node-kind-label-node-type-tooltip-shows-the-node-type-tooltip-using-an-explicit-type-id-7954ff92`                           | `application.applicationcomponent.pill-node`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.pill-node-selection-accessibility-parity-with-the-default-graph-node-clicking-the-node-calls-on-0ee0ccc9`                        | `application.applicationcomponent.pill-node`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.pill-node-selection-accessibility-parity-with-the-default-graph-node-has-no-role-tab-index-when-on-48439e30`                     | `application.applicationcomponent.pill-node`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.pill-node-selection-accessibility-parity-with-the-default-graph-node-is-a-keyboard-focusable-button-19db9652`                    | `application.applicationcomponent.pill-node`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.pill-node-selection-accessibility-parity-with-the-default-graph-node-reflects-selected-state-via-14e2c308`                       | `application.applicationcomponent.pill-node`                       | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.pill-node-kind-label-node-type-tooltip-renders-no-kind-label-at-all-when-kind-is-omitted`                                        | `ux.librarycomponent.pill-node`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.pill-node-kind-label-node-type-tooltip-renders-the-plain-kind-label-no-tooltip-when-spec-is-not-444f17d5`                        | `ux.librarycomponent.pill-node`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.pill-node-kind-label-node-type-tooltip-shows-the-node-type-tooltip-on-hover-using-kind-as-the-type-03cdd7bb`                     | `ux.librarycomponent.pill-node`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.pill-node-kind-label-node-type-tooltip-shows-the-node-type-tooltip-using-an-explicit-type-id-7954ff92`                           | `ux.librarycomponent.pill-node`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.pill-node-selection-accessibility-parity-with-the-default-graph-node-clicking-the-node-calls-on-0ee0ccc9`                        | `ux.librarycomponent.pill-node`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.pill-node-selection-accessibility-parity-with-the-default-graph-node-has-no-role-tab-index-when-on-48439e30`                     | `ux.librarycomponent.pill-node`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.pill-node-selection-accessibility-parity-with-the-default-graph-node-is-a-keyboard-focusable-button-19db9652`                    | `ux.librarycomponent.pill-node`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.pill-node-selection-accessibility-parity-with-the-default-graph-node-reflects-selected-state-via-14e2c308`                       | `ux.librarycomponent.pill-node`                                    | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.data-model.objectschema`                                | `testing.testcasesketch.plan-verification-fetching-asks-for-the-plan-against-the-as-built-both-ids-encoded`                                              | `data-model.objectschema.plan-verification`                        | `data-model`  | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.data-model.objectschema`                                | `testing.testcasesketch.plan-verification-fetching-passes-the-servers-own-error-on-a-changeset-that-is-gone-a-bad-request`                               | `data-model.objectschema.plan-verification`                        | `data-model`  | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.data-model.objectschema`                                | `testing.testcasesketch.plan-verification-fetching-reads-a-route-the-server-does-not-have-as-an-older-dr-cli-not-a-failure`                              | `data-model.objectschema.plan-verification`                        | `data-model`  | `tests`     | many-to-many | medium   |
@@ -2287,10 +2333,10 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.predicate-definitions-predicate-definition-predicate-definition-returns-undefined-for-undefined-32705097`                        | `application.applicationservice.predicate-definitions`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.predicate-definitions-predicate-definition-spot-checks-a-few-well-known-predicates`                                              | `application.applicationservice.predicate-definitions`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.predicate-definitions-predicate-definition-the-fixture-model-really-uses-66-distinct-predicates`                                 | `application.applicationservice.predicate-definitions`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.predicate-tooltip-falls-back-to-a-generic-message-for-an-unrecognized-predicate`                                                 | `application.applicationcomponent.predicate-tooltip`               | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.predicate-tooltip-hover-delay-never-opens-if-the-pointer-leaves-before-the-delay`                                                | `application.applicationcomponent.predicate-tooltip`               | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.predicate-tooltip-hover-delay-waits-3s-of-hover-before-opening-so-it-does-not-compete-with-clicking-f19f6762`                    | `application.applicationcomponent.predicate-tooltip`               | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.predicate-tooltip-renders-the-predicate-name-its-known-definition-and-the-type-diagram`                                          | `application.applicationcomponent.predicate-tooltip`               | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.predicate-tooltip-falls-back-to-a-generic-message-for-an-unrecognized-predicate`                                                 | `ux.librarycomponent.predicate-tooltip`                            | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.predicate-tooltip-hover-delay-never-opens-if-the-pointer-leaves-before-the-delay`                                                | `ux.librarycomponent.predicate-tooltip`                            | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.predicate-tooltip-hover-delay-waits-3s-of-hover-before-opening-so-it-does-not-compete-with-clicking-f19f6762`                    | `ux.librarycomponent.predicate-tooltip`                            | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.predicate-tooltip-renders-the-predicate-name-its-known-definition-and-the-type-diagram`                                          | `ux.librarycomponent.predicate-tooltip`                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.relationships-for-element-counts-reconcile-with-the-raw-links-touching-the-element`                                              | `application.applicationservice.relationship-derivation`           | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.relationships-for-element-derives-out-in-links-with-correct-target-title-domain-predicate-direction`                             | `application.applicationservice.relationship-derivation`           | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.relationships-for-element-every-relationship-link-has-a-unique-id-no-react-key-clashes`                                          | `application.applicationservice.relationship-derivation`           | `application` | `tests`     | many-to-many | medium   |
@@ -2299,137 +2345,139 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.relationships-for-element-target-domain-is-the-other-endpoint-layer-cross-layer-rels-carry-it`                                   | `application.applicationservice.relationship-derivation`           | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.revert-decisions-undoes-only-the-given-verdicts-restoring-what-was-there-before`                                                 | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessprocess`                               | `testing.testcasesketch.revert-decisions-undoes-only-the-given-verdicts-restoring-what-was-there-before`                                                 | `business.businessprocess.changeset-review-flow`                   | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-a-blocked-delete-clearing-and-a-blocker-that-appears-later-clears-a-verdict-with-clear-bfa5296a`                          | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-a-blocked-delete-clearing-and-a-blocker-that-appears-later-clears-a-verdict-with-clear-bfa5296a`                          | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-a-blocked-delete-clearing-and-a-blocker-that-appears-later-puts-a-kept-delete-back-to-needs-f38a0f1b`                     | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-a-blocked-delete-clearing-and-a-blocker-that-appears-later-clears-a-verdict-with-clear-bfa5296a`                          | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-a-blocked-delete-clearing-and-a-blocker-that-appears-later-puts-a-kept-delete-back-to-needs-f38a0f1b`                     | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-a-delete-still-in-use-groups-it-under-blocked-deletes-and-resolves-it-by-deleting-the-links-f143583c`                     | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-a-blocked-delete-clearing-and-a-blocker-that-appears-later-puts-a-kept-delete-back-to-needs-f38a0f1b`                     | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-a-delete-still-in-use-groups-it-under-blocked-deletes-and-resolves-it-by-deleting-the-links-f143583c`                     | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-a-delete-still-in-use-holds-apply-while-the-blocked-delete-is-undecided`                                                  | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-a-delete-still-in-use-holds-apply-while-the-blocked-delete-is-undecided`                                                  | `application.applicationcomponent.changeset-review-panel`          | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-a-delete-still-in-use-groups-it-under-blocked-deletes-and-resolves-it-by-deleting-the-links-f143583c`                     | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-a-delete-still-in-use-holds-apply-while-the-blocked-delete-is-undecided`                                                  | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-a-settled-changeset-shows-each-change-of-a-discarded-changeset-as-not-applied`                                            | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-a-delete-still-in-use-holds-apply-while-the-blocked-delete-is-undecided`                                                  | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-a-delete-still-in-use-holds-apply-while-the-blocked-delete-is-undecided`                                                  | `ux.subview.changeset-review-list`                                 | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-a-settled-changeset-shows-each-change-of-a-discarded-changeset-as-not-applied`                                            | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-a-settled-changeset-shows-each-change-of-an-applied-changeset-as-landed-not-as-needing-a-1501a795`                        | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-a-settled-changeset-shows-each-change-of-a-discarded-changeset-as-not-applied`                                            | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-a-settled-changeset-shows-each-change-of-an-applied-changeset-as-landed-not-as-needing-a-1501a795`                        | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-an-older-dr-cli-no-review-api-falls-back-to-this-browser-when-put-review-is-missing-404-no-1b316742`                      | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-a-settled-changeset-shows-each-change-of-an-applied-changeset-as-landed-not-as-needing-a-1501a795`                        | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-an-older-dr-cli-no-review-api-falls-back-to-this-browser-when-put-review-is-missing-404-no-1b316742`                      | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-an-older-dr-cli-no-review-api-keeps-verdicts-in-this-browser-hides-drop-and-applies-without-3e32c29d`                     | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-an-older-dr-cli-no-review-api-falls-back-to-this-browser-when-put-review-is-missing-404-no-1b316742`                      | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-an-older-dr-cli-no-review-api-keeps-verdicts-in-this-browser-hides-drop-and-applies-without-3e32c29d`                     | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to`                       | `application.applicationcomponent.apply-review`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to`                       | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to`                       | `application.applicationcomponent.changeset-review-panel`          | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-an-older-dr-cli-no-review-api-keeps-verdicts-in-this-browser-hides-drop-and-applies-without-3e32c29d`                     | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to`                       | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-apply-discards-after-confirmation`                                                                                        | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to`                       | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to`                       | `ux.subview.changeset-review-list`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to`                       | `ux.view.apply-review`                                             | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-discards-after-confirmation`                                                                                        | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed`                                          | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-apply-discards-after-confirmation`                                                                                        | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed`                                          | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list`                                              | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed`                                          | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list`                                              | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-apply-names-the-links-a-refused-delete-still-has-422-blockers`                                                            | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list`                                              | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-names-the-links-a-refused-delete-still-has-422-blockers`                                                            | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-apply-says-nothing-was-written-when-the-model-drifted-409`                                                                | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-apply-names-the-links-a-refused-delete-still-has-422-blockers`                                                            | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-says-nothing-was-written-when-the-model-drifted-409`                                                                | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-apply-shows-the-servers-reason-for-any-other-refusal`                                                                     | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-apply-says-nothing-was-written-when-the-model-drifted-409`                                                                | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-shows-the-servers-reason-for-any-other-refusal`                                                                     | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-apply-waits-on-dr-bot-while-a-change-is-asked-about`                                                                      | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-apply-shows-the-servers-reason-for-any-other-refusal`                                                                     | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-waits-on-dr-bot-while-a-change-is-asked-about`                                                                      | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-ask-dr-bot-doesnt-post-a-comment-on-an-element-this-changeset-adds-and-says-so`                                           | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-apply-waits-on-dr-bot-while-a-change-is-asked-about`                                                                      | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-ask-dr-bot-doesnt-post-a-comment-on-an-element-this-changeset-adds-and-says-so`                                           | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-ask-dr-bot-posts-the-note-as-a-comment-on-a-model-element-and-reports-a-failed-post`                                      | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-ask-dr-bot-doesnt-post-a-comment-on-an-element-this-changeset-adds-and-says-so`                                           | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-ask-dr-bot-posts-the-note-as-a-comment-on-a-model-element-and-reports-a-failed-post`                                      | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-ask-dr-bot-posts-the-note-as-a-comment-on-a-model-element-and-reports-a-failed-post`                                      | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.review-counts-the-definition-shared-with-the-dr-cli-list-counts-a-delete-with-blockers-not-a-pair-efde28cd`                      | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.review-counts-the-definition-shared-with-the-dr-cli-list-total-excludes-cancel-pair-members-decided-4d377468`                    | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-finds-an-element-in-impact-and-focuses-it-with-enter`                                 | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-finds-an-element-in-impact-and-focuses-it-with-enter`                                 | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-heads-an-added-elements-inspector-with-its-layer-acc002c5`                            | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-finds-an-element-in-impact-and-focuses-it-with-enter`                                 | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-heads-an-added-elements-inspector-with-its-layer-acc002c5`                            | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-keeps-the-routine-updates-in-bulk`                                                    | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-heads-an-added-elements-inspector-with-its-layer-acc002c5`                            | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-keeps-the-routine-updates-in-bulk`                                                    | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-labels-the-columns-and-the-two-chip-shapes-and-draws-a-aab3c51b`                      | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-keeps-the-routine-updates-in-bulk`                                                    | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-labels-the-columns-and-the-two-chip-shapes-and-draws-a-aab3c51b`                      | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-names-the-bulk-keep-by-whats-decided-all-the-other-n-or-37bc6707`                     | `application.applicationcomponent.changeset-review-panel`          | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-labels-the-columns-and-the-two-chip-shapes-and-draws-a-aab3c51b`                      | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-names-the-bulk-keep-by-whats-decided-all-the-other-n-or-37bc6707`                     | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-opens-a-change-from-the-list-in-the-inspector`                                        | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-names-the-bulk-keep-by-whats-decided-all-the-other-n-or-37bc6707`                     | `ux.subview.changeset-review-list`                                 | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-opens-a-change-from-the-list-in-the-inspector`                                        | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-opens-the-element-in-impact-from-its-neighbourhood`                                   | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-opens-a-change-from-the-list-in-the-inspector`                                        | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-opens-the-element-in-impact-from-its-neighbourhood`                                   | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-records-keep-from-the-inspector-and-flips-the-row`                                    | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-opens-the-element-in-impact-from-its-neighbourhood`                                   | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-records-keep-from-the-inspector-and-flips-the-row`                                    | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-rolls-the-verdict-back-and-says-why-when-the-server-6b8c52a0`                         | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-records-keep-from-the-inspector-and-flips-the-row`                                    | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-rolls-the-verdict-back-and-says-why-when-the-server-6b8c52a0`                         | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-says-when-an-element-has-no-source-reference-instead-of-20ca3a62`                     | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-rolls-the-verdict-back-and-says-why-when-the-server-6b8c52a0`                         | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-says-when-an-element-has-no-source-reference-instead-of-20ca3a62`                     | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-sends-the-note-with-a-drop-and-warns-what-a-dropped-add-cab1e232`                     | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-says-when-an-element-has-no-source-reference-instead-of-20ca3a62`                     | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-sends-the-note-with-a-drop-and-warns-what-a-dropped-add-cab1e232`                     | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-shows-a-link-change-as-a-card-source-predicate-target`                                | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-sends-the-note-with-a-drop-and-warns-what-a-dropped-add-cab1e232`                     | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-shows-a-link-change-as-a-card-source-predicate-target`                                | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-summarises-what-needs-a-decision-and-offers-apply-with-the-undecided-landing-as-kept` | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-summarises-what-needs-a-decision-and-offers-apply-with-the-undecided-landing-as-kept` | `application.applicationcomponent.changeset-review-panel`          | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-shows-a-link-change-as-a-card-source-predicate-target`                                | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-summarises-what-needs-a-decision-and-offers-apply-with-the-undecided-landing-as-kept` | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-drift-before-apply-badges-a-drifted-plan-in-the-canvas-header-and-the-inspector`                                          | `application.applicationcomponent.changeset-canvas`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-drift-before-apply-badges-a-drifted-plan-in-the-canvas-header-and-the-inspector`                                          | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-drift-before-apply-badges-a-drifted-plan-in-the-canvas-header-and-the-inspector`                                          | `application.applicationcomponent.drift-notice`                    | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-summarises-what-needs-a-decision-and-offers-apply-with-the-undecided-landing-as-kept` | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-deciding-changes-dr-cli-with-review-summarises-what-needs-a-decision-and-offers-apply-with-the-undecided-landing-as-kept` | `ux.subview.changeset-review-list`                                 | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-before-apply-badges-a-drifted-plan-in-the-canvas-header-and-the-inspector`                                          | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-drift-before-apply-explains-the-drift-on-the-summary-card-and-in-the-confirm-dialog-leaving-apply-to-the-person`          | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-drift-before-apply-explains-the-drift-on-the-summary-card-and-in-the-confirm-dialog-leaving-apply-to-the-person`          | `application.applicationcomponent.changeset-review-panel`          | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-drift-before-apply-explains-the-drift-on-the-summary-card-and-in-the-confirm-dialog-leaving-apply-to-the-person`          | `application.applicationcomponent.drift-notice`                    | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.review-drift-before-apply-badges-a-drifted-plan-in-the-canvas-header-and-the-inspector`                                          | `ux.librarycomponent.drift-notice`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-drift-before-apply-badges-a-drifted-plan-in-the-canvas-header-and-the-inspector`                                          | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.review-drift-before-apply-badges-a-drifted-plan-in-the-canvas-header-and-the-inspector`                                          | `ux.view.changesets-view`                                          | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-before-apply-explains-the-drift-on-the-summary-card-and-in-the-confirm-dialog-leaving-apply-to-the-person`          | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-drift-before-apply-keeps-apply-and-the-409-backstop-on-an-older-dr-cli-without-drift`                                     | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-drift-before-apply-keeps-apply-and-the-409-backstop-on-an-older-dr-cli-without-drift`                                     | `application.applicationcomponent.changeset-review-panel`          | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.review-drift-before-apply-explains-the-drift-on-the-summary-card-and-in-the-confirm-dialog-leaving-apply-to-the-person`          | `ux.librarycomponent.drift-notice`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-drift-before-apply-explains-the-drift-on-the-summary-card-and-in-the-confirm-dialog-leaving-apply-to-the-person`          | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-drift-before-apply-explains-the-drift-on-the-summary-card-and-in-the-confirm-dialog-leaving-apply-to-the-person`          | `ux.subview.changeset-review-list`                                 | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-before-apply-keeps-apply-and-the-409-backstop-on-an-older-dr-cli-without-drift`                                     | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-drift-before-apply-lists-what-the-base-changed-under-the-changeset-in-the-inspector-overview`                             | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-drift-before-apply-keeps-apply-and-the-409-backstop-on-an-older-dr-cli-without-drift`                                     | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-drift-before-apply-keeps-apply-and-the-409-backstop-on-an-older-dr-cli-without-drift`                                     | `ux.subview.changeset-review-list`                                 | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-before-apply-lists-what-the-base-changed-under-the-changeset-in-the-inspector-overview`                             | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-drift-before-apply-on-a-newer-dr-cli-says-a-drifted-plan-lands-over-its-overlaps-and-lists-0ad439f4`                      | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-drift-before-apply-lists-what-the-base-changed-under-the-changeset-in-the-inspector-overview`                             | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-before-apply-on-a-newer-dr-cli-says-a-drifted-plan-lands-over-its-overlaps-and-lists-0ad439f4`                      | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-drift-before-apply-on-a-newer-dr-cli-words-a-drifted-plan-with-no-listed-overlaps-bcda36e2`                               | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-drift-before-apply-on-a-newer-dr-cli-says-a-drifted-plan-lands-over-its-overlaps-and-lists-0ad439f4`                      | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-before-apply-on-a-newer-dr-cli-words-a-drifted-plan-with-no-listed-overlaps-bcda36e2`                               | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-drift-before-apply-says-plainly-when-drift-could-not-be-checked-without-holding-apply`                                    | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-drift-before-apply-says-plainly-when-drift-could-not-be-checked-without-holding-apply`                                    | `application.applicationcomponent.changeset-review-panel`          | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-drift-before-apply-on-a-newer-dr-cli-words-a-drifted-plan-with-no-listed-overlaps-bcda36e2`                               | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-before-apply-says-plainly-when-drift-could-not-be-checked-without-holding-apply`                                    | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-drift-before-apply-shows-no-drift-badge-on-a-verification-record-or-on-content-free-drift`                                | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-drift-before-apply-shows-no-drift-badge-on-a-verification-record-or-on-content-free-drift`                                | `application.applicationcomponent.drift-notice`                    | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-drift-before-apply-says-plainly-when-drift-could-not-be-checked-without-holding-apply`                                    | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-drift-before-apply-says-plainly-when-drift-could-not-be-checked-without-holding-apply`                                    | `ux.subview.changeset-review-list`                                 | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-before-apply-shows-no-drift-badge-on-a-verification-record-or-on-content-free-drift`                                | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-progress-while-apply-commits-drops-the-stopped-bar-once-a-decision-changes-after-a-refusal`                               | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.review-drift-before-apply-shows-no-drift-badge-on-a-verification-record-or-on-content-free-drift`                                | `ux.librarycomponent.drift-notice`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-drift-before-apply-shows-no-drift-badge-on-a-verification-record-or-on-content-free-drift`                                | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-progress-while-apply-commits-drops-the-stopped-bar-once-a-decision-changes-after-a-refusal`                               | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-progress-while-apply-commits-is-indeterminate-until-the-server-reports-then-fills-with-the-6367e235`                      | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-progress-while-apply-commits-drops-the-stopped-bar-once-a-decision-changes-after-a-refusal`                               | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-progress-while-apply-commits-is-indeterminate-until-the-server-reports-then-fills-with-the-6367e235`                      | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-progress-while-apply-commits-shows-a-refusal-inline-after-the-progress-it-got-to`                                         | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-progress-while-apply-commits-is-indeterminate-until-the-server-reports-then-fills-with-the-6367e235`                      | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-progress-while-apply-commits-shows-a-refusal-inline-after-the-progress-it-got-to`                                         | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-purpose-and-actions-explains-a-refused-commit-of-a-verification-record-inline-not-as-drift`                               | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-purpose-and-actions-explains-a-refused-commit-of-a-verification-record-inline-not-as-drift`                               | `application.applicationcomponent.changeset-review-panel`          | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-progress-while-apply-commits-shows-a-refusal-inline-after-the-progress-it-got-to`                                         | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-purpose-and-actions-explains-a-refused-commit-of-a-verification-record-inline-not-as-drift`                               | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-purpose-and-actions-keeps-apply-and-discard-on-an-older-dr-cli-that-sends-no-actions`                                     | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-purpose-and-actions-keeps-apply-and-discard-on-an-older-dr-cli-that-sends-no-actions`                                     | `application.applicationcomponent.changeset-review-panel`          | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-purpose-and-actions-explains-a-refused-commit-of-a-verification-record-inline-not-as-drift`                               | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-purpose-and-actions-explains-a-refused-commit-of-a-verification-record-inline-not-as-drift`                               | `ux.subview.changeset-review-list`                                 | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-purpose-and-actions-keeps-apply-and-discard-on-an-older-dr-cli-that-sends-no-actions`                                     | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-purpose-and-actions-offers-a-verification-record-discard-but-no-apply`                                                    | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-purpose-and-actions-offers-a-verification-record-discard-but-no-apply`                                                    | `application.applicationcomponent.changeset-review-panel`          | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-purpose-and-actions-keeps-apply-and-discard-on-an-older-dr-cli-that-sends-no-actions`                                     | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-purpose-and-actions-keeps-apply-and-discard-on-an-older-dr-cli-that-sends-no-actions`                                     | `ux.subview.changeset-review-list`                                 | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-purpose-and-actions-offers-a-verification-record-discard-but-no-apply`                                                    | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-purpose-and-actions-offers-an-upgrade-record-discard-but-no-apply-and-says-what-to-do-with-it`                            | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-purpose-and-actions-offers-a-verification-record-discard-but-no-apply`                                                    | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-purpose-and-actions-offers-a-verification-record-discard-but-no-apply`                                                    | `ux.subview.changeset-review-list`                                 | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-purpose-and-actions-offers-an-upgrade-record-discard-but-no-apply-and-says-what-to-do-with-it`                            | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-put-ordering-and-rollback-on-a-refused-put-restores-only-the-verdict-keeping-a-refetch-that-f02fdd5f`                     | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-purpose-and-actions-offers-an-upgrade-record-discard-but-no-apply-and-says-what-to-do-with-it`                            | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-put-ordering-and-rollback-on-a-refused-put-restores-only-the-verdict-keeping-a-refetch-that-f02fdd5f`                     | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-put-ordering-and-rollback-serialises-back-to-back-puts-in-order-and-keeps-both-verdicts`                                  | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-put-ordering-and-rollback-on-a-refused-put-restores-only-the-verdict-keeping-a-refetch-that-f02fdd5f`                     | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-put-ordering-and-rollback-serialises-back-to-back-puts-in-order-and-keeps-both-verdicts`                                  | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.review-since-your-last-review-opens-on-what-dr-bot-changed-revised-new-and-withdrawn`                                            | `application.applicationcomponent.changeset-inspector`             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-put-ordering-and-rollback-serialises-back-to-back-puts-in-order-and-keeps-both-verdicts`                                  | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-since-your-last-review-opens-on-what-dr-bot-changed-revised-new-and-withdrawn`                                            | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-since-your-last-review-opens-on-what-dr-bot-changed-revised-new-and-withdrawn`                                            | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.revision-diff-via-build-review-model-is-null-before-any-review`                                                                  | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.revision-diff-via-build-review-model-splits-revised-new-withdrawn-and-carried-over`                                              | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.revision-diff-via-build-review-model-the-since-filter-shows-only-revised-and-new-changes`                                        | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-closes-on-escape-without-stealing-focus-from-the-trigger`                                   | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-is-not-rendered-until-triggered`                                                            | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-keeps-the-triggers-own-aria-describedby-and-restores-it-on-1142ca9b`                        | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-opens-immediately-on-focus-and-closes-immediately-on-blur`                                  | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-opens-on-hover-after-the-open-delay-and-closes-after-the-close-2b314c59`                    | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-puts-aria-describedby-on-the-wrapper-when-the-trigger-has-8abe8ea6`                         | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-stays-open-while-the-pointer-moves-into-the-card-itself`                                    | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-wires-aria-describedby-on-the-focusable-trigger-not-the-371d848e`                           | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-closes-on-escape-without-stealing-focus-from-the-trigger`                                   | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-is-not-rendered-until-triggered`                                                            | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-keeps-the-triggers-own-aria-describedby-and-restores-it-on-1142ca9b`                        | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-opens-immediately-on-focus-and-closes-immediately-on-blur`                                  | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-opens-on-hover-after-the-open-delay-and-closes-after-the-close-2b314c59`                    | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-puts-aria-describedby-on-the-wrapper-when-the-trigger-has-8abe8ea6`                         | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-stays-open-while-the-pointer-moves-into-the-card-itself`                                    | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.rich-tooltip-show-hide-accessibility-wires-aria-describedby-on-the-focusable-trigger-not-the-371d848e`                           | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.same-viewport-compares-values-and-treats-two-nulls-as-equal`                                                                     | `application.applicationservice.graph-viewport-key`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.schema-for-layer-resolves-the-slug-json-schema-entry`                                                                            | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.schema-for-layer-returns-undefined-for-an-undefined-spec`                                                                        | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.schema-for-layer-returns-undefined-for-an-unknown-layer`                                                                         | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.schema-view-renders-node-type-nodes-and-predicate-edges-for-a-layer`                                                             | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.schema-view-toggling-the-same-layer-between-model-and-schema-shows-different-content`                                            | `application.applicationcomponent.graph-canvas`                    | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.schema-view-renders-node-type-nodes-and-predicate-edges-for-a-layer`                                                             | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.schema-view-renders-node-type-nodes-and-predicate-edges-for-a-layer`                                                             | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.schema-view-toggling-the-same-layer-between-model-and-schema-shows-different-content`                                            | `ux.view.model-view`                                               | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.schema-view-toggling-the-same-layer-between-model-and-schema-shows-different-content`                                            | `ux.view.schema-view`                                              | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.search-index-groups-results-by-layer-in-spec-order-and-caps-them`                                                                | `application.applicationservice.search-index`                      | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.search-index-ignores-case-and-extra-spaces-and-returns-nothing-for-a-blank-query`                                                | `application.applicationservice.search-index`                      | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.search-index-offers-fuzzy-matches-only-when-few-names-match-better`                                                              | `application.applicationservice.search-index`                      | `application` | `tests`     | many-to-many | medium   |
@@ -2453,21 +2501,21 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.select-node-select-graph-node-select-node-sets-selected-id-without-touching-the-view`                                            | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.server-versions-never-takes-healths-api-version-for-the-clis`                                                                    | `application.applicationservice.use-cli-version`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.server-versions-reads-the-spec-version-from-the-spec-manifest-not-the-responses-version`                                         | `application.applicationservice.use-spec`                          | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.shell-connection-dot-reports-connected`                                                                                          | `application.applicationcomponent.app-shell`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.shell-favicon-is-linked-and-served-no-favicon-ico-404`                                                                           | `application.applicationcomponent.app-shell`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.shell-footer-shows-the-spec-manifests-version-and-the-cli-version-health-reports`                                                | `application.applicationcomponent.left-rail`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.shell-footer-shows-the-spec-manifests-version-and-the-cli-version-health-reports`                                                | `application.applicationcomponent.status-bar`                      | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.shell-footer-shows-when-the-server-sends-no-spec-or-cli-version`                                                                 | `application.applicationcomponent.left-rail`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.shell-footer-shows-when-the-server-sends-no-spec-or-cli-version`                                                                 | `application.applicationcomponent.status-bar`                      | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.shell-nav-rail-shows-the-4-sections-and-when-model-is-expanded-12-layers-with-api-counts`                                        | `application.applicationcomponent.app-shell`                       | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.shell-connection-dot-reports-connected`                                                                                          | `ux.librarycomponent.app-shell`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.shell-favicon-is-linked-and-served-no-favicon-ico-404`                                                                           | `ux.librarycomponent.app-shell`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.shell-footer-shows-the-spec-manifests-version-and-the-cli-version-health-reports`                                                | `ux.librarycomponent.left-rail`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.shell-footer-shows-the-spec-manifests-version-and-the-cli-version-health-reports`                                                | `ux.librarycomponent.status-bar`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.shell-footer-shows-when-the-server-sends-no-spec-or-cli-version`                                                                 | `ux.librarycomponent.left-rail`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.shell-footer-shows-when-the-server-sends-no-spec-or-cli-version`                                                                 | `ux.librarycomponent.status-bar`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.shell-nav-rail-shows-the-4-sections-and-when-model-is-expanded-12-layers-with-api-counts`                                        | `ux.librarycomponent.app-shell`                                    | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.shell-params-reads-seq-as-a-whole-number-only-as-the-router-hands-it-over-number-or-quoted-string`                               | `application.applicationservice.history-policy`                    | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.shell-params-reads-seq-as-a-whole-number-only-as-the-router-hands-it-over-number-or-quoted-string`                               | `application.applicationservice.shell-params`                      | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.shell-params-round-trips-open-sorted-and-de-duplicated-empty-as-absent`                                                          | `application.applicationservice.history-policy`                    | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.shell-params-round-trips-open-sorted-and-de-duplicated-empty-as-absent`                                                          | `application.applicationservice.shell-params`                      | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.shell-statusbar-shows-the-rel-count-and-the-cli-version-the-rail-the-spec-version`                                               | `application.applicationcomponent.app-shell`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.shell-statusbar-shows-the-rel-count-and-the-cli-version-the-rail-the-spec-version`                                               | `application.applicationcomponent.status-bar`                      | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.shell-the-light-dark-segmented-control-toggles-body-dark-canvas-and-flips-a-canvas-color`                                        | `application.applicationcomponent.app-shell`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.shell-topbar-nav-rail-and-statusbar-are-present-and-sized-54-244-28`                                                             | `application.applicationcomponent.app-shell`                       | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.shell-statusbar-shows-the-rel-count-and-the-cli-version-the-rail-the-spec-version`                                               | `ux.librarycomponent.app-shell`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.shell-statusbar-shows-the-rel-count-and-the-cli-version-the-rail-the-spec-version`                                               | `ux.librarycomponent.status-bar`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.shell-the-light-dark-segmented-control-toggles-body-dark-canvas-and-flips-a-canvas-color`                                        | `ux.librarycomponent.app-shell`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.shell-topbar-nav-rail-and-statusbar-are-present-and-sized-54-244-28`                                                             | `ux.librarycomponent.app-shell`                                    | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.short-name-falls-back-to-the-segment-after-the-last-dot-when-prefix-differs`                                                     | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.short-name-returns-the-id-unchanged-when-there-is-no-dot`                                                                        | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.short-name-strips-the-owning-layer-prefix`                                                                                       | `application.applicationservice.spec-graph-transform`              | `application` | `tests`     | many-to-many | medium   |
@@ -2508,40 +2556,40 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.spend-uses-the-servers-percent-used-else-rounds-down-as-the-cli-does`                                                            | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.split-code-leaves-an-unpaired-backtick-as-text-and-yields-nothing-for-a-non-string`                                              | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.split-code-splits-backtick-spans-into-code`                                                                                      | `application.applicationservice.change-origin-helpers`             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.status-bar-a-commit-started-elsewhere-628-shows-the-progress-the-cli-or-dr-bot-reports-for-a-commit-cfa0a99f`                    | `application.applicationcomponent.left-rail`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.status-bar-a-commit-started-elsewhere-628-shows-the-progress-the-cli-or-dr-bot-reports-for-a-commit-cfa0a99f`                    | `application.applicationcomponent.status-bar`                      | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.status-bar-a-commit-started-elsewhere-628-shows-the-progress-the-cli-or-dr-bot-reports-for-a-commit-cfa0a99f`                    | `application.applicationservice.web-socket-client`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-cap-edge-cases-rounds-down-like-the-cli-without-percent-used`                                                         | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-cap-edge-cases-says-the-cap-is-reached-in-its-own-words-for-a-cli-that-sends-no-reason-3f8b6dcd`                      | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-cap-edge-cases-says-tier-1-asks-nothing-at-a-0-cap-no-bar-no-reset-date-no-red`                                       | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-cap-edge-cases-shows-the-servers-reason-when-capped-not-its-own-words`                                                | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-cap-edge-cases-uses-the-servers-percent-used-for-the-bar-and-the-fallback-warning`                                    | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-folds-to-one-line-when-off-with-the-reason-and-the-enable-command-inside`                                             | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-gives-the-reason-and-the-missing-key-without-credentials`                                                             | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-gives-the-reason-and-the-warnings-when-misconfigured-without-a-spend-bar`                                             | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-gives-the-servers-reason-when-capped`                                                                                 | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-malformed-bodies-render-never-crash-s`                                                                                | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-malformed-bodies-render-never-crash-shows-the-count-and-what-is-left-when-the-body-c7614575`                          | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-mode-and-routing-lists-open-routers-allowed-upstreams-no-fallbacks-and-no-data-collection`                            | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.status-bar-a-commit-started-elsewhere-628-shows-the-progress-the-cli-or-dr-bot-reports-for-a-commit-cfa0a99f`                    | `ux.librarycomponent.left-rail`                                    | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.status-bar-a-commit-started-elsewhere-628-shows-the-progress-the-cli-or-dr-bot-reports-for-a-commit-cfa0a99f`                    | `ux.librarycomponent.status-bar`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-cap-edge-cases-rounds-down-like-the-cli-without-percent-used`                                                         | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-cap-edge-cases-says-the-cap-is-reached-in-its-own-words-for-a-cli-that-sends-no-reason-3f8b6dcd`                      | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-cap-edge-cases-says-tier-1-asks-nothing-at-a-0-cap-no-bar-no-reset-date-no-red`                                       | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-cap-edge-cases-shows-the-servers-reason-when-capped-not-its-own-words`                                                | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-cap-edge-cases-uses-the-servers-percent-used-for-the-bar-and-the-fallback-warning`                                    | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-folds-to-one-line-when-off-with-the-reason-and-the-enable-command-inside`                                             | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-gives-the-reason-and-the-missing-key-without-credentials`                                                             | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-gives-the-reason-and-the-warnings-when-misconfigured-without-a-spend-bar`                                             | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-gives-the-servers-reason-when-capped`                                                                                 | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-malformed-bodies-render-never-crash-s`                                                                                | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-malformed-bodies-render-never-crash-shows-the-count-and-what-is-left-when-the-body-c7614575`                          | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.tier1panel-mode-and-routing-lists-open-routers-allowed-upstreams-no-fallbacks-and-no-data-collection`                            | `product.feature.tier1-mode-and-routing`                           | `product`     | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-mode-and-routing-says-whether-tier-1-stages-without-the-agent-and-why`                                                | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-mode-and-routing-lists-open-routers-allowed-upstreams-no-fallbacks-and-no-data-collection`                            | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.tier1panel-mode-and-routing-says-whether-tier-1-stages-without-the-agent-and-why`                                                | `product.feature.tier1-mode-and-routing`                           | `product`     | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-mode-and-routing-shows-no-routing-row-for-other-providers`                                                            | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-only-reads-a-get-with-no-body`                                                                                        | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-renders-nothing-for-a-json-body-that-is-not-a-tier-1-status`                                                          | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-renders-nothing-on-s-from-a-dr-cli-without-api-tier1-after-one-fetch-and-no-retry`                                    | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-retries-a-server-error-once-before-saying-so`                                                                         | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-says-the-status-couldnt-be-read-on-a-server-error`                                                                    | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-says-where-each-credential-comes-from-never-more`                                                                     | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-shows-no-warning-below-80-of-the-cap`                                                                                 | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-shows-state-provider-and-model-and-the-spend-against-the-cap-with-the-80-warning`                                     | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-sits-in-the-changesets-inbox`                                                                                         | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-warming-gives-the-servers-reason-when-the-warming-object-is-malformed`                                                | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-mode-and-routing-says-whether-tier-1-stages-without-the-agent-and-why`                                                | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-mode-and-routing-shows-no-routing-row-for-other-providers`                                                            | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-only-reads-a-get-with-no-body`                                                                                        | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-renders-nothing-for-a-json-body-that-is-not-a-tier-1-status`                                                          | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-renders-nothing-on-s-from-a-dr-cli-without-api-tier1-after-one-fetch-and-no-retry`                                    | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-retries-a-server-error-once-before-saying-so`                                                                         | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-says-the-status-couldnt-be-read-on-a-server-error`                                                                    | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-says-where-each-credential-comes-from-never-more`                                                                     | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-shows-no-warning-below-80-of-the-cap`                                                                                 | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-shows-state-provider-and-model-and-the-spend-against-the-cap-with-the-80-warning`                                     | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-sits-in-the-changesets-inbox`                                                                                         | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-warming-gives-the-servers-reason-when-the-warming-object-is-malformed`                                                | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.tier1panel-warming-refetches-while-warming-and-stops-once-tier-1-is-on`                                                          | `application.applicationservice.use-tier1`                         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-warming-says-the-cards-are-still-being-built-while-cards-is-null`                                                     | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.tier1panel-warming-says-the-cards-are-still-being-built-while-cards-is-null`                                                     | `product.feature.tier1-warming-progress`                           | `product`     | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tier1panel-warming-shows-the-fills-progress-time-left-and-cost-so-far`                                                           | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-warming-says-the-cards-are-still-being-built-while-cards-is-null`                                                     | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.tier1panel-warming-shows-the-fills-progress-time-left-and-cost-so-far`                                                           | `product.feature.tier1-warming-progress`                           | `product`     | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.tier1panel-warming-shows-the-fills-progress-time-left-and-cost-so-far`                                                           | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-change-row-derives-op-meta-element-id-layer-detail-and-has-diff`                                                              | `application.applicationservice.changeset-op-rows`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-change-row-falls-back-to-index-for-the-key-when-sequence-number-is-absent`                                                    | `application.applicationservice.changeset-op-rows`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-change-row-uses-unknown-when-element-id-is-missing`                                                                           | `application.applicationservice.changeset-op-rows`                 | `application` | `tests`     | many-to-many | medium   |
@@ -2574,7 +2622,6 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-review-items-leaves-the-cancelled-pairs-out`                                                                                  | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-review-items-marks-link-ends-new-to-the-changeset-on-the-ends-not-as-chips`                                                   | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name-605`                                                      | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name`                                                          | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-review-items-names-the-changed-field-and-flags-a-type-only-change`                                                            | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-review-items-puts-a-delete-with-blockers-in-blocked-deletes-one-without-in-removals`                                          | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-review-items-weighs-updates-routine-adds-new-elements-link-adds-new-links`                                                    | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
@@ -2592,18 +2639,17 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.toggle-section-collapses-an-expanded-section-and-activates-its-view`                                                             | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.toggle-section-expands-a-collapsed-section-and-switches-the-view-to-it`                                                          | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.toggle-section-toggling-the-already-active-section-pure-expand-collapse-leaves-selection-untouched`                              | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.tooltip-card-anchor-tracking-hides-when-its-anchor-disappears-and-shows-again-when-it-comes-back`                                | `application.applicationcomponent.rich-tooltip`                    | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.topbar-search-a-chosen-element-is-revealed-inside-its-open-type-group-in-the-nav-tree`                                           | `application.applicationcomponent.topbar-search`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.topbar-search-a-node-type-result-opens-it-in-the-schema-view`                                                                    | `application.applicationcomponent.topbar-search`                   | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.tooltip-card-anchor-tracking-hides-when-its-anchor-disappears-and-shows-again-when-it-comes-back`                                | `ux.librarycomponent.rich-tooltip`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.topbar-search-a-chosen-element-is-revealed-inside-its-open-type-group-in-the-nav-tree`                                           | `ux.view.topbar-search`                                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.topbar-search-a-node-type-result-opens-it-in-the-schema-view`                                                                    | `product.feature.topbar-search`                                    | `product`     | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.topbar-search-a-node-type-result-opens-it-in-the-schema-view`                                                                    | `ux.view.topbar-search`                                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.topbar-search-keyboard-slash-and-cmd-k-focus-it-arrows-move-aria-activedescendant-escape-closes`                                 | `motivation.requirement.wcag-21-aa-compliance`                     | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.topbar-search-keyboard-slash-and-cmd-k-focus-it-arrows-move-aria-activedescendant-escape-closes`                                 | `application.applicationcomponent.topbar-search`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.topbar-search-keyboard-slash-and-cmd-k-focus-it-arrows-move-aria-activedescendant-escape-closes`                                 | `ux.view.topbar-search`                                            | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.topbar-search-says-so-when-nothing-matches`                                                                                      | `application.applicationcomponent.topbar-search`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.topbar-search-says-so-when-nothing-matches`                                                                                      | `product.feature.topbar-search`                                    | `product`     | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.topbar-search-says-so-when-nothing-matches`                                                                                      | `ux.view.topbar-search`                                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.topbar-search-typing-lists-grouped-results-and-enter-on-an-element-navigates-as-a-nav-tree-leaf-does`                            | `motivation.requirement.find-anything-by-name`                     | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.topbar-search-typing-lists-grouped-results-and-enter-on-an-element-navigates-as-a-nav-tree-leaf-does`                            | `application.applicationcomponent.topbar-search`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.topbar-search-typing-lists-grouped-results-and-enter-on-an-element-navigates-as-a-nav-tree-leaf-does`                            | `product.feature.topbar-search`                                    | `product`     | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.topbar-search-typing-lists-grouped-results-and-enter-on-an-element-navigates-as-a-nav-tree-leaf-does`                            | `ux.view.topbar-search`                                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.type-bands-name-types-without-the-layer-prefix-carries-the-full-count-in-the-band-title`                                         | `application.applicationservice.type-bands`                        | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.type-bands-name-types-without-the-layer-prefix-keeps-a-title-that-is-only-the-layer-word-and-splits-ab2b6c94`                    | `application.applicationservice.node-type-label`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.type-bands-name-types-without-the-layer-prefix-names-bands-from-the-spec-title-else-the-raw-type-814adacb`                       | `application.applicationservice.type-bands`                        | `application` | `tests`     | many-to-many | medium   |
@@ -2701,7 +2747,7 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.viewport-vp-param-rejects-j`                                                                                                     | `application.applicationservice.graph-viewport-key`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.viewport-vp-param-round-trips-a-parsed-param-equals-the-rounded-viewport-it-came-from`                                           | `application.applicationservice.graph-viewport-key`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.warming-polls-only-while-warming`                                                                                                | `application.applicationservice.use-tier1`                         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`                       | `testing.testcasesketch.warming-words-a-duration-and-the-share-of-cards-done`                                                                            | `application.applicationcomponent.tier1-panel`                     | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.warming-words-a-duration-and-the-share-of-cards-done`                                                                            | `ux.subview.tier1-panel`                                           | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.websocket-client-a-new-token-after-a-rest-fallback-tries-the-websocket-again-with-the-new-token`                                 | `application.applicationservice.web-socket-client`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.websocket-client-a-server-error-frame-is-not-a-transport-error-emits-the-servers-type-error-as-389c934a`                         | `application.applicationservice.web-socket-client`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.websocket-client-auth-via-sec-web-socket-protocol-passes-no-subprotocol-when-no-token-is-set`                                    | `application.applicationservice.web-socket-client`                 | `application` | `tests`     | many-to-many | medium   |
@@ -2829,9 +2875,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.app-shell` | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.app-shell` | `tests`   | outbound  |
 
 ### accessibility (axe / WCAG 2.1 AA) — topbar search open &gt; topbar search with results open — $\{tone\} canvas: zero serious/critical violations {#accessibility-axe-wcag-2-1-aa-topbar-search-open-topbar-search-with-results-open-tone-canvas-zero-serious-critical-violations}
 
@@ -2847,11 +2893,10 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate   | Direction |
-| ----------- | ------------------------------------------------ | ----------- | --------- |
-| inter-layer | `motivation.requirement.wcag-21-aa-compliance`   | `satisfies` | outbound  |
-| inter-layer | `application.applicationcomponent.topbar-search` | `tests`     | outbound  |
-| inter-layer | `ux.view.topbar-search`                          | `tests`     | outbound  |
+| Type        | Related Element                                | Predicate   | Direction |
+| ----------- | ---------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.wcag-21-aa-compliance` | `satisfies` | outbound  |
+| inter-layer | `ux.view.topbar-search`                        | `tests`     | outbound  |
 
 ### accessibility (axe / WCAG 2.1 AA) &gt; $\{view.name\} view — $\{tone\} canvas: no serious/critical violations (except known contrast) {#accessibility-axe-wcag-2-1-aa-view-name-view-tone-canvas-no-serious-critical-violations-except-known-contrast}
 
@@ -2867,10 +2912,10 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.app-shell` | `tests`   | outbound  |
-| inter-layer | `ux.view.architecture-view`                  | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.app-shell` | `tests`   | outbound  |
+| inter-layer | `ux.view.architecture-view`     | `tests`   | outbound  |
 
 ### annotations &gt; create → edit → reply → resolve → delete an annotation {#annotations-create-edit-reply-resolve-delete-an-annotation}
 
@@ -2886,9 +2931,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.annotations-section` | `tests`   | outbound  |
+| Type        | Related Element                  | Predicate | Direction |
+| ----------- | -------------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.annotations-section` | `tests`   | outbound  |
 
 ### annotations mutations — invalidate + refetch &gt; create adds an annotation and the element list refetches with it {#annotations-mutations-invalidate-refetch-create-adds-an-annotation-and-the-element-list-refetches-with-it}
 
@@ -2961,9 +3006,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.annotations-section` | `tests`   | outbound  |
+| Type        | Related Element                  | Predicate | Direction |
+| ----------- | -------------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.annotations-section` | `tests`   | outbound  |
 
 ### AnnotationsSection — delete &gt; deletes via a ConfirmDialog → DELETE and removes the annotation {#annotationssection-delete-deletes-via-a-confirmdialog-delete-and-removes-the-annotation}
 
@@ -2979,9 +3024,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.annotations-section` | `tests`   | outbound  |
+| Type        | Related Element                  | Predicate | Direction |
+| ----------- | -------------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.annotations-section` | `tests`   | outbound  |
 
 ### AnnotationsSection — edit &gt; edits an annotation via PATCH and the new content renders {#annotationssection-edit-edits-an-annotation-via-patch-and-the-new-content-renders}
 
@@ -2997,9 +3042,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.annotations-section` | `tests`   | outbound  |
+| Type        | Related Element                  | Predicate | Direction |
+| ----------- | -------------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.annotations-section` | `tests`   | outbound  |
 
 ### AnnotationsSection — list + empty state &gt; lists the seeded annotations for the element with a count {#annotationssection-list-empty-state-lists-the-seeded-annotations-for-the-element-with-a-count}
 
@@ -3015,9 +3060,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.annotations-section` | `tests`   | outbound  |
+| Type        | Related Element                  | Predicate | Direction |
+| ----------- | -------------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.annotations-section` | `tests`   | outbound  |
 
 ### AnnotationsSection — list + empty state &gt; shows the empty state for an element with no annotations {#annotationssection-list-empty-state-shows-the-empty-state-for-an-element-with-no-annotations}
 
@@ -3033,9 +3078,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.annotations-section` | `tests`   | outbound  |
+| Type        | Related Element                  | Predicate | Direction |
+| ----------- | -------------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.annotations-section` | `tests`   | outbound  |
 
 ### AnnotationsSection — replies &gt; lazily loads + posts a reply via the disclosure {#annotationssection-replies-lazily-loads-posts-a-reply-via-the-disclosure}
 
@@ -3051,9 +3096,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.annotations-section` | `tests`   | outbound  |
+| Type        | Related Element                  | Predicate | Direction |
+| ----------- | -------------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.annotations-section` | `tests`   | outbound  |
 
 ### AnnotationsSection — resolve &gt; resolves an open annotation via PATCH and shows the resolved chip {#annotationssection-resolve-resolves-an-open-annotation-via-patch-and-shows-the-resolved-chip}
 
@@ -3069,9 +3114,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.annotations-section` | `tests`   | outbound  |
+| Type        | Related Element                  | Predicate | Direction |
+| ----------- | -------------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.annotations-section` | `tests`   | outbound  |
 
 ### ArchitectureCanvas &gt; Changeset picker &gt; lists staged changesets before applied ones, with None first, and leaves out discarded and empty ones {#architecturecanvas-changeset-picker-lists-staged-changesets-before-applied-ones-with-none-first-and-leaves-out-discarded-and-empty-ones}
 
@@ -3087,9 +3132,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### ArchitectureCanvas &gt; Changeset picker &gt; selecting a changeset overlays it (a navigation) and keeps the diagram; None clears it {#architecturecanvas-changeset-picker-selecting-a-changeset-overlays-it-a-navigation-and-keeps-the-diagram-none-clears-it}
 
@@ -3105,9 +3150,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### ArchitectureCanvas &gt; Changeset picker &gt; still shows a ?changeset= the list does not hold, by its id {#architecturecanvas-changeset-picker-still-shows-a-changeset-the-list-does-not-hold-by-its-id}
 
@@ -3123,9 +3168,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### ArchitectureCanvas &gt; closes the details from their Close button {#architecturecanvas-closes-the-details-from-their-close-button}
 
@@ -3141,9 +3186,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### ArchitectureCanvas &gt; drills from a container into its components and back {#architecturecanvas-drills-from-a-container-into-its-components-and-back}
 
@@ -3159,12 +3204,11 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
-| inter-layer | `application.applicationservice.c4-view-scoping`       | `tests`   | outbound  |
-| inter-layer | `product.feature.c4-architecture-diagrams`             | `tests`   | outbound  |
-| inter-layer | `ux.view.architecture-view`                            | `tests`   | outbound  |
+| Type        | Related Element                                  | Predicate | Direction |
+| ----------- | ------------------------------------------------ | --------- | --------- |
+| inter-layer | `application.applicationservice.c4-view-scoping` | `tests`   | outbound  |
+| inter-layer | `product.feature.c4-architecture-diagrams`       | `tests`   | outbound  |
+| inter-layer | `ux.view.architecture-view`                      | `tests`   | outbound  |
 
 ### ArchitectureCanvas &gt; opens on the system context: the system as one box, with who and what is around it {#architecturecanvas-opens-on-the-system-context-the-system-as-one-box-with-who-and-what-is-around-it}
 
@@ -3199,9 +3243,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### ArchitectureCanvas &gt; shows the default container when the Components level has no scope {#architecturecanvas-shows-the-default-container-when-the-components-level-has-no-scope}
 
@@ -3217,10 +3261,10 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
-| inter-layer | `application.applicationservice.c4-view-scoping`       | `tests`   | outbound  |
+| Type        | Related Element                                  | Predicate | Direction |
+| ----------- | ------------------------------------------------ | --------- | --------- |
+| inter-layer | `application.applicationservice.c4-view-scoping` | `tests`   | outbound  |
+| inter-layer | `ux.view.architecture-view`                      | `tests`   | outbound  |
 
 ### ArchitectureCanvas &gt; switches level from the header control {#architecturecanvas-switches-level-from-the-header-control}
 
@@ -3236,9 +3280,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### Architecture view — C4 diagrams &gt; a link without ?level= opens the Context diagram in the same history entry, so one Back leaves it {#architecture-view-c4-diagrams-a-link-without-level-opens-the-context-diagram-in-the-same-history-entry-so-one-back-leaves-it}
 
@@ -3312,9 +3356,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 | ------ | --------- |
 | status | automated |
 
-### Architecture view — C4 diagrams &gt; drills from a container into its components and down to Graph Canvas, and Back returns {#architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-and-back-returns}
+### Architecture view — C4 diagrams &gt; drills from a container into its UI components and down to Left Rail, and Back returns {#architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-and-back-returns}
 
-**ID**: `testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-ef259c90`
+**ID**: `testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf`
 
 **Type**: `testcasesketch`
 
@@ -3435,10 +3479,10 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
-| inter-layer | `application.applicationservice.history-policy`        | `tests`   | outbound  |
+| Type        | Related Element                                 | Predicate | Direction |
+| ----------- | ----------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.history-policy` | `tests`   | outbound  |
+| inter-layer | `ux.view.architecture-view`                     | `tests`   | outbound  |
 
 ### Architecture view — C4 diagrams &gt; the Architecture section of the nav tree opens the diagrams {#architecture-view-c4-diagrams-the-architecture-section-of-the-nav-tree-opens-the-diagrams}
 
@@ -3454,10 +3498,10 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
-| inter-layer | `ux.view.architecture-view`                 | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
+| inter-layer | `ux.view.architecture-view`    | `tests`   | outbound  |
 
 ### Architecture view — C4 diagrams &gt; the Container diagram shows the people, the viewer app, its storage and the DR CLI server, and nothing from the technology layer {#architecture-view-c4-diagrams-the-container-diagram-shows-the-people-the-viewer-app-its-storage-and-the-dr-cli-server-and-nothing-from-the-technology-layer}
 
@@ -3477,28 +3521,6 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 | ----------- | ------------------------------------------ | --------- | --------- |
 | inter-layer | `product.feature.c4-architecture-diagrams` | `tests`   | outbound  |
 
-### Architecture view exports each format and the menu passes axe {#architecture-view-exports-each-format-and-the-menu-passes-axe}
-
-**ID**: `testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe`
-
-**Type**: `testcasesketch`
-
-Planned E2E test, tests/e2e/architecture.spec.ts: a download per format, with and without an overlay; axe on the open menu.
-
-#### Attributes
-
-| Name   | Value |
-| ------ | ----- |
-| status | draft |
-
-#### Relationships
-
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
-| inter-layer | `product.feature.c4-diagram-export`                    | `tests`   | outbound  |
-| inter-layer | `ux.view.architecture-view`                            | `tests`   | outbound  |
-
 ### Architecture view plan vs as built passes axe in light and dark {#architecture-view-plan-vs-as-built-passes-axe-in-light-and-dark}
 
 **ID**: `testing.testcasesketch.architecture-view-plan-vs-as-built-passes-axe-in-light-and-dark`
@@ -3515,11 +3537,10 @@ Planned E2E test, tests/e2e/architecture.spec.ts: ?changeset= + ?built= draws th
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
-| inter-layer | `product.feature.c4-plan-vs-as-built`                  | `tests`   | outbound  |
-| inter-layer | `ux.view.architecture-view`                            | `tests`   | outbound  |
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.c4-plan-vs-as-built` | `tests`   | outbound  |
+| inter-layer | `ux.view.architecture-view`           | `tests`   | outbound  |
 
 ### Architecture view state (C4 level, scope, selected box) &gt; does not persist the C4 level, scope or selection (the URL owns them) {#architecture-view-state-c4-level-scope-selected-box-does-not-persist-the-c4-level-scope-or-selection-the-url-owns-them}
 
@@ -4477,10 +4498,10 @@ E2E: click through nodes / a focus / a lane expand / a C4 box, then Back restore
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.c4-diagram` | `tests`   | outbound  |
-| inter-layer | `application.applicationservice.use-c4model`  | `tests`   | outbound  |
+| Type        | Related Element                              | Predicate | Direction |
+| ----------- | -------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.use-c4model` | `tests`   | outbound  |
+| inter-layer | `ux.subview.c4-diagram`                      | `tests`   | outbound  |
 
 ### C4 changeset overlay (staged changeset) &gt; draws the removed box as a ghost that can be selected but not opened {#c4-changeset-overlay-staged-changeset-draws-the-removed-box-as-a-ghost-that-can-be-selected-but-not-opened}
 
@@ -4496,9 +4517,9 @@ E2E: click through nodes / a focus / a lane expand / a C4 box, then Back restore
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 changeset overlay (staged changeset) &gt; lets go of a selected box once the overlay that drew it is cleared {#c4-changeset-overlay-staged-changeset-lets-go-of-a-selected-box-once-the-overlay-that-drew-it-is-cleared}
 
@@ -4514,9 +4535,9 @@ E2E: click through nodes / a focus / a lane expand / a C4 box, then Back restore
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 changeset overlay (staged changeset) &gt; lists the arrows with their status for assistive technology {#c4-changeset-overlay-staged-changeset-lists-the-arrows-with-their-status-for-assistive-technology}
 
@@ -4532,9 +4553,9 @@ E2E: click through nodes / a focus / a lane expand / a C4 box, then Back restore
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 changeset overlay (staged changeset) &gt; marks the added box, where it lands {#c4-changeset-overlay-staged-changeset-marks-the-added-box-where-it-lands}
 
@@ -4550,9 +4571,9 @@ E2E: click through nodes / a focus / a lane expand / a C4 box, then Back restore
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 changeset overlay (staged changeset) &gt; marks the changed box with an outline and a chip, and rolls up the changes inside a box {#c4-changeset-overlay-staged-changeset-marks-the-changed-box-with-an-outline-and-a-chip-and-rolls-up-the-changes-inside-a-box}
 
@@ -4568,9 +4589,9 @@ E2E: click through nodes / a focus / a lane expand / a C4 box, then Back restore
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 changeset overlay (staged changeset) &gt; says how many changes are inside the drawn scope, the number its chip showed one level up (#629) {#c4-changeset-overlay-staged-changeset-says-how-many-changes-are-inside-the-drawn-scope-the-number-its-chip-showed-one-level-up-629}
 
@@ -4586,9 +4607,9 @@ E2E: click through nodes / a focus / a lane expand / a C4 box, then Back restore
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 changeset overlay (staged changeset) &gt; says in the drawer that a box's roll-up counts each change once (#629) {#c4-changeset-overlay-staged-changeset-says-in-the-drawer-that-a-box-s-roll-up-counts-each-change-once-629}
 
@@ -4604,9 +4625,9 @@ E2E: click through nodes / a focus / a lane expand / a C4 box, then Back restore
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 changeset overlay (staged changeset) &gt; the bar names the changeset and says what differs, with a legend; Clear takes the overlay off {#c4-changeset-overlay-staged-changeset-the-bar-names-the-changeset-and-says-what-differs-with-a-legend-clear-takes-the-overlay-off}
 
@@ -4622,9 +4643,9 @@ E2E: click through nodes / a focus / a lane expand / a C4 box, then Back restore
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 changeset overlay (staged changeset) &gt; the fixture changeset does what the tests expect {#c4-changeset-overlay-staged-changeset-the-fixture-changeset-does-what-the-tests-expect}
 
@@ -4981,9 +5002,9 @@ E2E: click through nodes / a focus / a lane expand / a C4 box, then Back restore
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 export menu downloads each format named after the diagram {#c4-export-menu-downloads-each-format-named-after-the-diagram}
 
@@ -5001,10 +5022,10 @@ Planned component test, tests/components/C4ExportMenu.spec.tsx: menu items, file
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
-| inter-layer | `ux.subview.c4-export-menu`                            | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.c4-export-menu` | `tests`   | outbound  |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 export menu &gt; downloads the text formats and a 2x PNG {#c4-export-menu-downloads-the-text-formats-and-a-2x-png}
 
@@ -5020,9 +5041,9 @@ Planned component test, tests/components/C4ExportMenu.spec.tsx: menu items, file
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 export menu &gt; is operated from the keyboard: the trigger opens it and arrows move between the items {#c4-export-menu-is-operated-from-the-keyboard-the-trigger-opens-it-and-arrows-move-between-the-items}
 
@@ -5038,9 +5059,9 @@ Planned component test, tests/components/C4ExportMenu.spec.tsx: menu items, file
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 export menu &gt; offers the four formats, all disabled until the diagram is laid out {#c4-export-menu-offers-the-four-formats-all-disabled-until-the-diagram-is-laid-out}
 
@@ -5056,9 +5077,9 @@ Planned component test, tests/components/C4ExportMenu.spec.tsx: menu items, file
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 export menu &gt; says so when an export fails, and downloads nothing {#c4-export-menu-says-so-when-an-export-fails-and-downloads-nothing}
 
@@ -5074,9 +5095,9 @@ Planned component test, tests/components/C4ExportMenu.spec.tsx: menu items, file
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### c4Export: names and colours &gt; draws a PNG at 2x, or smaller when that canvas would be too large for a browser {#c4export-names-and-colours-draws-a-png-at-2x-or-smaller-when-that-canvas-would-be-too-large-for-a-browser}
 
@@ -5334,66 +5355,6 @@ Planned component test, tests/components/C4ExportMenu.spec.tsx: menu items, file
 | Name   | Value     |
 | ------ | --------- |
 | status | automated |
-
-#### Relationships
-
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationservice.c4-diagram-export` | `tests`   | outbound  |
-
-### c4Export writes a Structurizr DSL workspace for each level {#c4export-writes-a-structurizr-dsl-workspace-for-each-level}
-
-**ID**: `testing.testcasesketch.c4-export-writes-a-structurizr-dsl-workspace-for-each-level`
-
-**Type**: `testcasesketch`
-
-Planned unit test, tests/unit/c4/c4Export.spec.ts: model nesting, one view of the right kind including exactly the drawn elements, tags.
-
-#### Attributes
-
-| Name   | Value |
-| ------ | ----- |
-| status | draft |
-
-#### Relationships
-
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationservice.c4-diagram-export` | `tests`   | outbound  |
-
-### c4Export writes a valid SVG of the laid-out view with its marks {#c4export-writes-a-valid-svg-of-the-laid-out-view-with-its-marks}
-
-**ID**: `testing.testcasesketch.c4-export-writes-a-valid-svg-of-the-laid-out-view-with-its-marks`
-
-**Type**: `testcasesketch`
-
-Planned unit test, tests/unit/c4/c4Export.spec.ts: boundary, cards, arrows, escaped text, marks.
-
-#### Attributes
-
-| Name   | Value |
-| ------ | ----- |
-| status | draft |
-
-#### Relationships
-
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationservice.c4-diagram-export` | `tests`   | outbound  |
-
-### c4Export writes C4-PlantUML for each level {#c4export-writes-c4-plantuml-for-each-level}
-
-**ID**: `testing.testcasesketch.c4-export-writes-c4-plant-uml-for-each-level`
-
-**Type**: `testcasesketch`
-
-Planned unit test, tests/unit/c4/c4Export.spec.ts: element macros per kind, boundaries, Rel labels, identifiers, $tags legend.
-
-#### Attributes
-
-| Name   | Value |
-| ------ | ----- |
-| status | draft |
 
 #### Relationships
 
@@ -5675,6 +5636,24 @@ Planned unit test, tests/unit/c4/c4Export.spec.ts: element macros per kind, boun
 | ----------- | --------------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationservice.c4-model-transform` | `tests`   | outbound  |
 
+### c4 model: containment &gt; reads ux views, sub-views and library components as components, nested by composes (spec 0.16) {#c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-composes-spec-0-16}
+
+**ID**: `testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                     | Predicate | Direction |
+| ----------- | --------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.c4-model-transform` | `tests`   | outbound  |
+
 ### c4 model: containment &gt; stands in a container when the model has none, and says so {#c4-model-containment-stands-in-a-container-when-the-model-has-none-and-says-so}
 
 **ID**: `testing.testcasesketch.c4-model-containment-stands-in-a-container-when-the-model-has-none-and-says-so`
@@ -5872,10 +5851,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
-| inter-layer | `ux.subview.c4-plan-comparison-bar`                    | `tests`   | outbound  |
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.c4-plan-comparison-bar` | `tests`   | outbound  |
+| inter-layer | `ux.view.architecture-view`         | `tests`   | outbound  |
 
 ### C4 plan comparison &gt; marks every touched card with a glyph and words, never colour alone, and says it in the accessible name {#c4-plan-comparison-marks-every-touched-card-with-a-glyph-and-words-never-colour-alone-and-says-it-in-the-accessible-name}
 
@@ -5891,9 +5870,9 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 plan comparison &gt; never offers to compare a plan with an as-built changeset that isn't its own record {#c4-plan-comparison-never-offers-to-compare-a-plan-with-an-as-built-changeset-that-isn-t-its-own-record}
 
@@ -5927,9 +5906,9 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 plan comparison &gt; the bar names the pair, says the verdict and tallies it, with a legend {#c4-plan-comparison-the-bar-names-the-pair-says-the-verdict-and-tallies-it-with-a-legend}
 
@@ -5945,9 +5924,9 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 plan comparison &gt; the changeset bar offers the comparison for a plan with a verification record, and Show the plan only goes back {#c4-plan-comparison-the-changeset-bar-offers-the-comparison-for-a-plan-with-a-verification-record-and-show-the-plan-only-goes-back}
 
@@ -5981,9 +5960,9 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### C4 plan comparison &gt; with a dr CLI that has no verification route, says so and draws the plan without verdicts {#c4-plan-comparison-with-a-dr-cli-that-has-no-verification-route-says-so-and-draws-the-plan-without-verdicts}
 
@@ -5999,9 +5978,9 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.architecture-canvas` | `tests`   | outbound  |
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
 
 ### c4 rules against the spec &gt; applies every rule when no spec is loaded {#c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded}
 
@@ -6274,8 +6253,8 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 | Type        | Related Element                                  | Predicate | Direction |
 | ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.c4-diagram`    | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.c4-view-scoping` | `tests`   | outbound  |
+| inter-layer | `ux.subview.c4-diagram`                          | `tests`   | outbound  |
 
 ### C4Diagram — drawing &gt; draws the boundary, a card per element and a labelled edge per relationship {#c4diagram-drawing-draws-the-boundary-a-card-per-element-and-a-labelled-edge-per-relationship}
 
@@ -6293,8 +6272,8 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 | Type        | Related Element                                  | Predicate | Direction |
 | ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.c4-diagram`    | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.c4-view-scoping` | `tests`   | outbound  |
+| inter-layer | `ux.subview.c4-diagram`                          | `tests`   | outbound  |
 
 ### C4Diagram — drawing &gt; marks the selected card and the arrows that touch it {#c4diagram-drawing-marks-the-selected-card-and-the-arrows-that-touch-it}
 
@@ -6312,8 +6291,8 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 | Type        | Related Element                                  | Predicate | Direction |
 | ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.c4-diagram`    | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.c4-view-scoping` | `tests`   | outbound  |
+| inter-layer | `ux.subview.c4-diagram`                          | `tests`   | outbound  |
 
 ### C4Diagram — drawing &gt; selects a card on click, clears it on a second click, and opens one from its parts button {#c4diagram-drawing-selects-a-card-on-click-clears-it-on-a-second-click-and-opens-one-from-its-parts-button}
 
@@ -6331,8 +6310,8 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 | Type        | Related Element                                  | Predicate | Direction |
 | ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.c4-diagram`    | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.c4-view-scoping` | `tests`   | outbound  |
+| inter-layer | `ux.subview.c4-diagram`                          | `tests`   | outbound  |
 
 ### C4Diagram — keyboard &gt; clears the selection with Escape {#c4diagram-keyboard-clears-the-selection-with-escape}
 
@@ -6350,8 +6329,8 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 | Type        | Related Element                                  | Predicate | Direction |
 | ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.c4-diagram`    | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.c4-view-scoping` | `tests`   | outbound  |
+| inter-layer | `ux.subview.c4-diagram`                          | `tests`   | outbound  |
 
 ### C4Diagram — keyboard &gt; keeps the cards to one Tab stop {#c4diagram-keyboard-keeps-the-cards-to-one-tab-stop}
 
@@ -6369,8 +6348,8 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 | Type        | Related Element                                  | Predicate | Direction |
 | ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.c4-diagram`    | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.c4-view-scoping` | `tests`   | outbound  |
+| inter-layer | `ux.subview.c4-diagram`                          | `tests`   | outbound  |
 
 ### C4Diagram — keyboard &gt; moves between cards with the arrow keys and drills in with Enter {#c4diagram-keyboard-moves-between-cards-with-the-arrow-keys-and-drills-in-with-enter}
 
@@ -6389,8 +6368,8 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 | Type        | Related Element                                  | Predicate   | Direction |
 | ----------- | ------------------------------------------------ | ----------- | --------- |
 | inter-layer | `motivation.requirement.wcag-21-aa-compliance`   | `satisfies` | outbound  |
-| inter-layer | `application.applicationcomponent.c4-diagram`    | `tests`     | outbound  |
 | inter-layer | `application.applicationservice.c4-view-scoping` | `tests`     | outbound  |
+| inter-layer | `ux.subview.c4-diagram`                          | `tests`     | outbound  |
 | inter-layer | `ux.view.architecture-view`                      | `tests`     | outbound  |
 
 ### cancelPairs &gt; folds an element add and its delete; an update between stays a change to decide {#cancelpairs-folds-an-element-add-and-its-delete-an-update-between-stays-a-change-to-decide}
@@ -6479,9 +6458,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — card node presentation (default) vs. pill, Display control &gt; clicking a card node selects it and populates the Inspector, same as a pill {#canvas-card-node-presentation-default-vs-pill-display-control-clicking-a-card-node-selects-it-and-populates-the-inspector-same-as-a-pill}
 
@@ -6497,9 +6477,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — card node presentation (default) vs. pill, Display control &gt; Model view pill-mode nodes show the NodeTypeBadge tooltip on hover of the kind label {#canvas-card-node-presentation-default-vs-pill-display-control-model-view-pill-mode-nodes-show-the-nodetypebadge-tooltip-on-hover-of-the-kind-label}
 
@@ -6515,9 +6496,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — card node presentation (default) vs. pill, Display control &gt; renders Model view nodes as cards by default (nodeDisplay defaults to "card") {#canvas-card-node-presentation-default-vs-pill-display-control-renders-model-view-nodes-as-cards-by-default-nodedisplay-defaults-to-card}
 
@@ -6533,9 +6515,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — card node presentation (default) vs. pill, Display control &gt; Schema view always renders the default pill, regardless of nodeDisplay {#canvas-card-node-presentation-default-vs-pill-display-control-schema-view-always-renders-the-default-pill-regardless-of-nodedisplay}
 
@@ -6551,9 +6534,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — card node presentation (default) vs. pill, Display control &gt; Schema view pill nodes show the NodeTypeBadge tooltip on hover of the kind label {#canvas-card-node-presentation-default-vs-pill-display-control-schema-view-pill-nodes-show-the-nodetypebadge-tooltip-on-hover-of-the-kind-label}
 
@@ -6569,9 +6553,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — card node presentation (default) vs. pill, Display control &gt; switching Display to Pill re-renders Model view nodes as pills, and back to Card {#canvas-card-node-presentation-default-vs-pill-display-control-switching-display-to-pill-re-renders-model-view-nodes-as-pills-and-back-to-card}
 
@@ -6587,9 +6572,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — card node presentation (default) vs. pill, Display control &gt; the Display control is shown in Model view and hidden in Schema view {#canvas-card-node-presentation-default-vs-pill-display-control-the-display-control-is-shown-in-model-view-and-hidden-in-schema-view}
 
@@ -6605,9 +6591,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — edge selection, highlighting, and the edge inspector &gt; clicking a cross-layer relationship target inside the edge inspector navigates + switches layerId (not just selectGraphNode) {#canvas-edge-selection-highlighting-and-the-edge-inspector-clicking-a-cross-layer-relationship-target-inside-the-edge-inspector-navigates-switches-layerid-not-just-selectgraphnode}
 
@@ -6623,9 +6610,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — edge selection, highlighting, and the edge inspector &gt; clicking an edge predicate selects it, renders it with a distinct highlighted state, and populates the Inspector {#canvas-edge-selection-highlighting-and-the-edge-inspector-clicking-an-edge-predicate-selects-it-renders-it-with-a-distinct-highlighted-state-and-populates-the-inspector}
 
@@ -6641,9 +6629,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — edge selection, highlighting, and the edge inspector &gt; clicking the graph background clears an edge selection too {#canvas-edge-selection-highlighting-and-the-edge-inspector-clicking-the-graph-background-clears-an-edge-selection-too}
 
@@ -6659,9 +6648,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — edge selection, highlighting, and the edge inspector &gt; selecting a node clears an edge selection, and selecting an edge clears a node selection {#canvas-edge-selection-highlighting-and-the-edge-inspector-selecting-a-node-clears-an-edge-selection-and-selecting-an-edge-clears-a-node-selection}
 
@@ -6677,9 +6667,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — empty state &gt; shows the model empty hint when no layer is selected {#canvas-empty-state-shows-the-model-empty-hint-when-no-layer-is-selected}
 
@@ -6695,9 +6686,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — first load &gt; in the Schema view, waits on the spec: Loading… and no node-type count until it answers {#canvas-first-load-in-the-schema-view-waits-on-the-spec-loading-and-no-node-type-count-until-it-answers}
 
@@ -6713,10 +6705,11 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
-| inter-layer | `application.applicationservice.load-state`     | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.view.model-view`                        | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view`                       | `tests`   | outbound  |
 
 ### Canvas — first load &gt; keeps its graph and count through a background refetch (no flash back to Loading…) {#canvas-first-load-keeps-its-graph-and-count-through-a-background-refetch-no-flash-back-to-loading}
 
@@ -6732,10 +6725,11 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
-| inter-layer | `application.applicationservice.load-state`     | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.view.model-view`                        | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view`                       | `tests`   | outbound  |
 
 ### Canvas — first load &gt; says the model could not be loaded when its first read fails {#canvas-first-load-says-the-model-could-not-be-loaded-when-its-first-read-fails}
 
@@ -6751,10 +6745,11 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
-| inter-layer | `application.applicationservice.load-state`     | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.view.model-view`                        | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view`                       | `tests`   | outbound  |
 
 ### Canvas — first load &gt; says the spec could not be loaded when the Schema view's first read fails {#canvas-first-load-says-the-spec-could-not-be-loaded-when-the-schema-view-s-first-read-fails}
 
@@ -6770,10 +6765,11 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
-| inter-layer | `application.applicationservice.load-state`     | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.view.model-view`                        | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view`                       | `tests`   | outbound  |
 
 ### Canvas — first load &gt; shows Loading… and no element count until the model answers {#canvas-first-load-shows-loading-and-no-element-count-until-the-model-answers}
 
@@ -6789,10 +6785,11 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
-| inter-layer | `application.applicationservice.load-state`     | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.view.model-view`                        | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view`                       | `tests`   | outbound  |
 
 ### Canvas — first load &gt; shows Loading… in page mode instead of a page built from nothing {#canvas-first-load-shows-loading-in-page-mode-instead-of-a-page-built-from-nothing}
 
@@ -6808,10 +6805,11 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
-| inter-layer | `application.applicationservice.load-state`     | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.view.model-view`                        | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view`                       | `tests`   | outbound  |
 
 ### Canvas — GraphControls flyout keyboard/click activation &gt; Escape closes the panel and returns focus to the toggle {#canvas-graphcontrols-flyout-keyboard-click-activation-escape-closes-the-panel-and-returns-focus-to-the-toggle}
 
@@ -6827,9 +6825,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — GraphControls flyout keyboard/click activation &gt; the toggle button itself opens the panel on click (not just hover/focus) — a device with no hover (touch) has no other way in {#canvas-graphcontrols-flyout-keyboard-click-activation-the-toggle-button-itself-opens-the-panel-on-click-not-just-hover-focus-a-device-with-no-hover-touch-has-no-other-way-in}
 
@@ -6845,9 +6844,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — graph layout/display control strip &gt; clicking each SegmentedControl option updates the corresponding uiStore field {#canvas-graph-layout-display-control-strip-clicking-each-segmentedcontrol-option-updates-the-corresponding-uistore-field}
 
@@ -6863,9 +6863,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — graph layout/display control strip &gt; collapses to a transparent icon by default and expands the panel on hover/focus {#canvas-graph-layout-display-control-strip-collapses-to-a-transparent-icon-by-default-and-expands-the-panel-on-hover-focus}
 
@@ -6881,9 +6882,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — graph layout/display control strip &gt; floats GraphControls over the graph (absolutely positioned, not a layout row) {#canvas-graph-layout-display-control-strip-floats-graphcontrols-over-the-graph-absolutely-positioned-not-a-layout-row}
 
@@ -6899,9 +6901,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — graph layout/display control strip &gt; is hidden with no layer selected, and in page mode {#canvas-graph-layout-display-control-strip-is-hidden-with-no-layer-selected-and-in-page-mode}
 
@@ -6917,9 +6920,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — graph layout/display control strip &gt; keeps Display and Node margin in the settings flyout, with Boundaries only for Clustered {#canvas-graph-layout-display-control-strip-keeps-display-and-node-margin-in-the-settings-flyout-with-boundaries-only-for-clustered}
 
@@ -6935,9 +6939,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — graph layout/display control strip &gt; pins the built-in GraphToolbar bottom-left (not bottom-right, which collides with the Inspector drawer) {#canvas-graph-layout-display-control-strip-pins-the-built-in-graphtoolbar-bottom-left-not-bottom-right-which-collides-with-the-inspector-drawer}
 
@@ -6953,9 +6958,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — graph layout/display control strip &gt; puts Layout, Relations and Inter-layer in the page header, offering only Clustered/Organic/Orthogonal {#canvas-graph-layout-display-control-strip-puts-layout-relations-and-inter-layer-in-the-page-header-offering-only-clustered-organic-orthogonal}
 
@@ -6971,9 +6977,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — graph layout/display control strip &gt; stays expanded while focus moves onto a control inside the panel (blur to a sibling, not a collapse) {#canvas-graph-layout-display-control-strip-stays-expanded-while-focus-moves-onto-a-control-inside-the-panel-blur-to-a-sibling-not-a-collapse}
 
@@ -6989,9 +6996,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — graph/page mode toggle &gt; clicking the "page" segment swaps GraphCanvas for the page-view scaffold, and back {#canvas-graph-page-mode-toggle-clicking-the-page-segment-swaps-graphcanvas-for-the-page-view-scaffold-and-back}
 
@@ -7007,9 +7015,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — graph/page mode toggle &gt; layer-focus page mode overrides the header with the LayerPageData eyebrow/title/meta {#canvas-graph-page-mode-toggle-layer-focus-page-mode-overrides-the-header-with-the-layerpagedata-eyebrow-title-meta}
 
@@ -7025,9 +7034,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — graph/page mode toggle &gt; mode persists across a layer switch (design: mode toggle persists across selections) {#canvas-graph-page-mode-toggle-mode-persists-across-a-layer-switch-design-mode-toggle-persists-across-selections}
 
@@ -7043,9 +7053,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — graph/page mode toggle &gt; node-focus page mode (a selected model element) renders the ELEMENT eyebrow {#canvas-graph-page-mode-toggle-node-focus-page-mode-a-selected-model-element-renders-the-element-eyebrow}
 
@@ -7061,9 +7072,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — graph/page mode toggle &gt; page mode with a layer selected but no node focused shows the "select a node" empty state {#canvas-graph-page-mode-toggle-page-mode-with-a-layer-selected-but-no-node-focused-shows-the-select-a-node-empty-state}
 
@@ -7079,9 +7091,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — heimdall-ui 0.7.0 prop wiring &gt; passes centerOnSelect and a fullscreenContainerRef pointing at the graph-mode wrapper to GraphCanvas {#canvas-heimdall-ui-0-7-0-prop-wiring-passes-centeronselect-and-a-fullscreencontainerref-pointing-at-the-graph-mode-wrapper-to-graphcanvas}
 
@@ -7097,9 +7110,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — heimdall-ui 0.7.0 prop wiring &gt; shows the edge predicate card only after 3s of hover, in our own placed card (not heimdall's) {#canvas-heimdall-ui-0-7-0-prop-wiring-shows-the-edge-predicate-card-only-after-3s-of-hover-in-our-own-placed-card-not-heimdall-s}
 
@@ -7115,9 +7129,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — heimdall-ui 0.7.0 prop wiring &gt; turns centerOnSelect off for a click on a graph node, and back on for a navigation {#canvas-heimdall-ui-0-7-0-prop-wiring-turns-centeronselect-off-for-a-click-on-a-graph-node-and-back-on-for-a-navigation}
 
@@ -7133,9 +7148,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — Inter-layer nodes control &gt; dark and light canvas modes both render foreign nodes correctly {#canvas-inter-layer-nodes-control-dark-and-light-canvas-modes-both-render-foreign-nodes-correctly}
 
@@ -7151,9 +7167,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — Inter-layer nodes control &gt; foreign nodes render with distinct styling, without fading their text {#canvas-inter-layer-nodes-control-foreign-nodes-render-with-distinct-styling-without-fading-their-text}
 
@@ -7169,9 +7186,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — Inter-layer nodes control &gt; foreign nodes respect showAllRelations filter (exclude orphans when structural-only) {#canvas-inter-layer-nodes-control-foreign-nodes-respect-showallrelations-filter-exclude-orphans-when-structural-only}
 
@@ -7187,9 +7205,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — Inter-layer nodes control &gt; shows the inter-layer toggle only in Model view {#canvas-inter-layer-nodes-control-shows-the-inter-layer-toggle-only-in-model-view}
 
@@ -7205,9 +7224,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — Inter-layer nodes control &gt; switching layouts preserves inter-layer nodes (organic→orthogonal→clustered) {#canvas-inter-layer-nodes-control-switching-layouts-preserves-inter-layer-nodes-organic-orthogonal-clustered}
 
@@ -7223,9 +7243,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — Inter-layer nodes control &gt; toggles inter-layer nodes on and off {#canvas-inter-layer-nodes-control-toggles-inter-layer-nodes-on-and-off}
 
@@ -7241,9 +7262,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — Inter-layer nodes control &gt; toggling inter-layer nodes on and off updates the graph composition {#canvas-inter-layer-nodes-control-toggling-inter-layer-nodes-on-and-off-updates-the-graph-composition}
 
@@ -7259,9 +7281,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — keyed remount on view/layer switch &gt; switching Model→Schema for one layer swaps instances for node-types {#canvas-keyed-remount-on-view-layer-switch-switching-model-schema-for-one-layer-swaps-instances-for-node-types}
 
@@ -7277,9 +7300,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — keyed remount on view/layer switch &gt; switching the layer swaps the rendered node set {#canvas-keyed-remount-on-view-layer-switch-switching-the-layer-swaps-the-rendered-node-set}
 
@@ -7295,9 +7319,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — Model view by type (#594) &gt; offers no View control in the Schema view {#canvas-model-view-by-type-594-offers-no-view-control-in-the-schema-view}
 
@@ -7313,9 +7338,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — Model view PageHeader &gt; renders INSTANCE MODEL eyebrow, layer title, id chip and element meta {#canvas-model-view-pageheader-renders-instance-model-eyebrow-layer-title-id-chip-and-element-meta}
 
@@ -7331,9 +7357,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — Model view PageHeader &gt; renders the selected layer graph nodes {#canvas-model-view-pageheader-renders-the-selected-layer-graph-nodes}
 
@@ -7349,9 +7376,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — Relations toggle actually filters rendered edges &gt; "Structural" hides non-structural edges; "All" restores them {#canvas-relations-toggle-actually-filters-rendered-edges-structural-hides-non-structural-edges-all-restores-them}
 
@@ -7367,9 +7395,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — Schema view PageHeader &gt; renders META-MODEL eyebrow, "\{layer\} schema" title and node-type meta {#canvas-schema-view-pageheader-renders-meta-model-eyebrow-layer-schema-title-and-node-type-meta}
 
@@ -7385,9 +7414,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — settings flyout hover path (regression: it closed before the pointer reached it) &gt; keeps working after a setting has been changed {#canvas-settings-flyout-hover-path-regression-it-closed-before-the-pointer-reached-it-keeps-working-after-a-setting-has-been-changed}
 
@@ -7403,9 +7433,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — settings flyout hover path (regression: it closed before the pointer reached it) &gt; stays open while the pointer moves from the gear down into the panel {#canvas-settings-flyout-hover-path-regression-it-closed-before-the-pointer-reached-it-stays-open-while-the-pointer-moves-from-the-gear-down-into-the-panel}
 
@@ -7421,9 +7452,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### capBands &gt; always keeps the selection, and shows a whole lane once it is expanded {#capbands-always-keeps-the-selection-and-shows-a-whole-lane-once-it-is-expanded}
 
@@ -7675,9 +7707,9 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-canvas` | `tests`   | outbound  |
+| Type        | Related Element           | Predicate | Direction |
+| ----------- | ------------------------- | --------- | --------- |
+| inter-layer | `ux.view.changesets-view` | `tests`   | outbound  |
 
 ### ChangesetCanvas — header + op rows &gt; lists the committed changeset read-only: 30 changes to review, 4 pairs that cancel out {#changesetcanvas-header-op-rows-lists-the-committed-changeset-read-only-30-changes-to-review-4-pairs-that-cancel-out}
 
@@ -7730,10 +7762,10 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-canvas` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`         | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.view.changesets-view`                   | `tests`   | outbound  |
 
 ### ChangesetCanvas — header + op rows &gt; shows the changeset name, status chip and change count in the header {#changesetcanvas-header-op-rows-shows-the-changeset-name-status-chip-and-change-count-in-the-header}
 
@@ -7875,11 +7907,11 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-canvas`    | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
+| inter-layer | `ux.view.changesets-view`                   | `tests`   | outbound  |
 
 ### ChangesetCanvas — purpose &gt; says a changeset is gone when the server no longer has it {#changesetcanvas-purpose-says-a-changeset-is-gone-when-the-server-no-longer-has-it}
 
@@ -7895,15 +7927,51 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-canvas`    | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
+| inter-layer | `ux.view.changesets-view`                   | `tests`   | outbound  |
 
 ### changesetDrift &gt; keeps the detail's overlaps and base changes, dropping malformed entries {#changesetdrift-keeps-the-detail-s-overlaps-and-base-changes-dropping-malformed-entries}
 
 **ID**: `testing.testcasesketch.changeset-drift-keeps-the-details-overlaps-and-base-changes-dropping-malformed-entries`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                  | Predicate | Direction |
+| ----------- | ------------------------------------------------ | --------- | --------- |
+| inter-layer | `application.applicationservice.changeset-drift` | `tests`   | outbound  |
+
+### changesetDrift &gt; reads a missing blocksCommit (deprecated) as false, but drops a non-boolean one {#changesetdrift-reads-a-missing-blockscommit-deprecated-as-false-but-drops-a-non-boolean-one}
+
+**ID**: `testing.testcasesketch.changeset-drift-reads-a-missing-blocks-commit-deprecated-as-false-but-drops-a-non-boolean-one`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                  | Predicate | Direction |
+| ----------- | ------------------------------------------------ | --------- | --------- |
+| inter-layer | `application.applicationservice.changeset-drift` | `tests`   | outbound  |
+
+### changesetDrift &gt; reads a newer dr CLI: consequence and resolve per overlap, notChecked, the page; drifted lands over its overlaps {#changesetdrift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-notchecked-the-page-drifted-lands-over-its-overlaps}
+
+**ID**: `testing.testcasesketch.changeset-drift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-not-checked-the-page-8489ed02`
 
 **Type**: `testcasesketch`
 
@@ -8279,10 +8347,10 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inbox` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`        | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inbox`                | `tests`   | outbound  |
 
 ### ChangesetInbox &gt; counts verdicts kept in this browser for an older dr CLI, by the shared definition {#changesetinbox-counts-verdicts-kept-in-this-browser-for-an-older-dr-cli-by-the-shared-definition}
 
@@ -8316,10 +8384,10 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inbox` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`        | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inbox`                | `tests`   | outbound  |
 
 ### ChangesetInbox &gt; lists an upgrade record under its own heading, never under Waiting on you {#changesetinbox-lists-an-upgrade-record-under-its-own-heading-never-under-waiting-on-you}
 
@@ -8335,10 +8403,10 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inbox` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`        | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inbox`                | `tests`   | outbound  |
 
 ### ChangesetInbox &gt; opens a changeset from its card {#changesetinbox-opens-a-changeset-from-its-card}
 
@@ -8372,10 +8440,10 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inbox` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`        | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inbox`                | `tests`   | outbound  |
 
 ### ChangesetInbox &gt; shows a one-paragraph inline excerpt of a markdown description on the card {#changesetinbox-shows-a-one-paragraph-inline-excerpt-of-a-markdown-description-on-the-card}
 
@@ -8392,10 +8460,10 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inbox` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`        | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inbox`                | `tests`   | outbound  |
 
 ### ChangesetInbox &gt; shows each changeset's purpose in the history {#changesetinbox-shows-each-changeset-s-purpose-in-the-history}
 
@@ -8411,10 +8479,10 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inbox` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`        | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inbox`                | `tests`   | outbound  |
 
 ### ChangesetInbox &gt; sorts staged changesets into waiting on you and on DrBot, with the history below {#changesetinbox-sorts-staged-changesets-into-waiting-on-you-and-on-drbot-with-the-history-below}
 
@@ -8448,9 +8516,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
+| Type        | Related Element                  | Predicate | Direction |
+| ----------- | -------------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.changeset-inspector` | `tests`   | outbound  |
 
 ### ChangesetInspector — blast radius &gt; summarizes what the changeset reaches outside itself, per layer {#changesetinspector-blast-radius-summarizes-what-the-changeset-reaches-outside-itself-per-layer}
 
@@ -8466,9 +8534,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
+| Type        | Related Element                  | Predicate | Direction |
+| ----------- | -------------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.changeset-inspector` | `tests`   | outbound  |
 
 ### ChangesetInspector — stat tiles + status pill &gt; shows additions / modifications / deletions StatTiles from the fixture {#changesetinspector-stat-tiles-status-pill-shows-additions-modifications-deletions-stattiles-from-the-fixture}
 
@@ -8484,9 +8552,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
+| Type        | Related Element                  | Predicate | Direction |
+| ----------- | -------------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.changeset-inspector` | `tests`   | outbound  |
 
 ### ChangesetInspector — stat tiles + status pill &gt; shows the committed status label {#changesetinspector-stat-tiles-status-pill-shows-the-committed-status-label}
 
@@ -8502,9 +8570,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
+| Type        | Related Element                  | Predicate | Direction |
+| ----------- | -------------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.changeset-inspector` | `tests`   | outbound  |
 
 ### ChangesetInspector — stat tiles + status pill &gt; shows the empty state when no changeset is selected {#changesetinspector-stat-tiles-status-pill-shows-the-empty-state-when-no-changeset-is-selected}
 
@@ -8520,9 +8588,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-canvas` | `tests`   | outbound  |
+| Type        | Related Element           | Predicate | Direction |
+| ----------- | ------------------------- | --------- | --------- |
+| inter-layer | `ux.view.changesets-view` | `tests`   | outbound  |
 
 ### changesetPurpose &gt; keeps known actions, drops unknown ones, and reads no array as an older dr CLI {#changesetpurpose-keeps-known-actions-drops-unknown-ones-and-reads-no-array-as-an-older-dr-cli}
 
@@ -8664,9 +8732,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-canvas` | `tests`   | outbound  |
+| Type        | Related Element           | Predicate | Direction |
+| ----------- | ------------------------- | --------- | --------- |
+| inter-layer | `ux.view.changesets-view` | `tests`   | outbound  |
 
 ### changesets &gt; switching changesets updates the content {#changesets-switching-changesets-updates-the-content}
 
@@ -8682,9 +8750,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-canvas` | `tests`   | outbound  |
+| Type        | Related Element           | Predicate | Direction |
+| ----------- | ------------------------- | --------- | --------- |
+| inter-layer | `ux.view.changesets-view` | `tests`   | outbound  |
 
 ### ChatPanel — composer scope label &gt; falls back to "\{layer\} layer" when only a layer is selected {#chatpanel-composer-scope-label-falls-back-to-layer-layer-when-only-a-layer-is-selected}
 
@@ -8700,9 +8768,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.chat-panel` | `tests`   | outbound  |
+| Type        | Related Element              | Predicate | Direction |
+| ----------- | ---------------------------- | --------- | --------- |
+| inter-layer | `ux.view.dr-bot-chat-drawer` | `tests`   | outbound  |
 
 ### ChatPanel — composer scope label &gt; reflects the selected element name from the uiStore {#chatpanel-composer-scope-label-reflects-the-selected-element-name-from-the-uistore}
 
@@ -8718,9 +8786,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.chat-panel` | `tests`   | outbound  |
+| Type        | Related Element              | Predicate | Direction |
+| ----------- | ---------------------------- | --------- | --------- |
+| inter-layer | `ux.view.dr-bot-chat-drawer` | `tests`   | outbound  |
 
 ### ChatPanel — composer submit &gt; clicking a suggestion sends it {#chatpanel-composer-submit-clicking-a-suggestion-sends-it}
 
@@ -8736,9 +8804,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.chat-panel` | `tests`   | outbound  |
+| Type        | Related Element              | Predicate | Direction |
+| ----------- | ---------------------------- | --------- | --------- |
+| inter-layer | `ux.view.dr-bot-chat-drawer` | `tests`   | outbound  |
 
 ### ChatPanel — composer submit &gt; sends what the user has open (layer + selected element) with the question {#chatpanel-composer-submit-sends-what-the-user-has-open-layer-selected-element-with-the-question}
 
@@ -8754,9 +8822,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.chat-panel` | `tests`   | outbound  |
+| Type        | Related Element              | Predicate | Direction |
+| ----------- | ---------------------------- | --------- | --------- |
+| inter-layer | `ux.view.dr-bot-chat-drawer` | `tests`   | outbound  |
 
 ### ChatPanel — composer submit &gt; submitting the composer calls chatService.sendMessage with the text {#chatpanel-composer-submit-submitting-the-composer-calls-chatservice-sendmessage-with-the-text}
 
@@ -8772,9 +8840,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.chat-panel` | `tests`   | outbound  |
+| Type        | Related Element              | Predicate | Direction |
+| ----------- | ---------------------------- | --------- | --------- |
+| inter-layer | `ux.view.dr-bot-chat-drawer` | `tests`   | outbound  |
 
 ### ChatPanel — composer submit &gt; surfaces the SDK-unavailable error from the store {#chatpanel-composer-submit-surfaces-the-sdk-unavailable-error-from-the-store}
 
@@ -8790,9 +8858,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.chat-panel` | `tests`   | outbound  |
+| Type        | Related Element              | Predicate | Direction |
+| ----------- | ---------------------------- | --------- | --------- |
+| inter-layer | `ux.view.dr-bot-chat-drawer` | `tests`   | outbound  |
 
 ### chatPanelLayout (#597) &gt; fills an area under 720px and hides an open drawer {#chatpanellayout-597-fills-an-area-under-720px-and-hides-an-open-drawer}
 
@@ -8898,9 +8966,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.chat-panel` | `tests`   | outbound  |
+| Type        | Related Element              | Predicate | Direction |
+| ----------- | ---------------------------- | --------- | --------- |
+| inter-layer | `ux.view.dr-bot-chat-drawer` | `tests`   | outbound  |
 
 ### ChatPanel — message rendering via the adapter &gt; renders tool and thinking blocks from interleaved bot parts {#chatpanel-message-rendering-via-the-adapter-renders-tool-and-thinking-blocks-from-interleaved-bot-parts}
 
@@ -8916,9 +8984,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.chat-panel` | `tests`   | outbound  |
+| Type        | Related Element              | Predicate | Direction |
+| ----------- | ---------------------------- | --------- | --------- |
+| inter-layer | `ux.view.dr-bot-chat-drawer` | `tests`   | outbound  |
 
 ### ChatPanel — suggestions gating &gt; hides suggestions once the thread has more than one message {#chatpanel-suggestions-gating-hides-suggestions-once-the-thread-has-more-than-one-message}
 
@@ -8934,9 +9002,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.chat-panel` | `tests`   | outbound  |
+| Type        | Related Element              | Predicate | Direction |
+| ----------- | ---------------------------- | --------- | --------- |
+| inter-layer | `ux.view.dr-bot-chat-drawer` | `tests`   | outbound  |
 
 ### ChatPanel — suggestions gating &gt; shows suggestions when the thread is empty (≤ 1 message) {#chatpanel-suggestions-gating-shows-suggestions-when-the-thread-is-empty-1-message}
 
@@ -8952,9 +9020,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.chat-panel` | `tests`   | outbound  |
+| Type        | Related Element              | Predicate | Direction |
+| ----------- | ---------------------------- | --------- | --------- |
+| inter-layer | `ux.view.dr-bot-chat-drawer` | `tests`   | outbound  |
 
 ### chatService — chat.error &gt; sets the store error, stops streaming, and appends an error part {#chatservice-chat-error-sets-the-store-error-stops-streaming-and-appends-an-error-part}
 
@@ -9420,9 +9488,9 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.chat-panel` | `tests`   | outbound  |
+| Type        | Related Element              | Predicate | Direction |
+| ----------- | ---------------------------- | --------- | --------- |
+| inter-layer | `ux.view.dr-bot-chat-drawer` | `tests`   | outbound  |
 
 ### checkoutLinks &gt; carries an old unscoped link through the picker, without its token {#checkoutlinks-carries-an-old-unscoped-link-through-the-picker-without-its-token}
 
@@ -9790,9 +9858,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### computeTooltipPosition &gt; clamps left within the viewport margin near the right edge {#computetooltipposition-clamps-left-within-the-viewport-margin-near-the-right-edge}
 
@@ -9808,9 +9876,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### computeTooltipPosition &gt; does not flag overlapsAnchor for a normal placement {#computetooltipposition-does-not-flag-overlapsanchor-for-a-normal-placement}
 
@@ -9826,9 +9894,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### computeTooltipPosition &gt; falls back to a perpendicular side when neither top nor bottom fits {#computetooltipposition-falls-back-to-a-perpendicular-side-when-neither-top-nor-bottom-fits}
 
@@ -9844,9 +9912,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### computeTooltipPosition &gt; flags overlapsAnchor when no side fits and clamping covers the trigger {#computetooltipposition-flags-overlapsanchor-when-no-side-fits-and-clamping-covers-the-trigger}
 
@@ -9862,9 +9930,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### computeTooltipPosition &gt; flips to "bottom" when "top" has no room {#computetooltipposition-flips-to-bottom-when-top-has-no-room}
 
@@ -9880,9 +9948,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### computeTooltipPosition &gt; flips to "top" when "bottom" has no room {#computetooltipposition-flips-to-top-when-bottom-has-no-room}
 
@@ -9898,9 +9966,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### computeTooltipPosition &gt; places the card above the anchor for the preferred "top" placement when it fits {#computetooltipposition-places-the-card-above-the-anchor-for-the-preferred-top-placement-when-it-fits}
 
@@ -9916,9 +9984,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### decideHistoryStep &gt; coalesces a recentre after a pushed recentre onto the same node, within the window {#decidehistorystep-coalesces-a-recentre-after-a-pushed-recentre-onto-the-same-node-within-the-window}
 
@@ -10189,8 +10257,8 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 | Type        | Related Element                                   | Predicate | Direction |
 | ----------- | ------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.markdown-text`  | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.markdown-excerpt` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.markdown-text`               | `tests`   | outbound  |
 
 ### descriptionExcerpt &gt; takes only the first paragraph and drops list and heading markup {#descriptionexcerpt-takes-only-the-first-paragraph-and-drops-list-and-heading-markup}
 
@@ -10209,8 +10277,8 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 | Type        | Related Element                                   | Predicate | Direction |
 | ----------- | ------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.markdown-text`  | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.markdown-excerpt` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.markdown-text`               | `tests`   | outbound  |
 
 ### diffC4: changes no diagram shows &gt; counts a change to an element no rule places {#diffc4-changes-no-diagram-shows-counts-a-change-to-an-element-no-rule-places}
 
@@ -10599,10 +10667,10 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate  | Direction |
-| ----------- | ---------------------------------------------- | ---------- | --------- |
-| inter-layer | `data-store.collection.ui-preferences`         | `accesses` | outbound  |
-| inter-layer | `application.applicationcomponent.chat-drawer` | `tests`    | outbound  |
+| Type        | Related Element                        | Predicate  | Direction |
+| ----------- | -------------------------------------- | ---------- | --------- |
+| inter-layer | `data-store.collection.ui-preferences` | `accesses` | outbound  |
+| inter-layer | `ux.view.dr-bot-chat-drawer`           | `tests`    | outbound  |
 
 ### drbot panel resizes from its edge and docks as a column &gt; docks as a resizable column that collapses to a rail tab {#drbot-panel-resizes-from-its-edge-and-docks-as-a-column-docks-as-a-resizable-column-that-collapses-to-a-rail-tab}
 
@@ -10618,9 +10686,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.chat-drawer` | `tests`   | outbound  |
+| Type        | Related Element              | Predicate | Direction |
+| ----------- | ---------------------------- | --------- | --------- |
+| inter-layer | `ux.view.dr-bot-chat-drawer` | `tests`   | outbound  |
 
 ### drbot panel steps left of an open inspector drawer &gt; sits left of the drawer at 1440px, without reflowing the graph area {#drbot-panel-steps-left-of-an-open-inspector-drawer-sits-left-of-the-drawer-at-1440px-without-reflowing-the-graph-area}
 
@@ -10641,7 +10709,7 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 | Type        | Related Element                                                    | Predicate   | Direction |
 | ----------- | ------------------------------------------------------------------ | ----------- | --------- |
 | inter-layer | `motivation.requirement.dr-bot-opens-without-reflowing-the-canvas` | `satisfies` | outbound  |
-| inter-layer | `application.applicationcomponent.chat-drawer`                     | `tests`     | outbound  |
+| inter-layer | `ux.view.dr-bot-chat-drawer`                                       | `tests`     | outbound  |
 
 ### drbot panel steps left of an open inspector drawer &gt; follows the drawer when it is resized {#drbot-panel-steps-left-of-an-open-inspector-drawer-follows-the-drawer-when-it-is-resized}
 
@@ -10680,7 +10748,7 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 | Type        | Related Element                                                    | Predicate   | Direction |
 | ----------- | ------------------------------------------------------------------ | ----------- | --------- |
 | inter-layer | `motivation.requirement.dr-bot-opens-without-reflowing-the-canvas` | `satisfies` | outbound  |
-| inter-layer | `application.applicationcomponent.chat-drawer`                     | `tests`     | outbound  |
+| inter-layer | `ux.view.dr-bot-chat-drawer`                                       | `tests`     | outbound  |
 
 ### drbot panel takes the drawer's place when both don't fit &gt; fills a graph area under 720px {#drbot-panel-takes-the-drawer-s-place-when-both-don-t-fit-fills-a-graph-area-under-720px}
 
@@ -10696,9 +10764,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.chat-drawer` | `tests`   | outbound  |
+| Type        | Related Element              | Predicate | Direction |
+| ----------- | ---------------------------- | --------- | --------- |
+| inter-layer | `ux.view.dr-bot-chat-drawer` | `tests`   | outbound  |
 
 ### EdgeInspector — cross-view navigation &gt; clicking the destination kind badge navigates to that type's Schema entry {#edgeinspector-cross-view-navigation-clicking-the-destination-kind-badge-navigates-to-that-type-s-schema-entry}
 
@@ -10714,9 +10782,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### EdgeInspector — cross-view navigation &gt; clicking the predicate badge navigates to the edge's source node with the edge highlighted {#edgeinspector-cross-view-navigation-clicking-the-predicate-badge-navigates-to-the-edge-s-source-node-with-the-edge-highlighted}
 
@@ -10732,9 +10800,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### EdgeInspector — cross-view navigation &gt; clicking the source kind badge navigates to that type's Schema entry {#edgeinspector-cross-view-navigation-clicking-the-source-kind-badge-navigates-to-that-type-s-schema-entry}
 
@@ -10750,9 +10818,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### EdgeInspector — node type tooltips on source/destination kind badges &gt; shows the destination element type NodeTypeTooltip on hover/focus {#edgeinspector-node-type-tooltips-on-source-destination-kind-badges-shows-the-destination-element-type-nodetypetooltip-on-hover-focus}
 
@@ -10768,9 +10836,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### EdgeInspector — node type tooltips on source/destination kind badges &gt; shows the source element type NodeTypeTooltip on hover/focus {#edgeinspector-node-type-tooltips-on-source-destination-kind-badges-shows-the-source-element-type-nodetypetooltip-on-hover-focus}
 
@@ -10786,9 +10854,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### EdgeInspector — predicate tooltip on the edge badge &gt; shows the PredicateTooltip with the known definition + type diagram on hover/focus {#edgeinspector-predicate-tooltip-on-the-edge-badge-shows-the-predicatetooltip-with-the-known-definition-type-diagram-on-hover-focus}
 
@@ -10804,9 +10872,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### edgeMetadata &gt; leaves specRelationship undefined when no spec relationship schema matches {#edgemetadata-leaves-specrelationship-undefined-when-no-spec-relationship-schema-matches}
 
@@ -10948,9 +11016,10 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### edgeTooltipAnchorRect &gt; falls back to the middle of the edge line when there is no label {#edgetooltipanchorrect-falls-back-to-the-middle-of-the-edge-line-when-there-is-no-label}
 
@@ -10966,9 +11035,10 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### edgeTooltipAnchorRect &gt; returns null for an edge that is not rendered {#edgetooltipanchorrect-returns-null-for-an-edge-that-is-not-rendered}
 
@@ -10984,9 +11054,10 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### edgesForLayer &gt; edge count == intraRelCount minus self-loops {#edgesforlayer-edge-count-intrarelcount-minus-self-loops}
 
@@ -11292,9 +11363,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                   | Predicate | Direction |
-| ----------- | ------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.error-boundary` | `tests`   | outbound  |
+| Type        | Related Element                      | Predicate | Direction |
+| ----------- | ------------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.error-boundary` | `tests`   | outbound  |
 
 ### ErrorBoundary &gt; renders its children when nothing throws {#errorboundary-renders-its-children-when-nothing-throws}
 
@@ -11310,9 +11381,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                   | Predicate | Direction |
-| ----------- | ------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.error-boundary` | `tests`   | outbound  |
+| Type        | Related Element                      | Predicate | Direction |
+| ----------- | ------------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.error-boundary` | `tests`   | outbound  |
 
 ### ErrorBoundary &gt; shows what failed in place, and keeps the rest of the view {#errorboundary-shows-what-failed-in-place-and-keeps-the-rest-of-the-view}
 
@@ -11328,9 +11399,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                   | Predicate | Direction |
-| ----------- | ------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.error-boundary` | `tests`   | outbound  |
+| Type        | Related Element                      | Predicate | Direction |
+| ----------- | ------------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.error-boundary` | `tests`   | outbound  |
 
 ### escape inside the drbot panel closes it and returns focus to the launcher &gt; focuses the composer on open, closes on Escape, keeps the thread {#escape-inside-the-drbot-panel-closes-it-and-returns-focus-to-the-launcher-focuses-the-composer-on-open-closes-on-escape-keeps-the-thread}
 
@@ -11367,9 +11438,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.chat-drawer` | `tests`   | outbound  |
+| Type        | Related Element              | Predicate | Direction |
+| ----------- | ---------------------------- | --------- | --------- |
+| inter-layer | `ux.view.dr-bot-chat-drawer` | `tests`   | outbound  |
 
 ### filterStructuralInterLayer &gt; filters out edges whose nodes were removed {#filterstructuralinterlayer-filters-out-edges-whose-nodes-were-removed}
 
@@ -11656,9 +11727,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.markdown-text` | `tests`   | outbound  |
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.markdown-text` | `tests`   | outbound  |
 
 ### FoldableMarkdownText &gt; shows a short text whole, with no button {#foldablemarkdowntext-shows-a-short-text-whole-with-no-button}
 
@@ -11675,9 +11746,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.markdown-text` | `tests`   | outbound  |
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.markdown-text` | `tests`   | outbound  |
 
 ### generated ApiClient — auth token &gt; still prefers a token set explicitly with setToken {#generated-apiclient-auth-token-still-prefers-a-token-set-explicitly-with-settoken}
 
@@ -12311,26 +12382,6 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 | ----------- | ---------------------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationservice.changeset-impact-analysis` | `tests`   | outbound  |
 
-### impact group nodes use the full plural label {#impact-group-nodes-use-the-full-plural-label}
-
-**ID**: `testing.testcasesketch.impact-group-nodes-use-the-full-plural-label`
-
-**Type**: `testcasesketch`
-
-#### Attributes
-
-| Name                 | Value                                                                                                           |
-| -------------------- | --------------------------------------------------------------------------------------------------------------- |
-| description          | A grouped large lane's group node reads "Application Components · 12" from the spec title, not the raw type id. |
-| implementationFormat | automated                                                                                                       |
-| status               | draft                                                                                                           |
-
-#### Relationships
-
-| Type        | Related Element                                            | Predicate | Direction |
-| ----------- | ---------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationservice.changeset-impact-analysis` | `tests`   | outbound  |
-
 ### inlineTokens &gt; leaves snake_case and lone asterisks as text {#inlinetokens-leaves-snake-case-and-lone-asterisks-as-text}
 
 **ID**: `testing.testcasesketch.inline-tokens-leaves-snake-case-and-lone-asterisks-as-text`
@@ -12346,9 +12397,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.markdown-text` | `tests`   | outbound  |
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.markdown-text` | `tests`   | outbound  |
 
 ### inlineTokens &gt; splits code spans, strong, emphasis and keeps only a link text {#inlinetokens-splits-code-spans-strong-emphasis-and-keeps-only-a-link-text}
 
@@ -12365,9 +12416,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.markdown-text` | `tests`   | outbound  |
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.markdown-text` | `tests`   | outbound  |
 
 ### Inspector — AnnotationsSection mounting &gt; does NOT mount the annotations section for a Schema node {#inspector-annotationssection-mounting-does-not-mount-the-annotations-section-for-a-schema-node}
 
@@ -12383,9 +12434,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — AnnotationsSection mounting &gt; does NOT mount the annotations section when nothing is selected {#inspector-annotationssection-mounting-does-not-mount-the-annotations-section-when-nothing-is-selected}
 
@@ -12401,9 +12452,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — AnnotationsSection mounting &gt; mounts the annotations section for a selected Model element {#inspector-annotationssection-mounting-mounts-the-annotations-section-for-a-selected-model-element}
 
@@ -12419,9 +12470,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — followed across layers (heimdall-ui 0.10 reach) &gt; +2 layers adds rows carrying a +2 hop badge {#inspector-followed-across-layers-heimdall-ui-0-10-reach-2-layers-adds-rows-carrying-a-2-hop-badge}
 
@@ -12437,9 +12488,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — followed across layers (heimdall-ui 0.10 reach) &gt; clicking a followed row navigates to that element in its own layer {#inspector-followed-across-layers-heimdall-ui-0-10-reach-clicking-a-followed-row-navigates-to-that-element-in-its-own-layer}
 
@@ -12455,9 +12506,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — followed across layers (heimdall-ui 0.10 reach) &gt; draws a reach strip with one segment per reached layer {#inspector-followed-across-layers-heimdall-ui-0-10-reach-draws-a-reach-strip-with-one-segment-per-reached-layer}
 
@@ -12473,9 +12524,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — followed across layers (heimdall-ui 0.10 reach) &gt; gives followed rows an accessible name with layer, depth and how it was reached {#inspector-followed-across-layers-heimdall-ui-0-10-reach-gives-followed-rows-an-accessible-name-with-layer-depth-and-how-it-was-reached}
 
@@ -12491,9 +12542,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — followed across layers (heimdall-ui 0.10 reach) &gt; is not shown for a Schema node {#inspector-followed-across-layers-heimdall-ui-0-10-reach-is-not-shown-for-a-schema-node}
 
@@ -12509,9 +12560,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — followed across layers (heimdall-ui 0.10 reach) &gt; lists a hop-2 element with its +1 badge, a via line and the reach summary at the default +1 layer {#inspector-followed-across-layers-heimdall-ui-0-10-reach-lists-a-hop-2-element-with-its-1-badge-a-via-line-and-the-reach-summary-at-the-default-1-layer}
 
@@ -12527,9 +12578,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — followed across layers (heimdall-ui 0.10 reach) &gt; names the other layer on direct cross-layer rows, but not on same-layer rows {#inspector-followed-across-layers-heimdall-ui-0-10-reach-names-the-other-layer-on-direct-cross-layer-rows-but-not-on-same-layer-rows}
 
@@ -12545,9 +12596,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — followed across layers (heimdall-ui 0.10 reach) &gt; shows "Nothing further across layers." outside GraphInspector, so its empty-state CSS does not hide it {#inspector-followed-across-layers-heimdall-ui-0-10-reach-shows-nothing-further-across-layers-outside-graphinspector-so-its-empty-state-css-does-not-hide-it}
 
@@ -12563,9 +12614,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — followed across layers (heimdall-ui 0.10 reach) &gt; switching Follow to Direct empties the followed list and persists the choice {#inspector-followed-across-layers-heimdall-ui-0-10-reach-switching-follow-to-direct-empties-the-followed-list-and-persists-the-choice}
 
@@ -12581,9 +12632,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — kind badge cross-view navigation &gt; clicking the kind badge navigates to the node type's entry in the Schema view {#inspector-kind-badge-cross-view-navigation-clicking-the-kind-badge-navigates-to-the-node-type-s-entry-in-the-schema-view}
 
@@ -12599,9 +12650,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — Model element detail &gt; renders Outgoing + Incoming relationship rows {#inspector-model-element-detail-renders-outgoing-incoming-relationship-rows}
 
@@ -12617,9 +12668,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — Model element detail &gt; renders the element title, id and a curated PROPERTIES grid {#inspector-model-element-detail-renders-the-element-title-id-and-a-curated-properties-grid}
 
@@ -12635,9 +12686,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — Model kind badge NodeTypeTooltip &gt; does not duplicate the plain kind badge — GraphInspector's own head no longer renders it {#inspector-model-kind-badge-nodetypetooltip-does-not-duplicate-the-plain-kind-badge-graphinspector-s-own-head-no-longer-renders-it}
 
@@ -12653,9 +12704,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — Model kind badge NodeTypeTooltip &gt; shows the rich node-type tooltip on hover/focus of the interactive kind badge {#inspector-model-kind-badge-nodetypetooltip-shows-the-rich-node-type-tooltip-on-hover-focus-of-the-interactive-kind-badge}
 
@@ -12671,9 +12722,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — relationship navigation &gt; clicking a cross-layer relationship target navigates + switches layerId {#inspector-relationship-navigation-clicking-a-cross-layer-relationship-target-navigates-switches-layerid}
 
@@ -12689,9 +12740,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — relationship navigation &gt; shows the rich predicate tooltip on hover/focus of relationship predicates {#inspector-relationship-navigation-shows-the-rich-predicate-tooltip-on-hover-focus-of-relationship-predicates}
 
@@ -12707,9 +12758,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — stale edge selection guard &gt; clears selectedEdgeId once the model has loaded and the id no longer resolves {#inspector-stale-edge-selection-guard-clears-selectededgeid-once-the-model-has-loaded-and-the-id-no-longer-resolves}
 
@@ -12725,9 +12776,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### Inspector — stale edge selection guard &gt; leaves a resolvable selectedEdgeId untouched {#inspector-stale-edge-selection-guard-leaves-a-resolvable-selectededgeid-untouched}
 
@@ -12743,9 +12794,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.inspector-drawer` | `tests`   | outbound  |
+| Type        | Related Element            | Predicate | Direction |
+| ----------- | -------------------------- | --------- | --------- |
+| inter-layer | `ux.view.inspector-drawer` | `tests`   | outbound  |
 
 ### interLayerNodesAndEdges &gt; assigns each foreign node its own layer's domainColor (not the active layer) {#interlayernodesandedges-assigns-each-foreign-node-its-own-layer-s-domaincolor-not-the-active-layer}
 
@@ -13771,11 +13822,11 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.left-rail`  | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.status-bar` | `tests`   | outbound  |
-| inter-layer | `application.applicationservice.load-state`   | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.left-rail`             | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.status-bar`            | `tests`   | outbound  |
 
 ### LeftRail and StatusBar — first load &gt; keeps "—" for a /health that sends no cliVersion once it has answered {#leftrail-and-statusbar-first-load-keeps-for-a-health-that-sends-no-cliversion-once-it-has-answered}
 
@@ -13791,11 +13842,11 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.left-rail`  | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.status-bar` | `tests`   | outbound  |
-| inter-layer | `application.applicationservice.load-state`   | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.left-rail`             | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.status-bar`            | `tests`   | outbound  |
 
 ### LeftRail and StatusBar — first load &gt; say … until /api/spec, /api/model and /health answer, then the real versions and counts {#leftrail-and-statusbar-first-load-say-until-api-spec-api-model-and-health-answer-then-the-real-versions-and-counts}
 
@@ -13811,11 +13862,11 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.left-rail`  | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.status-bar` | `tests`   | outbound  |
-| inter-layer | `application.applicationservice.load-state`   | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.left-rail`             | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.status-bar`            | `tests`   | outbound  |
 
 ### LeftRail and StatusBar — first load &gt; show "—" and "model unavailable" when their first reads fail, never 0 {#leftrail-and-statusbar-first-load-show-and-model-unavailable-when-their-first-reads-fail-never-0}
 
@@ -13831,11 +13882,11 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.left-rail`  | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.status-bar` | `tests`   | outbound  |
-| inter-layer | `application.applicationservice.load-state`   | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.left-rail`             | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.status-bar`            | `tests`   | outbound  |
 
 ### liveCanvasKey &gt; changes with the Impact focus, so a viewport never crosses foci {#livecanvaskey-changes-with-the-impact-focus-so-a-viewport-never-crosses-foci}
 
@@ -14032,9 +14083,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.markdown-text` | `tests`   | outbound  |
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.markdown-text` | `tests`   | outbound  |
 
 ### MarkdownExcerpt &gt; reads a plain-text description as before and renders nothing for none {#markdownexcerpt-reads-a-plain-text-description-as-before-and-renders-nothing-for-none}
 
@@ -14051,9 +14102,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.markdown-text` | `tests`   | outbound  |
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.markdown-text` | `tests`   | outbound  |
 
 ### MarkdownExcerpt &gt; renders the first paragraph inline: code spans and emphasis, links as plain text {#markdownexcerpt-renders-the-first-paragraph-inline-code-spans-and-emphasis-links-as-plain-text}
 
@@ -14070,9 +14121,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.markdown-text` | `tests`   | outbound  |
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.markdown-text` | `tests`   | outbound  |
 
 ### MarkdownText &gt; never turns raw HTML in the text into markup {#markdowntext-never-turns-raw-html-in-the-text-into-markup}
 
@@ -14088,9 +14139,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.markdown-text` | `tests`   | outbound  |
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.markdown-text` | `tests`   | outbound  |
 
 ### MarkdownText &gt; reads plain text as one paragraph, as before {#markdowntext-reads-plain-text-as-one-paragraph-as-before}
 
@@ -14106,9 +14157,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.markdown-text` | `tests`   | outbound  |
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.markdown-text` | `tests`   | outbound  |
 
 ### MarkdownText &gt; renders headings, lists, code and links as written {#markdowntext-renders-headings-lists-code-and-links-as-written}
 
@@ -14125,9 +14176,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.markdown-text` | `tests`   | outbound  |
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.markdown-text` | `tests`   | outbound  |
 
 ### MarkdownText &gt; renders nothing for empty or whitespace-only text {#markdowntext-renders-nothing-for-empty-or-whitespace-only-text}
 
@@ -14143,9 +14194,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.markdown-text` | `tests`   | outbound  |
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.markdown-text` | `tests`   | outbound  |
 
 ### MarkdownText &gt; strips a javascript: link target {#markdowntext-strips-a-javascript-link-target}
 
@@ -14161,9 +14212,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.markdown-text` | `tests`   | outbound  |
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.markdown-text` | `tests`   | outbound  |
 
 ### mergeCommitProgress &gt; ignores another changeset when following one {#mergecommitprogress-ignores-another-changeset-when-following-one}
 
@@ -14323,9 +14374,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.model-card-node` | `tests`   | outbound  |
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.model-card-node` | `tests`   | outbound  |
 
 ### ModelCardNode — connection counts &gt; enumerates some (&lt;=5) inter-layer connections with no overflow indicator {#modelcardnode-connection-counts-enumerates-some-5-inter-layer-connections-with-no-overflow-indicator}
 
@@ -14341,9 +14392,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.model-card-node` | `tests`   | outbound  |
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.model-card-node` | `tests`   | outbound  |
 
 ### ModelCardNode — connection counts &gt; renders 0 inter-layer connections with no cross-links section {#modelcardnode-connection-counts-renders-0-inter-layer-connections-with-no-cross-links-section}
 
@@ -14359,9 +14410,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.model-card-node` | `tests`   | outbound  |
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.model-card-node` | `tests`   | outbound  |
 
 ### ModelCardNode — connection counts &gt; renders with no cardData at all (defaults to zero counts, no cross-links) {#modelcardnode-connection-counts-renders-with-no-carddata-at-all-defaults-to-zero-counts-no-cross-links}
 
@@ -14377,9 +14428,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.model-card-node` | `tests`   | outbound  |
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.model-card-node` | `tests`   | outbound  |
 
 ### ModelCardNode — kind badge NodeTypeTooltip (Phase 5) &gt; renders the plain kind badge (no tooltip) when spec is not provided {#modelcardnode-kind-badge-nodetypetooltip-phase-5-renders-the-plain-kind-badge-no-tooltip-when-spec-is-not-provided}
 
@@ -14395,9 +14446,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.model-card-node` | `tests`   | outbound  |
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.model-card-node` | `tests`   | outbound  |
 
 ### ModelCardNode — kind badge NodeTypeTooltip (Phase 5) &gt; shows the NodeTypeTooltip on hover of the kind badge when the type resolves {#modelcardnode-kind-badge-nodetypetooltip-phase-5-shows-the-nodetypetooltip-on-hover-of-the-kind-badge-when-the-type-resolves}
 
@@ -14413,9 +14464,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.model-card-node` | `tests`   | outbound  |
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.model-card-node` | `tests`   | outbound  |
 
 ### ModelCardNode — selection + accessibility parity with the pill GraphNode &gt; clicking the card calls onSelect with its id (and stops propagation) {#modelcardnode-selection-accessibility-parity-with-the-pill-graphnode-clicking-the-card-calls-onselect-with-its-id-and-stops-propagation}
 
@@ -14431,9 +14482,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.model-card-node` | `tests`   | outbound  |
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.model-card-node` | `tests`   | outbound  |
 
 ### ModelCardNode — selection + accessibility parity with the pill GraphNode &gt; has no role/tabIndex when onSelect is not provided (read-only usage) {#modelcardnode-selection-accessibility-parity-with-the-pill-graphnode-has-no-role-tabindex-when-onselect-is-not-provided-read-only-usage}
 
@@ -14449,9 +14500,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.model-card-node` | `tests`   | outbound  |
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.model-card-node` | `tests`   | outbound  |
 
 ### ModelCardNode — selection + accessibility parity with the pill GraphNode &gt; is a keyboard-focusable button that activates on Enter/Space {#modelcardnode-selection-accessibility-parity-with-the-pill-graphnode-is-a-keyboard-focusable-button-that-activates-on-enter-space}
 
@@ -14467,9 +14518,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.model-card-node` | `tests`   | outbound  |
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.model-card-node` | `tests`   | outbound  |
 
 ### ModelCardNode — selection + accessibility parity with the pill GraphNode &gt; reflects selected state via the "selected" class and aria-pressed {#modelcardnode-selection-accessibility-parity-with-the-pill-graphnode-reflects-selected-state-via-the-selected-class-and-aria-pressed}
 
@@ -14485,9 +14536,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.model-card-node` | `tests`   | outbound  |
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.model-card-node` | `tests`   | outbound  |
 
 ### modelElementNeighborhoodGraph &gt; center element appears exactly once even with self-referential relationships {#modelelementneighborhoodgraph-center-element-appears-exactly-once-even-with-self-referential-relationships}
 
@@ -15016,9 +15067,10 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### model view &gt; clicking a node populates the inspector and highlights it {#model-view-clicking-a-node-populates-the-inspector-and-highlights-it}
 
@@ -15034,9 +15086,10 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### Canvas — Model view by type (#594) &gt; model view control switches between graph lanes and hive and persists {#canvas-model-view-by-type-594-model-view-control-switches-between-graph-lanes-and-hive-and-persists}
 
@@ -15054,14 +15107,12 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.type-hive-view`  | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.type-lanes-view` | `tests`   | outbound  |
-| inter-layer | `product.feature.model-view-by-type`               | `tests`   | outbound  |
-| inter-layer | `ux.subview.hive-by-type`                          | `tests`   | outbound  |
-| inter-layer | `ux.subview.lanes-by-type`                         | `tests`   | outbound  |
-| inter-layer | `ux.view.model-view`                               | `tests`   | outbound  |
+| Type        | Related Element                      | Predicate | Direction |
+| ----------- | ------------------------------------ | --------- | --------- |
+| inter-layer | `product.feature.model-view-by-type` | `tests`   | outbound  |
+| inter-layer | `ux.subview.hive-by-type`            | `tests`   | outbound  |
+| inter-layer | `ux.subview.lanes-by-type`           | `tests`   | outbound  |
+| inter-layer | `ux.view.model-view`                 | `tests`   | outbound  |
 
 ### model view &gt; graph nodes render with the layer domain color (data-model swatch == #2DD4BF) {#model-view-graph-nodes-render-with-the-layer-domain-color-data-model-swatch-2dd4bf}
 
@@ -15077,9 +15128,10 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### model view &gt; hovering an edge predicate for 3s explains it beside the label, not on top of it {#model-view-hovering-an-edge-predicate-for-3s-explains-it-beside-the-label-not-on-top-of-it}
 
@@ -15095,9 +15147,10 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### model view &gt; settings flyout stays open on a slow move from the gear to the panel, before and after changing a setting {#model-view-settings-flyout-stays-open-on-a-slow-move-from-the-gear-to-the-panel-before-and-after-changing-a-setting}
 
@@ -15113,9 +15166,10 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### NavTree — Architecture section &gt; counts the diagrams on the section row {#navtree-architecture-section-counts-the-diagrams-on-the-section-row}
 
@@ -15131,9 +15185,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — Architecture section &gt; lists the C4 diagrams and opens one from its row {#navtree-architecture-section-lists-the-c4-diagrams-and-opens-one-from-its-row}
 
@@ -15149,9 +15203,9 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree changeset groups &gt; a selected closed changeset opens Closed and reveals its row {#navtree-changeset-groups-a-selected-closed-changeset-opens-closed-and-reveals-its-row}
 
@@ -15209,9 +15263,9 @@ Only committed changesets: no Open group, Closed is shown; no changesets at all:
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree changeset groups &gt; Open starts expanded and Closed collapsed, each with its count {#navtree-changeset-groups-open-starts-expanded-and-closed-collapsed-each-with-its-count}
 
@@ -15232,8 +15286,8 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 | Type        | Related Element                             | Predicate | Direction |
 | ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
 | inter-layer | `product.feature.nav-tree-changeset-groups` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.nav-tree`              | `tests`   | outbound  |
 
 ### NavTree changeset groups &gt; shows the empty hint, and no groups, with no changesets at all {#navtree-changeset-groups-shows-the-empty-hint-and-no-groups-with-no-changesets-at-all}
 
@@ -15249,9 +15303,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — clicks drive the uiStore &gt; clicking a changeset leaf selects it and switches to the changesets view {#navtree-clicks-drive-the-uistore-clicking-a-changeset-leaf-selects-it-and-switches-to-the-changesets-view}
 
@@ -15267,9 +15321,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — clicks drive the uiStore &gt; clicking a layer row sets layerId + selects no node {#navtree-clicks-drive-the-uistore-clicking-a-layer-row-sets-layerid-selects-no-node}
 
@@ -15285,9 +15339,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — clicks drive the uiStore &gt; clicking a leaf under a different layer switches to that layer {#navtree-clicks-drive-the-uistore-clicking-a-leaf-under-a-different-layer-switches-to-that-layer}
 
@@ -15303,9 +15357,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — clicks drive the uiStore &gt; clicking a Model leaf navigates to that element with full context (layer + view) {#navtree-clicks-drive-the-uistore-clicking-a-model-leaf-navigates-to-that-element-with-full-context-layer-view}
 
@@ -15321,9 +15375,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — clicks drive the uiStore &gt; clicking a Schema leaf navigates to that node type with full context (layer + view) {#navtree-clicks-drive-the-uistore-clicking-a-schema-leaf-navigates-to-that-node-type-with-full-context-layer-view}
 
@@ -15339,9 +15393,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — clicks drive the uiStore &gt; clicking the Schema section switches the view to spec {#navtree-clicks-drive-the-uistore-clicking-the-schema-section-switches-the-view-to-spec}
 
@@ -15357,9 +15411,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — first load &gt; keeps its counts through a background refetch (no flash back to Loading…) {#navtree-first-load-keeps-its-counts-through-a-background-refetch-no-flash-back-to-loading}
 
@@ -15377,8 +15431,8 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 | Type        | Related Element                             | Predicate | Direction |
 | ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.nav-tree`              | `tests`   | outbound  |
 
 ### NavTree — first load &gt; says a failed model read once per section as plain text, never as an alert {#navtree-first-load-says-a-failed-model-read-once-per-section-as-plain-text-never-as-an-alert}
 
@@ -15396,8 +15450,8 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 | Type        | Related Element                             | Predicate | Direction |
 | ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.nav-tree`              | `tests`   | outbound  |
 
 ### NavTree — first load &gt; says Loading… once per section, however many of its layers are open {#navtree-first-load-says-loading-once-per-section-however-many-of-its-layers-are-open}
 
@@ -15415,8 +15469,8 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 | Type        | Related Element                             | Predicate | Direction |
 | ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.nav-tree`              | `tests`   | outbound  |
 
 ### NavTree — first load &gt; says Loading… with no counts until the reads answer, then shows the real counts {#navtree-first-load-says-loading-with-no-counts-until-the-reads-answer-then-shows-the-real-counts}
 
@@ -15434,8 +15488,8 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 | Type        | Related Element                             | Predicate | Direction |
 | ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.nav-tree`              | `tests`   | outbound  |
 
 ### NavTree — first load &gt; shows a failed first changesets read as an error, never "no changesets" {#navtree-first-load-shows-a-failed-first-changesets-read-as-an-error-never-no-changesets}
 
@@ -15453,8 +15507,8 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 | Type        | Related Element                             | Predicate | Direction |
 | ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.nav-tree`              | `tests`   | outbound  |
 
 ### NavTree — first load &gt; shows no Architecture or Containers count until the model and spec answer {#navtree-first-load-shows-no-architecture-or-containers-count-until-the-model-and-spec-answer}
 
@@ -15472,8 +15526,8 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 | Type        | Related Element                             | Predicate | Direction |
 | ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.load-state` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.nav-tree`              | `tests`   | outbound  |
 
 ### Nav Tree Groups &gt; groups a layer's elements by type with counts, sorted {#nav-tree-groups-groups-a-layer-s-elements-by-type-with-counts-sorted}
 
@@ -15531,26 +15585,6 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 | ----------- | ------------------------------------------------ | --------- | --------- |
 | inter-layer | `application.applicationservice.nav-tree-groups` | `tests`   | outbound  |
 
-### nav tree groups use the short plural label {#nav-tree-groups-use-the-short-plural-label}
-
-**ID**: `testing.testcasesketch.nav-tree-groups-use-the-short-plural-label`
-
-**Type**: `testcasesketch`
-
-#### Attributes
-
-| Name                 | Value                                                                                                                                                                                                                    |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| description          | A Model layer's type groups are named with the short plural ("Components" in Application), their count in NavItem's badge like the layer rows, sorted by that label; the accessible name says "Components, 37 elements". |
-| implementationFormat | automated                                                                                                                                                                                                                |
-| status               | draft                                                                                                                                                                                                                    |
-
-#### Relationships
-
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationservice.nav-tree-groups` | `tests`   | outbound  |
-
 ### NavTree — Model layers &gt; each Model layer row shows its live element count {#navtree-model-layers-each-model-layer-row-shows-its-live-element-count}
 
 **ID**: `testing.testcasesketch.nav-tree-model-layers-each-model-layer-row-shows-its-live-element-count`
@@ -15565,9 +15599,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — Model layers &gt; expands a layer to reveal its element leaves {#navtree-model-layers-expands-a-layer-to-reveal-its-element-leaves}
 
@@ -15583,9 +15617,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — Model layers &gt; expands the Model section into 12 layer rows {#navtree-model-layers-expands-the-model-section-into-12-layer-rows}
 
@@ -15601,9 +15635,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — reveals the selection &gt; scrolls to a deep-linked leaf once the model loads, not just its layer {#navtree-reveals-the-selection-scrolls-to-a-deep-linked-leaf-once-the-model-loads-not-just-its-layer}
 
@@ -15619,9 +15653,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — Schema counts differ from Model &gt; collapses sibling sections on a URL-driven view change and cross-layer navigation (#560) {#navtree-schema-counts-differ-from-model-collapses-sibling-sections-on-a-url-driven-view-change-and-cross-layer-navigation-560}
 
@@ -15637,9 +15671,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — Schema counts differ from Model &gt; opens one section at a time and reports it with aria-expanded (#560) {#navtree-schema-counts-differ-from-model-opens-one-section-at-a-time-and-reports-it-with-aria-expanded-560}
 
@@ -15655,9 +15689,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — Schema counts differ from Model &gt; Schema layer counts come from spec node-types (data-model non-zero) {#navtree-schema-counts-differ-from-model-schema-layer-counts-come-from-spec-node-types-data-model-non-zero}
 
@@ -15673,9 +15707,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — sections &gt; renders all four sections (Architecture / Model / Schema / Changesets) {#navtree-sections-renders-all-four-sections-architecture-model-schema-changesets}
 
@@ -15691,9 +15725,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree — sections &gt; shows the spec's layer count on the Model section and the live changeset count on Changesets {#navtree-sections-shows-the-spec-s-layer-count-on-the-model-section-and-the-live-changeset-count-on-changesets}
 
@@ -15709,9 +15743,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### NavTree type groups &gt; a layer opens onto collapsed groups and a group opens without history {#navtree-type-groups-a-layer-opens-onto-collapsed-groups-and-a-group-opens-without-history}
 
@@ -15728,10 +15762,10 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
-| inter-layer | `product.feature.nav-tree-type-groups`      | `tests`   | outbound  |
+| Type        | Related Element                        | Predicate | Direction |
+| ----------- | -------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.nav-tree-type-groups` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.nav-tree`         | `tests`   | outbound  |
 
 ### NavTree type groups &gt; a selection made elsewhere opens its group and reveals its row {#navtree-type-groups-a-selection-made-elsewhere-opens-its-group-and-reveals-its-row}
 
@@ -15749,10 +15783,10 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
-| inter-layer | `product.feature.nav-tree-type-groups`      | `tests`   | outbound  |
+| Type        | Related Element                        | Predicate | Direction |
+| ----------- | -------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.nav-tree-type-groups` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.nav-tree`         | `tests`   | outbound  |
 
 ### NavTree type groups &gt; a type with a single element still gets its own group {#navtree-type-groups-a-type-with-a-single-element-still-gets-its-own-group}
 
@@ -15768,9 +15802,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.nav-tree` | `tests`   | outbound  |
+| Type        | Related Element                | Predicate | Direction |
+| ----------- | ------------------------------ | --------- | --------- |
+| inter-layer | `ux.librarycomponent.nav-tree` | `tests`   | outbound  |
 
 ### navigateToElement — cross-layer navigation &gt; same-layer navigation keeps the expandedLayers set untouched {#navigatetoelement-cross-layer-navigation-same-layer-navigation-keeps-the-expandedlayers-set-untouched}
 
@@ -15912,9 +15946,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                            | Predicate | Direction |
-| ----------- | ---------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.neighborhood-graph-view` | `tests`   | outbound  |
+| Type        | Related Element                               | Predicate | Direction |
+| ----------- | --------------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.neighborhood-graph-view` | `tests`   | outbound  |
 
 ### NeighborhoodGraphView &gt; navigation on neighbor click &gt; does not navigate when clicking the center node {#neighborhoodgraphview-navigation-on-neighbor-click-does-not-navigate-when-clicking-the-center-node}
 
@@ -15930,9 +15964,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                            | Predicate | Direction |
-| ----------- | ---------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.neighborhood-graph-view` | `tests`   | outbound  |
+| Type        | Related Element                               | Predicate | Direction |
+| ----------- | --------------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.neighborhood-graph-view` | `tests`   | outbound  |
 
 ### NeighborhoodGraphView &gt; navigation on neighbor click &gt; does not navigate when node id not found {#neighborhoodgraphview-navigation-on-neighbor-click-does-not-navigate-when-node-id-not-found}
 
@@ -15948,9 +15982,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                            | Predicate | Direction |
-| ----------- | ---------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.neighborhood-graph-view` | `tests`   | outbound  |
+| Type        | Related Element                               | Predicate | Direction |
+| ----------- | --------------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.neighborhood-graph-view` | `tests`   | outbound  |
 
 ### NeighborhoodGraphView &gt; navigation on neighbor click &gt; navigates to a neighbor element in model view {#neighborhoodgraphview-navigation-on-neighbor-click-navigates-to-a-neighbor-element-in-model-view}
 
@@ -15966,9 +16000,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                            | Predicate | Direction |
-| ----------- | ---------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.neighborhood-graph-view` | `tests`   | outbound  |
+| Type        | Related Element                               | Predicate | Direction |
+| ----------- | --------------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.neighborhood-graph-view` | `tests`   | outbound  |
 
 ### NeighborhoodGraphView &gt; navigation on neighbor click &gt; navigates to a neighbor spec node in spec view {#neighborhoodgraphview-navigation-on-neighbor-click-navigates-to-a-neighbor-spec-node-in-spec-view}
 
@@ -15984,9 +16018,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                            | Predicate | Direction |
-| ----------- | ---------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.neighborhood-graph-view` | `tests`   | outbound  |
+| Type        | Related Element                               | Predicate | Direction |
+| ----------- | --------------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.neighborhood-graph-view` | `tests`   | outbound  |
 
 ### NeighborhoodGraphView &gt; rendering behavior &gt; renders an empty state when neighborhood is empty {#neighborhoodgraphview-rendering-behavior-renders-an-empty-state-when-neighborhood-is-empty}
 
@@ -16002,9 +16036,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                            | Predicate | Direction |
-| ----------- | ---------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.neighborhood-graph-view` | `tests`   | outbound  |
+| Type        | Related Element                               | Predicate | Direction |
+| ----------- | --------------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.neighborhood-graph-view` | `tests`   | outbound  |
 
 ### NeighborhoodGraphView &gt; rendering behavior &gt; renders the graph container when neighborhood has nodes {#neighborhoodgraphview-rendering-behavior-renders-the-graph-container-when-neighborhood-has-nodes}
 
@@ -16020,9 +16054,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                            | Predicate | Direction |
-| ----------- | ---------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.neighborhood-graph-view` | `tests`   | outbound  |
+| Type        | Related Element                               | Predicate | Direction |
+| ----------- | --------------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.neighborhood-graph-view` | `tests`   | outbound  |
 
 ### NeighborhoodGraphView &gt; styling and accessibility &gt; keeps the graph in normal flow inside a box no shorter than GraphCanvas's 360px minimum {#neighborhoodgraphview-styling-and-accessibility-keeps-the-graph-in-normal-flow-inside-a-box-no-shorter-than-graphcanvas-s-360px-minimum}
 
@@ -16038,9 +16072,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                            | Predicate | Direction |
-| ----------- | ---------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.neighborhood-graph-view` | `tests`   | outbound  |
+| Type        | Related Element                               | Predicate | Direction |
+| ----------- | --------------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.neighborhood-graph-view` | `tests`   | outbound  |
 
 ### netStats &gt; leaves the stats alone when nothing cancels out {#netstats-leaves-the-stats-alone-when-nothing-cancels-out}
 
@@ -16092,9 +16126,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### node page — E2E navigation + graph &gt; clicking a neighbor in the connections graph navigates to that neighbor's page {#node-page-e2e-navigation-graph-clicking-a-neighbor-in-the-connections-graph-navigates-to-that-neighbor-s-page}
 
@@ -16110,9 +16144,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### node page — E2E navigation + graph &gt; model node page — graph and table rows are navigable and styled {#node-page-e2e-navigation-graph-model-node-page-graph-and-table-rows-are-navigable-and-styled}
 
@@ -16128,9 +16162,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### node page — E2E navigation + graph &gt; navigating from layer-page link into node page continues to work {#node-page-e2e-navigation-graph-navigating-from-layer-page-link-into-node-page-continues-to-work}
 
@@ -16146,9 +16180,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### node page — E2E navigation + graph &gt; node page without connections graph (empty neighborhood) doesn't crash {#node-page-e2e-navigation-graph-node-page-without-connections-graph-empty-neighborhood-doesn-t-crash}
 
@@ -16164,9 +16198,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### node page — E2E navigation + graph &gt; schema node page — graph and table rows are navigable and styled {#node-page-e2e-navigation-graph-schema-node-page-graph-and-table-rows-are-navigable-and-styled}
 
@@ -16182,9 +16216,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### node page — E2E navigation + graph &gt; sidebar click → Model element node page renders with neighborhood graph {#node-page-e2e-navigation-graph-sidebar-click-model-element-node-page-renders-with-neighborhood-graph}
 
@@ -16200,9 +16234,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### node page — E2E navigation + graph &gt; sidebar click → Schema node type node page renders with neighborhood graph {#node-page-e2e-navigation-graph-sidebar-click-schema-node-type-node-page-renders-with-neighborhood-graph}
 
@@ -16218,9 +16252,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### node page — graph + table row click flow &gt; from sidebar → node page → neighborhood click → neighbor page → back to graph mode {#node-page-graph-table-row-click-flow-from-sidebar-node-page-neighborhood-click-neighbor-page-back-to-graph-mode}
 
@@ -16236,9 +16270,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### node page — graph + table row click flow &gt; table row navigation from node page opens target node page {#node-page-graph-table-row-click-flow-table-row-navigation-from-node-page-opens-target-node-page}
 
@@ -16254,9 +16288,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### NodeTypeBadge &gt; renders the trigger unwrapped (no tooltip) when the type is unknown to the spec {#nodetypebadge-renders-the-trigger-unwrapped-no-tooltip-when-the-type-is-unknown-to-the-spec}
 
@@ -16272,9 +16306,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.node-type-badge` | `tests`   | outbound  |
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.node-type-badge` | `tests`   | outbound  |
 
 ### NodeTypeBadge &gt; renders the trigger unwrapped when spec is undefined {#nodetypebadge-renders-the-trigger-unwrapped-when-spec-is-undefined}
 
@@ -16290,9 +16324,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.node-type-badge` | `tests`   | outbound  |
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.node-type-badge` | `tests`   | outbound  |
 
 ### NodeTypeBadge &gt; wraps the trigger in a NodeTypeTooltip resolved from the spec {#nodetypebadge-wraps-the-trigger-in-a-nodetypetooltip-resolved-from-the-spec}
 
@@ -16308,9 +16342,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.node-type-badge` | `tests`   | outbound  |
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.node-type-badge` | `tests`   | outbound  |
 
 ### nodeTypeConnections &gt; inbound entries carry the source type {#nodetypeconnections-inbound-entries-carry-the-source-type}
 
@@ -16562,9 +16596,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                      | Predicate | Direction |
-| ----------- | ---------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.node-type-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                         | Predicate | Direction |
+| ----------- | --------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.node-type-tooltip` | `tests`   | outbound  |
 
 ### nodeTypeTooltipData &gt; resolves specifier/title/description + connections for a known node type {#nodetypetooltipdata-resolves-specifier-title-description-connections-for-a-known-node-type}
 
@@ -16634,9 +16668,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                      | Predicate | Direction |
-| ----------- | ---------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.node-type-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                         | Predicate | Direction |
+| ----------- | --------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.node-type-tooltip` | `tests`   | outbound  |
 
 ### NodeTypeTooltip &gt; renders the specifier, title, and description {#nodetypetooltip-renders-the-specifier-title-and-description}
 
@@ -16652,9 +16686,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                      | Predicate | Direction |
-| ----------- | ---------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.node-type-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                         | Predicate | Direction |
+| ----------- | --------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.node-type-tooltip` | `tests`   | outbound  |
 
 ### NodeTypeTooltip &gt; shows an empty-state message when a direction has no connection types {#nodetypetooltip-shows-an-empty-state-message-when-a-direction-has-no-connection-types}
 
@@ -16670,9 +16704,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                      | Predicate | Direction |
-| ----------- | ---------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.node-type-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                         | Predicate | Direction |
+| ----------- | --------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.node-type-tooltip` | `tests`   | outbound  |
 
 ### nodeTypesForLayer (uses nodeSchemas even when layer.node_types is \[\]) &gt; data-model has an EMPTY layer.node_types but non-empty nodeSchemas {#nodetypesforlayer-uses-nodeschemas-even-when-layer-node-types-is-data-model-has-an-empty-layer-node-types-but-non-empty-nodeschemas}
 
@@ -17121,10 +17155,10 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### origin badges &gt; leaves the inspector section out for a change without an origin {#origin-badges-leaves-the-inspector-section-out-for-a-change-without-an-origin}
 
@@ -17140,10 +17174,10 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### origin badges &gt; marks who decided each change, and nothing on a change without an origin {#origin-badges-marks-who-decided-each-change-and-nothing-on-a-change-without-an-origin}
 
@@ -17159,10 +17193,10 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### origin badges &gt; shows a Tier 0 rule on hover {#origin-badges-shows-a-tier-0-rule-on-hover}
 
@@ -17178,10 +17212,10 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### origin badges &gt; shows the model, probabilities, rule, upstream and confirmation on hover {#origin-badges-shows-the-model-probabilities-rule-upstream-and-confirmation-on-hover}
 
@@ -17197,10 +17231,10 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### originDetails &gt; formats probabilities as whole percentages, clamped to 0–100% {#origindetails-formats-probabilities-as-whole-percentages-clamped-to-0-100}
 
@@ -17288,10 +17322,10 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### origin filter &gt; cuts a long decider name short in the filter {#origin-filter-cuts-a-long-decider-name-short-in-the-filter}
 
@@ -17325,10 +17359,10 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### origin filter &gt; keeps deciders named "all" or "none" apart from the fixed keys {#origin-filter-keeps-deciders-named-all-or-none-apart-from-the-fixed-keys}
 
@@ -17362,10 +17396,10 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### origin filter &gt; matches by decider, or the changes without one {#origin-filter-matches-by-decider-or-the-changes-without-one}
 
@@ -17399,10 +17433,10 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### origin filter &gt; offers All, the deciders in a fixed order, then No origin, with counts {#origin-filter-offers-all-the-deciders-in-a-fixed-order-then-no-origin-with-counts}
 
@@ -17436,10 +17470,10 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### origin filter &gt; offers nothing when no change carries an origin {#origin-filter-offers-nothing-when-no-change-carries-an-origin}
 
@@ -17545,10 +17579,10 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### origin robustness &gt; cuts a long unknown decider name short in the badge {#origin-robustness-cuts-a-long-unknown-decider-name-short-in-the-badge}
 
@@ -17564,10 +17598,10 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### origin robustness &gt; renders a hand-edited origin with fields of the wrong type, keeping only what is well-typed {#origin-robustness-renders-a-hand-edited-origin-with-fields-of-the-wrong-type-keeping-only-what-is-well-typed}
 
@@ -17583,10 +17617,10 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### PageView — accessible structure &gt; tables expose ARIA table/row/columnheader/cell roles for header-to-cell association {#pageview-accessible-structure-tables-expose-aria-table-row-columnheader-cell-roles-for-header-to-cell-association}
 
@@ -17602,9 +17636,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — accessible structure &gt; wraps the breadcrumb in a labeled nav landmark {#pageview-accessible-structure-wraps-the-breadcrumb-in-a-labeled-nav-landmark}
 
@@ -17620,9 +17654,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — breadcrumb navigation &gt; clicking a "layer" crumb calls setView + selectLayer {#pageview-breadcrumb-navigation-clicking-a-layer-crumb-calls-setview-selectlayer}
 
@@ -17638,9 +17672,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — breadcrumb navigation &gt; clicking a "section" crumb calls setView {#pageview-breadcrumb-navigation-clicking-a-section-crumb-calls-setview}
 
@@ -17656,9 +17690,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — breadcrumb navigation &gt; the current (terminal) crumb has no target and renders as plain text, not a button {#pageview-breadcrumb-navigation-the-current-terminal-crumb-has-no-target-and-renders-as-plain-text-not-a-button}
 
@@ -17674,9 +17708,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — cross-view navigation from node types + edge predicates &gt; a row's remaining plain cell still navigates via the row's own target {#pageview-cross-view-navigation-from-node-types-edge-predicates-a-row-s-remaining-plain-cell-still-navigates-via-the-row-s-own-target}
 
@@ -17692,9 +17726,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — cross-view navigation from node types + edge predicates &gt; clicking a nodeType cell navigates to the Schema view entry, independent of the row's own target {#pageview-cross-view-navigation-from-node-types-edge-predicates-clicking-a-nodetype-cell-navigates-to-the-schema-view-entry-independent-of-the-row-s-own-target}
 
@@ -17710,9 +17744,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — cross-view navigation from node types + edge predicates &gt; clicking a predicate cell backed by a real edge navigates to the edge's SOURCE node with the edge highlighted {#pageview-cross-view-navigation-from-node-types-edge-predicates-clicking-a-predicate-cell-backed-by-a-real-edge-navigates-to-the-edge-s-source-node-with-the-edge-highlighted}
 
@@ -17728,9 +17762,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — cross-view navigation from node types + edge predicates &gt; the highlight from a predicate click is transient — the next explicit selection clears it {#pageview-cross-view-navigation-from-node-types-edge-predicates-the-highlight-from-a-predicate-click-is-transient-the-next-explicit-selection-clears-it}
 
@@ -17746,9 +17780,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — description section (#593) &gt; shows a layer summary as plain text above the description {#pageview-description-section-593-shows-a-layer-summary-as-plain-text-above-the-description}
 
@@ -17764,9 +17798,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — description section (#593) &gt; shows no description section when there is no description {#pageview-description-section-593-shows-no-description-section-when-there-is-no-description}
 
@@ -17782,9 +17816,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — node type + predicate cell tooltips &gt; a cell without tooltip metadata renders as plain, non-interactive text {#pageview-node-type-predicate-cell-tooltips-a-cell-without-tooltip-metadata-renders-as-plain-non-interactive-text}
 
@@ -17800,9 +17834,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — node type + predicate cell tooltips &gt; a nodeType cell triggers the rich NodeTypeTooltip on hover/focus {#pageview-node-type-predicate-cell-tooltips-a-nodetype-cell-triggers-the-rich-nodetypetooltip-on-hover-focus}
 
@@ -17818,9 +17852,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — node type + predicate cell tooltips &gt; a predicate cell triggers the rich PredicateTooltip on hover/focus {#pageview-node-type-predicate-cell-tooltips-a-predicate-cell-triggers-the-rich-predicatetooltip-on-hover-focus}
 
@@ -17836,9 +17870,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — description section (#593) &gt; shows the description above the stats and facts, rendered as markdown {#pageview-description-section-593-shows-the-description-above-the-stats-and-facts-rendered-as-markdown}
 
@@ -17855,10 +17889,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
-| inter-layer | `ux.subview.page-view`                       | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — table row navigation &gt; a row without a target renders as plain text, not an interactive row {#pageview-table-row-navigation-a-row-without-a-target-renders-as-plain-text-not-an-interactive-row}
 
@@ -17874,9 +17907,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — table row navigation &gt; clicking a nodeType cell calls navigateToSpecNode using its own resolved target {#pageview-table-row-navigation-clicking-a-nodetype-cell-calls-navigatetospecnode-using-its-own-resolved-target}
 
@@ -17892,9 +17925,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### PageView — table row navigation &gt; clicking a row's fallback cell calls navigateToElement using the row's own target {#pageview-table-row-navigation-clicking-a-row-s-fallback-cell-calls-navigatetoelement-using-the-row-s-own-target}
 
@@ -17910,9 +17943,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.page-view` | `tests`   | outbound  |
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.subview.page-view` | `tests`   | outbound  |
 
 ### persist hydration validates graphLayout/nodeMarginPreset/showInterLayerNodes &gt; falls back to organic for a dropped layout (%s) saved by an earlier version {#persist-hydration-validates-graphlayout-nodemarginpreset-showinterlayernodes-falls-back-to-organic-for-a-dropped-layout-s-saved-by-an-earlier-version}
 
@@ -18090,9 +18123,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.pill-node` | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.pill-node` | `tests`   | outbound  |
 
 ### PillNode — kind label NodeTypeTooltip &gt; renders the plain kind label (no tooltip) when spec is not provided {#pillnode-kind-label-nodetypetooltip-renders-the-plain-kind-label-no-tooltip-when-spec-is-not-provided}
 
@@ -18108,9 +18141,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.pill-node` | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.pill-node` | `tests`   | outbound  |
 
 ### PillNode — kind label NodeTypeTooltip &gt; shows the NodeTypeTooltip on hover using kind as the type id (Model pill mode) {#pillnode-kind-label-nodetypetooltip-shows-the-nodetypetooltip-on-hover-using-kind-as-the-type-id-model-pill-mode}
 
@@ -18126,9 +18159,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.pill-node` | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.pill-node` | `tests`   | outbound  |
 
 ### PillNode — kind label NodeTypeTooltip &gt; shows the NodeTypeTooltip using an explicit typeId override (Schema view) {#pillnode-kind-label-nodetypetooltip-shows-the-nodetypetooltip-using-an-explicit-typeid-override-schema-view}
 
@@ -18144,9 +18177,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.pill-node` | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.pill-node` | `tests`   | outbound  |
 
 ### PillNode — selection + accessibility parity with the default GraphNode &gt; clicking the node calls onSelect with its id (and stops propagation) {#pillnode-selection-accessibility-parity-with-the-default-graphnode-clicking-the-node-calls-onselect-with-its-id-and-stops-propagation}
 
@@ -18162,9 +18195,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.pill-node` | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.pill-node` | `tests`   | outbound  |
 
 ### PillNode — selection + accessibility parity with the default GraphNode &gt; has no role/tabIndex when onSelect is not provided (read-only usage) {#pillnode-selection-accessibility-parity-with-the-default-graphnode-has-no-role-tabindex-when-onselect-is-not-provided-read-only-usage}
 
@@ -18180,9 +18213,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.pill-node` | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.pill-node` | `tests`   | outbound  |
 
 ### PillNode — selection + accessibility parity with the default GraphNode &gt; is a keyboard-focusable button that activates on Enter/Space {#pillnode-selection-accessibility-parity-with-the-default-graphnode-is-a-keyboard-focusable-button-that-activates-on-enter-space}
 
@@ -18198,9 +18231,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.pill-node` | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.pill-node` | `tests`   | outbound  |
 
 ### PillNode — selection + accessibility parity with the default GraphNode &gt; reflects selected state via the "selected" class and aria-pressed {#pillnode-selection-accessibility-parity-with-the-default-graphnode-reflects-selected-state-via-the-selected-class-and-aria-pressed}
 
@@ -18216,9 +18249,9 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.pill-node` | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.pill-node` | `tests`   | outbound  |
 
 ### planVerification: fetching &gt; asks for the plan against the as-built, both ids encoded {#planverification-fetching-asks-for-the-plan-against-the-as-built-both-ids-encoded}
 
@@ -18562,9 +18595,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                      | Predicate | Direction |
-| ----------- | ---------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.predicate-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                         | Predicate | Direction |
+| ----------- | --------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.predicate-tooltip` | `tests`   | outbound  |
 
 ### PredicateTooltip &gt; hover delay &gt; never opens if the pointer leaves before the delay {#predicatetooltip-hover-delay-never-opens-if-the-pointer-leaves-before-the-delay}
 
@@ -18580,9 +18613,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                      | Predicate | Direction |
-| ----------- | ---------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.predicate-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                         | Predicate | Direction |
+| ----------- | --------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.predicate-tooltip` | `tests`   | outbound  |
 
 ### PredicateTooltip &gt; hover delay &gt; waits 3s of hover before opening, so it does not compete with clicking the predicate {#predicatetooltip-hover-delay-waits-3s-of-hover-before-opening-so-it-does-not-compete-with-clicking-the-predicate}
 
@@ -18598,9 +18631,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                      | Predicate | Direction |
-| ----------- | ---------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.predicate-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                         | Predicate | Direction |
+| ----------- | --------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.predicate-tooltip` | `tests`   | outbound  |
 
 ### PredicateTooltip &gt; renders the predicate name, its known definition, and the type diagram {#predicatetooltip-renders-the-predicate-name-its-known-definition-and-the-type-diagram}
 
@@ -18616,9 +18649,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                      | Predicate | Direction |
-| ----------- | ---------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.predicate-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                         | Predicate | Direction |
+| ----------- | --------------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.predicate-tooltip` | `tests`   | outbound  |
 
 ### relationshipsForElement &gt; counts reconcile with the raw links touching the element {#relationshipsforelement-counts-reconcile-with-the-raw-links-touching-the-element}
 
@@ -18761,10 +18794,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — a blocked delete: clearing, and a blocker that appears later &gt; puts a kept delete back to "needs decision" when it gains a blocker {#review-a-blocked-delete-clearing-and-a-blocker-that-appears-later-puts-a-kept-delete-back-to-needs-decision-when-it-gains-a-blocker}
 
@@ -18780,10 +18813,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — a delete still in use &gt; groups it under Blocked deletes and resolves it by deleting the links too {#review-a-delete-still-in-use-groups-it-under-blocked-deletes-and-resolves-it-by-deleting-the-links-too}
 
@@ -18799,10 +18832,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — a delete still in use &gt; holds Apply while the blocked delete is undecided {#review-a-delete-still-in-use-holds-apply-while-the-blocked-delete-is-undecided}
 
@@ -18819,11 +18852,11 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate | Direction |
-| ----------- | --------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector`    | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.changeset-review-panel` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`               | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-review-list`          | `tests`   | outbound  |
 
 ### review — a settled changeset &gt; shows each change of a discarded changeset as not applied {#review-a-settled-changeset-shows-each-change-of-a-discarded-changeset-as-not-applied}
 
@@ -18839,10 +18872,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — a settled changeset &gt; shows each change of an applied changeset as landed, not as needing a decision {#review-a-settled-changeset-shows-each-change-of-an-applied-changeset-as-landed-not-as-needing-a-decision}
 
@@ -18858,10 +18891,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — an older dr CLI (no review API) &gt; falls back to this browser when PUT .../review is missing (404, no error body) {#review-an-older-dr-cli-no-review-api-falls-back-to-this-browser-when-put-review-is-missing-404-no-error-body}
 
@@ -18877,10 +18910,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — an older dr CLI (no review API) &gt; keeps verdicts in this browser, hides Drop and applies without a body {#review-an-older-dr-cli-no-review-api-keeps-verdicts-in-this-browser-hides-drop-and-applies-without-a-body}
 
@@ -18896,10 +18929,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — Apply &gt; applies with changes undecided, says how many land as kept, and drops nothing it wasn't told to {#review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasn-t-told-to}
 
@@ -18916,12 +18949,12 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate | Direction |
-| ----------- | --------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.apply-review`           | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.changeset-inspector`    | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.changeset-review-panel` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`               | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-review-list`          | `tests`   | outbound  |
+| inter-layer | `ux.view.apply-review`                      | `tests`   | outbound  |
 
 ### review — Apply &gt; discards after confirmation {#review-apply-discards-after-confirmation}
 
@@ -18937,10 +18970,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — Apply &gt; keeps Apply shut after it succeeds until the changeset reads as committed {#review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed}
 
@@ -18956,10 +18989,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — Apply &gt; lists what lands and what is left out, then commits with the drop list {#review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list}
 
@@ -18975,10 +19008,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — Apply &gt; names the links a refused delete still has (422 blockers) {#review-apply-names-the-links-a-refused-delete-still-has-422-blockers}
 
@@ -18994,10 +19027,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — Apply &gt; says nothing was written when the model drifted (409) {#review-apply-says-nothing-was-written-when-the-model-drifted-409}
 
@@ -19013,10 +19046,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — Apply &gt; shows the server's reason for any other refusal {#review-apply-shows-the-server-s-reason-for-any-other-refusal}
 
@@ -19032,10 +19065,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — Apply &gt; waits on DrBot while a change is asked about {#review-apply-waits-on-drbot-while-a-change-is-asked-about}
 
@@ -19051,10 +19084,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — Ask DrBot &gt; doesn't post a comment on an element this changeset adds, and says so {#review-ask-drbot-doesn-t-post-a-comment-on-an-element-this-changeset-adds-and-says-so}
 
@@ -19070,10 +19103,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — Ask DrBot &gt; posts the note as a comment on a model element, and reports a failed post {#review-ask-drbot-posts-the-note-as-a-comment-on-a-model-element-and-reports-a-failed-post}
 
@@ -19089,10 +19122,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### reviewCounts (the definition shared with the dr CLI list) &gt; counts a delete with blockers (not a pair member) in total {#reviewcounts-the-definition-shared-with-the-dr-cli-list-counts-a-delete-with-blockers-not-a-pair-member-in-total}
 
@@ -19144,10 +19177,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — deciding changes (dr CLI with review) &gt; heads an added element's inspector with its layer, labelled rows and links grouped by direction {#review-deciding-changes-dr-cli-with-review-heads-an-added-element-s-inspector-with-its-layer-labelled-rows-and-links-grouped-by-direction}
 
@@ -19163,10 +19196,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — deciding changes (dr CLI with review) &gt; keeps the routine updates in bulk {#review-deciding-changes-dr-cli-with-review-keeps-the-routine-updates-in-bulk}
 
@@ -19182,10 +19215,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — deciding changes (dr CLI with review) &gt; labels the columns and the two chip shapes, and draws a link as source → predicate → target {#review-deciding-changes-dr-cli-with-review-labels-the-columns-and-the-two-chip-shapes-and-draws-a-link-as-source-predicate-target}
 
@@ -19201,10 +19234,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — deciding changes (dr CLI with review) &gt; names the bulk keep by what's decided: all, the other N, or all but the blocked deletes {#review-deciding-changes-dr-cli-with-review-names-the-bulk-keep-by-what-s-decided-all-the-other-n-or-all-but-the-blocked-deletes}
 
@@ -19220,10 +19253,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate | Direction |
-| ----------- | --------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-review-panel` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`               | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-review-list`          | `tests`   | outbound  |
 
 ### review — deciding changes (dr CLI with review) &gt; opens a change from the list in the inspector {#review-deciding-changes-dr-cli-with-review-opens-a-change-from-the-list-in-the-inspector}
 
@@ -19239,10 +19272,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — deciding changes (dr CLI with review) &gt; opens the element in Impact from its neighbourhood {#review-deciding-changes-dr-cli-with-review-opens-the-element-in-impact-from-its-neighbourhood}
 
@@ -19258,10 +19291,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — deciding changes (dr CLI with review) &gt; records Keep from the inspector and flips the row {#review-deciding-changes-dr-cli-with-review-records-keep-from-the-inspector-and-flips-the-row}
 
@@ -19277,10 +19310,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — deciding changes (dr CLI with review) &gt; rolls the verdict back and says why when the server refuses it {#review-deciding-changes-dr-cli-with-review-rolls-the-verdict-back-and-says-why-when-the-server-refuses-it}
 
@@ -19296,10 +19329,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — deciding changes (dr CLI with review) &gt; says when an element has no source reference instead of hiding the section {#review-deciding-changes-dr-cli-with-review-says-when-an-element-has-no-source-reference-instead-of-hiding-the-section}
 
@@ -19315,10 +19348,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — deciding changes (dr CLI with review) &gt; sends the note with a Drop, and warns what a dropped add takes with it {#review-deciding-changes-dr-cli-with-review-sends-the-note-with-a-drop-and-warns-what-a-dropped-add-takes-with-it}
 
@@ -19334,10 +19367,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — deciding changes (dr CLI with review) &gt; shows a link change as a card: source, predicate, target {#review-deciding-changes-dr-cli-with-review-shows-a-link-change-as-a-card-source-predicate-target}
 
@@ -19353,10 +19386,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — deciding changes (dr CLI with review) &gt; summarises what needs a decision and offers Apply with the undecided landing as kept {#review-deciding-changes-dr-cli-with-review-summarises-what-needs-a-decision-and-offers-apply-with-the-undecided-landing-as-kept}
 
@@ -19373,11 +19406,11 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate | Direction |
-| ----------- | --------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector`    | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.changeset-review-panel` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`               | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-review-list`          | `tests`   | outbound  |
 
 ### review — drift before Apply &gt; badges a drifted plan in the canvas header and the inspector {#review-drift-before-apply-badges-a-drifted-plan-in-the-canvas-header-and-the-inspector}
 
@@ -19393,12 +19426,12 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-canvas`    | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.drift-notice`        | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.drift-notice`          | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
+| inter-layer | `ux.view.changesets-view`                   | `tests`   | outbound  |
 
 ### review — drift before Apply &gt; explains the drift on the summary card and in the confirm dialog, leaving Apply to the person {#review-drift-before-apply-explains-the-drift-on-the-summary-card-and-in-the-confirm-dialog-leaving-apply-to-the-person}
 
@@ -19414,12 +19447,12 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate | Direction |
-| ----------- | --------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector`    | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.changeset-review-panel` | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.drift-notice`           | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`               | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.drift-notice`          | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-review-list`          | `tests`   | outbound  |
 
 ### review — drift before Apply &gt; keeps Apply and the 409 backstop on an older dr CLI without drift {#review-drift-before-apply-keeps-apply-and-the-409-backstop-on-an-older-dr-cli-without-drift}
 
@@ -19435,11 +19468,11 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate | Direction |
-| ----------- | --------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector`    | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.changeset-review-panel` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`               | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-review-list`          | `tests`   | outbound  |
 
 ### review — drift before Apply &gt; lists what the base changed under the changeset in the inspector overview {#review-drift-before-apply-lists-what-the-base-changed-under-the-changeset-in-the-inspector-overview}
 
@@ -19455,10 +19488,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — drift before Apply &gt; on a newer dr CLI, says a drifted plan lands over its overlaps and lists each consequence {#review-drift-before-apply-on-a-newer-dr-cli-says-a-drifted-plan-lands-over-its-overlaps-and-lists-each-consequence}
 
@@ -19474,10 +19507,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — drift before Apply &gt; on a newer dr CLI, words a drifted plan with no listed overlaps differently and shows what was not checked {#review-drift-before-apply-on-a-newer-dr-cli-words-a-drifted-plan-with-no-listed-overlaps-differently-and-shows-what-was-not-checked}
 
@@ -19493,10 +19526,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — drift before Apply &gt; says plainly when drift could not be checked, without holding Apply {#review-drift-before-apply-says-plainly-when-drift-could-not-be-checked-without-holding-apply}
 
@@ -19512,11 +19545,11 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate | Direction |
-| ----------- | --------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector`    | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.changeset-review-panel` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`               | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-review-list`          | `tests`   | outbound  |
 
 ### review — drift before Apply &gt; shows no drift badge on a verification record or on content-free drift {#review-drift-before-apply-shows-no-drift-badge-on-a-verification-record-or-on-content-free-drift}
 
@@ -19532,11 +19565,11 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.drift-notice`        | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.drift-notice`          | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — progress while Apply commits &gt; drops the stopped bar once a decision changes after a refusal {#review-progress-while-apply-commits-drops-the-stopped-bar-once-a-decision-changes-after-a-refusal}
 
@@ -19552,10 +19585,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — progress while Apply commits &gt; is indeterminate until the server reports, then fills with the count and phase {#review-progress-while-apply-commits-is-indeterminate-until-the-server-reports-then-fills-with-the-count-and-phase}
 
@@ -19571,10 +19604,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — progress while Apply commits &gt; shows a refusal inline after the progress it got to {#review-progress-while-apply-commits-shows-a-refusal-inline-after-the-progress-it-got-to}
 
@@ -19590,10 +19623,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — purpose and actions &gt; explains a refused commit of a verification record inline, not as drift {#review-purpose-and-actions-explains-a-refused-commit-of-a-verification-record-inline-not-as-drift}
 
@@ -19609,11 +19642,11 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate | Direction |
-| ----------- | --------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector`    | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.changeset-review-panel` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`               | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-review-list`          | `tests`   | outbound  |
 
 ### review — purpose and actions &gt; keeps Apply and Discard on an older dr CLI that sends no actions {#review-purpose-and-actions-keeps-apply-and-discard-on-an-older-dr-cli-that-sends-no-actions}
 
@@ -19629,11 +19662,11 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate | Direction |
-| ----------- | --------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector`    | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.changeset-review-panel` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`               | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-review-list`          | `tests`   | outbound  |
 
 ### review — purpose and actions &gt; offers a verification record Discard but no Apply {#review-purpose-and-actions-offers-a-verification-record-discard-but-no-apply}
 
@@ -19649,11 +19682,11 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate | Direction |
-| ----------- | --------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector`    | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.changeset-review-panel` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`               | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-review-list`          | `tests`   | outbound  |
 
 ### review — purpose and actions &gt; offers an upgrade record Discard but no Apply, and says what to do with it {#review-purpose-and-actions-offers-an-upgrade-record-discard-but-no-apply-and-says-what-to-do-with-it}
 
@@ -19669,10 +19702,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — PUT ordering and rollback &gt; on a refused PUT restores only the verdict, keeping a refetch that landed meanwhile {#review-put-ordering-and-rollback-on-a-refused-put-restores-only-the-verdict-keeping-a-refetch-that-landed-meanwhile}
 
@@ -19688,10 +19721,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — PUT ordering and rollback &gt; serialises back-to-back PUTs in order and keeps both verdicts {#review-put-ordering-and-rollback-serialises-back-to-back-puts-in-order-and-keeps-both-verdicts}
 
@@ -19707,10 +19740,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### review — since your last review &gt; opens on what DrBot changed: revised, new and withdrawn {#review-since-your-last-review-opens-on-what-drbot-changed-revised-new-and-withdrawn}
 
@@ -19726,10 +19759,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate | Direction |
-| ----------- | ------------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.changeset-inspector` | `tests`   | outbound  |
-| inter-layer | `business.businessservice.changeset-review`            | `tests`   | outbound  |
+| Type        | Related Element                             | Predicate | Direction |
+| ----------- | ------------------------------------------- | --------- | --------- |
+| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
 ### revisionDiff (via buildReviewModel) &gt; is null before any review {#revisiondiff-via-buildreviewmodel-is-null-before-any-review}
 
@@ -19799,9 +19832,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### RichTooltip — show/hide + accessibility &gt; is not rendered until triggered {#richtooltip-show-hide-accessibility-is-not-rendered-until-triggered}
 
@@ -19817,9 +19850,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### RichTooltip — show/hide + accessibility &gt; keeps the trigger's own aria-describedby and restores it on close {#richtooltip-show-hide-accessibility-keeps-the-trigger-s-own-aria-describedby-and-restores-it-on-close}
 
@@ -19835,9 +19868,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### RichTooltip — show/hide + accessibility &gt; opens immediately on focus and closes immediately on blur {#richtooltip-show-hide-accessibility-opens-immediately-on-focus-and-closes-immediately-on-blur}
 
@@ -19853,9 +19886,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### RichTooltip — show/hide + accessibility &gt; opens on hover after the open delay and closes after the close delay {#richtooltip-show-hide-accessibility-opens-on-hover-after-the-open-delay-and-closes-after-the-close-delay}
 
@@ -19871,9 +19904,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### RichTooltip — show/hide + accessibility &gt; puts aria-describedby on the wrapper when the trigger has nothing focusable {#richtooltip-show-hide-accessibility-puts-aria-describedby-on-the-wrapper-when-the-trigger-has-nothing-focusable}
 
@@ -19889,9 +19922,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### RichTooltip — show/hide + accessibility &gt; stays open while the pointer moves into the card itself {#richtooltip-show-hide-accessibility-stays-open-while-the-pointer-moves-into-the-card-itself}
 
@@ -19907,9 +19940,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### RichTooltip — show/hide + accessibility &gt; wires aria-describedby on the focusable trigger (not the wrapper) to the open card id {#richtooltip-show-hide-accessibility-wires-aria-describedby-on-the-focusable-trigger-not-the-wrapper-to-the-open-card-id}
 
@@ -19925,9 +19958,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### sameViewport &gt; compares values, and treats two nulls as equal {#sameviewport-compares-values-and-treats-two-nulls-as-equal}
 
@@ -20015,9 +20048,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### schema view &gt; toggling the same layer between Model and Schema shows different content {#schema-view-toggling-the-same-layer-between-model-and-schema-shows-different-content}
 
@@ -20033,9 +20067,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `tests`   | outbound  |
+| Type        | Related Element       | Predicate | Direction |
+| ----------- | --------------------- | --------- | --------- |
+| inter-layer | `ux.view.model-view`  | `tests`   | outbound  |
+| inter-layer | `ux.view.schema-view` | `tests`   | outbound  |
 
 ### search index &gt; groups results by layer in spec order and caps them {#search-index-groups-results-by-layer-in-spec-order-and-caps-them}
 
@@ -20469,9 +20504,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.app-shell` | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.app-shell` | `tests`   | outbound  |
 
 ### shell &gt; favicon is linked and served (no /favicon.ico 404) {#shell-favicon-is-linked-and-served-no-favicon-ico-404}
 
@@ -20487,9 +20522,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.app-shell` | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.app-shell` | `tests`   | outbound  |
 
 ### shell footer &gt; shows the spec manifest's version and the CLI version /health reports {#shell-footer-shows-the-spec-manifest-s-version-and-the-cli-version-health-reports}
 
@@ -20506,10 +20541,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.left-rail`  | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.status-bar` | `tests`   | outbound  |
+| Type        | Related Element                  | Predicate | Direction |
+| ----------- | -------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.left-rail`  | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.status-bar` | `tests`   | outbound  |
 
 ### shell footer &gt; shows — when the server sends no spec or CLI version {#shell-footer-shows-when-the-server-sends-no-spec-or-cli-version}
 
@@ -20526,10 +20561,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.left-rail`  | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.status-bar` | `tests`   | outbound  |
+| Type        | Related Element                  | Predicate | Direction |
+| ----------- | -------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.left-rail`  | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.status-bar` | `tests`   | outbound  |
 
 ### shell &gt; nav rail shows the 4 sections and, when Model is expanded, 12 layers with API counts {#shell-nav-rail-shows-the-4-sections-and-when-model-is-expanded-12-layers-with-api-counts}
 
@@ -20545,9 +20580,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.app-shell` | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.app-shell` | `tests`   | outbound  |
 
 ### shell params &gt; reads ?seq= as a whole number only, as the router hands it over (number) or quoted (string) {#shell-params-reads-seq-as-a-whole-number-only-as-the-router-hands-it-over-number-or-quoted-string}
 
@@ -20602,10 +20637,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate | Direction |
-| ----------- | --------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.app-shell`  | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.status-bar` | `tests`   | outbound  |
+| Type        | Related Element                  | Predicate | Direction |
+| ----------- | -------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.app-shell`  | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.status-bar` | `tests`   | outbound  |
 
 ### shell &gt; the light/dark SegmentedControl toggles body.dark-canvas and flips a canvas color {#shell-the-light-dark-segmentedcontrol-toggles-body-dark-canvas-and-flips-a-canvas-color}
 
@@ -20621,9 +20656,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.app-shell` | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.app-shell` | `tests`   | outbound  |
 
 ### shell &gt; topbar, nav rail and statusbar are present and sized (54 / 244 / 28) {#shell-topbar-nav-rail-and-statusbar-are-present-and-sized-54-244-28}
 
@@ -20639,9 +20674,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.app-shell` | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.app-shell` | `tests`   | outbound  |
 
 ### shortName &gt; falls back to the segment after the last dot when prefix differs {#shortname-falls-back-to-the-segment-after-the-last-dot-when-prefix-differs}
 
@@ -21379,9 +21414,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 | Type        | Related Element                                    | Predicate | Direction |
 | ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.left-rail`       | `tests`   | outbound  |
-| inter-layer | `application.applicationcomponent.status-bar`      | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.web-socket-client` | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.left-rail`                    | `tests`   | outbound  |
+| inter-layer | `ux.librarycomponent.status-bar`                   | `tests`   | outbound  |
 
 ### Tier1Panel — cap edge cases &gt; rounds down like the CLI without percentUsed {#tier1panel-cap-edge-cases-rounds-down-like-the-cli-without-percentused}
 
@@ -21397,9 +21432,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel — cap edge cases &gt; says the cap is reached in its own words for a CLI that sends no reason when capped {#tier1panel-cap-edge-cases-says-the-cap-is-reached-in-its-own-words-for-a-cli-that-sends-no-reason-when-capped}
 
@@ -21415,9 +21450,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel — cap edge cases &gt; says Tier 1 asks nothing at a $0 cap: no bar, no reset date, no red {#tier1panel-cap-edge-cases-says-tier-1-asks-nothing-at-a-0-cap-no-bar-no-reset-date-no-red}
 
@@ -21433,9 +21468,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel — cap edge cases &gt; shows the server's reason when capped, not its own words {#tier1panel-cap-edge-cases-shows-the-server-s-reason-when-capped-not-its-own-words}
 
@@ -21451,9 +21486,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel — cap edge cases &gt; uses the server's percentUsed for the bar and the fallback warning {#tier1panel-cap-edge-cases-uses-the-server-s-percentused-for-the-bar-and-the-fallback-warning}
 
@@ -21469,9 +21504,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel &gt; folds to one line when off, with the reason and the enable command inside {#tier1panel-folds-to-one-line-when-off-with-the-reason-and-the-enable-command-inside}
 
@@ -21487,9 +21522,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel &gt; gives the reason and the missing key without credentials {#tier1panel-gives-the-reason-and-the-missing-key-without-credentials}
 
@@ -21505,9 +21540,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel &gt; gives the reason and the warnings when misconfigured, without a spend bar {#tier1panel-gives-the-reason-and-the-warnings-when-misconfigured-without-a-spend-bar}
 
@@ -21523,9 +21558,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel &gt; gives the server's reason when capped {#tier1panel-gives-the-server-s-reason-when-capped}
 
@@ -21541,9 +21576,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel — malformed bodies render, never crash &gt; %s {#tier1panel-malformed-bodies-render-never-crash-s}
 
@@ -21559,9 +21594,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel — malformed bodies render, never crash &gt; shows the count and what is left when the body leaves them out {#tier1panel-malformed-bodies-render-never-crash-shows-the-count-and-what-is-left-when-the-body-leaves-them-out}
 
@@ -21577,9 +21612,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel — mode and routing &gt; lists OpenRouter's allowed upstreams, no fallbacks and no data collection {#tier1panel-mode-and-routing-lists-openrouter-s-allowed-upstreams-no-fallbacks-and-no-data-collection}
 
@@ -21597,10 +21632,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
-| inter-layer | `product.feature.tier1-mode-and-routing`       | `tests`   | outbound  |
+| Type        | Related Element                          | Predicate | Direction |
+| ----------- | ---------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.tier1-mode-and-routing` | `tests`   | outbound  |
+| inter-layer | `ux.subview.tier1-panel`                 | `tests`   | outbound  |
 
 ### Tier1Panel — mode and routing &gt; says whether Tier 1 stages without the agent, and why {#tier1panel-mode-and-routing-says-whether-tier-1-stages-without-the-agent-and-why}
 
@@ -21617,10 +21652,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
-| inter-layer | `product.feature.tier1-mode-and-routing`       | `tests`   | outbound  |
+| Type        | Related Element                          | Predicate | Direction |
+| ----------- | ---------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.tier1-mode-and-routing` | `tests`   | outbound  |
+| inter-layer | `ux.subview.tier1-panel`                 | `tests`   | outbound  |
 
 ### Tier1Panel — mode and routing &gt; shows no routing row for other providers {#tier1panel-mode-and-routing-shows-no-routing-row-for-other-providers}
 
@@ -21637,9 +21672,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel &gt; only reads: a GET with no body {#tier1panel-only-reads-a-get-with-no-body}
 
@@ -21655,9 +21690,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel &gt; renders nothing for a JSON body that is not a Tier 1 status {#tier1panel-renders-nothing-for-a-json-body-that-is-not-a-tier-1-status}
 
@@ -21673,9 +21708,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel &gt; renders nothing on %s from a dr CLI without /api/tier1, after one fetch and no retry {#tier1panel-renders-nothing-on-s-from-a-dr-cli-without-api-tier1-after-one-fetch-and-no-retry}
 
@@ -21691,9 +21726,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel &gt; retries a server error once before saying so {#tier1panel-retries-a-server-error-once-before-saying-so}
 
@@ -21709,9 +21744,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel &gt; says the status couldn't be read on a server error {#tier1panel-says-the-status-couldn-t-be-read-on-a-server-error}
 
@@ -21727,9 +21762,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel &gt; says where each credential comes from, never more {#tier1panel-says-where-each-credential-comes-from-never-more}
 
@@ -21745,9 +21780,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel &gt; shows no warning below 80% of the cap {#tier1panel-shows-no-warning-below-80-of-the-cap}
 
@@ -21763,9 +21798,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel &gt; shows state, provider and model, and the spend against the cap with the 80% warning {#tier1panel-shows-state-provider-and-model-and-the-spend-against-the-cap-with-the-80-warning}
 
@@ -21781,9 +21816,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel &gt; sits in the Changesets inbox {#tier1panel-sits-in-the-changesets-inbox}
 
@@ -21799,9 +21834,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel — warming &gt; gives the server's reason when the warming object is malformed {#tier1panel-warming-gives-the-server-s-reason-when-the-warming-object-is-malformed}
 
@@ -21818,9 +21853,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### Tier1Panel — warming &gt; refetches while warming and stops once Tier 1 is on {#tier1panel-warming-refetches-while-warming-and-stops-once-tier-1-is-on}
 
@@ -21857,10 +21892,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
-| inter-layer | `product.feature.tier1-warming-progress`       | `tests`   | outbound  |
+| Type        | Related Element                          | Predicate | Direction |
+| ----------- | ---------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.tier1-warming-progress` | `tests`   | outbound  |
+| inter-layer | `ux.subview.tier1-panel`                 | `tests`   | outbound  |
 
 ### Tier1Panel — warming &gt; shows the fill's progress, time left and cost so far {#tier1panel-warming-shows-the-fill-s-progress-time-left-and-cost-so-far}
 
@@ -21878,10 +21913,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
-| inter-layer | `product.feature.tier1-warming-progress`       | `tests`   | outbound  |
+| Type        | Related Element                          | Predicate | Direction |
+| ----------- | ---------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.tier1-warming-progress` | `tests`   | outbound  |
+| inter-layer | `ux.subview.tier1-panel`                 | `tests`   | outbound  |
 
 ### toChangeRow &gt; derives op, meta, elementId, layer, detail and hasDiff {#tochangerow-derives-op-meta-elementid-layer-detail-and-hasdiff}
 
@@ -22424,26 +22459,6 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 | ----------- | ------------------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationservice.changeset-review-model` | `tests`   | outbound  |
 
-### toReviewItems names element and link-end types by their display name {#toreviewitems-names-element-and-link-end-types-by-their-display-name}
-
-**ID**: `testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name`
-
-**Type**: `testcasesketch`
-
-#### Attributes
-
-| Name                 | Value                                                                                                                                                                                                                                     |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| description          | A review item's type line reads 'application · Application Service' and its summary 'Adds this Application Service'; a link end keeps its type id and adds typeName; a caller's typeNameOf (the spec's title) wins over splitting the id. |
-| implementationFormat | automated                                                                                                                                                                                                                                 |
-| status               | draft                                                                                                                                                                                                                                     |
-
-#### Relationships
-
-| Type        | Related Element                                         | Predicate | Direction |
-| ----------- | ------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationservice.changeset-review-model` | `tests`   | outbound  |
-
 ### toReviewItems &gt; names element and link-end types by their display name (#605) {#toreviewitems-names-element-and-link-end-types-by-their-display-name-605}
 
 **ID**: `testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name-605`
@@ -22786,9 +22801,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.rich-tooltip` | `tests`   | outbound  |
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.rich-tooltip` | `tests`   | outbound  |
 
 ### topbar search &gt; a chosen element is revealed inside its open type group in the nav tree {#topbar-search-a-chosen-element-is-revealed-inside-its-open-type-group-in-the-nav-tree}
 
@@ -22804,9 +22819,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.topbar-search` | `tests`   | outbound  |
+| Type        | Related Element         | Predicate | Direction |
+| ----------- | ----------------------- | --------- | --------- |
+| inter-layer | `ux.view.topbar-search` | `tests`   | outbound  |
 
 ### topbar search &gt; a node-type result opens it in the Schema view {#topbar-search-a-node-type-result-opens-it-in-the-schema-view}
 
@@ -22823,10 +22838,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.topbar-search` | `tests`   | outbound  |
-| inter-layer | `product.feature.topbar-search`                  | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.topbar-search` | `tests`   | outbound  |
+| inter-layer | `ux.view.topbar-search`         | `tests`   | outbound  |
 
 ### topbar search &gt; keyboard: slash and Cmd-K focus it, arrows move aria-activedescendant, Escape closes {#topbar-search-keyboard-slash-and-cmd-k-focus-it-arrows-move-aria-activedescendant-escape-closes}
 
@@ -22843,11 +22858,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate   | Direction |
-| ----------- | ------------------------------------------------ | ----------- | --------- |
-| inter-layer | `motivation.requirement.wcag-21-aa-compliance`   | `satisfies` | outbound  |
-| inter-layer | `application.applicationcomponent.topbar-search` | `tests`     | outbound  |
-| inter-layer | `ux.view.topbar-search`                          | `tests`     | outbound  |
+| Type        | Related Element                                | Predicate   | Direction |
+| ----------- | ---------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.wcag-21-aa-compliance` | `satisfies` | outbound  |
+| inter-layer | `ux.view.topbar-search`                        | `tests`     | outbound  |
 
 ### topbar search &gt; says so when nothing matches {#topbar-search-says-so-when-nothing-matches}
 
@@ -22863,10 +22877,10 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationcomponent.topbar-search` | `tests`   | outbound  |
-| inter-layer | `product.feature.topbar-search`                  | `tests`   | outbound  |
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.topbar-search` | `tests`   | outbound  |
+| inter-layer | `ux.view.topbar-search`         | `tests`   | outbound  |
 
 ### topbar search &gt; typing lists grouped results and Enter on an element navigates as a nav-tree leaf does {#topbar-search-typing-lists-grouped-results-and-enter-on-an-element-navigates-as-a-nav-tree-leaf-does}
 
@@ -22883,11 +22897,11 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate   | Direction |
-| ----------- | ------------------------------------------------ | ----------- | --------- |
-| inter-layer | `motivation.requirement.find-anything-by-name`   | `satisfies` | outbound  |
-| inter-layer | `application.applicationcomponent.topbar-search` | `tests`     | outbound  |
-| inter-layer | `product.feature.topbar-search`                  | `tests`     | outbound  |
+| Type        | Related Element                                | Predicate   | Direction |
+| ----------- | ---------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.find-anything-by-name` | `satisfies` | outbound  |
+| inter-layer | `product.feature.topbar-search`                | `tests`     | outbound  |
+| inter-layer | `ux.view.topbar-search`                        | `tests`     | outbound  |
 
 ### type bands name types without the layer prefix &gt; drops the layer word and makes the type plural {#type-bands-name-types-without-the-layer-prefix-drops-the-layer-word-and-makes-the-type-plural}
 
@@ -24230,9 +24244,9 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate | Direction |
-| ----------- | ---------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.tier1-panel` | `tests`   | outbound  |
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.tier1-panel` | `tests`   | outbound  |
 
 ### websocketClient — a new token after a REST fallback &gt; tries the websocket again with the new token {#websocketclient-a-new-token-after-a-rest-fallback-tries-the-websocket-again-with-the-new-token}
 
@@ -24690,4 +24704,4 @@ Coverage target for unit testing of all core services (dataLoader, nodeTransform
 
 ---
 
-Generated: 2026-11-25T14:21:11.200Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:16:06.104Z | Model Version: 0.1.0

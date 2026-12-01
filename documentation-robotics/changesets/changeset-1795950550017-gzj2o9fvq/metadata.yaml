@@ -1,0 +1,24 @@
+id: changeset-1795950550017-gzj2o9fvq
+name: ui-components-modelled-once
+description: |-
+  Edge triage kind 2 (the duplicate check), from `.scratch/edge-triage-top20.md` groups 2, 3, 7, 11 and 13.
+
+  Eight React components are modelled twice, once as an `application.applicationcomponent` and once as a `ux.subview`, with the same source file and symbol. The spec (ApplicationComponent) says a front-end UI component is modelled once, in the ux layer. Each pair was read (descriptions, source file and symbol, relationships) and judged a true duplicate by the interpreting agent: same code, same panel or tab.
+
+  **In scope:** the eight pairs `page-view`, `changeset-impact-view`/`changeset-impact-tab`, `changeset-review-panel`/`changeset-review-list`, `change-inspector`/`change-inspector-panel`, `changeset-inbox`, `tier1-panel`, `type-lanes-view`/`lanes-by-type`, `type-hive-view`/`hive-by-type`: keep the `ux.subview`, delete the application component, and move to the sub-view each relationship the catalog allows on a sub-view (the `tests` links).
+
+  **Not moved:** relationships the catalog cannot hold on a `ux.subview` (services that serve the component, component-to-component `uses` and `composes`, `accesses` data) are removed with the component. They are listed in the brief of this changeset so a Context Studio proposal for the missing triples (kind 4 of the triage) can restore them.
+
+  **Done when:** none of the eight application components remains, each sub-view carries its tests links, and the viewer's unmatched-edge count is re-measured.
+created: 2026-11-29T11:09:10.032Z
+modified: 2026-11-29T13:21:34.015Z
+status: committed
+baseSnapshot: v2:sha256:f27921a9792a9d1b123933d546b215af254ca8051f03e59acdcae2ed7cf5316e
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 70
+  modifications: 0
+  deletions: 184
+lastSequence: 253

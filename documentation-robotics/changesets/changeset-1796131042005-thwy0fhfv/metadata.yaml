@@ -1,0 +1,20 @@
+id: changeset-1796131042005-thwy0fhfv
+name: heimdall-ui-0-16
+description: |-
+  The viewer moves to heimdall-ui 0.16.0 (from 0.14.0), found behind reviewing #670. 0.15.0 moves every component colour onto tokens with unchanged defaults; 0.16.0 only adds BranchMap. The viewer uses none of the changed chart APIs.
+
+  **In scope:** `technology.systemsoftware.heimdall-ui`'s description, which names the pinned version.
+
+  **Done when:** the model names 0.16.0 and the build, unit and E2E suites pass on it.
+created: 2026-12-01T13:17:22.047Z
+modified: 2026-12-01T13:44:17.260Z
+status: committed
+baseSnapshot: v2:sha256:2ffc2b22d30abcd71b9b2cc188a5b946ab9eb96bcddddc0d52768615a949502c
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 1
+  deletions: 0
+lastSequence: 0

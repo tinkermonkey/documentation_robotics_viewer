@@ -14769,66 +14769,6 @@ testing.testcasesketch.node-type-label-splits-pluralizes-and-drops-the-layer-wor
     created_at: 2026-11-20T14:04:49.110Z
     updated_at: 2026-11-20T14:04:49.110Z
     version: 1
-testing.testcasesketch.nav-tree-groups-use-the-short-plural-label:
-  id: 7ce59589-f622-43e5-b848-c051ad4a6cd3
-  path: testing.testcasesketch.nav-tree-groups-use-the-short-plural-label
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: nav tree groups use the short plural label
-  attributes:
-    status: draft
-    implementationFormat: automated
-    description: A Model layer's type groups are named with the short plural ("Components" in Application), their count in NavItem's badge like the layer rows, sorted by that label; the accessible name says "Components, 37 elements".
-  source_reference:
-    provenance: manual
-    locations:
-      - file: tests/unit/navTreeGroups.spec.ts
-        symbol: Nav Tree Groups > groups a layer's elements by type with counts, sorted
-  metadata:
-    created_at: 2026-11-20T14:04:49.110Z
-    updated_at: 2026-11-20T14:04:49.110Z
-    version: 1
-testing.testcasesketch.impact-group-nodes-use-the-full-plural-label:
-  id: a1610f9d-58f0-4ce0-9d48-30554dbcc9a8
-  path: testing.testcasesketch.impact-group-nodes-use-the-full-plural-label
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: impact group nodes use the full plural label
-  attributes:
-    status: draft
-    implementationFormat: automated
-    description: A grouped large lane's group node reads "Application Components · 12" from the spec title, not the raw type id.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: tests/unit/changesetImpact.spec.ts
-        symbol: impact filters, search and grouped lanes > folds a large lane by type, keeping what it is told to and merging links
-  metadata:
-    created_at: 2026-11-20T14:04:49.110Z
-    updated_at: 2026-11-20T14:04:49.110Z
-    version: 1
-testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name:
-  id: 6cbdf2cb-fd2e-47c6-9dfe-1f9d37ab0eb9
-  path: testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: toReviewItems names element and link-end types by their display name
-  attributes:
-    status: draft
-    implementationFormat: automated
-    description: A review item's type line reads 'application · Application Service' and its summary 'Adds this Application Service'; a link end keeps its type id and adds typeName; a caller's typeNameOf (the spec's title) wins over splitting the id.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: tests/unit/changesetReview.spec.ts
-        symbol: names element and link-end types by their display name (#605)
-  metadata:
-    created_at: 2026-11-20T14:49:13.812Z
-    updated_at: 2026-11-20T14:49:13.812Z
-    version: 1
 testing.testcasesketch.canvas-model-view-by-type-594-offers-no-view-control-in-the-schema-view:
   id: 29e60e40-4977-411f-9967-f17550c1da2d
   path: testing.testcasesketch.canvas-model-view-by-type-594-offers-no-view-control-in-the-schema-view
@@ -16229,24 +16169,6 @@ testing.testcasesketch.nav-tree-sections-renders-all-four-sections-architecture-
     locations:
       - file: tests/components/NavTree.spec.tsx
         symbol: NavTree — sections > renders all four sections (Architecture / Model / Schema / Changesets)
-  metadata:
-    created_at: 2026-11-20T16:44:30.646Z
-    updated_at: 2026-11-20T16:44:30.646Z
-    version: 1
-testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-ef259c90:
-  id: 6c76706a-f789-4e0d-89df-bf1fb956efe5
-  path: testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-ef259c90
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Architecture view — C4 diagrams > drills from a container into its components and down to Graph Canvas, and Back returns
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/e2e/architecture.spec.ts
-        symbol: Architecture view — C4 diagrams > drills from a container into its components and down to Graph Canvas, and Back returns
   metadata:
     created_at: 2026-11-20T16:44:30.646Z
     updated_at: 2026-11-20T16:44:30.646Z
@@ -18225,60 +18147,6 @@ testing.testcasesketch.architecture-view-plan-vs-as-built-passes-axe-in-light-an
     created_at: 2026-11-23T16:34:43.246Z
     updated_at: 2026-11-23T16:34:43.246Z
     version: 1
-testing.testcasesketch.c4-export-writes-a-valid-svg-of-the-laid-out-view-with-its-marks:
-  id: 34481ccc-bf48-4a45-9d45-aa8f31383254
-  path: testing.testcasesketch.c4-export-writes-a-valid-svg-of-the-laid-out-view-with-its-marks
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: c4Export writes a valid SVG of the laid-out view with its marks
-  description: "Planned unit test, tests/unit/c4/c4Export.spec.ts: boundary, cards, arrows, escaped text, marks."
-  attributes:
-    status: draft
-  source_reference:
-    provenance: manual
-    locations:
-      - file: tests/unit/c4/c4Export.spec.ts
-  metadata:
-    created_at: 2026-11-23T23:18:18.912Z
-    updated_at: 2026-11-23T23:18:18.912Z
-    version: 1
-testing.testcasesketch.c4-export-writes-c4-plant-uml-for-each-level:
-  id: 9840a775-635b-4b8b-a7c1-607adbcc9161
-  path: testing.testcasesketch.c4-export-writes-c4-plant-uml-for-each-level
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: c4Export writes C4-PlantUML for each level
-  description: "Planned unit test, tests/unit/c4/c4Export.spec.ts: element macros per kind, boundaries, Rel labels, identifiers, $tags legend."
-  attributes:
-    status: draft
-  source_reference:
-    provenance: manual
-    locations:
-      - file: tests/unit/c4/c4Export.spec.ts
-  metadata:
-    created_at: 2026-11-23T23:18:18.912Z
-    updated_at: 2026-11-23T23:18:18.912Z
-    version: 1
-testing.testcasesketch.c4-export-writes-a-structurizr-dsl-workspace-for-each-level:
-  id: 89b91d48-013f-4c48-ade5-07004ad18b06
-  path: testing.testcasesketch.c4-export-writes-a-structurizr-dsl-workspace-for-each-level
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: c4Export writes a Structurizr DSL workspace for each level
-  description: "Planned unit test, tests/unit/c4/c4Export.spec.ts: model nesting, one view of the right kind including exactly the drawn elements, tags."
-  attributes:
-    status: draft
-  source_reference:
-    provenance: manual
-    locations:
-      - file: tests/unit/c4/c4Export.spec.ts
-  metadata:
-    created_at: 2026-11-23T23:18:18.912Z
-    updated_at: 2026-11-23T23:18:18.912Z
-    version: 1
 testing.testcasesketch.c4-export-menu-downloads-each-format-named-after-the-diagram:
   id: 3eaf74b6-77a9-4fce-be78-7ffc059b072e
   path: testing.testcasesketch.c4-export-menu-downloads-each-format-named-after-the-diagram
@@ -18293,24 +18161,6 @@ testing.testcasesketch.c4-export-menu-downloads-each-format-named-after-the-diag
     provenance: manual
     locations:
       - file: tests/components/C4ExportMenu.spec.tsx
-  metadata:
-    created_at: 2026-11-23T23:18:18.912Z
-    updated_at: 2026-11-23T23:18:18.912Z
-    version: 1
-testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe:
-  id: 01f1ac16-7636-41c8-8ecd-f558d36837f2
-  path: testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Architecture view exports each format and the menu passes axe
-  description: "Planned E2E test, tests/e2e/architecture.spec.ts: a download per format, with and without an overlay; axe on the open menu."
-  attributes:
-    status: draft
-  source_reference:
-    provenance: manual
-    locations:
-      - file: tests/e2e/architecture.spec.ts
   metadata:
     created_at: 2026-11-23T23:18:18.912Z
     updated_at: 2026-11-23T23:18:18.912Z
@@ -21547,4 +21397,76 @@ testing.testcasesketch.to-projects-reads-a-server-without-the-project-routes-as-
   metadata:
     created_at: 2026-11-25T14:10:18.593Z
     updated_at: 2026-11-25T14:10:18.593Z
+    version: 1
+testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf:
+  id: f68cf651-fd3e-4cf5-9a8b-55ff6efb2444
+  path: testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Architecture view — C4 diagrams > drills from a container into its UI components and down to Left Rail, and Back returns
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/e2e/architecture.spec.ts
+        symbol: Architecture view — C4 diagrams > drills from a container into its UI components and down to Left Rail, and Back returns
+  metadata:
+    created_at: 2026-12-01T12:55:33.363Z
+    updated_at: 2026-12-01T12:55:33.363Z
+    version: 1
+testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc:
+  id: 5f496ea7-b022-47f5-b9d5-4cea6d9c3f7e
+  path: testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "c4 model: containment > reads ux views, sub-views and library components as components, nested by composes (spec 0.16)"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/unit/c4/c4Model.spec.ts
+        symbol: "c4 model: containment > reads ux views, sub-views and library components as components, nested by composes (spec 0.16)"
+  metadata:
+    created_at: 2026-12-01T12:55:33.364Z
+    updated_at: 2026-12-01T12:55:33.364Z
+    version: 1
+testing.testcasesketch.changeset-drift-reads-a-missing-blocks-commit-deprecated-as-false-but-drops-a-non-boolean-one:
+  id: 08ea1d4f-6e7d-4564-a295-8f2ec9ee9bcd
+  path: testing.testcasesketch.changeset-drift-reads-a-missing-blocks-commit-deprecated-as-false-but-drops-a-non-boolean-one
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: changesetDrift > reads a missing blocksCommit (deprecated) as false, but drops a non-boolean one
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/unit/changesetDrift.spec.ts
+        symbol: changesetDrift > reads a missing blocksCommit (deprecated) as false, but drops a non-boolean one
+  metadata:
+    created_at: 2026-12-01T13:09:40.354Z
+    updated_at: 2026-12-01T13:09:40.354Z
+    version: 1
+testing.testcasesketch.changeset-drift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-not-checked-the-page-8489ed02:
+  id: fd53dcab-209a-4f02-9e2f-345a17e08dff
+  path: testing.testcasesketch.changeset-drift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-not-checked-the-page-8489ed02
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "changesetDrift > reads a newer dr CLI: consequence and resolve per overlap, notChecked, the page; drifted lands over its overlaps"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/unit/changesetDrift.spec.ts
+        symbol: "changesetDrift > reads a newer dr CLI: consequence and resolve per overlap, notChecked, the page; drifted lands over its overlaps"
+  metadata:
+    created_at: 2026-12-01T13:09:40.355Z
+    updated_at: 2026-12-01T13:09:40.355Z
     version: 1

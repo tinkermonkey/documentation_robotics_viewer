@@ -51,7 +51,7 @@ test.describe('Architecture view — C4 diagrams', () => {
     await expect(arrows.filter({ hasText: /Embedded Architecture Viewer depends on DR CLI Server/ })).toHaveCount(1);
   });
 
-  test('drills from a container into its components and down to Graph Canvas, and Back returns', async ({ page }) => {
+  test('drills from a container into its UI components and down to Left Rail, and Back returns', async ({ page }) => {
     await gotoView(page, `${ROUTES.architecture}?level=container`);
     await diagramAt(page, 'container');
 
@@ -59,18 +59,20 @@ test.describe('Architecture view — C4 diagrams', () => {
     await diagramAt(page, 'component');
     await expect(page).toHaveURL(/level=component/);
     expect(hashSearchParams(page.url()).get('scope')).toBe('ux.uxapplication.embedded-architecture-viewer');
+    // Front-end components come from the ux layer (spec 0.16): a library component and a view.
     await expect(card(page, 'App Shell')).toBeVisible();
+    await expect(card(page, 'Model View')).toBeVisible();
 
     await page.getByRole('button', { name: /^Open App Shell: / }).click();
     await expect(page.getByTestId('c4-trail')).toContainText('App Shell');
-    await page.getByRole('button', { name: /^Open Graph Canvas: / }).click();
-    expect(hashSearchParams(page.url()).get('scope')).toBe('application.applicationcomponent.graph-canvas');
-    await expect(page.getByTestId('c4-trail')).toHaveText(/Embedded Architecture Viewer.*App Shell.*Graph Canvas/s);
-    await expect(card(page, 'Inspector Drawer')).toBeVisible();
+    await page.getByRole('button', { name: /^Open Left Rail: / }).click();
+    expect(hashSearchParams(page.url()).get('scope')).toBe('ux.librarycomponent.left-rail');
+    await expect(page.getByTestId('c4-trail')).toHaveText(/Embedded Architecture Viewer.*App Shell.*Left Rail/s);
+    await expect(card(page, 'Nav Tree')).toBeVisible();
 
     // Each drill-down pushed a history entry.
     await page.goBack();
-    await expect.poll(() => hashSearchParams(page.url()).get('scope')).toBe('application.applicationcomponent.app-shell');
+    await expect.poll(() => hashSearchParams(page.url()).get('scope')).toBe('ux.librarycomponent.app-shell');
     await page.goBack();
     await page.goBack();
     await diagramAt(page, 'container');
@@ -80,21 +82,21 @@ test.describe('Architecture view — C4 diagrams', () => {
   test('restores level and scope from the URL, and the selected box', async ({ page }) => {
     await gotoView(
       page,
-      `${ROUTES.architecture}?level=component&scope=application.applicationcomponent.graph-canvas&node=application.applicationcomponent.inspector-drawer`,
+      `${ROUTES.architecture}?level=component&scope=ux.view.changesets-view&node=ux.subview.changeset-inbox`,
     );
     await diagramAt(page, 'component');
-    await expect(page.getByRole('heading', { name: /^Graph Canvas/ })).toBeVisible();
-    await expect(card(page, 'Inspector Drawer')).toHaveClass(/c4-card--selected/);
-    await expect(page.getByTestId('c4-details')).toContainText('Inspector Drawer');
+    await expect(page.getByRole('heading', { name: /^Changesets View/ })).toBeVisible();
+    await expect(card(page, 'Changeset Inbox')).toHaveClass(/c4-card--selected/);
+    await expect(page.getByTestId('c4-details')).toContainText('Changeset Inbox');
     // The nav tree marks the same scope.
-    await expect(page.getByTestId('nav-c4-application.applicationcomponent.graph-canvas')).toHaveClass(/nav-item--active/);
+    await expect(page.getByTestId('nav-c4-ux.view.changesets-view')).toHaveClass(/nav-item--active/);
 
     await page.reload();
     await diagramAt(page, 'component');
-    await expect(card(page, 'Inspector Drawer')).toHaveClass(/c4-card--selected/);
+    await expect(card(page, 'Changeset Inbox')).toHaveClass(/c4-card--selected/);
     const params = hashSearchParams(page.url());
     expect(params.get('level')).toBe('component');
-    expect(params.get('scope')).toBe('application.applicationcomponent.graph-canvas');
+    expect(params.get('scope')).toBe('ux.view.changesets-view');
   });
 
   test('selecting a box pushes a history entry (#619); a source link opens the element in the Model view', async ({ page }) => {

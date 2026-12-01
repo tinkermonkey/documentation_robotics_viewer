@@ -1,0 +1,67 @@
+- type: add
+  elementId: testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf
+  layerName: testing
+  after:
+    id: 9eb6016b-85f1-4cef-bcbe-c8f4adfbe9a0
+    path: testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Architecture view — C4 diagrams > drills from a container into its UI components and down to Left Rail, and Back returns
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/e2e/architecture.spec.ts
+          symbol: Architecture view — C4 diagrams > drills from a container into its UI components and down to Left Rail, and Back returns
+    metadata:
+      created_at: 2026-12-01T12:55:07.195Z
+      updated_at: 2026-12-01T12:55:07.195Z
+      version: 1
+  origin:
+    by: tier0
+    rule: js_test_case_call
+  timestamp: 2026-12-01T12:55:07.239Z
+  sequenceNumber: 0
+- type: add
+  elementId: testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc
+  layerName: testing
+  after:
+    id: 83f22804-e1a7-4f34-8147-b6d2d8b7d2fa
+    path: testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4 model: containment > reads ux views, sub-views and library components as components, nested by composes (spec 0.16)"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Model.spec.ts
+          symbol: "c4 model: containment > reads ux views, sub-views and library components as components, nested by composes (spec 0.16)"
+    metadata:
+      created_at: 2026-12-01T12:55:07.195Z
+      updated_at: 2026-12-01T12:55:07.195Z
+      version: 1
+  origin:
+    by: tier0
+    rule: js_test_case_call
+  timestamp: 2026-12-01T12:55:07.239Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc::tests::application.applicationservice.c4-model-transform
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc
+    target: application.applicationservice.c4-model-transform
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  origin:
+    by: tier0
+    rule: js_test_case_call
+  timestamp: 2026-12-01T12:55:07.239Z
+  sequenceNumber: 2

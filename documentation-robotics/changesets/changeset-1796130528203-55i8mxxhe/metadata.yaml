@@ -1,0 +1,20 @@
+id: changeset-1796130528203-55i8mxxhe
+name: close-model-gaps-pr-670
+description: |-
+  Close the model gaps `codebase_verify` found reviewing #670, all older than it: the API layer still described the unscoped routes the API sync (#666) replaced, one system software element was sourced to a line `package.json` no longer has, and some test sketches named tests that were renamed.
+
+  **In scope:** the `api.pathitem` elements (sourced to their routes in `docs/api-spec.yaml`, scoped where the route is now scoped), `api.info` and `api.openapidocument`, the duplicate WebSocket operation, `technology.systemsoftware.nodejs`, and the testing sketches verify reports.
+
+  **Done when:** `codebase_verify` reports the api and testing layers with no model-only items it can explain away, and the brief has no unwired additions.
+created: 2026-12-01T13:08:48.214Z
+modified: 2026-12-01T13:16:06.057Z
+status: committed
+baseSnapshot: v2:sha256:4963913e4a7f841262d93a91c90a137493c7cff67dc8a49b5fa2dee77fe8fd69
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 8
+  modifications: 28
+  deletions: 27
+lastSequence: 62

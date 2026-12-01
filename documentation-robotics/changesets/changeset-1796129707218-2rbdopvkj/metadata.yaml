@@ -1,0 +1,19 @@
+id: changeset-1796129707218-2rbdopvkj
+name: extract-9b66fa4..b35cee1
+description: As-built extraction of the code at b35cee1, files changed since origin/main. Staged by codebase_extract.
+created: 2026-12-01T12:55:07.236Z
+modified: 2026-12-01T12:55:07.240Z
+status: staged
+baseSnapshot: v2:sha256:69e59b896fe49990de7463f15888cc558fc514a4db719aefa0026882cbaf8eeb
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796129546460-bznmj3sem
+scope:
+  since: origin/main
+  codeCommit: b35cee111783de09f1d979d8c3be1144b58c5dac
+stats:
+  additions: 3
+  modifications: 0
+  deletions: 0
+lastSequence: 2

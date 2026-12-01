@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.9.0
 spec_version: 0.16.0
 created: 2026-03-19T22:01:43.778Z
-updated: 2026-11-28T17:30:51.853Z
+updated: 2026-12-01T13:56:23.539Z
 project:
   name: Documentation Robotics Viewer
   description: ""
@@ -65,7 +65,6 @@ layers:
     path: documentation-robotics/model/05_application/
     enabled: true
     elements:
-      applicationcomponent: 41
       applicationevent: 4
       applicationfunction: 8
       applicationinterface: 2
@@ -92,7 +91,7 @@ layers:
     elements:
       info: 1
       openapidocument: 1
-      operation: 30
+      operation: 28
       pathitem: 15
       securityscheme: 2
   data-model:
@@ -118,11 +117,12 @@ layers:
     enabled: true
     elements:
       errorconfig: 1
+      librarycomponent: 20
       statepattern: 1
-      subview: 13
+      subview: 17
       uxapplication: 1
       uxspec: 1
-      view: 8
+      view: 9
   navigation:
     order: 11
     name: Navigation
@@ -156,7 +156,7 @@ layers:
       contextvariation: 1
       coveragerequirement: 1
       coveragesummary: 1
-      testcasesketch: 1194
+      testcasesketch: 1190
       testcoveragemodel: 1
       testcoveragetarget: 2
 changeset_history:
@@ -258,6 +258,24 @@ changeset_history:
     action: committed
   - name: reconcile-0.15-0.17
     committed_at: 2026-11-25T14:21:11.195Z
+    action: committed
+  - name: ui-components-retyped-to-ux
+    committed_at: 2026-11-29T12:58:38.161Z
+    action: committed
+  - name: ui-components-modelled-once
+    committed_at: 2026-11-29T13:21:34.014Z
+    action: committed
+  - name: c4-reads-ux-components
+    committed_at: 2026-12-01T13:04:07.303Z
+    action: committed
+  - name: close-model-gaps-pr-670
+    committed_at: 2026-12-01T13:16:06.042Z
+    action: committed
+  - name: heimdall-ui-0-16
+    committed_at: 2026-12-01T13:44:17.258Z
+    action: committed
+  - name: ws-operation-keeps-its-constraint
+    committed_at: 2026-12-01T13:56:23.533Z
     action: committed
 reconciled:
   changeset: reconcile-0.15-0.17

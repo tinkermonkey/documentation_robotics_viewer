@@ -58,6 +58,11 @@ export const ELEMENT_RULES: readonly ElementRule[] = [
   { type: 'application.applicationservice', kind: 'component' },
   { type: 'application.applicationfunction', kind: 'component' },
   { type: 'application.applicationprocess', kind: 'component' },
+  // Front-end components live in the ux layer (spec 0.16: a UI component is a library
+  // component, not also an application component), so they are components too.
+  { type: 'ux.view', kind: 'component' },
+  { type: 'ux.subview', kind: 'component' },
+  { type: 'ux.librarycomponent', kind: 'component' },
 ];
 
 /** People and external systems with the same name are one element, whatever their type. */
@@ -96,6 +101,13 @@ export const CONTAINMENT_RULES: readonly ContainmentRule[] = [
     mode: 'strict',
   },
   {
+    predicate: 'composes',
+    sourceType: 'ux.librarycomponent',
+    targetType: 'ux.librarycomponent',
+    parent: 'source',
+    mode: 'strict',
+  },
+  {
     predicate: 'assigned-to',
     sourceType: 'application.applicationcomponent',
     targetType: 'application.applicationfunction',
@@ -116,6 +128,8 @@ export const CONTAINMENT_RULES: readonly ContainmentRule[] = [
     parent: 'source',
     mode: 'shared',
   },
+  // A sub-view several views compose (a page shared by two views) goes to what holds them all.
+  { predicate: 'composes', sourceType: 'ux.view', targetType: 'ux.subview', parent: 'source', mode: 'shared' },
   {
     predicate: 'realizes',
     sourceType: 'application.applicationfunction',

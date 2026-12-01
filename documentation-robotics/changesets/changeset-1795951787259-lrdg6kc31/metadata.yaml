@@ -1,0 +1,25 @@
+id: changeset-1795951787259-lrdg6kc31
+name: ui-components-retyped-to-ux
+description: |-
+  The other 33 React components under `src/apps/embedded/ui/` that the viewer's model types as `application.applicationcomponent`, moved to the ux layer as the spec's ApplicationComponent and LibraryComponent text says (a front-end component is a library component and is not also an application component). Follows `ui-components-modelled-once` (the 8 true duplicates); built on the same base, so land that one first or either order (relationships between the two sets are left to the first).
+
+  Each element was read and decided by the interpreting agent, not by a rule:
+
+  - **8 are the same thing as a ux element that already exists** (graph-canvas, changeset-canvas, inspector-drawer, chat-panel, chat-drawer, topbar-search, c4-diagram, architecture-canvas): the component is deleted and the ux element keeps the code; where the ux element had no source location it gets the component's.
+  - **25 become new ux elements**: 1 `ux.view` (a dialog), 4 `ux.subview` (regions of the changesets view and the inspector) and 20 `ux.librarycomponent` (navigation, display, chart, feedback, layout).
+
+  Relationships move to the new or merged element where the catalog has a triple for the new types; the rest are removed with the element and listed in the brief's record of this change so Context Studio proposals for the missing triples can restore them.
+
+  **Done when:** none of the 33 application components remains and the viewer's unmatched-edge measurement is re-run with both changesets applied.
+created: 2026-11-29T11:29:47.268Z
+modified: 2026-11-29T12:58:38.174Z
+status: committed
+baseSnapshot: v2:sha256:f27921a9792a9d1b123933d546b215af254ca8051f03e59acdcae2ed7cf5316e
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 514
+  modifications: 3
+  deletions: 658
+lastSequence: 1175

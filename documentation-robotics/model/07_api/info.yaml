@@ -4,7 +4,7 @@ api.info.dr-cli-visualization-server-api:
   spec_node_id: api.info
   type: info
   layer_id: api
-  name: DR CLI Visualization Server API
+  name: Documentation Robotics Visualization Server API
   description: OpenAPI document info for the Documentation Robotics Visualization Server API
   attributes:
     title: Documentation Robotics Visualization Server API
@@ -13,6 +13,7 @@ api.info.dr-cli-visualization-server-api:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
+        symbol: info
   metadata:
     created_at: 2026-03-20T12:58:02.389Z
     updated_at: 2026-03-20T12:58:02.389Z

@@ -18,9 +18,9 @@ Infrastructure, platforms, systems, and technology components.
 | ------------------------- | ----- |
 | Elements                  | 26    |
 | Intra-Layer Relationships | 18    |
-| Inter-Layer Relationships | 23    |
+| Inter-Layer Relationships | 6     |
 | Inbound Relationships     | 3     |
-| Outbound Relationships    | 20    |
+| Outbound Relationships    | 3     |
 
 **Cross-Layer References**:
 
@@ -108,24 +108,7 @@ flowchart TB
 
 | Relationship ID                                                      | Source Node                                             | Dest Node                                                           | Dest Layer    | Predicate    | Cardinality  | Strength |
 | -------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------- | ------------- | ------------ | ------------ | -------- |
-| `technology.node.serves.application.applicationcomponent`            | `technology.node.vite-dev-server`                       | `application.applicationcomponent.app-shell`                        | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`          | `technology.systemsoftware.elk`                         | `motivation.constraint.browser-only-deployment`                     | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.elk`                         | `application.applicationcomponent.c4-diagram`                       | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.heimdall-ui`                 | `application.applicationcomponent.app-shell`                        | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.heimdall-ui`                 | `application.applicationcomponent.architecture-canvas`              | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.heimdall-ui`                 | `application.applicationcomponent.c4-diagram`                       | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.heimdall-ui`                 | `application.applicationcomponent.change-inspector`                 | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.heimdall-ui`                 | `application.applicationcomponent.change-link-card`                 | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.heimdall-ui`                 | `application.applicationcomponent.change-neighbourhood`             | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.heimdall-ui`                 | `application.applicationcomponent.changeset-impact-view`            | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.heimdall-ui`                 | `application.applicationcomponent.changeset-review-panel`           | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.heimdall-ui`                 | `application.applicationcomponent.drift-notice`                     | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.heimdall-ui`                 | `application.applicationcomponent.graph-canvas`                     | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.heimdall-ui`                 | `application.applicationcomponent.markdown-text`                    | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.heimdall-ui`                 | `application.applicationcomponent.review-parts`                     | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.heimdall-ui`                 | `application.applicationcomponent.type-hive-view`                   | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.heimdall-ui`                 | `application.applicationcomponent.type-lanes-view`                  | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.tan-stack-react-query`       | `application.applicationcomponent.graph-canvas`                     | `application` | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.api.openapidocument`            | `technology.technologyservice.dr-cli-rest-server`       | `api.openapidocument.dr-cli-visualization-server-open-api-document` | `api`         | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.application.applicationservice` | `technology.technologyservice.web-socket-model-service` | `application.applicationservice.commit-progress`                    | `application` | `serves`     | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`                       | `ux.view.architecture-view`                             | `technology.systemsoftware.elk`                                     | `technology`  | `depends-on` | many-to-many | medium   |
@@ -188,12 +171,6 @@ Development HTTP server node running on port 3001; spawned by Vite with HMR, hos
 | Name     | Value     |
 | -------- | --------- |
 | nodeType | container |
-
-#### Relationships
-
-| Type        | Related Element                              | Predicate | Direction |
-| ----------- | -------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.app-shell` | `serves`  | outbound  |
 
 ### App to DR CLI HTTPS Path {#app-to-dr-cli-https-path}
 
@@ -264,7 +241,6 @@ elkjs (Eclipse Layout Kernel compiled to JavaScript), pinned to an exact version
 | Type        | Related Element                                 | Predicate    | Direction |
 | ----------- | ----------------------------------------------- | ------------ | --------- |
 | inter-layer | `motivation.constraint.browser-only-deployment` | `satisfies`  | outbound  |
-| inter-layer | `application.applicationcomponent.c4-diagram`   | `serves`     | outbound  |
 | inter-layer | `ux.view.architecture-view`                     | `depends-on` | inbound   |
 
 ### Happy DOM {#happy-dom}
@@ -293,7 +269,7 @@ DOM implementation for Vitest component tests.
 
 **Type**: `systemsoftware`
 
-@tinkermonkey/heimdall-ui — the Heimdall design system, pinned to an exact npm version (0.14.0); provides the app shell components (PageHeader, GraphCanvas, GraphInspector, ChatContainer, SideBySideDiff, StatTile, etc.), the GraphCanvas layouts with their viewport events (onViewportDwell / onViewportNavigate, silent setViewport) and usePanZoom (onUserGesture), which replaced the old React Flow + custom layout-engine stack in the June 2026 UX rebuild
+@tinkermonkey/heimdall-ui — the Heimdall design system, pinned to an exact npm version (0.16.0); provides the app shell components (PageHeader, GraphCanvas, GraphInspector, ChatContainer, SideBySideDiff, StatTile, etc.), the GraphCanvas layouts with their viewport events (onViewportDwell / onViewportNavigate, silent setViewport) and usePanZoom (onUserGesture), which replaced the old React Flow + custom layout-engine stack in the June 2026 UX rebuild
 
 #### Attributes
 
@@ -303,24 +279,10 @@ DOM implementation for Vitest component tests.
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate    | Direction |
-| ----------- | --------------------------------------------------------- | ------------ | --------- |
-| inter-layer | `application.applicationcomponent.app-shell`              | `serves`     | outbound  |
-| inter-layer | `application.applicationcomponent.architecture-canvas`    | `serves`     | outbound  |
-| inter-layer | `application.applicationcomponent.c4-diagram`             | `serves`     | outbound  |
-| inter-layer | `application.applicationcomponent.change-inspector`       | `serves`     | outbound  |
-| inter-layer | `application.applicationcomponent.change-link-card`       | `serves`     | outbound  |
-| inter-layer | `application.applicationcomponent.change-neighbourhood`   | `serves`     | outbound  |
-| inter-layer | `application.applicationcomponent.changeset-impact-view`  | `serves`     | outbound  |
-| inter-layer | `application.applicationcomponent.changeset-review-panel` | `serves`     | outbound  |
-| inter-layer | `application.applicationcomponent.drift-notice`           | `serves`     | outbound  |
-| inter-layer | `application.applicationcomponent.graph-canvas`           | `serves`     | outbound  |
-| inter-layer | `application.applicationcomponent.markdown-text`          | `serves`     | outbound  |
-| inter-layer | `application.applicationcomponent.review-parts`           | `serves`     | outbound  |
-| inter-layer | `application.applicationcomponent.type-hive-view`         | `serves`     | outbound  |
-| inter-layer | `application.applicationcomponent.type-lanes-view`        | `serves`     | outbound  |
-| inter-layer | `ux.view.changesets-view`                                 | `depends-on` | inbound   |
-| inter-layer | `ux.view.model-view`                                      | `depends-on` | inbound   |
+| Type        | Related Element           | Predicate    | Direction |
+| ----------- | ------------------------- | ------------ | --------- |
+| inter-layer | `ux.view.changesets-view` | `depends-on` | inbound   |
+| inter-layer | `ux.view.model-view`      | `depends-on` | inbound   |
 
 ### MSW {#msw}
 
@@ -421,12 +383,6 @@ Core UI rendering framework; component-based architecture with concurrent render
 | Name         | Value      |
 | ------------ | ---------- |
 | softwareType | middleware |
-
-#### Relationships
-
-| Type        | Related Element                                 | Predicate | Direction |
-| ----------- | ----------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.graph-canvas` | `serves`  | outbound  |
 
 ### TanStack Router {#tanstack-router}
 
@@ -663,4 +619,4 @@ Persistent WebSocket messaging service on the DR CLI server; delivers real-time 
 
 ---
 
-Generated: 2026-11-24T18:45:44.562Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:44:17.268Z | Model Version: 0.1.0

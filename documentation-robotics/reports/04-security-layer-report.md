@@ -18,8 +18,8 @@ Authentication, authorization, security threats, and controls.
 | ------------------------- | ----- |
 | Elements                  | 12    |
 | Intra-Layer Relationships | 16    |
-| Inter-Layer Relationships | 26    |
-| Inbound Relationships     | 24    |
+| Inter-Layer Relationships | 25    |
+| Inbound Relationships     | 23    |
 | Outbound Relationships    | 2     |
 
 **Cross-Layer References**:
@@ -104,7 +104,6 @@ flowchart TB
 | `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-api-projects-project-checkouts`                                                                              | `security.securitypolicy.bearer-token-policy`         | `security` | `requires`   | many-to-many | medium   |
 | `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-api-projects-project`                                                                                        | `security.securitypolicy.bearer-token-policy`         | `security` | `requires`   | many-to-many | medium   |
 | `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-api-projects`                                                                                                | `security.securitypolicy.bearer-token-policy`         | `security` | `requires`   | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-changeset-verification`                                                                                      | `security.securitypolicy.bearer-token-policy`         | `security` | `requires`   | many-to-many | medium   |
 | `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-ws`                                                                                                          | `security.securitypolicy.bearer-token-policy`         | `security` | `requires`   | many-to-many | medium   |
 | `api.operation.requires.security.securitypolicy`                                       | `api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`                                  | `security.securitypolicy.bearer-token-policy`         | `security` | `requires`   | many-to-many | medium   |
 | `api.operation.requires.security.securitypolicy`                                       | `api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit`                                     | `security.securitypolicy.bearer-token-policy`         | `security` | `requires`   | many-to-many | medium   |
@@ -375,7 +374,6 @@ All REST requests inject Authorization: Bearer via the global fetch interceptor;
 | inter-layer | `api.operation.get-api-projects-project-checkouts`                                               | `requires`       | inbound   |
 | inter-layer | `api.operation.get-api-projects-project`                                                         | `requires`       | inbound   |
 | inter-layer | `api.operation.get-api-projects`                                                                 | `requires`       | inbound   |
-| inter-layer | `api.operation.get-changeset-verification`                                                       | `requires`       | inbound   |
 | inter-layer | `api.operation.get-ws`                                                                           | `requires`       | inbound   |
 | inter-layer | `api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`   | `requires`       | inbound   |
 | inter-layer | `api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit`      | `requires`       | inbound   |
@@ -415,4 +413,4 @@ Risk that an unauthenticated user accesses model data if bearer token is absent 
 
 ---
 
-Generated: 2026-11-25T14:21:11.200Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:16:06.104Z | Model Version: 0.1.0

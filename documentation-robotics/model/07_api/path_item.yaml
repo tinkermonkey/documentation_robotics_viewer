@@ -13,6 +13,7 @@ api.pathitem.health-path:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
+        symbol: paths./health
   metadata:
     created_at: 2026-03-20T12:58:36.885Z
     updated_at: 2026-03-20T12:58:36.886Z
@@ -32,6 +33,7 @@ api.pathitem.spec-path:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
+        symbol: paths./api/spec
   metadata:
     created_at: 2026-03-20T12:58:37.977Z
     updated_at: 2026-03-20T12:58:37.977Z
@@ -43,14 +45,15 @@ api.pathitem.model-path:
   type: pathitem
   layer_id: api
   name: Model Path
-  description: Path /api/model — returns the full architecture model
+  description: Path /api/projects/:project/checkouts/:checkout/model — returns the full architecture model
   attributes:
-    summary: /api/model endpoint
+    summary: /api/projects/:project/checkouts/:checkout/model endpoint
     description: Retrieve full architecture model
   source_reference:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
+        symbol: paths./api/projects/:project/checkouts/:checkout/model
   metadata:
     created_at: 2026-03-20T12:58:41.078Z
     updated_at: 2026-03-20T12:58:41.078Z
@@ -62,14 +65,15 @@ api.pathitem.changesets-path:
   type: pathitem
   layer_id: api
   name: Changesets Path
-  description: Path /api/changesets — lists all available changesets
+  description: Path /api/projects/:project/checkouts/:checkout/changesets — lists all available changesets
   attributes:
-    summary: /api/changesets endpoint
+    summary: /api/projects/:project/checkouts/:checkout/changesets endpoint
     description: List all changesets
   source_reference:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
+        symbol: paths./api/projects/:project/checkouts/:checkout/changesets
   metadata:
     created_at: 2026-03-20T12:58:41.884Z
     updated_at: 2026-03-20T12:58:41.884Z
@@ -81,14 +85,15 @@ api.pathitem.changeset-detail-path:
   type: pathitem
   layer_id: api
   name: Changeset Detail Path
-  description: Path /api/changesets/{changesetId} — retrieves a specific changeset by ID
+  description: Path /api/projects/:project/checkouts/:checkout/changesets/{changesetId} — retrieves a specific changeset by ID
   attributes:
-    summary: /api/changesets/{changesetId} endpoint
+    summary: /api/projects/:project/checkouts/:checkout/changesets/:changesetId endpoint
     description: Get changeset detail by ID
   source_reference:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
+        symbol: paths./api/projects/:project/checkouts/:checkout/changesets/:changesetId
   metadata:
     created_at: 2026-03-20T12:58:45.194Z
     updated_at: 2026-03-20T12:58:45.194Z
@@ -100,14 +105,15 @@ api.pathitem.annotations-path:
   type: pathitem
   layer_id: api
   name: Annotations Path
-  description: Path /api/annotations — list and create annotations
+  description: Path /api/projects/:project/checkouts/:checkout/annotations — list and create annotations
   attributes:
-    summary: /api/annotations endpoint
+    summary: /api/projects/:project/checkouts/:checkout/annotations endpoint
     description: List and create annotations
   source_reference:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
+        symbol: paths./api/projects/:project/checkouts/:checkout/annotations
   metadata:
     created_at: 2026-03-20T12:58:45.803Z
     updated_at: 2026-03-20T12:58:45.803Z
@@ -119,15 +125,15 @@ api.pathitem.annotation-detail-path:
   type: pathitem
   layer_id: api
   name: Annotation Detail Path
-  description: Path /api/annotations/{annotationId} — update and delete a specific
-    annotation
+  description: Path /api/projects/:project/checkouts/:checkout/annotations/{annotationId} — update and delete a specific annotation
   attributes:
-    summary: /api/annotations/{annotationId} endpoint
+    summary: /api/projects/:project/checkouts/:checkout/annotations/:annotationId endpoint
     description: Update or delete annotation by ID
   source_reference:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
+        symbol: paths./api/projects/:project/checkouts/:checkout/annotations/:annotationId
   metadata:
     created_at: 2026-03-20T12:58:49.564Z
     updated_at: 2026-03-20T12:58:49.564Z
@@ -147,6 +153,7 @@ api.pathitem.web-socket-path:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
+        symbol: paths./ws
   metadata:
     created_at: 2026-03-20T12:58:50.807Z
     updated_at: 2026-03-20T12:58:50.807Z
@@ -158,14 +165,15 @@ api.pathitem.annotation-replies-path:
   type: pathitem
   layer_id: api
   name: Annotation Replies Path
-  description: Path /api/annotations/{annotationId}/replies — list and add replies
+  description: Path /api/projects/:project/checkouts/:checkout/annotations/{annotationId}/replies — list and add replies
   attributes:
-    summary: /api/annotations/{annotationId}/replies endpoint
+    summary: /api/projects/:project/checkouts/:checkout/annotations/:annotationId/replies endpoint
     description: List and add replies to an annotation
   source_reference:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
+        symbol: paths./api/projects/:project/checkouts/:checkout/annotations/:annotationId/replies
   metadata:
     created_at: 2026-11-12T13:42:29.415Z
     updated_at: 2026-11-12T13:42:29.415Z
@@ -177,14 +185,15 @@ api.pathitem.layer-path:
   type: pathitem
   layer_id: api
   name: Layer Path
-  description: Path /api/layers/{layerName} — one model layer
+  description: Path /api/projects/:project/checkouts/:checkout/layers/{layerName} — one model layer
   attributes:
-    summary: /api/layers/{layerName} endpoint
+    summary: /api/projects/:project/checkouts/:checkout/layers/:layerName endpoint
     description: Get one model layer
   source_reference:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
+        symbol: paths./api/projects/:project/checkouts/:checkout/layers/:layerName
   metadata:
     created_at: 2026-11-12T13:42:29.415Z
     updated_at: 2026-11-12T13:42:29.415Z
@@ -196,14 +205,15 @@ api.pathitem.changeset-commit-path:
   type: pathitem
   layer_id: api
   name: Changeset Commit Path
-  description: Path /api/changesets/{changesetId}/commit — apply a staged changeset
+  description: Path /api/projects/:project/checkouts/:checkout/changesets/{changesetId}/commit — apply a staged changeset
   attributes:
-    summary: /api/changesets/{changesetId}/commit endpoint
+    summary: /api/projects/:project/checkouts/:checkout/changesets/:changesetId/commit endpoint
     description: Apply a staged changeset
   source_reference:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
+        symbol: paths./api/projects/:project/checkouts/:checkout/changesets/:changesetId/commit
   metadata:
     created_at: 2026-11-12T13:42:29.415Z
     updated_at: 2026-11-12T13:42:29.415Z
@@ -215,14 +225,15 @@ api.pathitem.changeset-discard-path:
   type: pathitem
   layer_id: api
   name: Changeset Discard Path
-  description: Path /api/changesets/{changesetId}/discard — discard a staged changeset
+  description: Path /api/projects/:project/checkouts/:checkout/changesets/{changesetId}/discard — discard a staged changeset
   attributes:
-    summary: /api/changesets/{changesetId}/discard endpoint
+    summary: /api/projects/:project/checkouts/:checkout/changesets/:changesetId/discard endpoint
     description: Discard a staged changeset
   source_reference:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
+        symbol: paths./api/projects/:project/checkouts/:checkout/changesets/:changesetId/discard
   metadata:
     created_at: 2026-11-12T13:42:29.416Z
     updated_at: 2026-11-12T13:42:29.416Z
@@ -236,12 +247,12 @@ api.pathitem.tier1-path:
   name: Tier1 Path
   description: Tier 1 state and spend; read-only.
   attributes:
-    summary: /api/tier1 endpoint
+    summary: /api/projects/:project/checkouts/:checkout/tier1 endpoint
   source_reference:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
-        symbol: paths./api/tier1
+        symbol: paths./api/projects/:project/checkouts/:checkout/tier1
   metadata:
     created_at: 2026-11-18T16:27:42.057Z
     updated_at: 2026-11-18T16:27:42.057Z
@@ -255,12 +266,12 @@ api.pathitem.changeset-review-path:
   name: Changeset Review Path
   description: A staged changeset's review verdicts.
   attributes:
-    summary: /api/changesets/:changesetId/review endpoint
+    summary: /api/projects/:project/checkouts/:checkout/changesets/:changesetId/review endpoint
   source_reference:
     provenance: extracted
     locations:
       - file: docs/api-spec.yaml
-        symbol: paths./api/changesets/:changesetId/review
+        symbol: paths./api/projects/:project/checkouts/:checkout/changesets/:changesetId/review
   metadata:
     created_at: 2026-11-18T16:27:42.057Z
     updated_at: 2026-11-18T16:27:42.057Z
@@ -272,8 +283,14 @@ api.pathitem.changeset-verification-path:
   type: pathitem
   layer_id: api
   name: Changeset Verification Path
-  description: "Path /api/changesets/{changesetId}/verification: a plan compared
-    with an as-built changeset (`?against=`); read-only."
+  description: "Path /api/projects/:project/checkouts/:checkout/changesets/{changesetId}/verification: a plan compared with an as-built changeset (`?against=`); read-only."
+  attributes:
+    summary: /api/projects/:project/checkouts/:checkout/changesets/:changesetId/verification endpoint
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: docs/api-spec.yaml
+        symbol: paths./api/projects/:project/checkouts/:checkout/changesets/:changesetId/verification
   metadata:
     created_at: 2026-11-23T16:34:32.922Z
     updated_at: 2026-11-23T16:34:32.922Z

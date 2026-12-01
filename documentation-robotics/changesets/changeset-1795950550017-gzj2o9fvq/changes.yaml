@@ -1,0 +1,2893 @@
+- type: relationship-add
+  elementId: testing.testcasesketch.node-page-accessibility-axe-wcag-2-1-aa-view-name-node-page-tone-canvas-no-serious-critical-123b5d26::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-page-accessibility-axe-wcag-2-1-aa-view-name-node-page-tone-canvas-no-serious-critical-123b5d26
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 0
+- type: relationship-add
+  elementId: testing.testcasesketch.node-page-e2e-navigation-graph-clicking-a-neighbor-in-the-connections-graph-navigates-to-that-78810ff7::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-page-e2e-navigation-graph-clicking-a-neighbor-in-the-connections-graph-navigates-to-that-78810ff7
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: testing.testcasesketch.node-page-e2e-navigation-graph-model-node-page-graph-and-table-rows-are-navigable-and-styled::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-page-e2e-navigation-graph-model-node-page-graph-and-table-rows-are-navigable-and-styled
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: testing.testcasesketch.node-page-e2e-navigation-graph-navigating-from-layer-page-link-into-node-page-continues-to-work::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-page-e2e-navigation-graph-navigating-from-layer-page-link-into-node-page-continues-to-work
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: testing.testcasesketch.node-page-e2e-navigation-graph-node-page-without-connections-graph-empty-neighborhood-doesnt-crash::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-page-e2e-navigation-graph-node-page-without-connections-graph-empty-neighborhood-doesnt-crash
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: testing.testcasesketch.node-page-e2e-navigation-graph-schema-node-page-graph-and-table-rows-are-navigable-and-styled::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-page-e2e-navigation-graph-schema-node-page-graph-and-table-rows-are-navigable-and-styled
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: testing.testcasesketch.node-page-e2e-navigation-graph-sidebar-click-model-element-node-page-renders-with-neighborhood-graph::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-page-e2e-navigation-graph-sidebar-click-model-element-node-page-renders-with-neighborhood-graph
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: testing.testcasesketch.node-page-e2e-navigation-graph-sidebar-click-schema-node-type-node-page-renders-with-neighborhood-288eddb3::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-page-e2e-navigation-graph-sidebar-click-schema-node-type-node-page-renders-with-neighborhood-288eddb3
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: testing.testcasesketch.node-page-graph-table-row-click-flow-from-sidebar-node-page-neighborhood-click-neighbor-page-back-5a8a652e::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-page-graph-table-row-click-flow-from-sidebar-node-page-neighborhood-click-neighbor-page-back-5a8a652e
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: testing.testcasesketch.node-page-graph-table-row-click-flow-table-row-navigation-from-node-page-opens-target-node-page::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.node-page-graph-table-row-click-flow-table-row-navigation-from-node-page-opens-target-node-page
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-accessible-structure-tables-expose-aria-table-row-columnheader-cell-roles-for-header-to-2286fcf9::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-accessible-structure-tables-expose-aria-table-row-columnheader-cell-roles-for-header-to-2286fcf9
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-accessible-structure-wraps-the-breadcrumb-in-a-labeled-nav-landmark::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-accessible-structure-wraps-the-breadcrumb-in-a-labeled-nav-landmark
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-breadcrumb-navigation-clicking-a-layer-crumb-calls-set-view-select-layer::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-breadcrumb-navigation-clicking-a-layer-crumb-calls-set-view-select-layer
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-breadcrumb-navigation-clicking-a-section-crumb-calls-set-view::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-breadcrumb-navigation-clicking-a-section-crumb-calls-set-view
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-breadcrumb-navigation-the-current-terminal-crumb-has-no-target-and-renders-as-plain-text-e07a5fed::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-breadcrumb-navigation-the-current-terminal-crumb-has-no-target-and-renders-as-plain-text-e07a5fed
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-a-rows-remaining-plain-cell-still-5272f0b7::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-a-rows-remaining-plain-cell-still-5272f0b7
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-clicking-a-node-type-cell-navigates-46d00779::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-clicking-a-node-type-cell-navigates-46d00779
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-clicking-a-predicate-cell-backed-by-09004ddc::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-clicking-a-predicate-cell-backed-by-09004ddc
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-the-highlight-from-a-predicate-95568654::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-the-highlight-from-a-predicate-95568654
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-cell-without-tooltip-metadata-renders-as-plain-non-aa6c2af9::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-cell-without-tooltip-metadata-renders-as-plain-non-aa6c2af9
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-node-type-cell-triggers-the-rich-node-type-tooltip-on-af1188a9::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-node-type-cell-triggers-the-rich-node-type-tooltip-on-af1188a9
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-predicate-cell-triggers-the-rich-predicate-tooltip-on-88492b13::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-predicate-cell-triggers-the-rich-predicate-tooltip-on-88492b13
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-table-row-navigation-a-row-without-a-target-renders-as-plain-text-not-an-interactive-row::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-table-row-navigation-a-row-without-a-target-renders-as-plain-text-not-an-interactive-row
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-table-row-navigation-clicking-a-node-type-cell-calls-navigate-to-spec-node-using-its-own-5450ce17::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-table-row-navigation-clicking-a-node-type-cell-calls-navigate-to-spec-node-using-its-own-5450ce17
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-table-row-navigation-clicking-a-rows-fallback-cell-calls-navigate-to-element-using-the-7ea3282d::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-table-row-navigation-clicking-a-rows-fallback-cell-calls-navigate-to-element-using-the-7ea3282d
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-description-section-593-shows-a-layer-summary-as-plain-text-above-the-description::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-description-section-593-shows-a-layer-summary-as-plain-text-above-the-description
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: testing.testcasesketch.page-view-description-section-593-shows-no-description-section-when-there-is-no-description::tests::ux.subview.page-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.page-view-description-section-593-shows-no-description-section-when-there-is-no-description
+    target: ux.subview.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: testing.testcasesketch.review-deciding-changes-dr-cli-with-review-summarises-what-needs-a-decision-and-offers-apply-with-the-undecided-landing-as-kept::tests::ux.subview.changeset-review-list
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-deciding-changes-dr-cli-with-review-summarises-what-needs-a-decision-and-offers-apply-with-the-undecided-landing-as-kept
+    target: ux.subview.changeset-review-list
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to::tests::ux.subview.changeset-review-list
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to
+    target: ux.subview.changeset-review-list
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 28
+- type: relationship-add
+  elementId: testing.testcasesketch.review-a-delete-still-in-use-holds-apply-while-the-blocked-delete-is-undecided::tests::ux.subview.changeset-review-list
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-a-delete-still-in-use-holds-apply-while-the-blocked-delete-is-undecided
+    target: ux.subview.changeset-review-list
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 29
+- type: relationship-add
+  elementId: testing.testcasesketch.review-purpose-and-actions-offers-a-verification-record-discard-but-no-apply::tests::ux.subview.changeset-review-list
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-purpose-and-actions-offers-a-verification-record-discard-but-no-apply
+    target: ux.subview.changeset-review-list
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 30
+- type: relationship-add
+  elementId: testing.testcasesketch.review-purpose-and-actions-explains-a-refused-commit-of-a-verification-record-inline-not-as-drift::tests::ux.subview.changeset-review-list
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-purpose-and-actions-explains-a-refused-commit-of-a-verification-record-inline-not-as-drift
+    target: ux.subview.changeset-review-list
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 31
+- type: relationship-add
+  elementId: testing.testcasesketch.review-purpose-and-actions-keeps-apply-and-discard-on-an-older-dr-cli-that-sends-no-actions::tests::ux.subview.changeset-review-list
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-purpose-and-actions-keeps-apply-and-discard-on-an-older-dr-cli-that-sends-no-actions
+    target: ux.subview.changeset-review-list
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 32
+- type: relationship-add
+  elementId: testing.testcasesketch.review-drift-before-apply-says-plainly-when-drift-could-not-be-checked-without-holding-apply::tests::ux.subview.changeset-review-list
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-drift-before-apply-says-plainly-when-drift-could-not-be-checked-without-holding-apply
+    target: ux.subview.changeset-review-list
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 33
+- type: relationship-add
+  elementId: testing.testcasesketch.review-drift-before-apply-keeps-apply-and-the-409-backstop-on-an-older-dr-cli-without-drift::tests::ux.subview.changeset-review-list
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-drift-before-apply-keeps-apply-and-the-409-backstop-on-an-older-dr-cli-without-drift
+    target: ux.subview.changeset-review-list
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 34
+- type: relationship-add
+  elementId: testing.testcasesketch.review-drift-before-apply-explains-the-drift-on-the-summary-card-and-in-the-confirm-dialog-leaving-apply-to-the-person::tests::ux.subview.changeset-review-list
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-drift-before-apply-explains-the-drift-on-the-summary-card-and-in-the-confirm-dialog-leaving-apply-to-the-person
+    target: ux.subview.changeset-review-list
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 35
+- type: relationship-add
+  elementId: testing.testcasesketch.review-deciding-changes-dr-cli-with-review-names-the-bulk-keep-by-whats-decided-all-the-other-n-or-37bc6707::tests::ux.subview.changeset-review-list
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-deciding-changes-dr-cli-with-review-names-the-bulk-keep-by-whats-decided-all-the-other-n-or-37bc6707
+    target: ux.subview.changeset-review-list
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 36
+- type: relationship-add
+  elementId: testing.testcasesketch.changeset-inbox-keeps-a-verification-record-out-of-waiting-on-you-and-pairs-it-with-its-plan::tests::ux.subview.changeset-inbox
+  layerName: testing
+  after:
+    source: testing.testcasesketch.changeset-inbox-keeps-a-verification-record-out-of-waiting-on-you-and-pairs-it-with-its-plan
+    target: ux.subview.changeset-inbox
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 37
+- type: relationship-add
+  elementId: testing.testcasesketch.changeset-inbox-shows-each-changesets-purpose-in-the-history::tests::ux.subview.changeset-inbox
+  layerName: testing
+  after:
+    source: testing.testcasesketch.changeset-inbox-shows-each-changesets-purpose-in-the-history
+    target: ux.subview.changeset-inbox
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 38
+- type: relationship-add
+  elementId: testing.testcasesketch.changeset-inbox-badges-a-drifted-plan-on-its-card-and-not-a-record-or-content-free-drift::tests::ux.subview.changeset-inbox
+  layerName: testing
+  after:
+    source: testing.testcasesketch.changeset-inbox-badges-a-drifted-plan-on-its-card-and-not-a-record-or-content-free-drift
+    target: ux.subview.changeset-inbox
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 39
+- type: relationship-add
+  elementId: testing.testcasesketch.changeset-inbox-shows-a-one-paragraph-inline-excerpt-of-a-markdown-description-on-the-card::tests::ux.subview.changeset-inbox
+  layerName: testing
+  after:
+    source: testing.testcasesketch.changeset-inbox-shows-a-one-paragraph-inline-excerpt-of-a-markdown-description-on-the-card
+    target: ux.subview.changeset-inbox
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 40
+- type: relationship-add
+  elementId: testing.testcasesketch.changeset-inbox-lists-an-upgrade-record-under-its-own-heading-never-under-waiting-on-you::tests::ux.subview.changeset-inbox
+  layerName: testing
+  after:
+    source: testing.testcasesketch.changeset-inbox-lists-an-upgrade-record-under-its-own-heading-never-under-waiting-on-you
+    target: ux.subview.changeset-inbox
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 41
+- type: relationship-add
+  elementId: testing.testcasesketch.changeset-inbox-shows-a-newer-dr-clis-drifted-plan-which-lands-over-its-overlaps-with-an-amber-cabd893f::tests::ux.subview.changeset-inbox
+  layerName: testing
+  after:
+    source: testing.testcasesketch.changeset-inbox-shows-a-newer-dr-clis-drifted-plan-which-lands-over-its-overlaps-with-an-amber-cabd893f
+    target: ux.subview.changeset-inbox
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 42
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-cap-edge-cases-rounds-down-like-the-cli-without-percent-used::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-cap-edge-cases-rounds-down-like-the-cli-without-percent-used
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 43
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-cap-edge-cases-says-the-cap-is-reached-in-its-own-words-for-a-cli-that-sends-no-reason-3f8b6dcd::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-cap-edge-cases-says-the-cap-is-reached-in-its-own-words-for-a-cli-that-sends-no-reason-3f8b6dcd
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 44
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-cap-edge-cases-says-tier-1-asks-nothing-at-a-0-cap-no-bar-no-reset-date-no-red::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-cap-edge-cases-says-tier-1-asks-nothing-at-a-0-cap-no-bar-no-reset-date-no-red
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 45
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-cap-edge-cases-shows-the-servers-reason-when-capped-not-its-own-words::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-cap-edge-cases-shows-the-servers-reason-when-capped-not-its-own-words
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 46
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-cap-edge-cases-uses-the-servers-percent-used-for-the-bar-and-the-fallback-warning::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-cap-edge-cases-uses-the-servers-percent-used-for-the-bar-and-the-fallback-warning
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 47
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-folds-to-one-line-when-off-with-the-reason-and-the-enable-command-inside::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-folds-to-one-line-when-off-with-the-reason-and-the-enable-command-inside
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 48
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-gives-the-reason-and-the-missing-key-without-credentials::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-gives-the-reason-and-the-missing-key-without-credentials
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 49
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-gives-the-reason-and-the-warnings-when-misconfigured-without-a-spend-bar::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-gives-the-reason-and-the-warnings-when-misconfigured-without-a-spend-bar
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 50
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-gives-the-servers-reason-when-capped::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-gives-the-servers-reason-when-capped
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 51
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-malformed-bodies-render-never-crash-s::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-malformed-bodies-render-never-crash-s
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 52
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-malformed-bodies-render-never-crash-shows-the-count-and-what-is-left-when-the-body-c7614575::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-malformed-bodies-render-never-crash-shows-the-count-and-what-is-left-when-the-body-c7614575
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 53
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-only-reads-a-get-with-no-body::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-only-reads-a-get-with-no-body
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 54
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-renders-nothing-for-a-json-body-that-is-not-a-tier-1-status::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-renders-nothing-for-a-json-body-that-is-not-a-tier-1-status
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 55
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-renders-nothing-on-s-from-a-dr-cli-without-api-tier1-after-one-fetch-and-no-retry::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-renders-nothing-on-s-from-a-dr-cli-without-api-tier1-after-one-fetch-and-no-retry
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 56
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-retries-a-server-error-once-before-saying-so::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-retries-a-server-error-once-before-saying-so
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 57
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-says-the-status-couldnt-be-read-on-a-server-error::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-says-the-status-couldnt-be-read-on-a-server-error
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 58
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-says-where-each-credential-comes-from-never-more::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-says-where-each-credential-comes-from-never-more
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 59
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-shows-no-warning-below-80-of-the-cap::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-shows-no-warning-below-80-of-the-cap
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 60
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-shows-state-provider-and-model-and-the-spend-against-the-cap-with-the-80-warning::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-shows-state-provider-and-model-and-the-spend-against-the-cap-with-the-80-warning
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 61
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-sits-in-the-changesets-inbox::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-sits-in-the-changesets-inbox
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 62
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-warming-shows-the-fills-progress-time-left-and-cost-so-far::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-warming-shows-the-fills-progress-time-left-and-cost-so-far
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 63
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-warming-says-the-cards-are-still-being-built-while-cards-is-null::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-warming-says-the-cards-are-still-being-built-while-cards-is-null
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 64
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-mode-and-routing-says-whether-tier-1-stages-without-the-agent-and-why::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-mode-and-routing-says-whether-tier-1-stages-without-the-agent-and-why
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 65
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-mode-and-routing-lists-open-routers-allowed-upstreams-no-fallbacks-and-no-data-collection::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-mode-and-routing-lists-open-routers-allowed-upstreams-no-fallbacks-and-no-data-collection
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 66
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-warming-gives-the-servers-reason-when-the-warming-object-is-malformed::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-warming-gives-the-servers-reason-when-the-warming-object-is-malformed
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 67
+- type: relationship-add
+  elementId: testing.testcasesketch.tier1panel-mode-and-routing-shows-no-routing-row-for-other-providers::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.tier1panel-mode-and-routing-shows-no-routing-row-for-other-providers
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 68
+- type: relationship-add
+  elementId: testing.testcasesketch.warming-words-a-duration-and-the-share-of-cards-done::tests::ux.subview.tier1-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.warming-words-a-duration-and-the-share-of-cards-done
+    target: ux.subview.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T11:09:26.772Z
+  sequenceNumber: 69
+- type: relationship-delete
+  elementId: application.applicationcomponent.graph-canvas::composes::application.applicationcomponent.page-view
+  layerName: application
+  before:
+    source: application.applicationcomponent.graph-canvas
+    target: application.applicationcomponent.page-view
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 70
+- type: relationship-delete
+  elementId: application.applicationservice.page-data-builder::serves::application.applicationcomponent.page-view
+  layerName: application
+  before:
+    source: application.applicationservice.page-data-builder
+    target: application.applicationcomponent.page-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 71
+- type: relationship-delete
+  elementId: application.applicationservice.neighborhood-graph::serves::application.applicationcomponent.page-view
+  layerName: application
+  before:
+    source: application.applicationservice.neighborhood-graph
+    target: application.applicationcomponent.page-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 72
+- type: relationship-delete
+  elementId: application.applicationcomponent.page-view::realizes::application.applicationservice.page-data-builder
+  layerName: application
+  before:
+    source: application.applicationcomponent.page-view
+    target: application.applicationservice.page-data-builder
+    predicate: realizes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 73
+- type: relationship-delete
+  elementId: application.applicationcomponent.page-view::composes::application.applicationcomponent.neighborhood-graph-view
+  layerName: application
+  before:
+    source: application.applicationcomponent.page-view
+    target: application.applicationcomponent.neighborhood-graph-view
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 74
+- type: relationship-delete
+  elementId: application.applicationservice.use-spec::serves::application.applicationcomponent.page-view
+  layerName: application
+  before:
+    source: application.applicationservice.use-spec
+    target: application.applicationcomponent.page-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 75
+- type: relationship-delete
+  elementId: testing.testcasesketch.node-page-accessibility-axe-wcag-2-1-aa-view-name-node-page-tone-canvas-no-serious-critical-123b5d26::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.node-page-accessibility-axe-wcag-2-1-aa-view-name-node-page-tone-canvas-no-serious-critical-123b5d26
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 76
+- type: relationship-delete
+  elementId: testing.testcasesketch.node-page-e2e-navigation-graph-clicking-a-neighbor-in-the-connections-graph-navigates-to-that-78810ff7::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.node-page-e2e-navigation-graph-clicking-a-neighbor-in-the-connections-graph-navigates-to-that-78810ff7
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 77
+- type: relationship-delete
+  elementId: testing.testcasesketch.node-page-e2e-navigation-graph-model-node-page-graph-and-table-rows-are-navigable-and-styled::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.node-page-e2e-navigation-graph-model-node-page-graph-and-table-rows-are-navigable-and-styled
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 78
+- type: relationship-delete
+  elementId: testing.testcasesketch.node-page-e2e-navigation-graph-navigating-from-layer-page-link-into-node-page-continues-to-work::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.node-page-e2e-navigation-graph-navigating-from-layer-page-link-into-node-page-continues-to-work
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 79
+- type: relationship-delete
+  elementId: testing.testcasesketch.node-page-e2e-navigation-graph-node-page-without-connections-graph-empty-neighborhood-doesnt-crash::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.node-page-e2e-navigation-graph-node-page-without-connections-graph-empty-neighborhood-doesnt-crash
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 80
+- type: relationship-delete
+  elementId: testing.testcasesketch.node-page-e2e-navigation-graph-schema-node-page-graph-and-table-rows-are-navigable-and-styled::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.node-page-e2e-navigation-graph-schema-node-page-graph-and-table-rows-are-navigable-and-styled
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 81
+- type: relationship-delete
+  elementId: testing.testcasesketch.node-page-e2e-navigation-graph-sidebar-click-model-element-node-page-renders-with-neighborhood-graph::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.node-page-e2e-navigation-graph-sidebar-click-model-element-node-page-renders-with-neighborhood-graph
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 82
+- type: relationship-delete
+  elementId: testing.testcasesketch.node-page-e2e-navigation-graph-sidebar-click-schema-node-type-node-page-renders-with-neighborhood-288eddb3::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.node-page-e2e-navigation-graph-sidebar-click-schema-node-type-node-page-renders-with-neighborhood-288eddb3
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 83
+- type: relationship-delete
+  elementId: testing.testcasesketch.node-page-graph-table-row-click-flow-from-sidebar-node-page-neighborhood-click-neighbor-page-back-5a8a652e::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.node-page-graph-table-row-click-flow-from-sidebar-node-page-neighborhood-click-neighbor-page-back-5a8a652e
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 84
+- type: relationship-delete
+  elementId: testing.testcasesketch.node-page-graph-table-row-click-flow-table-row-navigation-from-node-page-opens-target-node-page::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.node-page-graph-table-row-click-flow-table-row-navigation-from-node-page-opens-target-node-page
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 85
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-accessible-structure-tables-expose-aria-table-row-columnheader-cell-roles-for-header-to-2286fcf9::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-accessible-structure-tables-expose-aria-table-row-columnheader-cell-roles-for-header-to-2286fcf9
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 86
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-accessible-structure-wraps-the-breadcrumb-in-a-labeled-nav-landmark::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-accessible-structure-wraps-the-breadcrumb-in-a-labeled-nav-landmark
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 87
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-breadcrumb-navigation-clicking-a-layer-crumb-calls-set-view-select-layer::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-breadcrumb-navigation-clicking-a-layer-crumb-calls-set-view-select-layer
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 88
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-breadcrumb-navigation-clicking-a-section-crumb-calls-set-view::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-breadcrumb-navigation-clicking-a-section-crumb-calls-set-view
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 89
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-breadcrumb-navigation-the-current-terminal-crumb-has-no-target-and-renders-as-plain-text-e07a5fed::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-breadcrumb-navigation-the-current-terminal-crumb-has-no-target-and-renders-as-plain-text-e07a5fed
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 90
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-a-rows-remaining-plain-cell-still-5272f0b7::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-a-rows-remaining-plain-cell-still-5272f0b7
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 91
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-clicking-a-node-type-cell-navigates-46d00779::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-clicking-a-node-type-cell-navigates-46d00779
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 92
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-clicking-a-predicate-cell-backed-by-09004ddc::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-clicking-a-predicate-cell-backed-by-09004ddc
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 93
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-the-highlight-from-a-predicate-95568654::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-cross-view-navigation-from-node-types-edge-predicates-the-highlight-from-a-predicate-95568654
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 94
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-cell-without-tooltip-metadata-renders-as-plain-non-aa6c2af9::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-cell-without-tooltip-metadata-renders-as-plain-non-aa6c2af9
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 95
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-node-type-cell-triggers-the-rich-node-type-tooltip-on-af1188a9::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-node-type-cell-triggers-the-rich-node-type-tooltip-on-af1188a9
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 96
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-predicate-cell-triggers-the-rich-predicate-tooltip-on-88492b13::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-node-type-predicate-cell-tooltips-a-predicate-cell-triggers-the-rich-predicate-tooltip-on-88492b13
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 97
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-table-row-navigation-a-row-without-a-target-renders-as-plain-text-not-an-interactive-row::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-table-row-navigation-a-row-without-a-target-renders-as-plain-text-not-an-interactive-row
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 98
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-table-row-navigation-clicking-a-node-type-cell-calls-navigate-to-spec-node-using-its-own-5450ce17::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-table-row-navigation-clicking-a-node-type-cell-calls-navigate-to-spec-node-using-its-own-5450ce17
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 99
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-table-row-navigation-clicking-a-rows-fallback-cell-calls-navigate-to-element-using-the-7ea3282d::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-table-row-navigation-clicking-a-rows-fallback-cell-calls-navigate-to-element-using-the-7ea3282d
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 100
+- type: relationship-delete
+  elementId: application.applicationcomponent.page-view::composes::application.applicationcomponent.markdown-text
+  layerName: application
+  before:
+    source: application.applicationcomponent.page-view
+    target: application.applicationcomponent.markdown-text
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 101
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-shows-the-description-above-the-facts-as-markdown-and-leaves-it-out-of-the-facts-grid::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-shows-the-description-above-the-facts-as-markdown-and-leaves-it-out-of-the-facts-grid
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 102
+- type: relationship-delete
+  elementId: application.applicationcomponent.page-view::uses::application.applicationcomponent.markdown-text
+  layerName: application
+  before:
+    source: application.applicationcomponent.page-view
+    target: application.applicationcomponent.markdown-text
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 103
+- type: relationship-delete
+  elementId: application.applicationcomponent.page-view::uses::application.applicationcomponent.neighborhood-graph-view
+  layerName: application
+  before:
+    source: application.applicationcomponent.page-view
+    target: application.applicationcomponent.neighborhood-graph-view
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 104
+- type: relationship-delete
+  elementId: application.applicationcomponent.page-view::uses::application.applicationcomponent.node-type-badge
+  layerName: application
+  before:
+    source: application.applicationcomponent.page-view
+    target: application.applicationcomponent.node-type-badge
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 105
+- type: relationship-delete
+  elementId: application.applicationcomponent.page-view::uses::application.applicationcomponent.predicate-tooltip
+  layerName: application
+  before:
+    source: application.applicationcomponent.page-view
+    target: application.applicationcomponent.predicate-tooltip
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 106
+- type: relationship-delete
+  elementId: application.applicationservice.model-graph-transform::serves::application.applicationcomponent.page-view
+  layerName: application
+  before:
+    source: application.applicationservice.model-graph-transform
+    target: application.applicationcomponent.page-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 107
+- type: relationship-delete
+  elementId: application.applicationservice.spec-graph-transform::serves::application.applicationcomponent.page-view
+  layerName: application
+  before:
+    source: application.applicationservice.spec-graph-transform
+    target: application.applicationcomponent.page-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 108
+- type: relationship-delete
+  elementId: application.applicationservice.use-model::serves::application.applicationcomponent.page-view
+  layerName: application
+  before:
+    source: application.applicationservice.use-model
+    target: application.applicationcomponent.page-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 109
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-description-section-593-shows-a-layer-summary-as-plain-text-above-the-description::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-description-section-593-shows-a-layer-summary-as-plain-text-above-the-description
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 110
+- type: relationship-delete
+  elementId: testing.testcasesketch.page-view-description-section-593-shows-no-description-section-when-there-is-no-description::tests::application.applicationcomponent.page-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.page-view-description-section-593-shows-no-description-section-when-there-is-no-description
+    target: application.applicationcomponent.page-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 111
+- type: relationship-delete
+  elementId: application.applicationcomponent.page-view::composes::application.applicationcomponent.node-type-badge
+  layerName: application
+  before:
+    source: application.applicationcomponent.page-view
+    target: application.applicationcomponent.node-type-badge
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 112
+- type: relationship-delete
+  elementId: application.applicationcomponent.page-view::composes::application.applicationcomponent.predicate-tooltip
+  layerName: application
+  before:
+    source: application.applicationcomponent.page-view
+    target: application.applicationcomponent.predicate-tooltip
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 113
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-canvas::composes::application.applicationcomponent.changeset-impact-view
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-canvas
+    target: application.applicationcomponent.changeset-impact-view
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 114
+- type: relationship-delete
+  elementId: application.applicationservice.changeset-impact-analysis::serves::application.applicationcomponent.changeset-impact-view
+  layerName: application
+  before:
+    source: application.applicationservice.changeset-impact-analysis
+    target: application.applicationcomponent.changeset-impact-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 115
+- type: relationship-delete
+  elementId: technology.systemsoftware.heimdall-ui::serves::application.applicationcomponent.changeset-impact-view
+  layerName: technology
+  before:
+    source: technology.systemsoftware.heimdall-ui
+    target: application.applicationcomponent.changeset-impact-view
+    predicate: serves
+    layer: technology
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 116
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-impact-view::realizes::application.applicationservice.changeset-impact-analysis
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-impact-view
+    target: application.applicationservice.changeset-impact-analysis
+    predicate: realizes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 117
+- type: relationship-delete
+  elementId: application.applicationservice.layer-domain-palette::serves::application.applicationcomponent.changeset-impact-view
+  layerName: application
+  before:
+    source: application.applicationservice.layer-domain-palette
+    target: application.applicationcomponent.changeset-impact-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 118
+- type: relationship-delete
+  elementId: application.applicationservice.node-type-label::serves::application.applicationcomponent.changeset-impact-view
+  layerName: application
+  before:
+    source: application.applicationservice.node-type-label
+    target: application.applicationcomponent.changeset-impact-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 119
+- type: relationship-delete
+  elementId: application.applicationcomponent.change-neighbourhood::uses::application.applicationcomponent.changeset-impact-view
+  layerName: application
+  before:
+    source: application.applicationcomponent.change-neighbourhood
+    target: application.applicationcomponent.changeset-impact-view
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 120
+- type: relationship-delete
+  elementId: application.applicationservice.use-spec::serves::application.applicationcomponent.changeset-impact-view
+  layerName: application
+  before:
+    source: application.applicationservice.use-spec
+    target: application.applicationcomponent.changeset-impact-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 121
+- type: relationship-delete
+  elementId: application.applicationservice.use-type-name::serves::application.applicationcomponent.changeset-impact-view
+  layerName: application
+  before:
+    source: application.applicationservice.use-type-name
+    target: application.applicationcomponent.changeset-impact-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 122
+- type: relationship-delete
+  elementId: application.applicationservice.changeset-model-overlay::serves::application.applicationcomponent.changeset-impact-view
+  layerName: application
+  before:
+    source: application.applicationservice.changeset-model-overlay
+    target: application.applicationcomponent.changeset-impact-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 123
+- type: relationship-delete
+  elementId: application.applicationservice.use-viewport-history::serves::application.applicationcomponent.changeset-impact-view
+  layerName: application
+  before:
+    source: application.applicationservice.use-viewport-history
+    target: application.applicationcomponent.changeset-impact-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 124
+- type: relationship-delete
+  elementId: application.applicationservice.graph-viewport-key::serves::application.applicationcomponent.changeset-impact-view
+  layerName: application
+  before:
+    source: application.applicationservice.graph-viewport-key
+    target: application.applicationcomponent.changeset-impact-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 125
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-canvas::composes::application.applicationcomponent.changeset-review-panel
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-canvas
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 126
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-review-panel::composes::application.applicationcomponent.apply-review
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-review-panel
+    target: application.applicationcomponent.apply-review
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 127
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-review-panel::uses::application.applicationcomponent.review-parts
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-review-panel
+    target: application.applicationcomponent.review-parts
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 128
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-review-panel::realizes::application.applicationservice.changeset-review-model
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-review-panel
+    target: application.applicationservice.changeset-review-model
+    predicate: realizes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 129
+- type: relationship-delete
+  elementId: application.applicationservice.changeset-review-model::serves::application.applicationcomponent.changeset-review-panel
+  layerName: application
+  before:
+    source: application.applicationservice.changeset-review-model
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 130
+- type: relationship-delete
+  elementId: technology.systemsoftware.heimdall-ui::serves::application.applicationcomponent.changeset-review-panel
+  layerName: technology
+  before:
+    source: technology.systemsoftware.heimdall-ui
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: serves
+    layer: technology
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 131
+- type: relationship-delete
+  elementId: application.applicationservice.use-changeset-review::serves::application.applicationcomponent.changeset-review-panel
+  layerName: application
+  before:
+    source: application.applicationservice.use-changeset-review
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 132
+- type: relationship-delete
+  elementId: application.applicationservice.changeset-op-rows::serves::application.applicationcomponent.changeset-review-panel
+  layerName: application
+  before:
+    source: application.applicationservice.changeset-op-rows
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 133
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-review-panel::accesses::data-model.objectschema.review-decision
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-review-panel
+    target: data-model.objectschema.review-decision
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 134
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-review-panel::accesses::data-model.objectschema.changeset-detail
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-review-panel
+    target: data-model.objectschema.changeset-detail
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 135
+- type: relationship-delete
+  elementId: testing.testcasesketch.review-deciding-changes-dr-cli-with-review-summarises-what-needs-a-decision-and-offers-apply-with-the-undecided-landing-as-kept::tests::application.applicationcomponent.changeset-review-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.review-deciding-changes-dr-cli-with-review-summarises-what-needs-a-decision-and-offers-apply-with-the-undecided-landing-as-kept
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 136
+- type: relationship-delete
+  elementId: testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to::tests::application.applicationcomponent.changeset-review-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 137
+- type: relationship-delete
+  elementId: testing.testcasesketch.review-a-delete-still-in-use-holds-apply-while-the-blocked-delete-is-undecided::tests::application.applicationcomponent.changeset-review-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.review-a-delete-still-in-use-holds-apply-while-the-blocked-delete-is-undecided
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 138
+- type: relationship-delete
+  elementId: application.applicationservice.changeset-purpose::serves::application.applicationcomponent.changeset-review-panel
+  layerName: application
+  before:
+    source: application.applicationservice.changeset-purpose
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 139
+- type: relationship-delete
+  elementId: testing.testcasesketch.review-purpose-and-actions-offers-a-verification-record-discard-but-no-apply::tests::application.applicationcomponent.changeset-review-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.review-purpose-and-actions-offers-a-verification-record-discard-but-no-apply
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 140
+- type: relationship-delete
+  elementId: testing.testcasesketch.review-purpose-and-actions-explains-a-refused-commit-of-a-verification-record-inline-not-as-drift::tests::application.applicationcomponent.changeset-review-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.review-purpose-and-actions-explains-a-refused-commit-of-a-verification-record-inline-not-as-drift
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 141
+- type: relationship-delete
+  elementId: testing.testcasesketch.review-purpose-and-actions-keeps-apply-and-discard-on-an-older-dr-cli-that-sends-no-actions::tests::application.applicationcomponent.changeset-review-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.review-purpose-and-actions-keeps-apply-and-discard-on-an-older-dr-cli-that-sends-no-actions
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 142
+- type: relationship-delete
+  elementId: application.applicationservice.changeset-drift::serves::application.applicationcomponent.changeset-review-panel
+  layerName: application
+  before:
+    source: application.applicationservice.changeset-drift
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 143
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-review-panel::uses::application.applicationcomponent.drift-notice
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-review-panel
+    target: application.applicationcomponent.drift-notice
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 144
+- type: relationship-delete
+  elementId: testing.testcasesketch.review-drift-before-apply-says-plainly-when-drift-could-not-be-checked-without-holding-apply::tests::application.applicationcomponent.changeset-review-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.review-drift-before-apply-says-plainly-when-drift-could-not-be-checked-without-holding-apply
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 145
+- type: relationship-delete
+  elementId: testing.testcasesketch.review-drift-before-apply-keeps-apply-and-the-409-backstop-on-an-older-dr-cli-without-drift::tests::application.applicationcomponent.changeset-review-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.review-drift-before-apply-keeps-apply-and-the-409-backstop-on-an-older-dr-cli-without-drift
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 146
+- type: relationship-delete
+  elementId: testing.testcasesketch.review-drift-before-apply-explains-the-drift-on-the-summary-card-and-in-the-confirm-dialog-leaving-apply-to-the-person::tests::application.applicationcomponent.changeset-review-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.review-drift-before-apply-explains-the-drift-on-the-summary-card-and-in-the-confirm-dialog-leaving-apply-to-the-person
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 147
+- type: relationship-delete
+  elementId: application.applicationservice.node-type-label::serves::application.applicationcomponent.changeset-review-panel
+  layerName: application
+  before:
+    source: application.applicationservice.node-type-label
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 148
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-review-panel::uses::application.applicationcomponent.apply-review
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-review-panel
+    target: application.applicationcomponent.apply-review
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 149
+- type: relationship-delete
+  elementId: application.applicationservice.change-origin-helpers::serves::application.applicationcomponent.changeset-review-panel
+  layerName: application
+  before:
+    source: application.applicationservice.change-origin-helpers
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 150
+- type: relationship-delete
+  elementId: application.applicationservice.generated-api-client::serves::application.applicationcomponent.changeset-review-panel
+  layerName: application
+  before:
+    source: application.applicationservice.generated-api-client
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 151
+- type: relationship-delete
+  elementId: application.applicationservice.layer-domain-palette::serves::application.applicationcomponent.changeset-review-panel
+  layerName: application
+  before:
+    source: application.applicationservice.layer-domain-palette
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 152
+- type: relationship-delete
+  elementId: application.applicationservice.use-changesets::serves::application.applicationcomponent.changeset-review-panel
+  layerName: application
+  before:
+    source: application.applicationservice.use-changesets
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 153
+- type: relationship-delete
+  elementId: testing.testcasesketch.review-deciding-changes-dr-cli-with-review-names-the-bulk-keep-by-whats-decided-all-the-other-n-or-37bc6707::tests::application.applicationcomponent.changeset-review-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.review-deciding-changes-dr-cli-with-review-names-the-bulk-keep-by-whats-decided-all-the-other-n-or-37bc6707
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 154
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-review-panel::accesses::data-model.objectschema.commit-body
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-review-panel
+    target: data-model.objectschema.commit-body
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 155
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-review-panel::accesses::data-model.objectschema.changeset-action-result
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-review-panel
+    target: data-model.objectschema.changeset-action-result
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 156
+- type: relationship-delete
+  elementId: application.applicationservice.commit-progress::serves::application.applicationcomponent.changeset-review-panel
+  layerName: application
+  before:
+    source: application.applicationservice.commit-progress
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 157
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-review-panel::uses::application.applicationcomponent.commit-progress-bar
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-review-panel
+    target: application.applicationcomponent.commit-progress-bar
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 158
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-review-panel::composes::application.applicationcomponent.commit-progress-bar
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-review-panel
+    target: application.applicationcomponent.commit-progress-bar
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 159
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-review-panel::composes::application.applicationcomponent.drift-notice
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-review-panel
+    target: application.applicationcomponent.drift-notice
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 160
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-review-panel::composes::application.applicationcomponent.review-parts
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-review-panel
+    target: application.applicationcomponent.review-parts
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 161
+- type: relationship-delete
+  elementId: application.applicationservice.checkout-scope::serves::application.applicationcomponent.changeset-review-panel
+  layerName: application
+  before:
+    source: application.applicationservice.checkout-scope
+    target: application.applicationcomponent.changeset-review-panel
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 162
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-inspector::composes::application.applicationcomponent.change-inspector
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-inspector
+    target: application.applicationcomponent.change-inspector
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 163
+- type: relationship-delete
+  elementId: application.applicationcomponent.change-inspector::composes::application.applicationcomponent.change-link-card
+  layerName: application
+  before:
+    source: application.applicationcomponent.change-inspector
+    target: application.applicationcomponent.change-link-card
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 164
+- type: relationship-delete
+  elementId: application.applicationcomponent.change-inspector::composes::application.applicationcomponent.change-neighbourhood
+  layerName: application
+  before:
+    source: application.applicationcomponent.change-inspector
+    target: application.applicationcomponent.change-neighbourhood
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 165
+- type: relationship-delete
+  elementId: application.applicationcomponent.change-inspector::uses::application.applicationcomponent.review-parts
+  layerName: application
+  before:
+    source: application.applicationcomponent.change-inspector
+    target: application.applicationcomponent.review-parts
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 166
+- type: relationship-delete
+  elementId: application.applicationservice.changeset-review-model::serves::application.applicationcomponent.change-inspector
+  layerName: application
+  before:
+    source: application.applicationservice.changeset-review-model
+    target: application.applicationcomponent.change-inspector
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 167
+- type: relationship-delete
+  elementId: technology.systemsoftware.heimdall-ui::serves::application.applicationcomponent.change-inspector
+  layerName: technology
+  before:
+    source: technology.systemsoftware.heimdall-ui
+    target: application.applicationcomponent.change-inspector
+    predicate: serves
+    layer: technology
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 168
+- type: relationship-delete
+  elementId: application.applicationcomponent.change-inspector::uses::application.applicationcomponent.annotations-section
+  layerName: application
+  before:
+    source: application.applicationcomponent.change-inspector
+    target: application.applicationcomponent.annotations-section
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 169
+- type: relationship-delete
+  elementId: application.applicationcomponent.change-inspector::uses::application.applicationcomponent.change-link-card
+  layerName: application
+  before:
+    source: application.applicationcomponent.change-inspector
+    target: application.applicationcomponent.change-link-card
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 170
+- type: relationship-delete
+  elementId: application.applicationcomponent.change-inspector::uses::application.applicationcomponent.change-neighbourhood
+  layerName: application
+  before:
+    source: application.applicationcomponent.change-inspector
+    target: application.applicationcomponent.change-neighbourhood
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 171
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-inspector::uses::application.applicationcomponent.change-inspector
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-inspector
+    target: application.applicationcomponent.change-inspector
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 172
+- type: relationship-delete
+  elementId: application.applicationservice.use-changeset-review::serves::application.applicationcomponent.change-inspector
+  layerName: application
+  before:
+    source: application.applicationservice.use-changeset-review
+    target: application.applicationcomponent.change-inspector
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 173
+- type: relationship-delete
+  elementId: application.applicationcomponent.change-inspector::accesses::data-model.objectschema.delete-blocker
+  layerName: application
+  before:
+    source: application.applicationcomponent.change-inspector
+    target: data-model.objectschema.delete-blocker
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 174
+- type: relationship-delete
+  elementId: application.applicationservice.change-origin-helpers::serves::application.applicationcomponent.change-inspector
+  layerName: application
+  before:
+    source: application.applicationservice.change-origin-helpers
+    target: application.applicationcomponent.change-inspector
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 175
+- type: relationship-delete
+  elementId: application.applicationservice.node-type-label::serves::application.applicationcomponent.change-inspector
+  layerName: application
+  before:
+    source: application.applicationservice.node-type-label
+    target: application.applicationcomponent.change-inspector
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 176
+- type: relationship-delete
+  elementId: application.applicationcomponent.change-inspector::uses::application.applicationcomponent.error-boundary
+  layerName: application
+  before:
+    source: application.applicationcomponent.change-inspector
+    target: application.applicationcomponent.error-boundary
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 177
+- type: relationship-delete
+  elementId: application.applicationservice.layer-domain-palette::serves::application.applicationcomponent.change-inspector
+  layerName: application
+  before:
+    source: application.applicationservice.layer-domain-palette
+    target: application.applicationcomponent.change-inspector
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 178
+- type: relationship-delete
+  elementId: application.applicationservice.use-type-name::serves::application.applicationcomponent.change-inspector
+  layerName: application
+  before:
+    source: application.applicationservice.use-type-name
+    target: application.applicationcomponent.change-inspector
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 179
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-canvas::composes::application.applicationcomponent.changeset-inbox
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-canvas
+    target: application.applicationcomponent.changeset-inbox
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 180
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-inbox::composes::application.applicationcomponent.tier1-panel
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-inbox
+    target: application.applicationcomponent.tier1-panel
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 181
+- type: relationship-delete
+  elementId: application.applicationservice.use-changesets::serves::application.applicationcomponent.changeset-inbox
+  layerName: application
+  before:
+    source: application.applicationservice.use-changesets
+    target: application.applicationcomponent.changeset-inbox
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 182
+- type: relationship-delete
+  elementId: application.applicationservice.changeset-purpose::serves::application.applicationcomponent.changeset-inbox
+  layerName: application
+  before:
+    source: application.applicationservice.changeset-purpose
+    target: application.applicationcomponent.changeset-inbox
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 183
+- type: relationship-delete
+  elementId: testing.testcasesketch.changeset-inbox-keeps-a-verification-record-out-of-waiting-on-you-and-pairs-it-with-its-plan::tests::application.applicationcomponent.changeset-inbox
+  layerName: testing
+  before:
+    source: testing.testcasesketch.changeset-inbox-keeps-a-verification-record-out-of-waiting-on-you-and-pairs-it-with-its-plan
+    target: application.applicationcomponent.changeset-inbox
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 184
+- type: relationship-delete
+  elementId: testing.testcasesketch.changeset-inbox-shows-each-changesets-purpose-in-the-history::tests::application.applicationcomponent.changeset-inbox
+  layerName: testing
+  before:
+    source: testing.testcasesketch.changeset-inbox-shows-each-changesets-purpose-in-the-history
+    target: application.applicationcomponent.changeset-inbox
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 185
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-inbox::uses::application.applicationcomponent.drift-notice
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-inbox
+    target: application.applicationcomponent.drift-notice
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 186
+- type: relationship-delete
+  elementId: testing.testcasesketch.changeset-inbox-badges-a-drifted-plan-on-its-card-and-not-a-record-or-content-free-drift::tests::application.applicationcomponent.changeset-inbox
+  layerName: testing
+  before:
+    source: testing.testcasesketch.changeset-inbox-badges-a-drifted-plan-on-its-card-and-not-a-record-or-content-free-drift
+    target: application.applicationcomponent.changeset-inbox
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 187
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-inbox::composes::application.applicationcomponent.markdown-text
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-inbox
+    target: application.applicationcomponent.markdown-text
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 188
+- type: relationship-delete
+  elementId: testing.testcasesketch.changeset-inbox-shows-a-one-paragraph-inline-excerpt-of-a-markdown-description-on-the-card::tests::application.applicationcomponent.changeset-inbox
+  layerName: testing
+  before:
+    source: testing.testcasesketch.changeset-inbox-shows-a-one-paragraph-inline-excerpt-of-a-markdown-description-on-the-card
+    target: application.applicationcomponent.changeset-inbox
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 189
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-inbox::uses::application.applicationcomponent.error-boundary
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-inbox
+    target: application.applicationcomponent.error-boundary
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 190
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-inbox::uses::application.applicationcomponent.markdown-text
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-inbox
+    target: application.applicationcomponent.markdown-text
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 191
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-inbox::uses::application.applicationcomponent.review-parts
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-inbox
+    target: application.applicationcomponent.review-parts
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 192
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-inbox::uses::application.applicationcomponent.tier1-panel
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-inbox
+    target: application.applicationcomponent.tier1-panel
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 193
+- type: relationship-delete
+  elementId: application.applicationservice.changeset-drift::serves::application.applicationcomponent.changeset-inbox
+  layerName: application
+  before:
+    source: application.applicationservice.changeset-drift
+    target: application.applicationcomponent.changeset-inbox
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 194
+- type: relationship-delete
+  elementId: application.applicationcomponent.changeset-inbox::accesses::data-model.objectschema.changeset-summary
+  layerName: application
+  before:
+    source: application.applicationcomponent.changeset-inbox
+    target: data-model.objectschema.changeset-summary
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 195
+- type: relationship-delete
+  elementId: testing.testcasesketch.changeset-inbox-lists-an-upgrade-record-under-its-own-heading-never-under-waiting-on-you::tests::application.applicationcomponent.changeset-inbox
+  layerName: testing
+  before:
+    source: testing.testcasesketch.changeset-inbox-lists-an-upgrade-record-under-its-own-heading-never-under-waiting-on-you
+    target: application.applicationcomponent.changeset-inbox
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 196
+- type: relationship-delete
+  elementId: testing.testcasesketch.changeset-inbox-shows-a-newer-dr-clis-drifted-plan-which-lands-over-its-overlaps-with-an-amber-cabd893f::tests::application.applicationcomponent.changeset-inbox
+  layerName: testing
+  before:
+    source: testing.testcasesketch.changeset-inbox-shows-a-newer-dr-clis-drifted-plan-which-lands-over-its-overlaps-with-an-amber-cabd893f
+    target: application.applicationcomponent.changeset-inbox
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 197
+- type: relationship-delete
+  elementId: application.applicationservice.use-tier1::serves::application.applicationcomponent.tier1-panel
+  layerName: application
+  before:
+    source: application.applicationservice.use-tier1
+    target: application.applicationcomponent.tier1-panel
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 198
+- type: relationship-delete
+  elementId: application.applicationcomponent.tier1-panel::accesses::data-model.objectschema.tier1status
+  layerName: application
+  before:
+    source: application.applicationcomponent.tier1-panel
+    target: data-model.objectschema.tier1status
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 199
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-cap-edge-cases-rounds-down-like-the-cli-without-percent-used::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-cap-edge-cases-rounds-down-like-the-cli-without-percent-used
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 200
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-cap-edge-cases-says-the-cap-is-reached-in-its-own-words-for-a-cli-that-sends-no-reason-3f8b6dcd::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-cap-edge-cases-says-the-cap-is-reached-in-its-own-words-for-a-cli-that-sends-no-reason-3f8b6dcd
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 201
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-cap-edge-cases-says-tier-1-asks-nothing-at-a-0-cap-no-bar-no-reset-date-no-red::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-cap-edge-cases-says-tier-1-asks-nothing-at-a-0-cap-no-bar-no-reset-date-no-red
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 202
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-cap-edge-cases-shows-the-servers-reason-when-capped-not-its-own-words::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-cap-edge-cases-shows-the-servers-reason-when-capped-not-its-own-words
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 203
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-cap-edge-cases-uses-the-servers-percent-used-for-the-bar-and-the-fallback-warning::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-cap-edge-cases-uses-the-servers-percent-used-for-the-bar-and-the-fallback-warning
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 204
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-folds-to-one-line-when-off-with-the-reason-and-the-enable-command-inside::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-folds-to-one-line-when-off-with-the-reason-and-the-enable-command-inside
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 205
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-gives-the-reason-and-the-missing-key-without-credentials::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-gives-the-reason-and-the-missing-key-without-credentials
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 206
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-gives-the-reason-and-the-warnings-when-misconfigured-without-a-spend-bar::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-gives-the-reason-and-the-warnings-when-misconfigured-without-a-spend-bar
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 207
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-gives-the-servers-reason-when-capped::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-gives-the-servers-reason-when-capped
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 208
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-malformed-bodies-render-never-crash-s::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-malformed-bodies-render-never-crash-s
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 209
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-malformed-bodies-render-never-crash-shows-the-count-and-what-is-left-when-the-body-c7614575::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-malformed-bodies-render-never-crash-shows-the-count-and-what-is-left-when-the-body-c7614575
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 210
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-only-reads-a-get-with-no-body::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-only-reads-a-get-with-no-body
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 211
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-renders-nothing-for-a-json-body-that-is-not-a-tier-1-status::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-renders-nothing-for-a-json-body-that-is-not-a-tier-1-status
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 212
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-renders-nothing-on-s-from-a-dr-cli-without-api-tier1-after-one-fetch-and-no-retry::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-renders-nothing-on-s-from-a-dr-cli-without-api-tier1-after-one-fetch-and-no-retry
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 213
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-retries-a-server-error-once-before-saying-so::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-retries-a-server-error-once-before-saying-so
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 214
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-says-the-status-couldnt-be-read-on-a-server-error::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-says-the-status-couldnt-be-read-on-a-server-error
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 215
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-says-where-each-credential-comes-from-never-more::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-says-where-each-credential-comes-from-never-more
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 216
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-shows-no-warning-below-80-of-the-cap::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-shows-no-warning-below-80-of-the-cap
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 217
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-shows-state-provider-and-model-and-the-spend-against-the-cap-with-the-80-warning::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-shows-state-provider-and-model-and-the-spend-against-the-cap-with-the-80-warning
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 218
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-sits-in-the-changesets-inbox::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-sits-in-the-changesets-inbox
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 219
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-warming-shows-the-fills-progress-time-left-and-cost-so-far::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-warming-shows-the-fills-progress-time-left-and-cost-so-far
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 220
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-warming-says-the-cards-are-still-being-built-while-cards-is-null::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-warming-says-the-cards-are-still-being-built-while-cards-is-null
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 221
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-mode-and-routing-says-whether-tier-1-stages-without-the-agent-and-why::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-mode-and-routing-says-whether-tier-1-stages-without-the-agent-and-why
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 222
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-mode-and-routing-lists-open-routers-allowed-upstreams-no-fallbacks-and-no-data-collection::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-mode-and-routing-lists-open-routers-allowed-upstreams-no-fallbacks-and-no-data-collection
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 223
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-warming-gives-the-servers-reason-when-the-warming-object-is-malformed::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-warming-gives-the-servers-reason-when-the-warming-object-is-malformed
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 224
+- type: relationship-delete
+  elementId: testing.testcasesketch.tier1panel-mode-and-routing-shows-no-routing-row-for-other-providers::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.tier1panel-mode-and-routing-shows-no-routing-row-for-other-providers
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 225
+- type: relationship-delete
+  elementId: testing.testcasesketch.warming-words-a-duration-and-the-share-of-cards-done::tests::application.applicationcomponent.tier1-panel
+  layerName: testing
+  before:
+    source: testing.testcasesketch.warming-words-a-duration-and-the-share-of-cards-done
+    target: application.applicationcomponent.tier1-panel
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 226
+- type: relationship-delete
+  elementId: application.applicationcomponent.tier1-panel::uses::application.applicationcomponent.review-parts
+  layerName: application
+  before:
+    source: application.applicationcomponent.tier1-panel
+    target: application.applicationcomponent.review-parts
+    predicate: uses
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 227
+- type: relationship-delete
+  elementId: application.applicationcomponent.graph-canvas::composes::application.applicationcomponent.type-lanes-view
+  layerName: application
+  before:
+    source: application.applicationcomponent.graph-canvas
+    target: application.applicationcomponent.type-lanes-view
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 228
+- type: relationship-delete
+  elementId: application.applicationservice.model-graph-transform::serves::application.applicationcomponent.type-lanes-view
+  layerName: application
+  before:
+    source: application.applicationservice.model-graph-transform
+    target: application.applicationcomponent.type-lanes-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 229
+- type: relationship-delete
+  elementId: technology.systemsoftware.heimdall-ui::serves::application.applicationcomponent.type-lanes-view
+  layerName: technology
+  before:
+    source: technology.systemsoftware.heimdall-ui
+    target: application.applicationcomponent.type-lanes-view
+    predicate: serves
+    layer: technology
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 230
+- type: relationship-delete
+  elementId: application.applicationservice.graph-viewport-key::serves::application.applicationcomponent.type-lanes-view
+  layerName: application
+  before:
+    source: application.applicationservice.graph-viewport-key
+    target: application.applicationcomponent.type-lanes-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 231
+- type: relationship-delete
+  elementId: application.applicationservice.type-bands::serves::application.applicationcomponent.type-lanes-view
+  layerName: application
+  before:
+    source: application.applicationservice.type-bands
+    target: application.applicationcomponent.type-lanes-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 232
+- type: relationship-delete
+  elementId: application.applicationcomponent.type-lanes-view::realizes::application.applicationservice.type-bands
+  layerName: application
+  before:
+    source: application.applicationcomponent.type-lanes-view
+    target: application.applicationservice.type-bands
+    predicate: realizes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 233
+- type: relationship-delete
+  elementId: testing.testcasesketch.model-view-control-switches-between-graph-lanes-and-hive-and-persists::tests::application.applicationcomponent.type-lanes-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.model-view-control-switches-between-graph-lanes-and-hive-and-persists
+    target: application.applicationcomponent.type-lanes-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 234
+- type: relationship-delete
+  elementId: application.applicationservice.layer-domain-palette::serves::application.applicationcomponent.type-lanes-view
+  layerName: application
+  before:
+    source: application.applicationservice.layer-domain-palette
+    target: application.applicationcomponent.type-lanes-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 235
+- type: relationship-delete
+  elementId: application.applicationservice.use-spec::serves::application.applicationcomponent.type-lanes-view
+  layerName: application
+  before:
+    source: application.applicationservice.use-spec
+    target: application.applicationcomponent.type-lanes-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 236
+- type: relationship-delete
+  elementId: application.applicationservice.use-viewport-history::serves::application.applicationcomponent.type-lanes-view
+  layerName: application
+  before:
+    source: application.applicationservice.use-viewport-history
+    target: application.applicationcomponent.type-lanes-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 237
+- type: relationship-delete
+  elementId: application.applicationcomponent.graph-canvas::composes::application.applicationcomponent.type-hive-view
+  layerName: application
+  before:
+    source: application.applicationcomponent.graph-canvas
+    target: application.applicationcomponent.type-hive-view
+    predicate: composes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 238
+- type: relationship-delete
+  elementId: application.applicationservice.model-graph-transform::serves::application.applicationcomponent.type-hive-view
+  layerName: application
+  before:
+    source: application.applicationservice.model-graph-transform
+    target: application.applicationcomponent.type-hive-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 239
+- type: relationship-delete
+  elementId: technology.systemsoftware.heimdall-ui::serves::application.applicationcomponent.type-hive-view
+  layerName: technology
+  before:
+    source: technology.systemsoftware.heimdall-ui
+    target: application.applicationcomponent.type-hive-view
+    predicate: serves
+    layer: technology
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 240
+- type: relationship-delete
+  elementId: application.applicationservice.type-bands::serves::application.applicationcomponent.type-hive-view
+  layerName: application
+  before:
+    source: application.applicationservice.type-bands
+    target: application.applicationcomponent.type-hive-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 241
+- type: relationship-delete
+  elementId: application.applicationcomponent.type-hive-view::realizes::application.applicationservice.type-bands
+  layerName: application
+  before:
+    source: application.applicationcomponent.type-hive-view
+    target: application.applicationservice.type-bands
+    predicate: realizes
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 242
+- type: relationship-delete
+  elementId: testing.testcasesketch.model-view-control-switches-between-graph-lanes-and-hive-and-persists::tests::application.applicationcomponent.type-hive-view
+  layerName: testing
+  before:
+    source: testing.testcasesketch.model-view-control-switches-between-graph-lanes-and-hive-and-persists
+    target: application.applicationcomponent.type-hive-view
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 243
+- type: relationship-delete
+  elementId: application.applicationservice.layer-domain-palette::serves::application.applicationcomponent.type-hive-view
+  layerName: application
+  before:
+    source: application.applicationservice.layer-domain-palette
+    target: application.applicationcomponent.type-hive-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 244
+- type: relationship-delete
+  elementId: application.applicationservice.use-spec::serves::application.applicationcomponent.type-hive-view
+  layerName: application
+  before:
+    source: application.applicationservice.use-spec
+    target: application.applicationcomponent.type-hive-view
+    predicate: serves
+    layer: application
+  timestamp: 2026-11-29T11:09:27.076Z
+  sequenceNumber: 245
+- type: delete
+  elementId: application.applicationcomponent.page-view
+  layerName: application
+  before:
+    id: 853ab423-dc51-43cf-b564-91bbb62771ce
+    path: application.applicationcomponent.page-view
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Page View
+    description: "The graph/page toggle's page mode: the full record of a layer, spec node type or model element as breadcrumb, a markdown description section above the stats and facts, and navigable tables, with a neighborhood graph."
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/PageView.tsx
+          symbol: PageView
+    metadata:
+      created_at: 2026-11-12T13:44:46.091Z
+      updated_at: 2026-11-12T13:44:46.091Z
+      version: 1
+  timestamp: 2026-11-29T11:09:30.581Z
+  sequenceNumber: 246
+- type: delete
+  elementId: application.applicationcomponent.changeset-impact-view
+  layerName: application
+  before:
+    id: 45f5d489-3338-4821-82e0-dae0d3684317
+    path: application.applicationcomponent.changeset-impact-view
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Changeset Impact View
+    description: "The Impact tab: changed elements as reach origins, drawn as heimdall-ui layer lanes. Find (a match focuses that element), Show Changes only / Changes + reach, filters with counts by change, layer, element type and link category, large lanes grouped by type with expand on demand, a focus breadcrumb (one element + its Follow reach) and a results list; the focused element is the same selection as the Review list's."
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/ChangesetImpactView.tsx
+          symbol: ChangesetImpactView
+    metadata:
+      created_at: 2026-11-12T13:44:46.091Z
+      updated_at: 2026-11-12T13:44:46.091Z
+      version: 1
+  timestamp: 2026-11-29T11:09:30.664Z
+  sequenceNumber: 247
+- type: delete
+  elementId: application.applicationcomponent.changeset-review-panel
+  layerName: application
+  before:
+    id: 52d0e845-92ee-412f-b9f2-8ef0a37cbf85
+    path: application.applicationcomponent.changeset-review-panel
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Changeset Review Panel
+    description: 'A changeset''s Review tab: the summary card, the Show / Group by / Decided by controls and the per-change rows. Columns are labelled (#, Change, Element or link, What it says, Your decision); a change chip carries a glyph (+ element, + link, ~ update, − delete) and the decision is an outlined pill in its own column; a link row is a chain [source] —predicate→ [target] with a dashed end for an element this changeset adds. The summary card''s Apply is enabled with changes still undecided (it reads "Apply N, M undecided as kept" and says so under the card); it waits only on an undecided blocked delete, an ask or a drop conflict, and Keep the other N stays for recording verdicts. Apply and Discard are offered only when the server''s actions allow them (a verification record gets Discard, never Apply); a refused commit of a verification record is explained inline. When the server reports drift that blocks a commit, the summary card warns before Apply (which stays enabled) and the Apply confirm dialog says the drift refusal is the expected outcome; the 409 after confirm is the result. While Apply commits, the card''s decided bar gives way to the Commit Progress Bar (applied of total and phase from the server''s changeset.commit.progress, or indeterminate on a dr CLI that sends none) and Apply, Keep and Discard stay shut until the commit answers; a refusal shows inline below it.'
+    attributes:
+      type: internal
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/ChangesetReviewPanel.tsx
+          symbol: ChangesetReviewPanel
+    metadata:
+      created_at: 2026-11-17T22:03:39.519Z
+      updated_at: 2026-11-17T22:03:39.519Z
+      version: 1
+  timestamp: 2026-11-29T11:09:30.742Z
+  sequenceNumber: 248
+- type: delete
+  elementId: application.applicationcomponent.change-inspector
+  layerName: application
+  before:
+    id: aa83f5b0-d62e-449d-96ca-b71ea2af054f
+    path: application.applicationcomponent.change-inspector
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Change Inspector
+    description: "The Changesets inspector column with a change selected. Header: an 'Adds to <Layer> layer as a <type>' band in the layer's colour, then labelled Change / Your decision / Decided by rows. A link change shows the Change Link Card. Links in this changeset are grouped Out of / Into the element, each row with an arrow, the predicate, the other end's name, type, layer and a NEW mark, and a decision only when it isn't Keep. The Source reference section always shows, saying none yet when there is none."
+    attributes:
+      type: internal
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/ChangeInspector.tsx
+          symbol: ChangeInspector
+    metadata:
+      created_at: 2026-11-17T22:03:39.529Z
+      updated_at: 2026-11-17T22:03:39.529Z
+      version: 1
+  timestamp: 2026-11-29T11:09:30.821Z
+  sequenceNumber: 249
+- type: delete
+  elementId: application.applicationcomponent.changeset-inbox
+  layerName: application
+  before:
+    id: 432caa69-362c-4d05-b7d5-e2d98a8ebaf3
+    path: application.applicationcomponent.changeset-inbox
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Changeset Inbox
+    description: "The Changesets view's landing page when no changeset is open, sorted by what each changeset needs from you: plans and DrBot's changes waiting on you or on DrBot (with review progress, a one-paragraph inline excerpt of the markdown description, and, for a plan whose base drift blocks a commit, a 'Base changed since this was staged' badge), changesets extracted from the code ready to land as built, verification records each paired with the plan it verifies (never applied), then the history with each changeset's purpose. Hosts the Tier 1 panel above the history."
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/ChangesetInbox.tsx
+          symbol: ChangesetInbox
+    metadata:
+      created_at: 2026-11-18T16:26:33.166Z
+      updated_at: 2026-11-18T16:26:33.166Z
+      version: 1
+  timestamp: 2026-11-29T11:09:30.897Z
+  sequenceNumber: 250
+- type: delete
+  elementId: application.applicationcomponent.tier1-panel
+  layerName: application
+  before:
+    id: c492d976-bc91-4c03-99d6-88f378e1721d
+    path: application.applicationcomponent.tier1-panel
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Tier1 Panel
+    description: Read-only card in the changeset inbox showing Tier 1's state (on, warming, capped, no credentials, misconfigured, off), provider and model, this month's spend against the cap, the warming fill's progress (cards done of total, time left, cost so far), its mode (stages and hides non-elements without the agent, only hides non-elements, or only suggests, with the server's reason), and OpenRouter's routing (allowed upstreams, no fallbacks, no data collection, zero data retention), from GET /api/tier1. Hidden on an older dr CLI (404).
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/Tier1Panel.tsx
+          symbol: Tier1Panel
+    metadata:
+      created_at: 2026-11-18T16:26:33.166Z
+      updated_at: 2026-11-18T16:26:33.166Z
+      version: 1
+  timestamp: 2026-11-29T11:09:30.972Z
+  sequenceNumber: 251
+- type: delete
+  elementId: application.applicationcomponent.type-lanes-view
+  layerName: application
+  before:
+    id: d9dfab8d-7f54-4ba4-a743-fb5b0542de73
+    path: application.applicationcomponent.type-lanes-view
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Type Lanes View
+    description: GraphCanvas layout="layer-lanes" over useLayeredGraph with the type bands layering. Lanes ordered by the type bands service, large lanes capped with a "+N more" row; toolbar bottom-left, fitView, centerOnSelect and selection through the Canvas's selectFromCanvas.
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/TypeLanesView.tsx
+          symbol: TypeLanesView
+    accepted_gaps:
+      - direction: outgoing
+        predicate: uses
+        other_spec_node_id: application.applicationcomponent
+        reason: Renders Heimdall's GraphCanvas lanes directly; selection goes through the Canvas's selectFromCanvas and the UI store, not through another viewer component.
+        decided_by: agent
+        decided_at: 2026-11-19T18:02:22.414Z
+        changeset: changeset-1795111279160-shbw81238
+    metadata:
+      created_at: 2026-11-19T18:01:36.767Z
+      updated_at: 2026-11-19T18:01:36.767Z
+      version: 1
+  timestamp: 2026-11-29T11:09:31.053Z
+  sequenceNumber: 252
+- type: delete
+  elementId: application.applicationcomponent.type-hive-view
+  layerName: application
+  before:
+    id: 4d4dfc1d-5b46-4b00-acda-4af147bce72c
+    path: application.applicationcomponent.type-hive-view
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Type Hive View
+    description: HivePlot over useLayeredGraph with the type bands layering; the k busiest per axis labelled; selection shared with the Inspector drawer.
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/TypeHiveView.tsx
+          symbol: TypeHiveView
+    accepted_gaps:
+      - direction: outgoing
+        predicate: uses
+        other_spec_node_id: application.applicationcomponent
+        reason: Renders Heimdall's HivePlot directly; selection goes through the Canvas's selectFromCanvas and the UI store, not through another viewer component.
+        decided_by: agent
+        decided_at: 2026-11-19T18:02:22.628Z
+        changeset: changeset-1795111279160-shbw81238
+    metadata:
+      created_at: 2026-11-19T18:01:36.768Z
+      updated_at: 2026-11-19T18:01:36.768Z
+      version: 1
+  timestamp: 2026-11-29T11:09:31.135Z
+  sequenceNumber: 253
