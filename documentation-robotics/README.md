@@ -4,10 +4,10 @@
 
 | Metric              | Value                    |
 | ------------------- | ------------------------ |
-| Total Elements      | 1561                     |
-| Total Relationships | 2352                     |
+| Total Elements      | 1554                     |
+| Total Relationships | 2340                     |
 | Populated Layers    | 13                       |
-| Last Updated        | 2026-12-01T13:04:07.315Z |
+| Last Updated        | 2026-12-01T13:16:06.077Z |
 | CLI Version         | 0.9.0                    |
 | Spec Version        | 0.16.0                   |
 
@@ -61,14 +61,14 @@ Each layer is independently managed but interconnected, allowing elements in hig
 | Security    | 12       | [04-security-layer-report.md](./reports/04-security-layer-report.md)       |
 | Application | 76       | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
 | Technology  | 26       | [06-technology-layer-report.md](./reports/06-technology-layer-report.md)   |
-| API         | 49       | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
+| API         | 47       | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
 | Data Model  | 40       | [08-data-model-layer-report.md](./reports/08-data-model-layer-report.md)   |
 | Data Store  | 8        | [09-data-store-layer-report.md](./reports/09-data-store-layer-report.md)   |
 | UX          | 50       | [10-ux-layer-report.md](./reports/10-ux-layer-report.md)                   |
 | Navigation  | 12       | [11-navigation-layer-report.md](./reports/11-navigation-layer-report.md)   |
 | APM         | 7        | [12-apm-layer-report.md](./reports/12-apm-layer-report.md)                 |
-| Testing     | 1201     | [13-testing-layer-report.md](./reports/13-testing-layer-report.md)         |
+| Testing     | 1196     | [13-testing-layer-report.md](./reports/13-testing-layer-report.md)         |
 
 ---
 
-Generated: 2026-12-01T13:04:07.324Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:16:06.104Z | Model Version: 0.1.0

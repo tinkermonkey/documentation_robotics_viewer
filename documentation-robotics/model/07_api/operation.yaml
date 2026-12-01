@@ -44,44 +44,6 @@ api.operation.get-schema-specifications:
     created_at: 2026-03-20T12:57:39.761Z
     updated_at: 2026-03-20T12:57:39.761Z
     version: 1
-api.operation.web-socket-real-time-updates:
-  id: b66b613e-27b6-4d90-909f-3aa81570de15
-  path: api.operation.web-socket-real-time-updates
-  spec_node_id: api.operation
-  type: operation
-  layer_id: api
-  name: WebSocket Real-time Updates
-  description: Persistent WebSocket connection for subscribing to model/changeset/annotation real-time events via JSON message protocol
-  attributes:
-    operationId: connectWebSocket
-    summary: Connect to real-time update stream
-    tags: WebSocket
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: docs/api-spec.yaml
-  metadata:
-    created_at: 2026-03-20T12:57:58.551Z
-    updated_at: 2026-03-20T12:57:58.551Z
-    version: 1
-api.operation.get-changeset-verification:
-  id: a0fbf531-d1f6-49a6-aa0e-df3d4063538c
-  path: api.operation.get-changeset-verification
-  spec_node_id: api.operation
-  type: operation
-  layer_id: api
-  name: Get Changeset Verification
-  description: "The per-element result of `changeset_verify` for a plan against an as-built changeset: matched, probable, divergent, missing, unverifiable and unplanned elements and relationships, with their ids, the extraction summary and the counts. Read-only; served by the dr CLI's `dr visualize` (documentation_robotics). An older CLI answers 404."
-  attributes:
-    operationId: getChangesetVerification
-    summary: Compare a plan changeset with an as-built changeset
-    tags: Changesets
-    http_method: GET
-    http_path: /api/changesets/{changesetId}/verification
-  metadata:
-    created_at: 2026-11-23T16:33:54.245Z
-    updated_at: 2026-11-23T16:33:54.245Z
-    version: 1
 api.operation.delete-api-projects-project-checkouts-checkout-annotations-annotation-id:
   id: 3abf8311-5def-41af-8899-9ce21793c14f
   path: api.operation.delete-api-projects-project-checkouts-checkout-annotations-annotation-id

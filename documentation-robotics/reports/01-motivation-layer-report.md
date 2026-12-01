@@ -18,8 +18,8 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | ------------------------- | ----- |
 | Elements                  | 32    |
 | Intra-Layer Relationships | 37    |
-| Inter-Layer Relationships | 98    |
-| Inbound Relationships     | 98    |
+| Inter-Layer Relationships | 97    |
+| Inbound Relationships     | 97    |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -104,7 +104,7 @@ flowchart TB
 | `35295e18-08a8-4ca0-ada3-40a017cb4318-satisfies-e748118c-b989-43fe-b0d2-9121e931fcd2` | `35295e18-08a8-4ca0-ada3-40a017cb4318`                                                                                              | `e748118c-b989-43fe-b0d2-9121e931fcd2`                              | `motivation` | `satisfies`  | unknown      | unknown  |
 | `5308e41f-71c9-4ca6-8dfc-11d8b0483ce8-realizes-59d25358-33d1-4c2d-b8fb-2a03ab216ae6`  | `5308e41f-71c9-4ca6-8dfc-11d8b0483ce8`                                                                                              | `59d25358-33d1-4c2d-b8fb-2a03ab216ae6`                              | `motivation` | `realizes`   | unknown      | unknown  |
 | `83c81f34-4376-4ff9-8fb4-98f3ecbc6d68-satisfies-e748118c-b989-43fe-b0d2-9121e931fcd2` | `83c81f34-4376-4ff9-8fb4-98f3ecbc6d68`                                                                                              | `e748118c-b989-43fe-b0d2-9121e931fcd2`                              | `motivation` | `satisfies`  | unknown      | unknown  |
-| `api.operation.satisfies.motivation.requirement`                                      | `api.operation.get-changeset-verification`                                                                                          | `motivation.requirement.plan-outcome-reads-as-architecture`         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`                                      | `api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification`                                    | `motivation.requirement.plan-outcome-reads-as-architecture`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`                    | `application.applicationfunction.chat-frame-routing`                                                                                | `motivation.requirement.keep-checkouts-apart-in-one-browser`        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`                    | `application.applicationfunction.checkout-feed-subscription`                                                                        | `motivation.requirement.keep-checkouts-apart-in-one-browser`        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.c4-changeset-diff`                                                                                  | `motivation.requirement.changesets-read-as-architecture-change`     | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -126,7 +126,6 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.use-changeset-review`                                                                               | `motivation.requirement.each-review-change-reads-on-its-own`        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.use-viewport-history`                                                                               | `motivation.requirement.back-and-forward-replay-graph-moves`        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.web-socket-client`                                                                                  | `motivation.requirement.keep-checkouts-apart-in-one-browser`        | `motivation` | `satisfies`  | many-to-many | medium   |
-| `b66b613e-27b6-4d90-909f-3aa81570de15-satisfies-fc86a033-81bd-4933-abb8-b24076577123` | `b66b613e-27b6-4d90-909f-3aa81570de15`                                                                                              | `fc86a033-81bd-4933-abb8-b24076577123`                              | `motivation` | `satisfies`  | unknown      | unknown  |
 | `business.businessservice.realizes.motivation.goal`                                   | `business.businessservice.schema-exploration`                                                                                       | `motivation.goal.visualize-multi-layer-architecture-models`         | `motivation` | `realizes`   | many-to-many | medium   |
 | `data-model.schemadefinition.satisfies.motivation.constraint`                         | `data-model.schemadefinition.annotation-id`                                                                                         | `motivation.constraint.type-script-strict-mode`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.schemadefinition.satisfies.motivation.constraint`                         | `data-model.schemadefinition.changeset-id`                                                                                          | `motivation.constraint.type-script-strict-mode`                     | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -844,14 +843,14 @@ A person can see, on the C4 diagrams, whether a plan was built as planned: which
 
 #### Relationships
 
-| Type        | Related Element                                             | Predicate   | Direction |
-| ----------- | ----------------------------------------------------------- | ----------- | --------- |
-| inter-layer | `api.operation.get-changeset-verification`                  | `satisfies` | inbound   |
-| inter-layer | `application.applicationservice.c4-plan-comparison`         | `satisfies` | inbound   |
-| inter-layer | `application.applicationservice.plan-verification`          | `satisfies` | inbound   |
-| inter-layer | `product.feature.c4-plan-vs-as-built`                       | `satisfies` | inbound   |
-| inter-layer | `ux.view.architecture-view`                                 | `satisfies` | inbound   |
-| intra-layer | `motivation.goal.visualize-multi-layer-architecture-models` | `realizes`  | outbound  |
+| Type        | Related Element                                                                                  | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------------------------------------------ | ----------- | --------- |
+| inter-layer | `api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification` | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.c4-plan-comparison`                                              | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.plan-verification`                                               | `satisfies` | inbound   |
+| inter-layer | `product.feature.c4-plan-vs-as-built`                                                            | `satisfies` | inbound   |
+| inter-layer | `ux.view.architecture-view`                                                                      | `satisfies` | inbound   |
+| intra-layer | `motivation.goal.visualize-multi-layer-architecture-models`                                      | `realizes`  | outbound  |
 
 ### Viewer covers every spec layer {#viewer-covers-every-spec-layer}
 
@@ -986,4 +985,4 @@ System dependency: DR CLI server that must be running to serve model data to the
 
 ---
 
-Generated: 2026-11-25T14:21:11.200Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:16:06.104Z | Model Version: 0.1.0

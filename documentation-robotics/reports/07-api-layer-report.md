@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 49    |
-| Intra-Layer Relationships | 42    |
-| Inter-Layer Relationships | 50    |
+| Elements                  | 47    |
+| Intra-Layer Relationships | 41    |
+| Inter-Layer Relationships | 45    |
 | Inbound Relationships     | 1     |
-| Outbound Relationships    | 49    |
+| Outbound Relationships    | 44    |
 
 **Cross-Layer References**:
 
@@ -46,15 +46,14 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`    | `operation`       | 2             |
 | `api.operation.get-api-projects-project-checkouts-checkout-changesets`                           | `operation`       | 2             |
 | `api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id`              | `operation`       | 1             |
-| `api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification` | `operation`       | 1             |
+| `api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification` | `operation`       | 2             |
 | `api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name`                    | `operation`       | 2             |
 | `api.operation.get-api-projects-project-checkouts-checkout-model`                                | `operation`       | 2             |
 | `api.operation.get-api-projects-project-checkouts-checkout-tier1`                                | `operation`       | 2             |
 | `api.operation.get-api-spec-yaml`                                                                | `operation`       | 0             |
-| `api.operation.get-changeset-verification`                                                       | `operation`       | 2             |
 | `api.operation.get-mcp`                                                                          | `operation`       | 0             |
 | `api.operation.get-schema-specifications`                                                        | `operation`       | 1             |
-| `api.operation.get-ws`                                                                           | `operation`       | 1             |
+| `api.operation.get-ws`                                                                           | `operation`       | 3             |
 | `api.operation.health-check`                                                                     | `operation`       | 1             |
 | `api.operation.patch-api-projects-project-checkouts-checkout-annotations-annotation-id`          | `operation`       | 1             |
 | `api.operation.post-api-projects-project-checkouts-checkout-annotations`                         | `operation`       | 1             |
@@ -64,7 +63,6 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.post-mcp`                                                                         | `operation`       | 0             |
 | `api.operation.put-api-projects-project-checkouts-checkout-annotations-annotation-id`            | `operation`       | 2             |
 | `api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review`       | `operation`       | 2             |
-| `api.operation.web-socket-real-time-updates`                                                     | `operation`       | 2             |
 | `api.pathitem.annotation-detail-path`                                                            | `pathitem`        | 3             |
 | `api.pathitem.annotation-replies-path`                                                           | `pathitem`        | 2             |
 | `api.pathitem.annotations-path`                                                                  | `pathitem`        | 1             |
@@ -80,7 +78,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.pathitem.spec-path`                                                                         | `pathitem`        | 1             |
 | `api.pathitem.tier1-path`                                                                        | `pathitem`        | 1             |
 | `api.pathitem.web-socket-path`                                                                   | `pathitem`        | 1             |
-| `api.securityscheme.bearer-auth-scheme`                                                          | `securityscheme`  | 21            |
+| `api.securityscheme.bearer-auth-scheme`                                                          | `securityscheme`  | 20            |
 | `api.securityscheme.query-auth-scheme`                                                           | `securityscheme`  | 2             |
 
 ## Inter-Layer Dependencies
@@ -111,62 +109,57 @@ flowchart TB
 
 ## Inter-Layer Relationships Table
 
-| Relationship ID                                                                        | Source Node                                                                                      | Dest Node                                                           | Dest Layer    | Predicate    | Cardinality  | Strength |
-| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- | ------------- | ------------ | ------------ | -------- |
-| `api.operation.references.application.applicationservice`                              | `api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id`            | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`    | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`    | `application.applicationservice.use-annotations`                    | `application` | `references` | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`    | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id`            | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.get-api-projects-project-checkouts-checkout-annotations`                          | `application.applicationservice.use-annotations`                    | `application` | `references` | many-to-many | medium   |
-| `api.operation.exposes.product.feature`                                                | `api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification` | `product.feature.c4-plan-vs-as-built`                               | `product`     | `exposes`    | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification` | `application.applicationservice.plan-verification`                  | `application` | `references` | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification` | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.get-api-projects-project-checkouts-checkout-changesets`                           | `application.applicationservice.use-changesets`                     | `application` | `references` | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name`                    | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name`                    | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.get-api-projects-project-checkouts-checkout-model`                                | `application.applicationservice.use-model`                          | `application` | `references` | many-to-many | medium   |
-| `api.operation.exposes.product.feature`                                                | `api.operation.get-api-projects-project-checkouts-checkout-tier1`                                | `product.feature.tier1-mode-and-routing`                            | `product`     | `exposes`    | many-to-many | medium   |
-| `api.operation.exposes.product.feature`                                                | `api.operation.get-api-projects-project-checkouts-checkout-tier1`                                | `product.feature.tier1-spend-panel`                                 | `product`     | `exposes`    | many-to-many | medium   |
-| `api.operation.exposes.product.feature`                                                | `api.operation.get-api-projects-project-checkouts-checkout-tier1`                                | `product.feature.tier1-warming-progress`                            | `product`     | `exposes`    | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.get-api-projects-project-checkouts-checkout-tier1`                                | `application.applicationservice.use-tier1`                          | `application` | `references` | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-api-projects-project-checkouts-checkout-tier1`                                | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.get-api-projects-project-checkouts`                                               | `application.applicationservice.use-projects`                       | `application` | `references` | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-api-projects-project-checkouts`                                               | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-api-projects-project`                                                         | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.get-api-projects`                                                                 | `application.applicationservice.use-projects`                       | `application` | `references` | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-api-projects`                                                                 | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
-| `api.operation.exposes.product.feature`                                                | `api.operation.get-changeset-verification`                                                       | `product.feature.c4-plan-vs-as-built`                               | `product`     | `exposes`    | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.get-changeset-verification`                                                       | `application.applicationservice.plan-verification`                  | `application` | `references` | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-changeset-verification`                                                       | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
-| `api.operation.satisfies.motivation.requirement`                                       | `api.operation.get-changeset-verification`                                                       | `motivation.requirement.plan-outcome-reads-as-architecture`         | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.get-ws`                                                                           | `application.applicationservice.web-socket-client`                  | `application` | `references` | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.get-ws`                                                                           | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`   | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`   | `application.applicationservice.use-annotations`                    | `application` | `references` | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`   | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.post-api-projects-project-checkouts-checkout-annotations`                         | `application.applicationservice.use-annotations`                    | `application` | `references` | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit`      | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit`      | `application.applicationservice.use-changesets`                     | `application` | `references` | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit`      | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-discard`     | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-discard`     | `application.applicationservice.use-changesets`                     | `application` | `references` | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-discard`     | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.put-api-projects-project-checkouts-checkout-annotations-annotation-id`            | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.put-api-projects-project-checkouts-checkout-annotations-annotation-id`            | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
-| `api.operation.exposes.product.feature`                                                | `api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review`       | `product.feature.per-change-review`                                 | `product`     | `exposes`    | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`                              | `api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review`       | `application.applicationservice.use-changeset-review`               | `application` | `references` | many-to-many | medium   |
-| `api.operation.requires.security.securitypolicy`                                       | `api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review`       | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
-| `api.securityscheme.realizes.security.securitypolicy`                                  | `api.securityscheme.bearer-auth-scheme`                                                          | `security.securitypolicy.bearer-token-policy`                       | `security`    | `realizes`   | many-to-many | medium   |
-| `api.securityscheme.realizes.security.securitypolicy`                                  | `api.securityscheme.query-auth-scheme`                                                           | `security.securitypolicy.bearer-token-policy`                       | `security`    | `realizes`   | many-to-many | medium   |
-| `b66b613e-27b6-4d90-909f-3aa81570de15-references-b7775f1a-2418-4c7a-84aa-997efd658a97` | `b66b613e-27b6-4d90-909f-3aa81570de15`                                                           | `b7775f1a-2418-4c7a-84aa-997efd658a97`                              | `application` | `references` | unknown      | unknown  |
-| `b66b613e-27b6-4d90-909f-3aa81570de15-satisfies-fc86a033-81bd-4933-abb8-b24076577123`  | `b66b613e-27b6-4d90-909f-3aa81570de15`                                                           | `fc86a033-81bd-4933-abb8-b24076577123`                              | `motivation`  | `satisfies`  | unknown      | unknown  |
-| `dc2da0b6-3de0-44d1-840f-5d49cc976cd9-satisfies-e748118c-b989-43fe-b0d2-9121e931fcd2`  | `dc2da0b6-3de0-44d1-840f-5d49cc976cd9`                                                           | `e748118c-b989-43fe-b0d2-9121e931fcd2`                              | `motivation`  | `satisfies`  | unknown      | unknown  |
-| `technology.technologyservice.serves.api.openapidocument`                              | `technology.technologyservice.dr-cli-rest-server`                                                | `api.openapidocument.dr-cli-visualization-server-open-api-document` | `api`         | `serves`     | many-to-many | medium   |
+| Relationship ID                                                                       | Source Node                                                                                      | Dest Node                                                           | Dest Layer    | Predicate    | Cardinality  | Strength |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- | ------------- | ------------ | ------------ | -------- |
+| `api.operation.references.application.applicationservice`                             | `api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id`            | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`    | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`    | `application.applicationservice.use-annotations`                    | `application` | `references` | many-to-many | medium   |
+| `api.operation.requires.security.securitypolicy`                                      | `api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`    | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
+| `api.operation.requires.security.securitypolicy`                                      | `api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id`            | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.get-api-projects-project-checkouts-checkout-annotations`                          | `application.applicationservice.use-annotations`                    | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                                               | `api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification` | `product.feature.c4-plan-vs-as-built`                               | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification` | `application.applicationservice.plan-verification`                  | `application` | `references` | many-to-many | medium   |
+| `api.operation.requires.security.securitypolicy`                                      | `api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification` | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`                                      | `api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification` | `motivation.requirement.plan-outcome-reads-as-architecture`         | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.get-api-projects-project-checkouts-checkout-changesets`                           | `application.applicationservice.use-changesets`                     | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name`                    | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
+| `api.operation.requires.security.securitypolicy`                                      | `api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name`                    | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.get-api-projects-project-checkouts-checkout-model`                                | `application.applicationservice.use-model`                          | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                                               | `api.operation.get-api-projects-project-checkouts-checkout-tier1`                                | `product.feature.tier1-mode-and-routing`                            | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                                               | `api.operation.get-api-projects-project-checkouts-checkout-tier1`                                | `product.feature.tier1-spend-panel`                                 | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                                               | `api.operation.get-api-projects-project-checkouts-checkout-tier1`                                | `product.feature.tier1-warming-progress`                            | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.get-api-projects-project-checkouts-checkout-tier1`                                | `application.applicationservice.use-tier1`                          | `application` | `references` | many-to-many | medium   |
+| `api.operation.requires.security.securitypolicy`                                      | `api.operation.get-api-projects-project-checkouts-checkout-tier1`                                | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.get-api-projects-project-checkouts`                                               | `application.applicationservice.use-projects`                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.requires.security.securitypolicy`                                      | `api.operation.get-api-projects-project-checkouts`                                               | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
+| `api.operation.requires.security.securitypolicy`                                      | `api.operation.get-api-projects-project`                                                         | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.get-api-projects`                                                                 | `application.applicationservice.use-projects`                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.requires.security.securitypolicy`                                      | `api.operation.get-api-projects`                                                                 | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.get-ws`                                                                           | `application.applicationservice.web-socket-client`                  | `application` | `references` | many-to-many | medium   |
+| `api.operation.requires.security.securitypolicy`                                      | `api.operation.get-ws`                                                                           | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`   | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`   | `application.applicationservice.use-annotations`                    | `application` | `references` | many-to-many | medium   |
+| `api.operation.requires.security.securitypolicy`                                      | `api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`   | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.post-api-projects-project-checkouts-checkout-annotations`                         | `application.applicationservice.use-annotations`                    | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit`      | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit`      | `application.applicationservice.use-changesets`                     | `application` | `references` | many-to-many | medium   |
+| `api.operation.requires.security.securitypolicy`                                      | `api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit`      | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-discard`     | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-discard`     | `application.applicationservice.use-changesets`                     | `application` | `references` | many-to-many | medium   |
+| `api.operation.requires.security.securitypolicy`                                      | `api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-discard`     | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.put-api-projects-project-checkouts-checkout-annotations-annotation-id`            | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
+| `api.operation.requires.security.securitypolicy`                                      | `api.operation.put-api-projects-project-checkouts-checkout-annotations-annotation-id`            | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                                               | `api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review`       | `product.feature.per-change-review`                                 | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`                             | `api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review`       | `application.applicationservice.use-changeset-review`               | `application` | `references` | many-to-many | medium   |
+| `api.operation.requires.security.securitypolicy`                                      | `api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review`       | `security.securitypolicy.bearer-token-policy`                       | `security`    | `requires`   | many-to-many | medium   |
+| `api.securityscheme.realizes.security.securitypolicy`                                 | `api.securityscheme.bearer-auth-scheme`                                                          | `security.securitypolicy.bearer-token-policy`                       | `security`    | `realizes`   | many-to-many | medium   |
+| `api.securityscheme.realizes.security.securitypolicy`                                 | `api.securityscheme.query-auth-scheme`                                                           | `security.securitypolicy.bearer-token-policy`                       | `security`    | `realizes`   | many-to-many | medium   |
+| `dc2da0b6-3de0-44d1-840f-5d49cc976cd9-satisfies-e748118c-b989-43fe-b0d2-9121e931fcd2` | `dc2da0b6-3de0-44d1-840f-5d49cc976cd9`                                                           | `e748118c-b989-43fe-b0d2-9121e931fcd2`                              | `motivation`  | `satisfies`  | unknown      | unknown  |
+| `technology.technologyservice.serves.api.openapidocument`                             | `technology.technologyservice.dr-cli-rest-server`                                                | `api.openapidocument.dr-cli-visualization-server-open-api-document` | `api`         | `serves`     | many-to-many | medium   |
 
 ## Element Reference
 
-### DR CLI Visualization Server API {#dr-cli-visualization-server-api}
+### Documentation Robotics Visualization Server API {#documentation-robotics-visualization-server-api}
 
 **ID**: `api.info.dr-cli-visualization-server-api`
 
@@ -476,12 +469,14 @@ Root OpenAPI 3.0 document describing the Documentation Robotics Visualization Se
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate    | Direction |
-| ----------- | -------------------------------------------------- | ------------ | --------- |
-| inter-layer | `product.feature.c4-plan-vs-as-built`              | `exposes`    | outbound  |
-| inter-layer | `application.applicationservice.plan-verification` | `references` | outbound  |
-| inter-layer | `security.securitypolicy.bearer-token-policy`      | `requires`   | outbound  |
-| intra-layer | `api.securityscheme.bearer-auth-scheme`            | `uses`       | outbound  |
+| Type        | Related Element                                             | Predicate    | Direction |
+| ----------- | ----------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.c4-plan-vs-as-built`                       | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.plan-verification`          | `references` | outbound  |
+| inter-layer | `security.securitypolicy.bearer-token-policy`               | `requires`   | outbound  |
+| inter-layer | `motivation.requirement.plan-outcome-reads-as-architecture` | `satisfies`  | outbound  |
+| intra-layer | `api.securityscheme.bearer-auth-scheme`                     | `uses`       | outbound  |
+| intra-layer | `api.pathitem.changeset-verification-path`                  | `composes`   | inbound   |
 
 ### GET /api/projects/\{project\}/checkouts/\{checkout\}/layers/\{layerName\} {#get-api-projects-project-checkouts-checkout-layers-layername}
 
@@ -576,35 +571,6 @@ Root OpenAPI 3.0 document describing the Documentation Robotics Visualization Se
 | summary     | GET /api-spec.yaml |
 | tags        | api-spec.yaml      |
 
-### Get Changeset Verification {#get-changeset-verification}
-
-**ID**: `api.operation.get-changeset-verification`
-
-**Type**: `operation`
-
-The per-element result of `changeset_verify` for a plan against an as-built changeset: matched, probable, divergent, missing, unverifiable and unplanned elements and relationships, with their ids, the extraction summary and the counts. Read-only; served by the dr CLI's `dr visualize` (documentation_robotics). An older CLI answers 404.
-
-#### Attributes
-
-| Name        | Value                                               |
-| ----------- | --------------------------------------------------- |
-| http_method | GET                                                 |
-| http_path   | /api/changesets/\{changesetId\}/verification        |
-| operationId | getChangesetVerification                            |
-| summary     | Compare a plan changeset with an as-built changeset |
-| tags        | Changesets                                          |
-
-#### Relationships
-
-| Type        | Related Element                                             | Predicate    | Direction |
-| ----------- | ----------------------------------------------------------- | ------------ | --------- |
-| inter-layer | `product.feature.c4-plan-vs-as-built`                       | `exposes`    | outbound  |
-| inter-layer | `application.applicationservice.plan-verification`          | `references` | outbound  |
-| inter-layer | `security.securitypolicy.bearer-token-policy`               | `requires`   | outbound  |
-| inter-layer | `motivation.requirement.plan-outcome-reads-as-architecture` | `satisfies`  | outbound  |
-| intra-layer | `api.securityscheme.bearer-auth-scheme`                     | `uses`       | outbound  |
-| intra-layer | `api.pathitem.changeset-verification-path`                  | `composes`   | inbound   |
-
 ### GET /mcp {#get-mcp}
 
 **ID**: `api.operation.get-mcp`
@@ -668,6 +634,8 @@ Returns all JSON Schema files from .dr/schemas/ including layer schemas, relatio
 | inter-layer | `application.applicationservice.web-socket-client` | `references` | outbound  |
 | inter-layer | `security.securitypolicy.bearer-token-policy`      | `requires`   | outbound  |
 | intra-layer | `api.securityscheme.bearer-auth-scheme`            | `uses`       | outbound  |
+| intra-layer | `api.securityscheme.query-auth-scheme`             | `uses`       | outbound  |
+| intra-layer | `api.pathitem.web-socket-path`                     | `composes`   | inbound   |
 
 ### Health Check {#health-check}
 
@@ -883,43 +851,20 @@ No auth required; returns server status and version
 | intra-layer | `api.securityscheme.bearer-auth-scheme`               | `uses`       | outbound  |
 | intra-layer | `api.pathitem.changeset-review-path`                  | `composes`   | inbound   |
 
-### WebSocket Real-time Updates {#websocket-real-time-updates}
-
-**ID**: `api.operation.web-socket-real-time-updates`
-
-**Type**: `operation`
-
-Persistent WebSocket connection for subscribing to model/changeset/annotation real-time events via JSON message protocol
-
-#### Attributes
-
-| Name        | Value                              |
-| ----------- | ---------------------------------- |
-| operationId | connectWebSocket                   |
-| summary     | Connect to real-time update stream |
-| tags        | WebSocket                          |
-
-#### Relationships
-
-| Type        | Related Element                        | Predicate  | Direction |
-| ----------- | -------------------------------------- | ---------- | --------- |
-| intra-layer | `api.securityscheme.query-auth-scheme` | `uses`     | outbound  |
-| intra-layer | `api.pathitem.web-socket-path`         | `composes` | inbound   |
-
 ### Annotation Detail Path {#annotation-detail-path}
 
 **ID**: `api.pathitem.annotation-detail-path`
 
 **Type**: `pathitem`
 
-Path /api/annotations/\{annotationId\} — update and delete a specific annotation
+Path /api/projects/:project/checkouts/:checkout/annotations/\{annotationId\} — update and delete a specific annotation
 
 #### Attributes
 
-| Name        | Value                                      |
-| ----------- | ------------------------------------------ |
-| description | Update or delete annotation by ID          |
-| summary     | /api/annotations/\{annotationId\} endpoint |
+| Name        | Value                                                                         |
+| ----------- | ----------------------------------------------------------------------------- |
+| description | Update or delete annotation by ID                                             |
+| summary     | /api/projects/:project/checkouts/:checkout/annotations/:annotationId endpoint |
 
 #### Relationships
 
@@ -935,14 +880,14 @@ Path /api/annotations/\{annotationId\} — update and delete a specific annotati
 
 **Type**: `pathitem`
 
-Path /api/annotations/\{annotationId\}/replies — list and add replies
+Path /api/projects/:project/checkouts/:checkout/annotations/\{annotationId\}/replies — list and add replies
 
 #### Attributes
 
-| Name        | Value                                              |
-| ----------- | -------------------------------------------------- |
-| description | List and add replies to an annotation              |
-| summary     | /api/annotations/\{annotationId\}/replies endpoint |
+| Name        | Value                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------- |
+| description | List and add replies to an annotation                                                 |
+| summary     | /api/projects/:project/checkouts/:checkout/annotations/:annotationId/replies endpoint |
 
 #### Relationships
 
@@ -957,14 +902,14 @@ Path /api/annotations/\{annotationId\}/replies — list and add replies
 
 **Type**: `pathitem`
 
-Path /api/annotations — list and create annotations
+Path /api/projects/:project/checkouts/:checkout/annotations — list and create annotations
 
 #### Attributes
 
-| Name        | Value                       |
-| ----------- | --------------------------- |
-| description | List and create annotations |
-| summary     | /api/annotations endpoint   |
+| Name        | Value                                                           |
+| ----------- | --------------------------------------------------------------- |
+| description | List and create annotations                                     |
+| summary     | /api/projects/:project/checkouts/:checkout/annotations endpoint |
 
 #### Relationships
 
@@ -978,14 +923,14 @@ Path /api/annotations — list and create annotations
 
 **Type**: `pathitem`
 
-Path /api/changesets/\{changesetId\}/commit — apply a staged changeset
+Path /api/projects/:project/checkouts/:checkout/changesets/\{changesetId\}/commit — apply a staged changeset
 
 #### Attributes
 
-| Name        | Value                                           |
-| ----------- | ----------------------------------------------- |
-| description | Apply a staged changeset                        |
-| summary     | /api/changesets/\{changesetId\}/commit endpoint |
+| Name        | Value                                                                              |
+| ----------- | ---------------------------------------------------------------------------------- |
+| description | Apply a staged changeset                                                           |
+| summary     | /api/projects/:project/checkouts/:checkout/changesets/:changesetId/commit endpoint |
 
 #### Relationships
 
@@ -999,14 +944,14 @@ Path /api/changesets/\{changesetId\}/commit — apply a staged changeset
 
 **Type**: `pathitem`
 
-Path /api/changesets/\{changesetId\} — retrieves a specific changeset by ID
+Path /api/projects/:project/checkouts/:checkout/changesets/\{changesetId\} — retrieves a specific changeset by ID
 
 #### Attributes
 
-| Name        | Value                                    |
-| ----------- | ---------------------------------------- |
-| description | Get changeset detail by ID               |
-| summary     | /api/changesets/\{changesetId\} endpoint |
+| Name        | Value                                                                       |
+| ----------- | --------------------------------------------------------------------------- |
+| description | Get changeset detail by ID                                                  |
+| summary     | /api/projects/:project/checkouts/:checkout/changesets/:changesetId endpoint |
 
 #### Relationships
 
@@ -1020,14 +965,14 @@ Path /api/changesets/\{changesetId\} — retrieves a specific changeset by ID
 
 **Type**: `pathitem`
 
-Path /api/changesets/\{changesetId\}/discard — discard a staged changeset
+Path /api/projects/:project/checkouts/:checkout/changesets/\{changesetId\}/discard — discard a staged changeset
 
 #### Attributes
 
-| Name        | Value                                            |
-| ----------- | ------------------------------------------------ |
-| description | Discard a staged changeset                       |
-| summary     | /api/changesets/\{changesetId\}/discard endpoint |
+| Name        | Value                                                                               |
+| ----------- | ----------------------------------------------------------------------------------- |
+| description | Discard a staged changeset                                                          |
+| summary     | /api/projects/:project/checkouts/:checkout/changesets/:changesetId/discard endpoint |
 
 #### Relationships
 
@@ -1045,9 +990,9 @@ A staged changeset's review verdicts.
 
 #### Attributes
 
-| Name    | Value                                        |
-| ------- | -------------------------------------------- |
-| summary | /api/changesets/:changesetId/review endpoint |
+| Name    | Value                                                                              |
+| ------- | ---------------------------------------------------------------------------------- |
+| summary | /api/projects/:project/checkouts/:checkout/changesets/:changesetId/review endpoint |
 
 #### Relationships
 
@@ -1061,13 +1006,19 @@ A staged changeset's review verdicts.
 
 **Type**: `pathitem`
 
-Path /api/changesets/\{changesetId\}/verification: a plan compared with an as-built changeset (`?against=`); read-only.
+Path /api/projects/:project/checkouts/:checkout/changesets/\{changesetId\}/verification: a plan compared with an as-built changeset (`?against=`); read-only.
+
+#### Attributes
+
+| Name    | Value                                                                                    |
+| ------- | ---------------------------------------------------------------------------------------- |
+| summary | /api/projects/:project/checkouts/:checkout/changesets/:changesetId/verification endpoint |
 
 #### Relationships
 
-| Type        | Related Element                            | Predicate  | Direction |
-| ----------- | ------------------------------------------ | ---------- | --------- |
-| intra-layer | `api.operation.get-changeset-verification` | `composes` | outbound  |
+| Type        | Related Element                                                                                  | Predicate  | Direction |
+| ----------- | ------------------------------------------------------------------------------------------------ | ---------- | --------- |
+| intra-layer | `api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification` | `composes` | outbound  |
 
 ### Changesets Path {#changesets-path}
 
@@ -1075,14 +1026,14 @@ Path /api/changesets/\{changesetId\}/verification: a plan compared with an as-bu
 
 **Type**: `pathitem`
 
-Path /api/changesets — lists all available changesets
+Path /api/projects/:project/checkouts/:checkout/changesets — lists all available changesets
 
 #### Attributes
 
-| Name        | Value                    |
-| ----------- | ------------------------ |
-| description | List all changesets      |
-| summary     | /api/changesets endpoint |
+| Name        | Value                                                          |
+| ----------- | -------------------------------------------------------------- |
+| description | List all changesets                                            |
+| summary     | /api/projects/:project/checkouts/:checkout/changesets endpoint |
 
 #### Relationships
 
@@ -1117,14 +1068,14 @@ Path /health — no authentication required
 
 **Type**: `pathitem`
 
-Path /api/layers/\{layerName\} — one model layer
+Path /api/projects/:project/checkouts/:checkout/layers/\{layerName\} — one model layer
 
 #### Attributes
 
-| Name        | Value                              |
-| ----------- | ---------------------------------- |
-| description | Get one model layer                |
-| summary     | /api/layers/\{layerName\} endpoint |
+| Name        | Value                                                                 |
+| ----------- | --------------------------------------------------------------------- |
+| description | Get one model layer                                                   |
+| summary     | /api/projects/:project/checkouts/:checkout/layers/:layerName endpoint |
 
 #### Relationships
 
@@ -1138,14 +1089,14 @@ Path /api/layers/\{layerName\} — one model layer
 
 **Type**: `pathitem`
 
-Path /api/model — returns the full architecture model
+Path /api/projects/:project/checkouts/:checkout/model — returns the full architecture model
 
 #### Attributes
 
-| Name        | Value                            |
-| ----------- | -------------------------------- |
-| description | Retrieve full architecture model |
-| summary     | /api/model endpoint              |
+| Name        | Value                                                     |
+| ----------- | --------------------------------------------------------- |
+| description | Retrieve full architecture model                          |
+| summary     | /api/projects/:project/checkouts/:checkout/model endpoint |
 
 #### Relationships
 
@@ -1184,9 +1135,9 @@ Tier 1 state and spend; read-only.
 
 #### Attributes
 
-| Name    | Value               |
-| ------- | ------------------- |
-| summary | /api/tier1 endpoint |
+| Name    | Value                                                     |
+| ------- | --------------------------------------------------------- |
+| summary | /api/projects/:project/checkouts/:checkout/tier1 endpoint |
 
 #### Relationships
 
@@ -1211,9 +1162,9 @@ Path /ws — WebSocket upgrade endpoint for real-time event subscriptions
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate  | Direction |
-| ----------- | -------------------------------------------- | ---------- | --------- |
-| intra-layer | `api.operation.web-socket-real-time-updates` | `composes` | outbound  |
+| Type        | Related Element        | Predicate  | Direction |
+| ----------- | ---------------------- | ---------- | --------- |
+| intra-layer | `api.operation.get-ws` | `composes` | outbound  |
 
 ### Bearer Auth Scheme {#bearer-auth-scheme}
 
@@ -1249,7 +1200,6 @@ Token in Authorization header; used for REST API endpoints requiring authenticat
 | intra-layer | `api.operation.get-api-projects-project-checkouts`                                               | `uses`     | inbound   |
 | intra-layer | `api.operation.get-api-projects-project`                                                         | `uses`     | inbound   |
 | intra-layer | `api.operation.get-api-projects`                                                                 | `uses`     | inbound   |
-| intra-layer | `api.operation.get-changeset-verification`                                                       | `uses`     | inbound   |
 | intra-layer | `api.operation.get-ws`                                                                           | `uses`     | inbound   |
 | intra-layer | `api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies`   | `uses`     | inbound   |
 | intra-layer | `api.operation.post-api-projects-project-checkouts-checkout-annotations`                         | `uses`     | inbound   |
@@ -1279,8 +1229,8 @@ Token as ?token= query param; used for WebSocket connection authentication where
 | ----------- | ------------------------------------------------------------------- | ---------- | --------- |
 | inter-layer | `security.securitypolicy.bearer-token-policy`                       | `realizes` | outbound  |
 | intra-layer | `api.openapidocument.dr-cli-visualization-server-open-api-document` | `requires` | inbound   |
-| intra-layer | `api.operation.web-socket-real-time-updates`                        | `uses`     | inbound   |
+| intra-layer | `api.operation.get-ws`                                              | `uses`     | inbound   |
 
 ---
 
-Generated: 2026-11-29T12:58:38.235Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:16:06.104Z | Model Version: 0.1.0

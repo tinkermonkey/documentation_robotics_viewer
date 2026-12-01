@@ -18,8 +18,8 @@ User interface components, screens, and user experience elements.
 | ------------------------- | ----- |
 | Elements                  | 50    |
 | Intra-Layer Relationships | 35    |
-| Inter-Layer Relationships | 622   |
-| Inbound Relationships     | 574   |
+| Inter-Layer Relationships | 621   |
+| Inbound Relationships     | 573   |
 | Outbound Relationships    | 48    |
 
 **Cross-Layer References**:
@@ -207,7 +207,6 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.view`             | `testing.testcasesketch.architecture-view-c4-diagrams-selecting-a-box-pushes-a-history-entry-619-a-source-link-opens-the-9912d25c`                       | `ux.view.architecture-view`                                     | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent` | `testing.testcasesketch.architecture-view-c4-diagrams-the-architecture-section-of-the-nav-tree-opens-the-diagrams`                                       | `ux.librarycomponent.nav-tree`                                  | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`             | `testing.testcasesketch.architecture-view-c4-diagrams-the-architecture-section-of-the-nav-tree-opens-the-diagrams`                                       | `ux.view.architecture-view`                                     | `ux`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.ux.view`             | `testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe`                                                                   | `ux.view.architecture-view`                                     | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`             | `testing.testcasesketch.architecture-view-plan-vs-as-built-passes-axe-in-light-and-dark`                                                                 | `ux.view.architecture-view`                                     | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`          | `testing.testcasesketch.c4-changeset-overlay-applied-changeset-shown-reverted-opens-no-model-view-link-from-a-box-whose-c399f26f`                        | `ux.subview.c4-diagram`                                         | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`             | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-draws-the-removed-box-as-a-ghost-that-can-be-selected-but-not-2c0926c4`                    | `ux.view.architecture-view`                                     | `ux`         | `tests`      | many-to-many | medium   |
@@ -1849,7 +1848,6 @@ The model as C4 diagrams (#/architecture): a level control (Context · Container
 | inter-layer | `testing.testcasesketch.architecture-view-c4-diagrams-restores-level-and-scope-from-the-url-and-the-selected-box`                     | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.architecture-view-c4-diagrams-selecting-a-box-pushes-a-history-entry-619-a-source-link-opens-the-9912d25c`    | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.architecture-view-c4-diagrams-the-architecture-section-of-the-nav-tree-opens-the-diagrams`                    | `tests`      | inbound   |
-| inter-layer | `testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe`                                                | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.architecture-view-plan-vs-as-built-passes-axe-in-light-and-dark`                                              | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-draws-the-removed-box-as-a-ghost-that-can-be-selected-but-not-2c0926c4` | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-changeset-overlay-staged-changeset-lets-go-of-a-selected-box-once-the-overlay-that-drew-it-is-ecf03bfc`    | `tests`      | inbound   |
@@ -2323,4 +2321,4 @@ The search box in the topbar and its results popup, an overlay below it listing 
 
 ---
 
-Generated: 2026-12-01T13:04:07.324Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:16:06.104Z | Model Version: 0.1.0

@@ -18,8 +18,8 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 34    |
 | Intra-Layer Relationships | 68    |
-| Inter-Layer Relationships | 113   |
-| Inbound Relationships     | 82    |
+| Inter-Layer Relationships | 111   |
+| Inbound Relationships     | 80    |
 | Outbound Relationships    | 31    |
 
 **Cross-Layer References**:
@@ -103,7 +103,6 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.get-api-projects-project-checkouts-checkout-tier1`                                                                     | `product.feature.tier1-mode-and-routing`                           | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-api-projects-project-checkouts-checkout-tier1`                                                                     | `product.feature.tier1-spend-panel`                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-api-projects-project-checkouts-checkout-tier1`                                                                     | `product.feature.tier1-warming-progress`                           | `product`    | `exposes`    | many-to-many | medium   |
-| `api.operation.exposes.product.feature`                              | `api.operation.get-changeset-verification`                                                                                            | `product.feature.c4-plan-vs-as-built`                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review`                                            | `product.feature.per-change-review`                                | `product`    | `exposes`    | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.c4-changeset-diff`                                                                                    | `product.feature.c4-changeset-overlay`                             | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.c4-diagram-export`                                                                                    | `product.feature.c4-diagram-export`                                | `product`    | `realizes`   | many-to-many | medium   |
@@ -177,7 +176,6 @@ flowchart TB
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.architecture-canvas-drills-from-a-container-into-its-components-and-back`                                     | `product.feature.c4-architecture-diagrams`                         | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf`  | `product.feature.c4-architecture-diagrams`                         | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.architecture-view-c4-diagrams-the-container-diagram-shows-the-people-the-viewer-app-its-storage-and-2589fb8a` | `product.feature.c4-architecture-diagrams`                         | `product`    | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe`                                                | `product.feature.c4-diagram-export`                                | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.architecture-view-plan-vs-as-built-passes-axe-in-light-and-dark`                                              | `product.feature.c4-plan-vs-as-built`                              | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.c4-marks-change-counts-counts-an-arrows-changes-past-one`                                                     | `product.feature.c4-overlay-change-counts`                         | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.c4-marks-change-counts-counts-past-one-and-says-nothing-at-one-or-none`                                       | `product.feature.c4-overlay-change-counts`                         | `product`    | `tests`      | many-to-many | medium   |
@@ -301,16 +299,15 @@ An Export menu in the Architecture view's header: the diagram on screen as SVG, 
 
 #### Relationships
 
-| Type        | Related Element                                                                        | Predicate    | Direction |
-| ----------- | -------------------------------------------------------------------------------------- | ------------ | --------- |
-| inter-layer | `application.applicationservice.c4-diagram-export`                                     | `realizes`   | inbound   |
-| inter-layer | `motivation.requirement.diagrams-travel-outside-the-viewer`                            | `satisfies`  | outbound  |
-| inter-layer | `motivation.requirement.wcag-21-aa-compliance`                                         | `satisfies`  | outbound  |
-| inter-layer | `testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe` | `tests`      | inbound   |
-| inter-layer | `ux.view.architecture-view`                                                            | `realizes`   | inbound   |
-| intra-layer | `product.feature.c4-architecture-diagrams`                                             | `depends-on` | outbound  |
-| intra-layer | `product.softwarecapability.model-visualization`                                       | `realizes`   | outbound  |
-| intra-layer | `product.persona.architecture-reviewer`                                                | `serves`     | outbound  |
+| Type        | Related Element                                             | Predicate    | Direction |
+| ----------- | ----------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationservice.c4-diagram-export`          | `realizes`   | inbound   |
+| inter-layer | `motivation.requirement.diagrams-travel-outside-the-viewer` | `satisfies`  | outbound  |
+| inter-layer | `motivation.requirement.wcag-21-aa-compliance`              | `satisfies`  | outbound  |
+| inter-layer | `ux.view.architecture-view`                                 | `realizes`   | inbound   |
+| intra-layer | `product.feature.c4-architecture-diagrams`                  | `depends-on` | outbound  |
+| intra-layer | `product.softwarecapability.model-visualization`            | `realizes`   | outbound  |
+| intra-layer | `product.persona.architecture-reviewer`                     | `serves`     | outbound  |
 
 ### C4 Overlay Change Counts {#c4-overlay-change-counts}
 
@@ -365,7 +362,6 @@ A plan changeset compared with what was built, on the Architecture view's C4 dia
 | Type        | Related Element                                                                                  | Predicate    | Direction |
 | ----------- | ------------------------------------------------------------------------------------------------ | ------------ | --------- |
 | inter-layer | `api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification` | `exposes`    | inbound   |
-| inter-layer | `api.operation.get-changeset-verification`                                                       | `exposes`    | inbound   |
 | inter-layer | `application.applicationservice.c4-diagram-marks`                                                | `realizes`   | inbound   |
 | inter-layer | `application.applicationservice.c4-plan-comparison`                                              | `realizes`   | inbound   |
 | inter-layer | `application.applicationservice.plan-verification`                                               | `realizes`   | inbound   |
@@ -1151,4 +1147,4 @@ The reviewer sees which staged changesets wait on them and opens one.
 
 ---
 
-Generated: 2026-12-01T13:04:07.324Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:16:06.104Z | Model Version: 0.1.0

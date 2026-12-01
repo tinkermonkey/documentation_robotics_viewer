@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 1201  |
+| Elements                  | 1196  |
 | Intra-Layer Relationships | 5     |
-| Inter-Layer Relationships | 1538  |
+| Inter-Layer Relationships | 1532  |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 1538  |
+| Outbound Relationships    | 1532  |
 
 **Cross-Layer References**:
 
@@ -73,7 +73,6 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.architecture-view-c4-diagrams-selecting-a-box-pushes-a-history-entry-619-a-source-link-opens-the-9912d25c`                       | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-c4-diagrams-the-architecture-section-of-the-nav-tree-opens-the-diagrams`                                       | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-c4-diagrams-the-container-diagram-shows-the-people-the-viewer-app-its-storage-and-2589fb8a`                    | `testcasesketch`      | 0             |
-| `testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe`                                                                   | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-plan-vs-as-built-passes-axe-in-light-and-dark`                                                                 | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-state-c4-level-scope-selected-box-does-not-persist-the-c4-level-scope-or-9202dcca`                             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-state-c4-level-scope-selected-box-keeps-a-scope-only-at-the-component-level`                                   | `testcasesketch`      | 0             |
@@ -175,9 +174,6 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.c4-export-svg-escapes-the-text-it-draws`                                                                                         | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-export-svg-has-no-boundary-on-a-context-diagram`                                                                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-export-svg-wraps-a-long-name-at-words-and-ends-what-is-left-over-with-an-ellipsis`                                            | `testcasesketch`      | 0             |
-| `testing.testcasesketch.c4-export-writes-a-structurizr-dsl-workspace-for-each-level`                                                                     | `testcasesketch`      | 0             |
-| `testing.testcasesketch.c4-export-writes-a-valid-svg-of-the-laid-out-view-with-its-marks`                                                                | `testcasesketch`      | 0             |
-| `testing.testcasesketch.c4-export-writes-c4-plant-uml-for-each-level`                                                                                    | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-layout-a-marked-arrow-label-cuts-the-glyph-and-labels-never-the-count`                                                        | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-layout-a-marked-arrow-label-widens-the-label-background-to-fit-the-drawn-text-never-narrower-81a94b87`                        | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-layout-draws-a-context-diagram-without-a-boundary`                                                                            | `testcasesketch`      | 0             |
@@ -317,6 +313,8 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.changeset-canvas-purpose-leads-a-verification-record-with-the-plan-it-verifies-and-what-extraction-read`                         | `testcasesketch`      | 0             |
 | `testing.testcasesketch.changeset-canvas-purpose-says-a-changeset-is-gone-when-the-server-no-longer-has-it`                                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.changeset-drift-keeps-the-details-overlaps-and-base-changes-dropping-malformed-entries`                                          | `testcasesketch`      | 0             |
+| `testing.testcasesketch.changeset-drift-reads-a-missing-blocks-commit-deprecated-as-false-but-drops-a-non-boolean-one`                                   | `testcasesketch`      | 0             |
+| `testing.testcasesketch.changeset-drift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-not-checked-the-page-8489ed02`                          | `testcasesketch`      | 0             |
 | `testing.testcasesketch.changeset-drift-reads-no-drift-from-an-older-dr-cli`                                                                             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.changeset-drift-reads-the-summary-and-drops-a-malformed-drift`                                                                   | `testcasesketch`      | 0             |
 | `testing.testcasesketch.changeset-drift-tells-a-blocking-drift-from-a-quiet-note-and-an-unchecked-one`                                                   | `testcasesketch`      | 0             |
@@ -557,7 +555,6 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.impact-filters-search-and-grouped-lanes-folds-a-large-lane-by-type-keeping-what-it-is-told-to-and-e41db012`                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.impact-filters-search-and-grouped-lanes-leaves-small-lanes-and-opened-groups-alone`                                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.impact-filters-search-and-grouped-lanes-shows-everything-with-no-filter-and-only-changes-with-1a772d3d`                          | `testcasesketch`      | 0             |
-| `testing.testcasesketch.impact-group-nodes-use-the-full-plural-label`                                                                                    | `testcasesketch`      | 0             |
 | `testing.testcasesketch.inline-tokens-leaves-snake-case-and-lone-asterisks-as-text`                                                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.inline-tokens-splits-code-spans-strong-emphasis-and-keeps-only-a-link-text`                                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.inspector-annotations-section-mounting-does-not-mount-the-annotations-section-for-a-schema-node`                                 | `testcasesketch`      | 0             |
@@ -736,7 +733,6 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.nav-tree-groups-groups-a-layers-elements-by-type-with-counts-sorted`                                                             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.nav-tree-groups-keys-a-group-by-the-spec-node-id-of-its-type`                                                                    | `testcasesketch`      | 0             |
 | `testing.testcasesketch.nav-tree-groups-labels-every-group-by-its-type-id-without-a-spec-and-groups-nothing-for-an-empty-5e53dde6`                       | `testcasesketch`      | 0             |
-| `testing.testcasesketch.nav-tree-groups-use-the-short-plural-label`                                                                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.nav-tree-model-layers-each-model-layer-row-shows-its-live-element-count`                                                         | `testcasesketch`      | 0             |
 | `testing.testcasesketch.nav-tree-model-layers-expands-a-layer-to-reveal-its-element-leaves`                                                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.nav-tree-model-layers-expands-the-model-section-into-12-layer-rows`                                                              | `testcasesketch`      | 0             |
@@ -1112,7 +1108,6 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.to-review-items-keeps-an-identity-changing-update-out-of-the-bulk-keep`                                                          | `testcasesketch`      | 0             |
 | `testing.testcasesketch.to-review-items-leaves-the-cancelled-pairs-out`                                                                                  | `testcasesketch`      | 0             |
 | `testing.testcasesketch.to-review-items-marks-link-ends-new-to-the-changeset-on-the-ends-not-as-chips`                                                   | `testcasesketch`      | 0             |
-| `testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name`                                                          | `testcasesketch`      | 0             |
 | `testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name-605`                                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.to-review-items-names-the-changed-field-and-flags-a-type-only-change`                                                            | `testcasesketch`      | 0             |
 | `testing.testcasesketch.to-review-items-puts-a-delete-with-blockers-in-blocked-deletes-one-without-in-removals`                                          | `testcasesketch`      | 0             |
@@ -1320,8 +1315,6 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.architecture-view-c4-diagrams-the-architecture-section-of-the-nav-tree-opens-the-diagrams`                                       | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-view-c4-diagrams-the-architecture-section-of-the-nav-tree-opens-the-diagrams`                                       | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.architecture-view-c4-diagrams-the-container-diagram-shows-the-people-the-viewer-app-its-storage-and-2589fb8a`                    | `product.feature.c4-architecture-diagrams`                         | `product`     | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe`                                                                   | `product.feature.c4-diagram-export`                                | `product`     | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe`                                                                   | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.architecture-view-plan-vs-as-built-passes-axe-in-light-and-dark`                                                                 | `product.feature.c4-plan-vs-as-built`                              | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-view-plan-vs-as-built-passes-axe-in-light-and-dark`                                                                 | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`                        | `testing.testcasesketch.architecture-view-state-c4-level-scope-selected-box-does-not-persist-the-c4-level-scope-or-9202dcca`                             | `application.applicationfunction.ui-store`                         | `application` | `tests`     | many-to-many | medium   |
@@ -1442,9 +1435,6 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-svg-has-no-boundary-on-a-context-diagram`                                                                              | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-svg-has-no-boundary-on-a-context-diagram`                                                                              | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-svg-wraps-a-long-name-at-words-and-ends-what-is-left-over-with-an-ellipsis`                                            | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-writes-a-structurizr-dsl-workspace-for-each-level`                                                                     | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-writes-a-valid-svg-of-the-laid-out-view-with-its-marks`                                                                | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-writes-c4-plant-uml-for-each-level`                                                                                    | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-a-marked-arrow-label-cuts-the-glyph-and-labels-never-the-count`                                                        | `application.applicationservice.c4-diagram-layout`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-a-marked-arrow-label-widens-the-label-background-to-fit-the-drawn-text-never-narrower-81a94b87`                        | `application.applicationservice.c4-diagram-layout`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-draws-a-context-diagram-without-a-boundary`                                                                            | `application.applicationservice.c4-diagram-layout`                 | `application` | `tests`     | many-to-many | medium   |
@@ -1668,6 +1658,8 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-canvas-purpose-says-a-changeset-is-gone-when-the-server-no-longer-has-it`                                              | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.changeset-canvas-purpose-says-a-changeset-is-gone-when-the-server-no-longer-has-it`                                              | `ux.view.changesets-view`                                          | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-drift-keeps-the-details-overlaps-and-base-changes-dropping-malformed-entries`                                          | `application.applicationservice.changeset-drift`                   | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-drift-reads-a-missing-blocks-commit-deprecated-as-false-but-drops-a-non-boolean-one`                                   | `application.applicationservice.changeset-drift`                   | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-drift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-not-checked-the-page-8489ed02`                          | `application.applicationservice.changeset-drift`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-drift-reads-no-drift-from-an-older-dr-cli`                                                                             | `application.applicationservice.changeset-drift`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-drift-reads-the-summary-and-drops-a-malformed-drift`                                                                   | `application.applicationservice.changeset-drift`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.changeset-drift-tells-a-blocking-drift-from-a-quiet-note-and-an-unchecked-one`                                                   | `application.applicationservice.changeset-drift`                   | `application` | `tests`     | many-to-many | medium   |
@@ -1962,7 +1954,6 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.impact-filters-search-and-grouped-lanes-folds-a-large-lane-by-type-keeping-what-it-is-told-to-and-e41db012`                      | `application.applicationservice.node-type-label`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.impact-filters-search-and-grouped-lanes-leaves-small-lanes-and-opened-groups-alone`                                              | `application.applicationservice.changeset-impact-analysis`         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.impact-filters-search-and-grouped-lanes-shows-everything-with-no-filter-and-only-changes-with-1a772d3d`                          | `application.applicationservice.changeset-impact-analysis`         | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.impact-group-nodes-use-the-full-plural-label`                                                                                    | `application.applicationservice.changeset-impact-analysis`         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.inline-tokens-leaves-snake-case-and-lone-asterisks-as-text`                                                                      | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.inline-tokens-splits-code-spans-strong-emphasis-and-keeps-only-a-link-text`                                                      | `ux.librarycomponent.markdown-text`                                | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.inspector-annotations-section-mounting-does-not-mount-the-annotations-section-for-a-schema-node`                                 | `ux.view.inspector-drawer`                                         | `ux`          | `tests`     | many-to-many | medium   |
@@ -2161,7 +2152,6 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.nav-tree-groups-groups-a-layers-elements-by-type-with-counts-sorted`                                                             | `application.applicationservice.nav-tree-groups`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.nav-tree-groups-keys-a-group-by-the-spec-node-id-of-its-type`                                                                    | `application.applicationservice.nav-tree-groups`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.nav-tree-groups-labels-every-group-by-its-type-id-without-a-spec-and-groups-nothing-for-an-empty-5e53dde6`                       | `application.applicationservice.nav-tree-groups`                   | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.nav-tree-groups-use-the-short-plural-label`                                                                                      | `application.applicationservice.nav-tree-groups`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-model-layers-each-model-layer-row-shows-its-live-element-count`                                                         | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-model-layers-expands-a-layer-to-reveal-its-element-leaves`                                                              | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.nav-tree-model-layers-expands-the-model-section-into-12-layer-rows`                                                              | `ux.librarycomponent.nav-tree`                                     | `ux`          | `tests`     | many-to-many | medium   |
@@ -2632,7 +2622,6 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-review-items-leaves-the-cancelled-pairs-out`                                                                                  | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-review-items-marks-link-ends-new-to-the-changeset-on-the-ends-not-as-chips`                                                   | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name-605`                                                      | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name`                                                          | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-review-items-names-the-changed-field-and-flags-a-type-only-change`                                                            | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-review-items-puts-a-delete-with-blockers-in-blocked-deletes-one-without-in-removals`                                          | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.to-review-items-weighs-updates-routine-adds-new-elements-link-adds-new-links`                                                    | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
@@ -3531,27 +3520,6 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 | Type        | Related Element                            | Predicate | Direction |
 | ----------- | ------------------------------------------ | --------- | --------- |
 | inter-layer | `product.feature.c4-architecture-diagrams` | `tests`   | outbound  |
-
-### Architecture view exports each format and the menu passes axe {#architecture-view-exports-each-format-and-the-menu-passes-axe}
-
-**ID**: `testing.testcasesketch.architecture-view-exports-each-format-and-the-menu-passes-axe`
-
-**Type**: `testcasesketch`
-
-Planned E2E test, tests/e2e/architecture.spec.ts: a download per format, with and without an overlay; axe on the open menu.
-
-#### Attributes
-
-| Name   | Value |
-| ------ | ----- |
-| status | draft |
-
-#### Relationships
-
-| Type        | Related Element                     | Predicate | Direction |
-| ----------- | ----------------------------------- | --------- | --------- |
-| inter-layer | `product.feature.c4-diagram-export` | `tests`   | outbound  |
-| inter-layer | `ux.view.architecture-view`         | `tests`   | outbound  |
 
 ### Architecture view plan vs as built passes axe in light and dark {#architecture-view-plan-vs-as-built-passes-axe-in-light-and-dark}
 
@@ -5387,66 +5355,6 @@ Planned component test, tests/components/C4ExportMenu.spec.tsx: menu items, file
 | Name   | Value     |
 | ------ | --------- |
 | status | automated |
-
-#### Relationships
-
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationservice.c4-diagram-export` | `tests`   | outbound  |
-
-### c4Export writes a Structurizr DSL workspace for each level {#c4export-writes-a-structurizr-dsl-workspace-for-each-level}
-
-**ID**: `testing.testcasesketch.c4-export-writes-a-structurizr-dsl-workspace-for-each-level`
-
-**Type**: `testcasesketch`
-
-Planned unit test, tests/unit/c4/c4Export.spec.ts: model nesting, one view of the right kind including exactly the drawn elements, tags.
-
-#### Attributes
-
-| Name   | Value |
-| ------ | ----- |
-| status | draft |
-
-#### Relationships
-
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationservice.c4-diagram-export` | `tests`   | outbound  |
-
-### c4Export writes a valid SVG of the laid-out view with its marks {#c4export-writes-a-valid-svg-of-the-laid-out-view-with-its-marks}
-
-**ID**: `testing.testcasesketch.c4-export-writes-a-valid-svg-of-the-laid-out-view-with-its-marks`
-
-**Type**: `testcasesketch`
-
-Planned unit test, tests/unit/c4/c4Export.spec.ts: boundary, cards, arrows, escaped text, marks.
-
-#### Attributes
-
-| Name   | Value |
-| ------ | ----- |
-| status | draft |
-
-#### Relationships
-
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationservice.c4-diagram-export` | `tests`   | outbound  |
-
-### c4Export writes C4-PlantUML for each level {#c4export-writes-c4-plantuml-for-each-level}
-
-**ID**: `testing.testcasesketch.c4-export-writes-c4-plant-uml-for-each-level`
-
-**Type**: `testcasesketch`
-
-Planned unit test, tests/unit/c4/c4Export.spec.ts: element macros per kind, boundaries, Rel labels, identifiers, $tags legend.
-
-#### Attributes
-
-| Name   | Value |
-| ------ | ----- |
-| status | draft |
 
 #### Relationships
 
@@ -8028,6 +7936,42 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 ### changesetDrift &gt; keeps the detail's overlaps and base changes, dropping malformed entries {#changesetdrift-keeps-the-detail-s-overlaps-and-base-changes-dropping-malformed-entries}
 
 **ID**: `testing.testcasesketch.changeset-drift-keeps-the-details-overlaps-and-base-changes-dropping-malformed-entries`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                  | Predicate | Direction |
+| ----------- | ------------------------------------------------ | --------- | --------- |
+| inter-layer | `application.applicationservice.changeset-drift` | `tests`   | outbound  |
+
+### changesetDrift &gt; reads a missing blocksCommit (deprecated) as false, but drops a non-boolean one {#changesetdrift-reads-a-missing-blockscommit-deprecated-as-false-but-drops-a-non-boolean-one}
+
+**ID**: `testing.testcasesketch.changeset-drift-reads-a-missing-blocks-commit-deprecated-as-false-but-drops-a-non-boolean-one`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                  | Predicate | Direction |
+| ----------- | ------------------------------------------------ | --------- | --------- |
+| inter-layer | `application.applicationservice.changeset-drift` | `tests`   | outbound  |
+
+### changesetDrift &gt; reads a newer dr CLI: consequence and resolve per overlap, notChecked, the page; drifted lands over its overlaps {#changesetdrift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-notchecked-the-page-drifted-lands-over-its-overlaps}
+
+**ID**: `testing.testcasesketch.changeset-drift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-not-checked-the-page-8489ed02`
 
 **Type**: `testcasesketch`
 
@@ -12438,26 +12382,6 @@ Planned unit test, tests/unit/c4/c4PlanCompare.spec.ts: an unplanned test folds 
 | ----------- | ---------------------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationservice.changeset-impact-analysis` | `tests`   | outbound  |
 
-### impact group nodes use the full plural label {#impact-group-nodes-use-the-full-plural-label}
-
-**ID**: `testing.testcasesketch.impact-group-nodes-use-the-full-plural-label`
-
-**Type**: `testcasesketch`
-
-#### Attributes
-
-| Name                 | Value                                                                                                           |
-| -------------------- | --------------------------------------------------------------------------------------------------------------- |
-| description          | A grouped large lane's group node reads "Application Components · 12" from the spec title, not the raw type id. |
-| implementationFormat | automated                                                                                                       |
-| status               | draft                                                                                                           |
-
-#### Relationships
-
-| Type        | Related Element                                            | Predicate | Direction |
-| ----------- | ---------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationservice.changeset-impact-analysis` | `tests`   | outbound  |
-
 ### inlineTokens &gt; leaves snake_case and lone asterisks as text {#inlinetokens-leaves-snake-case-and-lone-asterisks-as-text}
 
 **ID**: `testing.testcasesketch.inline-tokens-leaves-snake-case-and-lone-asterisks-as-text`
@@ -15654,26 +15578,6 @@ With staged and applied changesets, the Changesets section shows Open (aria-expa
 | Name   | Value     |
 | ------ | --------- |
 | status | automated |
-
-#### Relationships
-
-| Type        | Related Element                                  | Predicate | Direction |
-| ----------- | ------------------------------------------------ | --------- | --------- |
-| inter-layer | `application.applicationservice.nav-tree-groups` | `tests`   | outbound  |
-
-### nav tree groups use the short plural label {#nav-tree-groups-use-the-short-plural-label}
-
-**ID**: `testing.testcasesketch.nav-tree-groups-use-the-short-plural-label`
-
-**Type**: `testcasesketch`
-
-#### Attributes
-
-| Name                 | Value                                                                                                                                                                                                                    |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| description          | A Model layer's type groups are named with the short plural ("Components" in Application), their count in NavItem's badge like the layer rows, sorted by that label; the accessible name says "Components, 37 elements". |
-| implementationFormat | automated                                                                                                                                                                                                                |
-| status               | draft                                                                                                                                                                                                                    |
 
 #### Relationships
 
@@ -22555,26 +22459,6 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 | ----------- | ------------------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationservice.changeset-review-model` | `tests`   | outbound  |
 
-### toReviewItems names element and link-end types by their display name {#toreviewitems-names-element-and-link-end-types-by-their-display-name}
-
-**ID**: `testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name`
-
-**Type**: `testcasesketch`
-
-#### Attributes
-
-| Name                 | Value                                                                                                                                                                                                                                     |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| description          | A review item's type line reads 'application · Application Service' and its summary 'Adds this Application Service'; a link end keeps its type id and adds typeName; a caller's typeNameOf (the spec's title) wins over splitting the id. |
-| implementationFormat | automated                                                                                                                                                                                                                                 |
-| status               | draft                                                                                                                                                                                                                                     |
-
-#### Relationships
-
-| Type        | Related Element                                         | Predicate | Direction |
-| ----------- | ------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationservice.changeset-review-model` | `tests`   | outbound  |
-
 ### toReviewItems &gt; names element and link-end types by their display name (#605) {#toreviewitems-names-element-and-link-end-types-by-their-display-name-605}
 
 **ID**: `testing.testcasesketch.to-review-items-names-element-and-link-end-types-by-their-display-name-605`
@@ -24820,4 +24704,4 @@ Coverage target for unit testing of all core services (dataLoader, nodeTransform
 
 ---
 
-Generated: 2026-12-01T13:04:07.324Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:16:06.104Z | Model Version: 0.1.0

@@ -5,15 +5,14 @@ technology.systemsoftware.nodejs:
   type: systemsoftware
   layer_id: technology
   name: Node.js
-  description: JavaScript runtime environment powering the build toolchain, dev
-    server, and test execution pipeline
+  description: JavaScript runtime environment powering the build toolchain, dev server, and test execution pipeline
   attributes:
     softwareType: middleware
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
-      - file: package.json
-        symbol: dependencies.node
+      - file: .github/workflows/test.yml
+        symbol: node-version
   metadata:
     created_at: 2026-03-20T12:37:00.566Z
     updated_at: 2026-03-24T09:10:00.000Z
@@ -25,8 +24,7 @@ technology.systemsoftware.vite-6:
   type: systemsoftware
   layer_id: technology
   name: Vite 6
-  description: Next-generation build toolchain and HMR dev server for the React
-    application; handles TypeScript compilation, bundling, and WASM file copying
+  description: Next-generation build toolchain and HMR dev server for the React application; handles TypeScript compilation, bundling, and WASM file copying
   attributes:
     softwareType: middleware
   source_reference:
@@ -45,8 +43,7 @@ technology.systemsoftware.type-script-59:
   type: systemsoftware
   layer_id: technology
   name: TypeScript 5.9
-  description: Statically-typed JavaScript superset providing compile-time type
-    safety across all source files, strict mode enabled
+  description: Statically-typed JavaScript superset providing compile-time type safety across all source files, strict mode enabled
   attributes:
     softwareType: middleware
   source_reference:
@@ -65,8 +62,7 @@ technology.systemsoftware.react-19:
   type: systemsoftware
   layer_id: technology
   name: React 19
-  description: Core UI rendering framework; component-based architecture with
-    concurrent rendering, used via Vite plugin for JSX transformation
+  description: Core UI rendering framework; component-based architecture with concurrent rendering, used via Vite plugin for JSX transformation
   attributes:
     softwareType: middleware
   source_reference:
@@ -85,9 +81,7 @@ technology.systemsoftware.zustand-5:
   type: systemsoftware
   layer_id: technology
   name: Zustand 5
-  description: Lightweight Zustand state management library; provides multiple
-    isolated stores (modelStore, layerStore, elementStore, crossLayerStore,
-    etc.) with no Redux/Context coupling
+  description: Lightweight Zustand state management library; provides multiple isolated stores (modelStore, layerStore, elementStore, crossLayerStore, etc.) with no Redux/Context coupling
   attributes:
     softwareType: middleware
   source_reference:
@@ -106,8 +100,7 @@ technology.systemsoftware.tan-stack-router:
   type: systemsoftware
   layer_id: technology
   name: TanStack Router
-  description: "@tanstack/react-router 1.139 — fully type-safe file-based
-    client-side router; powers the embedded app route hierarchy"
+  description: "@tanstack/react-router 1.139 — fully type-safe file-based client-side router; powers the embedded app route hierarchy"
   attributes:
     softwareType: middleware
   source_reference:
@@ -126,11 +119,7 @@ technology.systemsoftware.playwright:
   type: systemsoftware
   layer_id: technology
   name: Playwright
-  description: "@playwright/test 1.60 — end-to-end browser automation framework;
-    runs the tests/e2e suite (~20 tests) against the built production bundle
-    served by dr visualize, including @axe-core/playwright WCAG 2.1 AA checks on
-    every view in light + dark. No longer used for unit/integration tests or
-    Storybook (both removed in the Heimdall rebuild) — those run under Vitest."
+  description: "@playwright/test 1.60 — end-to-end browser automation framework; runs the tests/e2e suite (~20 tests) against the built production bundle served by dr visualize, including @axe-core/playwright WCAG 2.1 AA checks on every view in light + dark. No longer used for unit/integration tests or Storybook (both removed in the Heimdall rebuild) — those run under Vitest."
   attributes:
     softwareType: middleware
   source_reference:
@@ -149,13 +138,7 @@ technology.systemsoftware.heimdall-ui:
   type: systemsoftware
   layer_id: technology
   name: Heimdall UI
-  description: "@tinkermonkey/heimdall-ui — the Heimdall design system, pinned to
-    an exact npm version (0.14.0); provides the app shell components
-    (PageHeader, GraphCanvas, GraphInspector, ChatContainer, SideBySideDiff,
-    StatTile, etc.), the GraphCanvas layouts with their viewport events
-    (onViewportDwell / onViewportNavigate, silent setViewport) and usePanZoom
-    (onUserGesture), which replaced the old React Flow + custom layout-engine
-    stack in the June 2026 UX rebuild"
+  description: "@tinkermonkey/heimdall-ui — the Heimdall design system, pinned to an exact npm version (0.14.0); provides the app shell components (PageHeader, GraphCanvas, GraphInspector, ChatContainer, SideBySideDiff, StatTile, etc.), the GraphCanvas layouts with their viewport events (onViewportDwell / onViewportNavigate, silent setViewport) and usePanZoom (onUserGesture), which replaced the old React Flow + custom layout-engine stack in the June 2026 UX rebuild"
   attributes:
     softwareType: middleware
   source_reference:
@@ -174,10 +157,7 @@ technology.systemsoftware.tan-stack-react-query:
   type: systemsoftware
   layer_id: technology
   name: TanStack React Query
-  description: "@tanstack/react-query 5.51 — data-fetching/caching layer over the
-    DR CLI REST API; powers the data/ hooks (useModel, useSpec, useChangesets,
-    useAnnotations) that replaced the old client-side YAML/JSON-Schema parsing
-    services"
+  description: "@tanstack/react-query 5.51 — data-fetching/caching layer over the DR CLI REST API; powers the data/ hooks (useModel, useSpec, useChangesets, useAnnotations) that replaced the old client-side YAML/JSON-Schema parsing services"
   attributes:
     softwareType: middleware
   source_reference:
@@ -234,8 +214,7 @@ technology.systemsoftware.msw:
   type: systemsoftware
   layer_id: technology
   name: MSW
-  description: "Mock Service Worker: mocks the DR CLI REST API in integration and
-    component tests."
+  description: "Mock Service Worker: mocks the DR CLI REST API in integration and component tests."
   attributes:
     softwareType: middleware
   source_reference:
@@ -254,8 +233,7 @@ technology.systemsoftware.axe-core-playwright:
   type: systemsoftware
   layer_id: technology
   name: Axe Core Playwright
-  description: axe-core accessibility checks (WCAG 2.1 AA) run by the Playwright
-    E2E suite on every view, light and dark.
+  description: axe-core accessibility checks (WCAG 2.1 AA) run by the Playwright E2E suite on every view, light and dark.
   attributes:
     softwareType: middleware
   source_reference:
@@ -274,10 +252,7 @@ technology.systemsoftware.elk:
   type: systemsoftware
   layer_id: technology
   name: ELK
-  description: elkjs (Eclipse Layout Kernel compiled to JavaScript), pinned to an
-    exact version, EPL-2.0. Lays out nested graphs with right-angle edge routes.
-    Loaded as a lazy chunk by the C4 diagram layout only; a stand-in until
-    Heimdall has a native nested layout.
+  description: elkjs (Eclipse Layout Kernel compiled to JavaScript), pinned to an exact version, EPL-2.0. Lays out nested graphs with right-angle edge routes. Loaded as a lazy chunk by the C4 diagram layout only; a stand-in until Heimdall has a native nested layout.
   attributes:
     softwareType: middleware
   source_reference:
