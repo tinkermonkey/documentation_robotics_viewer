@@ -212,7 +212,7 @@ past slice 4B (not used).
 - `GET /api/changesets/:id/verification?against=<as-built id>` (dr CLI with documentation_robotics' verification
   route; older: a non-JSON 404) → `changeset_verify`'s report for the plan `:id` against an as-built changeset:
   per element / relationship `matched` (exact | probable), `divergent`, `missing`, `unverifiable`, `unplanned`,
-  `deletionsNotDone`, by dotted id, plus `verdict`, `verdictText`, `asBuiltChangeset`. Not in the generated client
+  `deletionsNotDone`, by dotted id, plus `asBuiltChangeset`, `confidence` `{ level, because[] }` and `notes`. There is NO overall `verdict` / `verdictText` since CLI 0.11.0 (documentation_robotics#1579; an older CLI still sends them, ignored): the bar shows the confidence and notes, the lists are the evidence (#672). Not in the generated client
   yet: `data/planVerification.ts` declares and validates it.
 - `GET /api/tier1` → Tier 1 state + this month's spend (`Tier1Status`; read-only, never a credential value; an
   older dr CLI answers 404). Each change in `GET /api/changesets/:id` (and `unstaged[].change`) may carry

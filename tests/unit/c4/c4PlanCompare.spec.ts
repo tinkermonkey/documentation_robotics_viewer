@@ -20,8 +20,6 @@ function verification(elements: VerdictItem[], relationships: RelationshipVerdic
   return {
     plan: { id: 'plan', name: 'plan' },
     asBuilt: { id: 'built', name: 'built' },
-    verdict: 'diverges',
-    verdictText: '',
     elements,
     relationships,
     notes: [],

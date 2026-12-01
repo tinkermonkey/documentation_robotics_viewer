@@ -25,8 +25,7 @@ export function report(overrides: Record<string, unknown> = {}) {
     asBuiltChangeset: { id: 'built-1', name: 'the-plan-as-built' },
     planned: { label: 'the-plan', elements: 5, relationships: 2 },
     against: { label: 'the-plan-as-built', kind: 'changeset' },
-    verdict: 'diverges',
-    verdictText: 'The build diverges from the plan.',
+    confidence: { level: 'medium', because: ['1 probable (not exact) match(es): confirm them in the code'] },
     summary: {},
     elements: {
       matched: [
@@ -59,7 +58,7 @@ describe('planVerification: reading the report', () => {
     const v = toPlanVerification(report())!;
     expect(v.plan).toEqual({ id: 'plan-1', name: 'the-plan' });
     expect(v.asBuilt).toEqual({ id: 'built-1', name: 'the-plan-as-built' });
-    expect(v.verdict).toBe('diverges');
+    expect(v.confidence?.level).toBe('medium');
     expect(v.elements.map((e) => `${e.id}:${e.verdict}`)).toEqual([
       `${NEW}:built`,
       'application.applicationservice.loose:probable',
@@ -96,7 +95,6 @@ describe('planVerification: reading the report', () => {
     expect(v.dropped).toBe(4);
     expect(toPlanVerification(null)).toBeNull();
     expect(toPlanVerification({ verdict: 'match' })).toBeNull();
-    expect(toPlanVerification(report({ verdict: 'great' }))).toBeNull();
     expect(toPlanVerification(report({ asBuiltChangeset: undefined }))).toBeNull();
   });
 });
@@ -115,7 +113,7 @@ describe('planVerification: fetching', () => {
     );
     const fetcher = respond(200, report());
     const v = await fetchPlanVerification(REF, 'plan-1', 'built-1', fetcher);
-    expect(v.verdict).toBe('diverges');
+    expect(v.confidence?.level).toBe('medium');
     expect(fetcher).toHaveBeenCalledWith(
       '/api/projects/test-project/checkouts/main/changesets/plan-1/verification?against=built-1',
       expect.anything(),

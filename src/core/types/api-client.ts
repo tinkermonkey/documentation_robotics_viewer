@@ -1291,6 +1291,8 @@ export interface paths {
                                         /** @description Of the decided, those with verdict ask */
                                         asked: number;
                                     };
+                                    /** @description Staged changesets only: evidence that something is still writing into it (its lock held by a write, or another process staged into it in the last 30 s). A snapshot at the time of the read: it ages out. Same string as GET /api/changesets/:id. Warn before Apply, never block it. */
+                                    stillWriting?: string;
                                 };
                             };
                         };
@@ -1547,10 +1549,6 @@ export interface paths {
                                 /** @enum {string} */
                                 kind: "changeset" | "base" | "snapshot";
                             };
-                            /** @enum {string} */
-                            verdict: "match" | "probable-match" | "diverges" | "incomplete" | "unverifiable" | "empty-plan";
-                            /** @description The verdict as a sentence for a person */
-                            verdictText: string;
                             summary: {
                                 elements: {
                                     planned: number;
@@ -2724,7 +2722,7 @@ export interface components {
                 type: number | null;
             };
             /**
-             * @description Tier 1: auto (staged by stage mode) or agent (the agent accepted the band with acceptTier1)
+             * @description Tier 1: agent (the agent accepted the band with acceptTier1); auto only in changesets an earlier CLI staged in stage mode
              * @enum {string}
              */
             confirmed?: "auto" | "agent";
