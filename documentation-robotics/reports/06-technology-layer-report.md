@@ -269,7 +269,7 @@ DOM implementation for Vitest component tests.
 
 **Type**: `systemsoftware`
 
-@tinkermonkey/heimdall-ui — the Heimdall design system, pinned to an exact npm version (0.14.0); provides the app shell components (PageHeader, GraphCanvas, GraphInspector, ChatContainer, SideBySideDiff, StatTile, etc.), the GraphCanvas layouts with their viewport events (onViewportDwell / onViewportNavigate, silent setViewport) and usePanZoom (onUserGesture), which replaced the old React Flow + custom layout-engine stack in the June 2026 UX rebuild
+@tinkermonkey/heimdall-ui — the Heimdall design system, pinned to an exact npm version (0.16.0); provides the app shell components (PageHeader, GraphCanvas, GraphInspector, ChatContainer, SideBySideDiff, StatTile, etc.), the GraphCanvas layouts with their viewport events (onViewportDwell / onViewportNavigate, silent setViewport) and usePanZoom (onUserGesture), which replaced the old React Flow + custom layout-engine stack in the June 2026 UX rebuild
 
 #### Attributes
 
@@ -619,4 +619,4 @@ Persistent WebSocket messaging service on the DR CLI server; delivers real-time 
 
 ---
 
-Generated: 2026-11-29T13:21:34.037Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:44:17.268Z | Model Version: 0.1.0

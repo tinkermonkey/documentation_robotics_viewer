@@ -138,7 +138,7 @@ technology.systemsoftware.heimdall-ui:
   type: systemsoftware
   layer_id: technology
   name: Heimdall UI
-  description: "@tinkermonkey/heimdall-ui — the Heimdall design system, pinned to an exact npm version (0.14.0); provides the app shell components (PageHeader, GraphCanvas, GraphInspector, ChatContainer, SideBySideDiff, StatTile, etc.), the GraphCanvas layouts with their viewport events (onViewportDwell / onViewportNavigate, silent setViewport) and usePanZoom (onUserGesture), which replaced the old React Flow + custom layout-engine stack in the June 2026 UX rebuild"
+  description: "@tinkermonkey/heimdall-ui — the Heimdall design system, pinned to an exact npm version (0.16.0); provides the app shell components (PageHeader, GraphCanvas, GraphInspector, ChatContainer, SideBySideDiff, StatTile, etc.), the GraphCanvas layouts with their viewport events (onViewportDwell / onViewportNavigate, silent setViewport) and usePanZoom (onUserGesture), which replaced the old React Flow + custom layout-engine stack in the June 2026 UX rebuild"
   attributes:
     softwareType: middleware
   source_reference:
