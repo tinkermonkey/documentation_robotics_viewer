@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 1200  |
+| Elements                  | 1201  |
 | Intra-Layer Relationships | 5     |
-| Inter-Layer Relationships | 1537  |
+| Inter-Layer Relationships | 1538  |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 1537  |
+| Outbound Relationships    | 1538  |
 
 **Cross-Layer References**:
 
@@ -64,7 +64,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.architecture-view-c4-diagrams-changeset-overlay-changeset-the-changesets-views-open-in-architecture-729ce8a0`                    | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-c4-diagrams-changeset-overlay-changeset-the-overlaid-container-diagram-passes-axe-4a208b4c`                    | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-c4-diagrams-changeset-overlay-changeset-the-picker-sets-and-clears-changeset-as-e38c47e8`                      | `testcasesketch`      | 0             |
-| `testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-ef259c90`                     | `testcasesketch`      | 0             |
+| `testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf`                     | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-c4-diagrams-export-downloads-each-format-named-after-the-diagram-overlaid-with-e3a85da6`                       | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-c4-diagrams-export-the-open-export-menu-passes-axe-wcag-2-1-aa-on-the-tone-canvas`                             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.architecture-view-c4-diagrams-plan-vs-as-built-changeset-built-draws-the-plan-with-each-box-marked-2b95f6b0`                     | `testcasesketch`      | 0             |
@@ -193,6 +193,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.c4-model-containment-nests-components-by-composes-and-puts-unowned-ones-in-the-app-container`                                    | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-model-containment-never-closes-a-containment-cycle`                                                                           | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-model-containment-puts-an-element-several-parents-claim-under-their-nearest-common-ancestor`                                  | `testcasesketch`      | 0             |
+| `testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc`                           | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-model-containment-stands-in-a-container-when-the-model-has-none-and-says-so`                                                  | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-model-elements-and-identity-gives-a-container-its-technology-from-the-model-and-a-component-the-ef081318`                     | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-model-elements-and-identity-merges-a-persona-and-its-business-role-into-one-person`                                           | `testcasesketch`      | 0             |
@@ -1307,7 +1308,7 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.architecture-canvas-shows-the-default-container-when-the-components-level-has-no-scope`                                          | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-canvas-shows-the-default-container-when-the-components-level-has-no-scope`                                          | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.architecture-canvas-switches-level-from-the-header-control`                                                                      | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-ef259c90`                     | `product.feature.c4-architecture-diagrams`                         | `product`     | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                                        | `testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf`                     | `product.feature.c4-architecture-diagrams`                         | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.architecture-view-c4-diagrams-export-downloads-each-format-named-after-the-diagram-overlaid-with-e3a85da6`                       | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.architecture-view-c4-diagrams-export-the-open-export-menu-passes-axe-wcag-2-1-aa-on-the-tone-canvas`                             | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.architecture-view-c4-diagrams-plan-vs-as-built-changeset-built-draws-the-plan-with-each-box-marked-2b95f6b0`                     | `application.applicationservice.c4-plan-comparison`                | `application` | `tests`     | many-to-many | medium   |
@@ -1463,6 +1464,7 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-containment-nests-components-by-composes-and-puts-unowned-ones-in-the-app-container`                                    | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-containment-never-closes-a-containment-cycle`                                                                           | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-containment-puts-an-element-several-parents-claim-under-their-nearest-common-ancestor`                                  | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc`                           | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-containment-stands-in-a-container-when-the-model-has-none-and-says-so`                                                  | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-elements-and-identity-gives-a-container-its-technology-from-the-model-and-a-component-the-ef081318`                     | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-model-elements-and-identity-merges-a-persona-and-its-business-role-into-one-person`                                           | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
@@ -3365,9 +3367,9 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 | ------ | --------- |
 | status | automated |
 
-### Architecture view — C4 diagrams &gt; drills from a container into its components and down to Graph Canvas, and Back returns {#architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-and-back-returns}
+### Architecture view — C4 diagrams &gt; drills from a container into its UI components and down to Left Rail, and Back returns {#architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-and-back-returns}
 
-**ID**: `testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-ef259c90`
+**ID**: `testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf`
 
 **Type**: `testcasesketch`
 
@@ -5711,6 +5713,24 @@ Planned unit test, tests/unit/c4/c4Export.spec.ts: element macros per kind, boun
 ### c4 model: containment &gt; puts an element several parents claim under their nearest common ancestor {#c4-model-containment-puts-an-element-several-parents-claim-under-their-nearest-common-ancestor}
 
 **ID**: `testing.testcasesketch.c4-model-containment-puts-an-element-several-parents-claim-under-their-nearest-common-ancestor`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                     | Predicate | Direction |
+| ----------- | --------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.c4-model-transform` | `tests`   | outbound  |
+
+### c4 model: containment &gt; reads ux views, sub-views and library components as components, nested by composes (spec 0.16) {#c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-composes-spec-0-16}
+
+**ID**: `testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc`
 
 **Type**: `testcasesketch`
 
@@ -24800,4 +24820,4 @@ Coverage target for unit testing of all core services (dataLoader, nodeTransform
 
 ---
 
-Generated: 2026-11-29T13:21:34.037Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:04:07.324Z | Model Version: 0.1.0

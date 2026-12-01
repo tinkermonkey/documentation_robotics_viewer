@@ -1,0 +1,22 @@
+id: changeset-1796129546460-bznmj3sem
+name: c4-reads-ux-components
+description: |-
+  The C4 diagrams read front-end components from the ux layer, as spec 0.16 models them, so the viewer's UI stays on the Component diagram after #670 retypes it.
+
+  **In scope:**
+  - `application.applicationservice.c4-model-transform`: element rules for `ux.view`, `ux.subview` and `ux.librarycomponent` (C4 components), and containment by `ux.view composes ux.subview` and `ux.librarycomponent composes ux.librarycomponent`.
+  - The model's own UI tree: Left Rail composes Nav Tree in the code (`LeftRail.tsx` renders `NavTree`), so App Shell does not compose it directly.
+
+  **Done when:** the Component diagram of the viewer's own model shows App Shell, the views and the library components, Nav Tree sits inside Left Rail, and the C4 rules check clean against spec 0.16.
+created: 2026-12-01T12:52:26.477Z
+modified: 2026-12-01T13:04:07.308Z
+status: committed
+baseSnapshot: v2:sha256:69e59b896fe49990de7463f15888cc558fc514a4db719aefa0026882cbaf8eeb
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 4
+  modifications: 1
+  deletions: 3
+lastSequence: 7

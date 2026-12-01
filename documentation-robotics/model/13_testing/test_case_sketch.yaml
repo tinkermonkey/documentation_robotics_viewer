@@ -16233,24 +16233,6 @@ testing.testcasesketch.nav-tree-sections-renders-all-four-sections-architecture-
     created_at: 2026-11-20T16:44:30.646Z
     updated_at: 2026-11-20T16:44:30.646Z
     version: 1
-testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-ef259c90:
-  id: 6c76706a-f789-4e0d-89df-bf1fb956efe5
-  path: testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-ef259c90
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Architecture view — C4 diagrams > drills from a container into its components and down to Graph Canvas, and Back returns
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/e2e/architecture.spec.ts
-        symbol: Architecture view — C4 diagrams > drills from a container into its components and down to Graph Canvas, and Back returns
-  metadata:
-    created_at: 2026-11-20T16:44:30.646Z
-    updated_at: 2026-11-20T16:44:30.646Z
-    version: 1
 testing.testcasesketch.architecture-view-c4-diagrams-restores-level-and-scope-from-the-url-and-the-selected-box:
   id: c64290c6-f177-446c-b4c9-a3b1ab375992
   path: testing.testcasesketch.architecture-view-c4-diagrams-restores-level-and-scope-from-the-url-and-the-selected-box
@@ -21547,4 +21529,40 @@ testing.testcasesketch.to-projects-reads-a-server-without-the-project-routes-as-
   metadata:
     created_at: 2026-11-25T14:10:18.593Z
     updated_at: 2026-11-25T14:10:18.593Z
+    version: 1
+testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf:
+  id: f68cf651-fd3e-4cf5-9a8b-55ff6efb2444
+  path: testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Architecture view — C4 diagrams > drills from a container into its UI components and down to Left Rail, and Back returns
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/e2e/architecture.spec.ts
+        symbol: Architecture view — C4 diagrams > drills from a container into its UI components and down to Left Rail, and Back returns
+  metadata:
+    created_at: 2026-12-01T12:55:33.363Z
+    updated_at: 2026-12-01T12:55:33.363Z
+    version: 1
+testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc:
+  id: 5f496ea7-b022-47f5-b9d5-4cea6d9c3f7e
+  path: testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "c4 model: containment > reads ux views, sub-views and library components as components, nested by composes (spec 0.16)"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/unit/c4/c4Model.spec.ts
+        symbol: "c4 model: containment > reads ux views, sub-views and library components as components, nested by composes (spec 0.16)"
+  metadata:
+    created_at: 2026-12-01T12:55:33.364Z
+    updated_at: 2026-12-01T12:55:33.364Z
     version: 1

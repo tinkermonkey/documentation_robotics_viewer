@@ -18,8 +18,8 @@ Application components, services, and interactions.
 | ------------------------- | ----- |
 | Elements                  | 76    |
 | Intra-Layer Relationships | 131   |
-| Inter-Layer Relationships | 1111  |
-| Inbound Relationships     | 883   |
+| Inter-Layer Relationships | 1112  |
+| Inbound Relationships     | 884   |
 | Outbound Relationships    | 228   |
 
 **Cross-Layer References**:
@@ -532,6 +532,7 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                          | `testing.testcasesketch.c4-model-containment-nests-components-by-composes-and-puts-unowned-ones-in-the-app-container`                                  | `application.applicationservice.c4-model-transform`                 | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                          | `testing.testcasesketch.c4-model-containment-never-closes-a-containment-cycle`                                                                         | `application.applicationservice.c4-model-transform`                 | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                          | `testing.testcasesketch.c4-model-containment-puts-an-element-several-parents-claim-under-their-nearest-common-ancestor`                                | `application.applicationservice.c4-model-transform`                 | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationservice`                          | `testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc`                         | `application.applicationservice.c4-model-transform`                 | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                          | `testing.testcasesketch.c4-model-containment-stands-in-a-container-when-the-model-has-none-and-says-so`                                                | `application.applicationservice.c4-model-transform`                 | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                          | `testing.testcasesketch.c4-model-elements-and-identity-gives-a-container-its-technology-from-the-model-and-a-component-the-ef081318`                   | `application.applicationservice.c4-model-transform`                 | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                          | `testing.testcasesketch.c4-model-elements-and-identity-merges-a-persona-and-its-business-role-into-one-person`                                         | `application.applicationservice.c4-model-transform`                 | `application` | `tests`      | many-to-many | medium   |
@@ -1577,9 +1578,10 @@ The HTTP REST interface through which the embedded app communicates with the DR 
 
 #### Attributes
 
-| Name     | Value |
-| -------- | ----- |
-| protocol | REST  |
+| Name          | Value |
+| ------------- | ----- |
+| interfaceType | api   |
+| protocol      | HTTP  |
 
 #### Relationships
 
@@ -1597,9 +1599,10 @@ The WebSocket interface for subscribing to real-time model/changeset/annotation 
 
 #### Attributes
 
-| Name     | Value     |
-| -------- | --------- |
-| protocol | WebSocket |
+| Name          | Value     |
+| ------------- | --------- |
+| interfaceType | api       |
+| protocol      | WebSocket |
 
 #### Relationships
 
@@ -1786,7 +1789,7 @@ ui/c4DiagramMarks.ts: one mark resolution for a C4 box or arrow (cardMark / edge
 
 **Type**: `applicationservice`
 
-data/c4/c4Rules.ts + c4Model.ts: a pure transform from the model (nodes and resolved links) to a C4 model. Rules are data keyed on spec type ids: element rules (type plus an attribute guard to a C4 kind: person, external system, container, component), identity merges (a persona and the business role it references are one person; same-named actors and stakeholders one external system), containment (composes between components, a service under the component that realizes it, unowned components in the app container), folds (tests, features, schemas and API operations attach to the C4 element they cover) and relationship rules (keep, flip serves, skip structure, plus path-derived ones such as person uses what realizes a feature that serves them). Every C4 element and relationship keeps the dotted ids of its sources. Rules that name a type or relationship the loaded spec doesn't define are reported, not applied.
+data/c4/c4Rules.ts + c4Model.ts: a pure transform from the model (nodes and resolved links) to a C4 model. Rules are data keyed on spec type ids: element rules (type plus an attribute guard to a C4 kind: person, external system, container, component; application components, services, functions and processes, and the ux layer's views, sub-views and library components, are components), identity merges (a persona and the business role it references are one person; same-named actors and stakeholders one external system), containment (composes between application components, a view composing its sub-views and a library component composing another, a service under the component that realizes it, unowned components in the app container), folds (tests, features, schemas and API operations attach to the C4 element they cover) and relationship rules (keep, flip serves, skip structure, plus path-derived ones such as person uses what realizes a feature that serves them). Every C4 element and relationship keeps the dotted ids of its sources. Rules that name a type or relationship the loaded spec doesn't define are reported, not applied.
 
 #### Attributes
 
@@ -1810,6 +1813,7 @@ data/c4/c4Rules.ts + c4Model.ts: a pure transform from the model (nodes and reso
 | inter-layer | `testing.testcasesketch.c4-model-containment-nests-components-by-composes-and-puts-unowned-ones-in-the-app-container`                 | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-model-containment-never-closes-a-containment-cycle`                                                        | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-model-containment-puts-an-element-several-parents-claim-under-their-nearest-common-ancestor`               | `tests`      | inbound   |
+| inter-layer | `testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc`        | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-model-containment-stands-in-a-container-when-the-model-has-none-and-says-so`                               | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-model-elements-and-identity-gives-a-container-its-technology-from-the-model-and-a-component-the-ef081318`  | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-model-elements-and-identity-merges-a-persona-and-its-business-role-into-one-person`                        | `tests`      | inbound   |
@@ -4022,4 +4026,4 @@ Manages the persistent WebSocket connection to the DR CLI's central process (/ws
 
 ---
 
-Generated: 2026-11-29T13:21:34.037Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:04:07.324Z | Model Version: 0.1.0

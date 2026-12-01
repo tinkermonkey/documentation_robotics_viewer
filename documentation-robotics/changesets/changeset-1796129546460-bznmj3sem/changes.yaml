@@ -1,0 +1,149 @@
+- type: relationship-delete
+  elementId: ux.librarycomponent.app-shell::composes::ux.librarycomponent.nav-tree
+  layerName: ux
+  before:
+    source: ux.librarycomponent.app-shell
+    target: ux.librarycomponent.nav-tree
+    predicate: composes
+    layer: ux
+  timestamp: 2026-12-01T12:52:31.230Z
+  sequenceNumber: 0
+- type: update
+  elementId: application.applicationservice.c4-model-transform
+  layerName: application
+  before:
+    id: 28041603-690b-4ffd-a8a4-409b578995e4
+    path: application.applicationservice.c4-model-transform
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: C4 Model Transform
+    description: "data/c4/c4Rules.ts + c4Model.ts: a pure transform from the model (nodes and resolved links) to a C4 model. Rules are data keyed on spec type ids: element rules (type plus an attribute guard to a C4 kind: person, external system, container, component), identity merges (a persona and the business role it references are one person; same-named actors and stakeholders one external system), containment (composes between components, a service under the component that realizes it, unowned components in the app container), folds (tests, features, schemas and API operations attach to the C4 element they cover) and relationship rules (keep, flip serves, skip structure, plus path-derived ones such as person uses what realizes a feature that serves them). Every C4 element and relationship keeps the dotted ids of its sources. Rules that name a type or relationship the loaded spec doesn't define are reported, not applied."
+    attributes: &a1
+      serviceType: synchronous
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/c4/c4Model.ts
+          symbol: buildC4Model
+    metadata: &a3
+      created_at: 2026-11-20T15:40:02.898Z
+      updated_at: 2026-11-20T15:40:02.898Z
+      version: 1
+  after:
+    id: 28041603-690b-4ffd-a8a4-409b578995e4
+    path: application.applicationservice.c4-model-transform
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: C4 Model Transform
+    description: "data/c4/c4Rules.ts + c4Model.ts: a pure transform from the model (nodes and resolved links) to a C4 model. Rules are data keyed on spec type ids: element rules (type plus an attribute guard to a C4 kind: person, external system, container, component; application components, services, functions and processes, and the ux layer's views, sub-views and library components, are components), identity merges (a persona and the business role it references are one person; same-named actors and stakeholders one external system), containment (composes between application components, a view composing its sub-views and a library component composing another, a service under the component that realizes it, unowned components in the app container), folds (tests, features, schemas and API operations attach to the C4 element they cover) and relationship rules (keep, flip serves, skip structure, plus path-derived ones such as person uses what realizes a feature that serves them). Every C4 element and relationship keeps the dotted ids of its sources. Rules that name a type or relationship the loaded spec doesn't define are reported, not applied."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-01T12:52:31.627Z
+  sequenceNumber: 1
+- type: add
+  elementId: testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf
+  layerName: testing
+  after:
+    id: f68cf651-fd3e-4cf5-9a8b-55ff6efb2444
+    path: testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Architecture view — C4 diagrams > drills from a container into its UI components and down to Left Rail, and Back returns
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/e2e/architecture.spec.ts
+          symbol: Architecture view — C4 diagrams > drills from a container into its UI components and down to Left Rail, and Back returns
+    metadata:
+      created_at: 2026-12-01T12:55:33.363Z
+      updated_at: 2026-12-01T12:55:33.363Z
+      version: 1
+  timestamp: 2026-12-01T12:55:33.373Z
+  sequenceNumber: 2
+- type: add
+  elementId: testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc
+  layerName: testing
+  after:
+    id: 5f496ea7-b022-47f5-b9d5-4cea6d9c3f7e
+    path: testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4 model: containment > reads ux views, sub-views and library components as components, nested by composes (spec 0.16)"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Model.spec.ts
+          symbol: "c4 model: containment > reads ux views, sub-views and library components as components, nested by composes (spec 0.16)"
+    metadata:
+      created_at: 2026-12-01T12:55:33.364Z
+      updated_at: 2026-12-01T12:55:33.364Z
+      version: 1
+  timestamp: 2026-12-01T12:55:33.373Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc::tests::application.applicationservice.c4-model-transform
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc
+    target: application.applicationservice.c4-model-transform
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T12:55:33.373Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf::tests::product.feature.c4-architecture-diagrams
+  layerName: testing
+  after:
+    source: testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-ui-components-and-down-to-left-rail-a1d597bf
+    target: product.feature.c4-architecture-diagrams
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-01T12:55:33.373Z
+  sequenceNumber: 5
+- type: delete
+  elementId: testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-ef259c90
+  layerName: testing
+  before:
+    id: 6c76706a-f789-4e0d-89df-bf1fb956efe5
+    path: testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-ef259c90
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Architecture view — C4 diagrams > drills from a container into its components and down to Graph Canvas, and Back returns
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/e2e/architecture.spec.ts
+          symbol: Architecture view — C4 diagrams > drills from a container into its components and down to Graph Canvas, and Back returns
+    metadata:
+      created_at: 2026-11-20T16:44:30.646Z
+      updated_at: 2026-11-20T16:44:30.646Z
+      version: 1
+  timestamp: 2026-12-01T12:55:33.679Z
+  sequenceNumber: 6
+- type: relationship-delete
+  elementId: testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-ef259c90::tests::product.feature.c4-architecture-diagrams
+  layerName: testing
+  before:
+    source: testing.testcasesketch.architecture-view-c4-diagrams-drills-from-a-container-into-its-components-and-down-to-graph-canvas-ef259c90
+    target: product.feature.c4-architecture-diagrams
+    predicate: tests
+    layer: testing
+    targetLayer: product
+  timestamp: 2026-12-01T12:55:33.682Z
+  sequenceNumber: 7

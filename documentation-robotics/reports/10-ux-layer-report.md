@@ -17,7 +17,7 @@ User interface components, screens, and user experience elements.
 | Metric                    | Count |
 | ------------------------- | ----- |
 | Elements                  | 50    |
-| Intra-Layer Relationships | 36    |
+| Intra-Layer Relationships | 35    |
 | Inter-Layer Relationships | 622   |
 | Inbound Relationships     | 574   |
 | Outbound Relationships    | 48    |
@@ -34,7 +34,7 @@ User interface components, screens, and user experience elements.
 | Element                                         | Type               | Relationships |
 | ----------------------------------------------- | ------------------ | ------------- |
 | `ux.errorconfig.checkout-unavailable-error`     | `errorconfig`      | 0             |
-| `ux.librarycomponent.app-shell`                 | `librarycomponent` | 4             |
+| `ux.librarycomponent.app-shell`                 | `librarycomponent` | 3             |
 | `ux.librarycomponent.change-link-card`          | `librarycomponent` | 0             |
 | `ux.librarycomponent.change-neighbourhood`      | `librarycomponent` | 0             |
 | `ux.librarycomponent.commit-progress-bar`       | `librarycomponent` | 1             |
@@ -44,7 +44,7 @@ User interface components, screens, and user experience elements.
 | `ux.librarycomponent.load-status`               | `librarycomponent` | 1             |
 | `ux.librarycomponent.markdown-text`             | `librarycomponent` | 0             |
 | `ux.librarycomponent.model-card-node`           | `librarycomponent` | 0             |
-| `ux.librarycomponent.nav-tree`                  | `librarycomponent` | 3             |
+| `ux.librarycomponent.nav-tree`                  | `librarycomponent` | 2             |
 | `ux.librarycomponent.neighborhood-graph-view`   | `librarycomponent` | 0             |
 | `ux.librarycomponent.node-type-badge`           | `librarycomponent` | 0             |
 | `ux.librarycomponent.node-type-tooltip`         | `librarycomponent` | 0             |
@@ -782,7 +782,6 @@ The viewer's four-pane frame: topbar, sidebar nav tree, the active view's canvas
 | inter-layer | `testing.testcasesketch.shell-the-light-dark-segmented-control-toggles-body-dark-canvas-and-flips-a-canvas-color`                | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.shell-topbar-nav-rail-and-statusbar-are-present-and-sized-54-244-28`                                     | `tests`    | inbound   |
 | intra-layer | `ux.librarycomponent.left-rail`                                                                                                  | `composes` | outbound  |
-| intra-layer | `ux.librarycomponent.nav-tree`                                                                                                   | `composes` | outbound  |
 | intra-layer | `ux.librarycomponent.status-bar`                                                                                                 | `composes` | outbound  |
 | intra-layer | `ux.librarycomponent.topbar`                                                                                                     | `composes` | outbound  |
 
@@ -1036,7 +1035,6 @@ Sidebar navigation: an accordion of Architecture / Model / Schema / Changesets s
 | inter-layer | `testing.testcasesketch.nav-tree-type-groups-a-layer-opens-onto-collapsed-groups-and-a-group-opens-without-history`                   | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.nav-tree-type-groups-a-selection-made-elsewhere-opens-its-group-and-reveals-its-row`                          | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.nav-tree-type-groups-a-type-with-a-single-element-still-gets-its-own-group`                                   | `tests`    | inbound   |
-| intra-layer | `ux.librarycomponent.app-shell`                                                                                                       | `composes` | inbound   |
 | intra-layer | `ux.librarycomponent.left-rail`                                                                                                       | `composes` | inbound   |
 | intra-layer | `ux.librarycomponent.load-status`                                                                                                     | `composes` | outbound  |
 
@@ -2325,4 +2323,4 @@ The search box in the topbar and its results popup, an overlay below it listing 
 
 ---
 
-Generated: 2026-11-29T13:21:34.037Z | Model Version: 0.1.0
+Generated: 2026-12-01T13:04:07.324Z | Model Version: 0.1.0

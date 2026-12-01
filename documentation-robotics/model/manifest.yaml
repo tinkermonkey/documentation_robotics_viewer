@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.9.0
 spec_version: 0.16.0
 created: 2026-03-19T22:01:43.778Z
-updated: 2026-11-29T13:21:34.030Z
+updated: 2026-12-01T13:04:07.315Z
 project:
   name: Documentation Robotics Viewer
   description: ""
@@ -156,7 +156,7 @@ layers:
       contextvariation: 1
       coveragerequirement: 1
       coveragesummary: 1
-      testcasesketch: 1194
+      testcasesketch: 1195
       testcoveragemodel: 1
       testcoveragetarget: 2
 changeset_history:
@@ -264,6 +264,9 @@ changeset_history:
     action: committed
   - name: ui-components-modelled-once
     committed_at: 2026-11-29T13:21:34.014Z
+    action: committed
+  - name: c4-reads-ux-components
+    committed_at: 2026-12-01T13:04:07.303Z
     action: committed
 reconciled:
   changeset: reconcile-0.15-0.17
