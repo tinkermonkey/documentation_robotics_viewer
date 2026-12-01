@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- **Plan vs as built works with dr CLI 0.11.0** (#672): the CLI removed the overall `verdict` and `verdictText`
+  from its verification report (documentation_robotics#1579). The viewer no longer reads them, so the comparison
+  is no longer dropped as malformed. The comparison bar shows the report's confidence (with what limits it) and
+  its notes instead of the one-sentence verdict; the per-element marks are unchanged, as the viewer derives them
+  from the report's lists. An older CLI that still sends the verdict works as before, minus that sentence. The
+  API spec and client were synced.
 - **UI components stay on the C4 Component diagram** (#671): spec 0.16 models a front-end component in the ux
   layer, as a view, sub-view or library component, not as an application component. The C4 rules read those as
   components now, nested by `ux.view composes ux.subview` and `ux.librarycomponent composes ux.librarycomponent`,

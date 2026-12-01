@@ -33,10 +33,16 @@ export type PlanVerdict = 'missing' | 'divergent' | 'probable' | 'unverifiable' 
 /** Worst first: a box holding several elements shows the first of these that any of them has. */
 export const PLAN_VERDICTS: readonly PlanVerdict[] = ['missing', 'divergent', 'probable', 'unverifiable', 'built', 'unplanned'];
 
-/** The report's overall verdict, as the CLI names it. */
-export type VerificationVerdict = 'match' | 'probable-match' | 'diverges' | 'incomplete' | 'unverifiable' | 'empty-plan';
-
-const OVERALL: readonly VerificationVerdict[] = ['match', 'probable-match', 'diverges', 'incomplete', 'unverifiable', 'empty-plan'];
+/**
+ * How far the report's evidence goes, as the CLI says it (CLI 0.11.0): never a
+ * pass or a fail, and the report has no overall verdict any more (an older CLI
+ * still sends `verdict` / `verdictText`; they are ignored).
+ */
+export interface VerificationConfidence {
+  level: 'high' | 'medium' | 'low';
+  /** What limits the evidence, in words; empty at `high`. */
+  because: string[];
+}
 
 export interface VerdictItem {
   /** The element id (dotted) the verdict is about: the planned id, or the as-built id for an unplanned one. */
@@ -69,8 +75,8 @@ export interface RelationshipVerdictItem {
 export interface PlanVerification {
   plan: { id: string; name: string };
   asBuilt: { id: string; name: string };
-  verdict: VerificationVerdict;
-  verdictText: string;
+  /** Absent from a CLI before 0.11.0. */
+  confidence?: VerificationConfidence;
   elements: VerdictItem[];
   relationships: RelationshipVerdictItem[];
   /** Set when the comparison says little about the code. */
@@ -110,8 +116,7 @@ export function toPlanVerification(raw: unknown): PlanVerification | null {
   if (!isObject(raw)) return null;
   const plan = named(raw.plannedChangeset);
   const asBuilt = named(raw.asBuiltChangeset);
-  const verdict = OVERALL.find((v) => v === raw.verdict);
-  if (!plan || !asBuilt || !verdict || !isObject(raw.elements) || !isObject(raw.relationships)) return null;
+  if (!plan || !asBuilt || !isObject(raw.elements) || !isObject(raw.relationships)) return null;
 
   let dropped = 0;
   const elements: VerdictItem[] = [];
@@ -189,11 +194,16 @@ export function toPlanVerification(raw: unknown): PlanVerification | null {
     relationships.push({ ...t, verdict: 'unplanned' });
   }
 
+  const level = isObject(raw.confidence) ? raw.confidence.level : undefined;
+  const confidence: VerificationConfidence | null =
+    isObject(raw.confidence) && (level === 'high' || level === 'medium' || level === 'low')
+      ? { level, because: list(raw.confidence.because).filter((b): b is string => typeof b === 'string') }
+      : null;
+
   return {
     plan,
     asBuilt,
-    verdict,
-    verdictText: str(raw.verdictText) ?? '',
+    ...(confidence ? { confidence } : {}),
     elements,
     relationships,
     ...(str(raw.warning) ? { warning: str(raw.warning) } : {}),

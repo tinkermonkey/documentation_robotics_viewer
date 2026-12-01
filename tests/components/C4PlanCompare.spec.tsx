@@ -77,8 +77,7 @@ const container = c4Ancestors(drawn, BUILT_REF)[1];
 const report = {
   plannedChangeset: { id: PLAN, name: 'probe-plan' },
   asBuiltChangeset: { id: BUILT, name: 'probe-plan-as-built' },
-  verdict: 'incomplete',
-  verdictText: 'The build is incomplete: 1 planned element is missing.',
+  confidence: { level: 'medium', because: ['1 planned change(s) extraction can\'t see: read them in the code'] },
   elements: {
     matched: [{ planned: BUILT_REF, built: BUILT_REF, op: 'add', match: 'exact' }],
     divergent: [],
@@ -145,7 +144,7 @@ describe('C4 plan comparison', () => {
     await renderCompare('component', container);
     const bar = screen.getByTestId('c4-compare-bar');
     expect(within(bar).getByTestId('c4-compare-plan')).toHaveTextContent('probe-plan');
-    expect(await within(bar).findByTestId('c4-compare-verdict')).toHaveTextContent('1 planned element is missing');
+    expect(await within(bar).findByTestId('c4-compare-confidence')).toHaveTextContent('Confidence: medium');
     expect(within(bar).getByTestId('c4-compare-tally')).toHaveTextContent(
       'Elements: 1 planned, not built · 1 built as planned · 1 built, not planned',
     );

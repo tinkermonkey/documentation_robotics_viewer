@@ -5,7 +5,8 @@
  *
  * It names the plan, picks the as-built changeset (the plan's verification
  * records first, then any other as-built changeset: `asBuiltChoices`), says
- * the dr CLI's overall verdict in its own words, tallies the planned elements
+ * how far the dr CLI's evidence goes (its confidence and notes: it
+ * has no overall verdict), tallies the planned elements
  * and links per verdict, shows the legend of the marks and what the diagrams
  * leave out, and offers Review in Changesets, Show the plan only (the plain
  * overlay) and Clear. With a dr CLI that has no verification route it says
@@ -93,9 +94,10 @@ export function C4PlanComparisonBar({ state }: { state: C4PlanComparisonState })
     ].filter((s): s is string => !!s);
     body = (
       <>
-        {report.verdictText && (
-          <p className="c4-bar__note" data-testid="c4-compare-verdict">
-            {report.verdictText}
+        {report.confidence && (
+          <p className="c4-bar__note" data-testid="c4-compare-confidence">
+            Confidence: {report.confidence.level}
+            {report.confidence.because.length > 0 && ` (${report.confidence.because.join('; ')})`}
           </p>
         )}
         <ul className="c4-bar__tally" aria-label="Verdicts" data-testid="c4-compare-tally">
@@ -136,6 +138,13 @@ export function C4PlanComparisonBar({ state }: { state: C4PlanComparisonState })
           <p className="c4-bar__note" data-testid="c4-compare-warning">
             {report.warning}
           </p>
+        )}
+        {report.notes.length > 0 && (
+          <ul className="c4-bar__left-out" aria-label="Notes from the comparison" data-testid="c4-compare-notes">
+            {report.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
         )}
       </>
     );
