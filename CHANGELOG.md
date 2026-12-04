@@ -34,6 +34,12 @@ Works with dr CLI 0.12.0.
 - **The applied card shows what landing did about drift** (#652): when a commit lands over drift, its result's `drift`
   (the message and each overlap with its consequence) is shown under the applied changes.
 
+- **Links by element id** (#653, #654, documentation_robotics#1430): `?node=` on the Model view takes an element's dotted
+  id (`api.operation.get-mcp`) as well as its UUID, and needs no `?layer=`: the URL is replaced with the element's layer
+  and UUID once the model is in. The Architecture view's `?node=` and `?scope=` take a model element's dotted id or UUID
+  and open the C4 diagram that shows its box (or the box it is folded onto), with it selected, so a link needs no
+  `?level=`.
+
 ### Fixed
 - **The API client generator passes a body after the query** (found in #649): an operation with both a query and a body
   (the annotation writes now take `?changeset=`) had its generated React Query mutation hook send the body as the query.

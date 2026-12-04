@@ -19,7 +19,7 @@ import { sameCheckout, useCheckoutStore, type CheckoutRef } from './stores/check
 import { chatService } from './services/chatService';
 import { isCheckoutNotFound } from './data/checkoutScope';
 import { useChangeset } from './data/useChangesets';
-import { dottedId } from './data/modelGraph';
+import { buildModelIndex, dottedId } from './data/modelGraph';
 import { useUiStore, type ViewKind } from './ui/uiStore';
 import {
   formatViewportParam,
@@ -414,6 +414,24 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
         // drop the dead param instead of restoring a selection
         // edgeMetadata() can never resolve.
         router.navigate({ to: '.', search: (prev) => ({ ...prev, edge: undefined }), replace: true });
+      }
+    } else if (search.node && section === 'model') {
+      // `?node=` takes an element's UUID or its dotted id (`api.operation.get-mcp`,
+      // what an agent knows; #653): the dotted id is replaced by the canonical
+      // link (layer + UUID) once the model is in, so one selection path follows.
+      const byId = modelLoaded ? buildModelIndex(model).byEndpoint.get(search.node) : undefined;
+      if (byId && (byId.id !== search.node || byId.layer_id !== search.layer)) {
+        router.navigate({
+          to: '.',
+          search: (prev) => ({ ...prev, layer: byId.layer_id, node: byId.id }),
+          replace: true,
+        });
+      } else if (modelLoaded && !byId && !search.layer) {
+        // A node and no layer, and the model has no such element: nothing to
+        // open, so the default selection takes over (it waits on a selection).
+        useUiStore.getState().clearCheckoutSelection();
+      } else if (search.node !== selectedId) {
+        selectNode(search.node);
       }
     } else if (search.node && search.node !== selectedId) {
       selectNode(search.node);

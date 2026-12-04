@@ -53,10 +53,11 @@ import { viewArrowVerdicts, type C4PlanComparison } from '../data/c4/c4PlanCompa
 import type { VerdictItem } from '../data/planVerification';
 import { C4_SYSTEM_ID, isEmptyC4, type C4Model } from '../data/c4/c4Model';
 import { buildC4View, type C4Level, type C4View, type C4ViewElement } from '../data/c4/c4Views';
+import { resolveC4Link } from '../data/c4/c4Link';
 import { unionC4View, type C4DiffView } from '../data/c4/c4Diff';
 import { normalizeOp, type ChangeRecord } from '../data/changesets';
 import { sequenceOf } from '../data/modelOverlay';
-import { dottedId } from '../data/modelGraph';
+import { buildModelIndex, dottedId } from '../data/modelGraph';
 import type { ChangesetDetail } from '../data/useChangesets';
 
 const LEVEL_TITLES: Record<C4Level, string> = {
@@ -504,8 +505,10 @@ export function ArchitectureCanvas() {
   const viewportProps = useViewportHistory(diagramKey);
   const showC4 = useUiStore((s) => s.showC4);
   const selectC4 = useUiStore((s) => s.selectC4);
+  const restoreC4 = useUiStore((s) => s.restoreC4);
 
   const { derived: raw } = useModel();
+  const uuidOf = useCallback((id: string) => buildModelIndex(raw).byEndpoint.get(id)?.id, [raw]);
   const { model, isLoading, isError } = useC4Model();
   // A plan compared with what was built, or else the plain overlay: never both.
   const comparing = !!c4ChangesetId && !!c4BuiltId;
@@ -564,9 +567,20 @@ export function ArchitectureCanvas() {
   // is the one that will be drawn.
   const settled = !isLoading && !isError && !empty && !overlayState.isLoading && !compareState.isLoading;
   useEffect(() => {
+    if (!settled) return;
+    // A link names a scope or box by a model element's id (dotted id or UUID):
+    // read it as the C4 box it is and open the diagram that shows it (#654).
+    // restoreC4, not showC4 / selectC4: a link's reading is no move to push.
+    if (c4SelectedId || c4Scope) {
+      const to = resolveC4Link(drawn, { level: c4Level, scope: c4Scope, node: c4SelectedId }, uuidOf);
+      if (to.level !== c4Level || to.scope !== c4Scope || to.node !== c4SelectedId) {
+        restoreC4(to.level, to.scope, to.node, c4ChangesetId, c4BuiltId);
+        return;
+      }
+    }
     // Not selectC4: a box the diagram no longer draws is let go, not a move to push.
-    if (settled && c4SelectedId && !selected) clearC4Selection();
-  }, [settled, c4SelectedId, selected, clearC4Selection]);
+    if (c4SelectedId && !selected) clearC4Selection();
+  }, [settled, drawn, uuidOf, c4Level, c4Scope, c4SelectedId, c4ChangesetId, c4BuiltId, selected, clearC4Selection, restoreC4]);
 
   // A drill-in removes the control that made it (the card, the drawer's button,
   // a breadcrumb link): the next diagram takes focus once it is drawn.

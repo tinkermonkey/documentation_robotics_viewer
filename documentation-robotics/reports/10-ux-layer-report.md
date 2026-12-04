@@ -18,9 +18,9 @@ User interface components, screens, and user experience elements.
 | ------------------------- | ----- |
 | Elements                  | 52    |
 | Intra-Layer Relationships | 36    |
-| Inter-Layer Relationships | 635   |
-| Inbound Relationships     | 586   |
-| Outbound Relationships    | 49    |
+| Inter-Layer Relationships | 637   |
+| Inbound Relationships     | 587   |
+| Outbound Relationships    | 50    |
 
 **Cross-Layer References**:
 
@@ -120,6 +120,7 @@ flowchart TB
 | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ------------ | ------------ | ------------ | -------- |
 | `application.applicationservice.serves.ux.view`        | `application.applicationservice.c4-changeset-diff`                                                                                                       | `ux.view.architecture-view`                                     | `ux`         | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`        | `application.applicationservice.c4-diagram-export`                                                                                                       | `ux.view.architecture-view`                                     | `ux`         | `serves`     | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view`        | `application.applicationservice.c4-link-resolution`                                                                                                      | `ux.view.architecture-view`                                     | `ux`         | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`        | `application.applicationservice.c4-model-transform`                                                                                                      | `ux.view.architecture-view`                                     | `ux`         | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`        | `application.applicationservice.c4-plan-comparison`                                                                                                      | `ux.view.architecture-view`                                     | `ux`         | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`        | `application.applicationservice.c4-view-scoping`                                                                                                         | `ux.view.architecture-view`                                     | `ux`         | `serves`     | many-to-many | medium   |
@@ -712,6 +713,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                     | `ux.view.architecture-view`                                                                                                                              | `product.feature.c4-diagram-export`                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                     | `ux.view.architecture-view`                                                                                                                              | `product.feature.c4-overlay-change-counts`                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                     | `ux.view.architecture-view`                                                                                                                              | `product.feature.c4-plan-vs-as-built`                           | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                     | `ux.view.architecture-view`                                                                                                                              | `product.feature.links-by-element-id`                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.references.business.businessobject`           | `ux.view.architecture-view`                                                                                                                              | `business.businessobject.architecture-model`                    | `business`   | `references` | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`             | `ux.view.architecture-view`                                                                                                                              | `motivation.requirement.architecture-reads-as-c4-diagrams`      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`             | `ux.view.architecture-view`                                                                                                                              | `motivation.requirement.changesets-read-as-architecture-change` | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -1881,6 +1883,7 @@ The model as C4 diagrams (#/architecture): a level control (Context · Container
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `application.applicationservice.c4-changeset-diff`                                                                                    | `serves`     | inbound   |
 | inter-layer | `application.applicationservice.c4-diagram-export`                                                                                    | `serves`     | inbound   |
+| inter-layer | `application.applicationservice.c4-link-resolution`                                                                                   | `serves`     | inbound   |
 | inter-layer | `application.applicationservice.c4-model-transform`                                                                                   | `serves`     | inbound   |
 | inter-layer | `application.applicationservice.c4-plan-comparison`                                                                                   | `serves`     | inbound   |
 | inter-layer | `application.applicationservice.c4-view-scoping`                                                                                      | `serves`     | inbound   |
@@ -1939,6 +1942,7 @@ The model as C4 diagrams (#/architecture): a level control (Context · Container
 | inter-layer | `product.feature.c4-diagram-export`                                                                                                   | `realizes`   | outbound  |
 | inter-layer | `product.feature.c4-overlay-change-counts`                                                                                            | `realizes`   | outbound  |
 | inter-layer | `product.feature.c4-plan-vs-as-built`                                                                                                 | `realizes`   | outbound  |
+| inter-layer | `product.feature.links-by-element-id`                                                                                                 | `realizes`   | outbound  |
 | inter-layer | `business.businessobject.architecture-model`                                                                                          | `references` | outbound  |
 | inter-layer | `motivation.requirement.architecture-reads-as-c4-diagrams`                                                                            | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.changesets-read-as-architecture-change`                                                                       | `satisfies`  | outbound  |
@@ -2385,4 +2389,4 @@ The search box in the topbar and its results popup, an overlay below it listing 
 
 ---
 
-Generated: 2026-12-04T18:50:03.710Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:03:36.294Z | Model Version: 0.1.0

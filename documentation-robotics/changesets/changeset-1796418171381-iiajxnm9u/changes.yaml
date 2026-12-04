@@ -1,0 +1,548 @@
+- type: add
+  elementId: application.applicationservice.resolve-c4-link
+  layerName: application
+  after:
+    id: b53dcc1f-5e10-4daf-bd36-7c9a2e8f94f6
+    path: application.applicationservice.resolve-c4-link
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: resolveC4Link
+    description: Reads a link's level, scope and node as C4 ids, and moves it to the diagram that shows the box when the one it names doesn't. A scope or node that resolves to nothing is returned as given (the diagram's own fallbacks and the selection check handle it).
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/c4/c4Link.ts
+          symbol: resolveC4Link
+    metadata:
+      created_at: 2026-12-04T21:02:50.656Z
+      updated_at: 2026-12-04T21:02:50.656Z
+      version: 1
+  timestamp: 2026-12-04T21:02:51.394Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
+- type: add
+  elementId: testing.testcasesketch.architecture-canvas-opens-the-diagram-that-shows-an-element-a-link-names-by-its-dotted-id-with-its-bd8d4874
+  layerName: testing
+  after:
+    id: fa06c79a-8eff-411b-9f41-6f5b0cbc4e9f
+    path: testing.testcasesketch.architecture-canvas-opens-the-diagram-that-shows-an-element-a-link-names-by-its-dotted-id-with-its-bd8d4874
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: ArchitectureCanvas > opens the diagram that shows an element a link names by its dotted id, with its box selected (#654)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ArchitectureCanvas.spec.tsx
+          symbol: ArchitectureCanvas > opens the diagram that shows an element a link names by its dotted id, with its box selected (#654)
+    metadata:
+      created_at: 2026-12-04T21:03:03.860Z
+      updated_at: 2026-12-04T21:03:03.860Z
+      version: 1
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-unit-c4-c4link-spec-ts-and-
+- type: add
+  elementId: testing.testcasesketch.architecture-view-c4-diagrams-a-link-naming-an-element-by-its-dotted-id-opens-the-diagram-that-692ab11e
+  layerName: testing
+  after:
+    id: b4bf471b-b252-470e-b50c-b6d211d5c5e3
+    path: testing.testcasesketch.architecture-view-c4-diagrams-a-link-naming-an-element-by-its-dotted-id-opens-the-diagram-that-692ab11e
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Architecture view — C4 diagrams > a link naming an element by its dotted id opens the diagram that shows it, with its box selected (#654)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/e2e/architecture.spec.ts
+          symbol: Architecture view — C4 diagrams > a link naming an element by its dotted id opens the diagram that shows it, with its box selected (#654)
+    metadata:
+      created_at: 2026-12-04T21:03:03.860Z
+      updated_at: 2026-12-04T21:03:03.860Z
+      version: 1
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-unit-c4-c4link-spec-ts-and-
+- type: add
+  elementId: testing.testcasesketch.url-routing-left-panel-selections-node-takes-an-elements-dotted-id-it-selects-the-element-and-the-83c38c2a
+  layerName: testing
+  after:
+    id: 9298dae4-2ba3-4225-8a65-e0ecffddbd26
+    path: testing.testcasesketch.url-routing-left-panel-selections-node-takes-an-elements-dotted-id-it-selects-the-element-and-the-83c38c2a
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "URL routing — left-panel selections > ?node= takes an element's dotted id: it selects the element and the URL carries its layer and UUID (#653)"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/e2e/routing.spec.ts
+          symbol: "URL routing — left-panel selections > ?node= takes an element's dotted id: it selects the element and the URL carries its layer and UUID (#653)"
+    metadata:
+      created_at: 2026-12-04T21:03:03.860Z
+      updated_at: 2026-12-04T21:03:03.860Z
+      version: 1
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-unit-c4-c4link-spec-ts-and-
+- type: add
+  elementId: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-is-null-for-an-id-the-model-does-not-hold
+  layerName: testing
+  after:
+    id: 173cbcd1-ab2b-43ee-a28e-07a76586f645
+    path: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-is-null-for-an-id-the-model-does-not-hold
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4 link: resolving an element id to a C4 box > is null for an id the model does not hold"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Link.spec.ts
+          symbol: "c4 link: resolving an element id to a C4 box > is null for an id the model does not hold"
+    metadata:
+      created_at: 2026-12-04T21:03:03.860Z
+      updated_at: 2026-12-04T21:03:03.860Z
+      version: 1
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-unit-c4-c4link-spec-ts-and-
+- type: add
+  elementId: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-keeps-a-c4-id-and-reads-a-dotted-id-or-a-uuid-as-the-c36542f8
+  layerName: testing
+  after:
+    id: c26b1dc5-454f-452a-9b8e-aff49c8dfa3e
+    path: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-keeps-a-c4-id-and-reads-a-dotted-id-or-a-uuid-as-the-c36542f8
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4 link: resolving an element id to a C4 box > keeps a C4 id, and reads a dotted id or a UUID as the box the element is"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Link.spec.ts
+          symbol: "c4 link: resolving an element id to a C4 box > keeps a C4 id, and reads a dotted id or a UUID as the box the element is"
+    metadata:
+      created_at: 2026-12-04T21:03:03.860Z
+      updated_at: 2026-12-04T21:03:03.860Z
+      version: 1
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 5
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-unit-c4-c4link-spec-ts-and-
+- type: add
+  elementId: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-reads-a-person-by-its-own-element-not-the-box-the-cli-5e9fe8e1
+  layerName: testing
+  after:
+    id: 0b0a5746-41f5-44c2-bd2a-f7b4746417d5
+    path: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-reads-a-person-by-its-own-element-not-the-box-the-cli-5e9fe8e1
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4 link: resolving an element id to a C4 box > reads a person by its own element, not the box the CLI named after another source"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Link.spec.ts
+          symbol: "c4 link: resolving an element id to a C4 box > reads a person by its own element, not the box the CLI named after another source"
+    metadata:
+      created_at: 2026-12-04T21:03:03.860Z
+      updated_at: 2026-12-04T21:03:03.860Z
+      version: 1
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 6
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-unit-c4-c4link-spec-ts-and-
+- type: add
+  elementId: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-reads-an-element-folded-onto-a-box-as-that-box
+  layerName: testing
+  after:
+    id: 9110b37e-f8c0-4ac0-8fe3-d1c51b1c1336
+    path: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-reads-an-element-folded-onto-a-box-as-that-box
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4 link: resolving an element id to a C4 box > reads an element folded onto a box as that box"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Link.spec.ts
+          symbol: "c4 link: resolving an element id to a C4 box > reads an element folded onto a box as that box"
+    metadata:
+      created_at: 2026-12-04T21:03:03.860Z
+      updated_at: 2026-12-04T21:03:03.860Z
+      version: 1
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 7
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-unit-c4-c4link-spec-ts-and-
+- type: add
+  elementId: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-a-component-named-on-the-context-diagram-opens-its-84fd1f99
+  layerName: testing
+  after:
+    id: b2174eb8-49f5-4b1c-b4ae-a1329b41cec3
+    path: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-a-component-named-on-the-context-diagram-opens-its-84fd1f99
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4 link: the diagram that shows the box > a component named on the context diagram opens its container's component diagram, selected"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Link.spec.ts
+          symbol: "c4 link: the diagram that shows the box > a component named on the context diagram opens its container's component diagram, selected"
+    metadata:
+      created_at: 2026-12-04T21:03:03.860Z
+      updated_at: 2026-12-04T21:03:03.860Z
+      version: 1
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 8
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-unit-c4-c4link-spec-ts-and-
+- type: add
+  elementId: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-a-container-opens-the-container-diagram-a-person-the-context-e612f4c5
+  layerName: testing
+  after:
+    id: ed11ec60-70f6-4f39-9bdb-78a416368e5f
+    path: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-a-container-opens-the-container-diagram-a-person-the-context-e612f4c5
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4 link: the diagram that shows the box > a container opens the container diagram, a person the context diagram"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Link.spec.ts
+          symbol: "c4 link: the diagram that shows the box > a container opens the container diagram, a person the context diagram"
+    metadata:
+      created_at: 2026-12-04T21:03:03.860Z
+      updated_at: 2026-12-04T21:03:03.860Z
+      version: 1
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 9
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-unit-c4-c4link-spec-ts-and-
+- type: add
+  elementId: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-is-idempotent-a-resolved-link-resolves-to-itself
+  layerName: testing
+  after:
+    id: aebf2dbd-99ee-4314-90f0-2b5c13a9242e
+    path: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-is-idempotent-a-resolved-link-resolves-to-itself
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4 link: the diagram that shows the box > is idempotent: a resolved link resolves to itself"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Link.spec.ts
+          symbol: "c4 link: the diagram that shows the box > is idempotent: a resolved link resolves to itself"
+    metadata:
+      created_at: 2026-12-04T21:03:03.860Z
+      updated_at: 2026-12-04T21:03:03.860Z
+      version: 1
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 10
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-unit-c4-c4link-spec-ts-and-
+- type: add
+  elementId: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-keeps-the-diagram-the-link-names-when-it-shows-the-box-and-a86a5077
+  layerName: testing
+  after:
+    id: 4ba7c809-2600-498d-8530-c728477abfc2
+    path: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-keeps-the-diagram-the-link-names-when-it-shows-the-box-and-a86a5077
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4 link: the diagram that shows the box > keeps the diagram the link names when it shows the box, and reads its scope by element id"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Link.spec.ts
+          symbol: "c4 link: the diagram that shows the box > keeps the diagram the link names when it shows the box, and reads its scope by element id"
+    metadata:
+      created_at: 2026-12-04T21:03:03.860Z
+      updated_at: 2026-12-04T21:03:03.860Z
+      version: 1
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 11
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-unit-c4-c4link-spec-ts-and-
+- type: add
+  elementId: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-leaves-an-id-it-cannot-place-as-given-for-the-view-to-let-go
+  layerName: testing
+  after:
+    id: 5b1f0501-c8fe-41bb-8ad8-c5cc79bbe972
+    path: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-leaves-an-id-it-cannot-place-as-given-for-the-view-to-let-go
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4 link: the diagram that shows the box > leaves an id it cannot place as given, for the view to let go"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Link.spec.ts
+          symbol: "c4 link: the diagram that shows the box > leaves an id it cannot place as given, for the view to let go"
+    metadata:
+      created_at: 2026-12-04T21:03:03.860Z
+      updated_at: 2026-12-04T21:03:03.860Z
+      version: 1
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 12
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-unit-c4-c4link-spec-ts-and-
+- type: relationship-add
+  elementId: application.applicationservice.resolve-c4-link::accesses::data-model.objectschema.c4-model
+  layerName: application
+  after:
+    source: application.applicationservice.resolve-c4-link
+    target: data-model.objectschema.c4-model
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 13
+  origin:
+    by: agent
+    suggestedBy: edge:USAGE
+- type: relationship-add
+  elementId: application.applicationservice.resolve-c4-link::depends-on::application.applicationservice.c4-view-scoping
+  layerName: application
+  after:
+    source: application.applicationservice.resolve-c4-link
+    target: application.applicationservice.c4-view-scoping
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 14
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.resolve-c4-link::serves::ux.view.architecture-view
+  layerName: application
+  after:
+    source: application.applicationservice.resolve-c4-link
+    target: ux.view.architecture-view
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 15
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.architecture-canvas-opens-the-diagram-that-shows-an-element-a-link-names-by-its-dotted-id-with-its-bd8d4874::tests::ux.view.architecture-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.architecture-canvas-opens-the-diagram-that-shows-an-element-a-link-names-by-its-dotted-id-with-its-bd8d4874
+    target: ux.view.architecture-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 16
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_FILE_NAME
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-is-null-for-an-id-the-model-does-not-hold::tests::application.applicationservice.resolve-c4-link
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-is-null-for-an-id-the-model-does-not-hold
+    target: application.applicationservice.resolve-c4-link
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 17
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_CALL_VIA_REJECTED
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-keeps-a-c4-id-and-reads-a-dotted-id-or-a-uuid-as-the-c36542f8::tests::application.applicationservice.resolve-c4-link
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-keeps-a-c4-id-and-reads-a-dotted-id-or-a-uuid-as-the-c36542f8
+    target: application.applicationservice.resolve-c4-link
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 18
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_CALL_VIA_REJECTED
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-reads-a-person-by-its-own-element-not-the-box-the-cli-5e9fe8e1::tests::application.applicationservice.resolve-c4-link
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-reads-a-person-by-its-own-element-not-the-box-the-cli-5e9fe8e1
+    target: application.applicationservice.resolve-c4-link
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 19
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_CALL_VIA_REJECTED
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-reads-an-element-folded-onto-a-box-as-that-box::tests::application.applicationservice.resolve-c4-link
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-link-resolving-an-element-id-to-a-c4-box-reads-an-element-folded-onto-a-box-as-that-box
+    target: application.applicationservice.resolve-c4-link
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 20
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_CALL_VIA_REJECTED
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-a-component-named-on-the-context-diagram-opens-its-84fd1f99::tests::application.applicationservice.resolve-c4-link
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-a-component-named-on-the-context-diagram-opens-its-84fd1f99
+    target: application.applicationservice.resolve-c4-link
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 21
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-a-container-opens-the-container-diagram-a-person-the-context-e612f4c5::tests::application.applicationservice.resolve-c4-link
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-a-container-opens-the-container-diagram-a-person-the-context-e612f4c5
+    target: application.applicationservice.resolve-c4-link
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 22
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-is-idempotent-a-resolved-link-resolves-to-itself::tests::application.applicationservice.resolve-c4-link
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-is-idempotent-a-resolved-link-resolves-to-itself
+    target: application.applicationservice.resolve-c4-link
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 23
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-keeps-the-diagram-the-link-names-when-it-shows-the-box-and-a86a5077::tests::application.applicationservice.resolve-c4-link
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-keeps-the-diagram-the-link-names-when-it-shows-the-box-and-a86a5077
+    target: application.applicationservice.resolve-c4-link
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 24
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-leaves-an-id-it-cannot-place-as-given-for-the-view-to-let-go::tests::application.applicationservice.resolve-c4-link
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-link-the-diagram-that-shows-the-box-leaves-an-id-it-cannot-place-as-given-for-the-view-to-let-go
+    target: application.applicationservice.resolve-c4-link
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 25
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.url-routing-left-panel-selections-node-takes-an-elements-dotted-id-it-selects-the-element-and-the-83c38c2a::tests::application.applicationservice.model-graph-transform
+  layerName: testing
+  after:
+    source: testing.testcasesketch.url-routing-left-panel-selections-node-takes-an-elements-dotted-id-it-selects-the-element-and-the-83c38c2a
+    target: application.applicationservice.model-graph-transform
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T21:03:04.585Z
+  sequenceNumber: 26
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_CALL_VIA_REJECTED

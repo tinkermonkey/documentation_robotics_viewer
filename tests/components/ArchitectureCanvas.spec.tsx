@@ -61,6 +61,17 @@ async function renderAt(level: 'context' | 'container' | 'component') {
 }
 
 describe('ArchitectureCanvas', () => {
+  it('opens the diagram that shows an element a link names by its dotted id, with its box selected (#654)', async () => {
+    const component = c4.elements.find((e) => e.kind === 'component' && e.sources.length > 0)!;
+    renderWithProviders(<ArchitectureCanvas />);
+    await cards();
+    // The URL → store step reads `?node=` as given, on the default (context) diagram.
+    act(() => useUiStore.getState().restoreC4('context', null, component.sources[0]!.ref, null, null));
+    await waitFor(() => expect(screen.getByTestId('c4-diagram')).toHaveAttribute('data-level', 'component'));
+    expect(useUiStore.getState().c4SelectedId).toBe(component.id);
+    expect(useUiStore.getState().c4Scope).toBe(component.parentId);
+  });
+
   it('opens on the system context: the system as one box, with who and what is around it', async () => {
     renderWithProviders(<ArchitectureCanvas />);
     expect(await screen.findByRole('heading', { name: 'System Context' })).toBeInTheDocument();
