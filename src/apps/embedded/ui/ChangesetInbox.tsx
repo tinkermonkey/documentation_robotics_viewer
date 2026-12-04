@@ -28,7 +28,7 @@
 
 import { Button, Chip, ProgressBar } from '@tinkermonkey/heimdall-ui';
 import { useUiStore } from './uiStore';
-import { plural } from './reviewParts';
+import { RecordedChip, plural } from './reviewParts';
 import { useChangesets, useLocalReviewCounts, type ChangesetSummary } from '../data/useChangesets';
 import { originLabel } from '../data/changesetReview';
 import { inboxGroups, purposeLabel, recordsOf } from '../data/changesetPurpose';
@@ -222,6 +222,7 @@ export function ChangesetInbox() {
   const selectChangeset = useUiStore((s) => s.selectChangeset);
 
   const groups = inboxGroups(derived.list);
+  const byId = new Map(derived.list.map((c) => [c.id, c]));
   // Records are never applied, so their review progress isn't counted.
   const legacyIds = [...groups.review, ...groups.land].filter((c) => !c.review).map((c) => c.id);
   const localCounts = useLocalReviewCounts(legacyIds, local);
@@ -356,23 +357,48 @@ export function ChangesetInbox() {
                 </tr>
               </thead>
               <tbody>
-                {history.map((cs) => (
-                  <tr key={cs.id} data-testid="inbox-history-row">
+                {history.map((cs) => {
+                  const recorded = cs.status === 'recorded';
+                  const plan = recorded && cs.verifies ? byId.get(cs.verifies) : undefined;
+                  return (
+                  <tr key={cs.id} data-testid="inbox-history-row" data-status={cs.status}>
                     <td>
-                      <button type="button" className="drv-linkbtn" onClick={() => selectChangeset(cs.id)}>
-                        {cs.name}
-                      </button>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                        <button type="button" className="drv-linkbtn" onClick={() => selectChangeset(cs.id)}>
+                          {cs.name}
+                        </button>
+                        {recorded && cs.verifies && (
+                          <span className="drv-muted" style={{ fontSize: 11.5 }} data-testid="inbox-history-verifies">
+                            verifies{' '}
+                            {plan ? (
+                              <button type="button" className="drv-linkbtn" onClick={() => selectChangeset(plan.id)}>
+                                {plan.name}
+                              </button>
+                            ) : (
+                              <span className="drv-mono">{cs.verifies}</span>
+                            )}
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td className="drv-muted" style={{ fontSize: 12 }} data-testid="inbox-history-purpose">
                       {purposeLabel(cs.purpose) ?? '—'}
                     </td>
                     <td>
-                      <Chip variant={cs.status === 'committed' ? 'emerald' : 'neutral'}>
-                        {cs.status === 'committed' ? 'applied' : cs.status}
-                      </Chip>
+                      {recorded ? (
+                        <RecordedChip />
+                      ) : (
+                        <Chip variant={cs.status === 'committed' ? 'emerald' : 'neutral'}>
+                          {cs.status === 'committed' ? 'applied' : cs.status}
+                        </Chip>
+                      )}
                     </td>
                     <td className="drv-mono" style={{ fontSize: 12 }}>
-                      {cs.status === 'committed' ? plural(cs.changesCount, 'change') : 'nothing'}
+                      {recorded
+                        ? `${cs.changesCount} as built`
+                        : cs.status === 'committed'
+                          ? plural(cs.changesCount, 'change')
+                          : 'nothing'}
                     </td>
                     <td className="drv-mono drv-muted" style={{ fontSize: 12 }}>
                       {cs.review && cs.review.decided > 0 ? `${cs.review.decided} decided` : '—'}
@@ -381,7 +407,8 @@ export function ChangesetInbox() {
                       {formatDay(cs.created)}
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>

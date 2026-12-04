@@ -43,7 +43,7 @@ const REVIEWABLE = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17
 
 interface ServeOptions {
   /** The status the detail starts in (default staged). */
-  status?: 'staged' | 'committed' | 'discarded';
+  status?: 'staged' | 'committed' | 'discarded' | 'recorded';
   /** Omit `review` from the detail: an older dr CLI. */
   legacy?: boolean;
   review?: ChangesetReview;
@@ -66,6 +66,8 @@ interface ServeOptions {
   drift?: unknown;
   /** A page after the first of the drift base changes: the detail read with `?driftOffset=` answers this drift. */
   driftPage?: (offset: number, limit: number | null) => unknown;
+  /** The detail's `stillWriting` evidence, asked on every read of a staged changeset (it ages out). */
+  stillWriting?: () => string | undefined;
   /** More fields on the commit's result (a newer dr CLI: `drift`). */
   commitExtra?: Record<string, unknown>;
   /** The commit answers only once this settles (a long commit in flight). */
@@ -76,6 +78,8 @@ interface Server {
   puts: DecisionInput[][];
   commits: (unknown | null)[];
   discards: number;
+  /** Reads of the changeset's detail (not the drift pages). */
+  detailReads: number;
   review: () => ChangesetReview;
 }
 
@@ -92,7 +96,7 @@ function serve(opts: ServeOptions = {}): Server {
   let status: string = opts.status ?? 'staged';
   let review: ChangesetReview = opts.review ?? { decisions: {} };
   const revision = opts.revision ?? 38;
-  const server: Server = { puts: [], commits: [], discards: 0, review: () => review };
+  const server: Server = { puts: [], commits: [], discards: 0, detailReads: 0, review: () => review };
   mswServer.use(
     http.get('*/api/projects/:project/checkouts/:checkout/changesets/:id', ({ params, request }) => {
       const url = new URL(request.url);
@@ -110,6 +114,8 @@ function serve(opts: ServeOptions = {}): Server {
           drift: opts.driftPage(Number(offset), limit === null ? null : Number(limit)),
         });
       }
+      server.detailReads++;
+      const writing = status === 'staged' ? opts.stillWriting?.() : undefined;
       return opts.deleteOnDiscard && status === 'discarded'
         ? HttpResponse.json({ error: 'Changeset not found' }, { status: 404 })
         : HttpResponse.json({
@@ -119,9 +125,10 @@ function serve(opts: ServeOptions = {}): Server {
             changes: opts.changes ?? FIXTURE,
             ...(opts.legacy ? {} : { revision, unstaged: opts.unstaged ?? [], review }),
             ...(opts.purpose ? { purpose: opts.purpose } : {}),
-            ...(opts.actions ? { actions: status === 'staged' ? opts.actions : [] } : {}),
+            ...(opts.actions ? { actions: status === 'staged' || status === 'recorded' ? opts.actions : [] } : {}),
             ...(opts.verifies ? { verifies: opts.verifies } : {}),
             ...(opts.scope ? { scope: opts.scope } : {}),
+            ...(writing ? { stillWriting: writing } : {}),
             // A dr CLI that sends actions also reports drift (required there); an older one sends neither.
             ...(opts.drift !== undefined
               ? { drift: opts.drift }
@@ -1495,5 +1502,97 @@ describe('review — drift detail (re-baselined, paged base changes, landed over
     await user.click(await within(await screen.findByTestId('apply-confirm')).findByTestId('apply-confirm-button'));
     expect(await screen.findByTestId('applied-result')).toBeInTheDocument();
     expect(screen.queryByTestId('applied-drift')).not.toBeInTheDocument();
+  });
+});
+
+describe('review — recorded and still being written (#667)', () => {
+  const SENTENCE =
+    "An agent's MCP session (a3f9) staged into 'add-export' 12 s ago. If it is still staging into it, let it finish before landing.";
+  const RECORD = { purpose: 'verification', verifies: 'cs-plan', actions: ['discard'], status: 'recorded' as const };
+
+  it('shows a recorded changeset as a record of what was built, with Discard only', async () => {
+    const server = serve({ ...RECORD, drift: SETTLED_DRIFT });
+    const user = userEvent.setup();
+    renderReview();
+    const card = await screen.findByTestId('review-recorded');
+    expect(card).toHaveTextContent('Recorded');
+    expect(card).toHaveTextContent('It is never applied');
+    expect(card).toHaveTextContent('the plan stays applied');
+    // Not a staged review and not an applied card.
+    expect(screen.queryByTestId('review-summary')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('applied-result')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('changeset-apply-button')).not.toBeInTheDocument();
+    // Every row says "As built", never "Needs decision".
+    const outcomes = await screen.findAllByTestId('review-outcome-chip');
+    expect(outcomes.length).toBeGreaterThan(0);
+    for (const chip of outcomes) expect(chip).toHaveTextContent('As built');
+    expect(screen.queryByTestId('review-verdict-chip')).not.toBeInTheDocument();
+    expect(screen.getByTestId('review-legend')).toHaveTextContent('what was built');
+    // A record is the as-built half of a comparison, not something to open in Architecture.
+    expect(screen.queryByTestId('changeset-open-architecture')).not.toBeInTheDocument();
+    // Discard is the one move, and it asks first.
+    await user.click(screen.getByTestId('changeset-discard-button'));
+    await user.click(await screen.findByRole('button', { name: 'Discard' }));
+    await waitFor(() => expect(server.discards).toBe(1));
+  });
+
+  it('warns that something is still writing, without holding Apply (#667)', async () => {
+    serve({ ...{ purpose: 'plan', actions: ['commit', 'discard'] }, review: keepAll(), stillWriting: () => SENTENCE });
+    const user = userEvent.setup();
+    renderReview();
+    const note = await screen.findByTestId('still-writing-note');
+    expect(note).toHaveTextContent('Something may still be writing into this changeset.');
+    // The server's sentence, as sent.
+    expect(within(note).getByTestId('still-writing-sentence')).toHaveTextContent(SENTENCE);
+    expect(within(note).getByTestId('still-writing-recheck')).toBeInTheDocument();
+    expect(screen.getByTestId('still-writing-chip')).toHaveTextContent('being written to');
+    // Apply keeps its label and stays enabled.
+    const apply = screen.getByTestId('changeset-apply-button');
+    await waitFor(() => expect(apply).toBeEnabled());
+    expect(apply).toHaveTextContent(/^Apply \d+ kept/);
+    // The dialog repeats it and the button says what is being done.
+    await user.click(apply);
+    const confirm = await screen.findByTestId('apply-confirm');
+    expect(within(confirm).getByTestId('still-writing-note')).toHaveTextContent(SENTENCE);
+    expect(within(confirm).getByTestId('apply-confirm-button')).toHaveTextContent('Apply anyway');
+  });
+
+  it('reads the detail again on "Check again", and the note goes when the evidence is gone', async () => {
+    let writing: string | undefined = SENTENCE;
+    const server = serve({ purpose: 'plan', actions: ['commit', 'discard'], review: keepAll(), stillWriting: () => writing });
+    const user = userEvent.setup();
+    renderReview();
+    await user.click(await screen.findByTestId('still-writing-recheck'));
+    const before = server.detailReads;
+    writing = undefined;
+    await user.click(await screen.findByTestId('still-writing-recheck'));
+    await waitFor(() => expect(screen.queryByTestId('still-writing-note')).not.toBeInTheDocument());
+    expect(server.detailReads).toBeGreaterThan(before);
+    expect(screen.queryByTestId('still-writing-chip')).not.toBeInTheDocument();
+  });
+
+  it('re-reads the detail as Apply opens, so the dialog never shows an older warning', async () => {
+    let writing: string | undefined = SENTENCE;
+    const server = serve({ purpose: 'plan', actions: ['commit', 'discard'], review: keepAll(), stillWriting: () => writing });
+    const user = userEvent.setup();
+    renderReview();
+    await screen.findByTestId('still-writing-note');
+    const apply = screen.getByTestId('changeset-apply-button');
+    await waitFor(() => expect(apply).toBeEnabled());
+    const before = server.detailReads;
+    writing = undefined;
+    await user.click(apply);
+    const confirm = await screen.findByTestId('apply-confirm');
+    await waitFor(() => expect(within(confirm).queryByTestId('still-writing-note')).not.toBeInTheDocument());
+    expect(within(confirm).getByTestId('apply-confirm-button')).toHaveTextContent(/^Apply \d+ changes?$/);
+    expect(server.detailReads).toBeGreaterThan(before);
+  });
+
+  it('says nothing about writing when the server reports none', async () => {
+    serve({ purpose: 'plan', actions: ['commit', 'discard'], review: keepAll() });
+    renderReview();
+    await screen.findByTestId('review-summary');
+    expect(screen.queryByTestId('still-writing-note')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('still-writing-chip')).not.toBeInTheDocument();
   });
 });

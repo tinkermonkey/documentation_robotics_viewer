@@ -10,6 +10,7 @@ import { layerLabel } from './domain';
 import { useUiStore } from './uiStore';
 import { LayerSwatch, plural } from './reviewParts';
 import { DriftNotChecked, DriftOverlapList } from './DriftNotice';
+import { StillWritingNote } from './StillWriting';
 import { driftTone, hasOverlaps, type ChangesetDrift, type CommitDrift } from '../data/changesetDrift';
 import {
   countKinds,
@@ -37,13 +38,32 @@ export interface ApplyConfirmProps {
   drift?: ChangesetDrift;
   /** Annotations staged in the changeset (#649): they land in the base annotations with it. */
   annotations?: number;
+  /**
+   * The server's evidence that something is still writing into the changeset
+   * (#667): shown above the summary, and the button then reads "Apply anyway".
+   * A warning, never a gate. `readAt` is when it was read.
+   */
+  stillWriting?: string;
+  readAt?: number;
 }
 
 function itemText(item: ReviewItem): string {
   return item.kind === 'link-add' || item.kind === 'link-delete' ? item.summary : item.name;
 }
 
-export function ApplyConfirm({ isOpen, onClose, onConfirm, name, plan, pairs, local, drift, annotations = 0 }: ApplyConfirmProps) {
+export function ApplyConfirm({
+  isOpen,
+  onClose,
+  onConfirm,
+  name,
+  plan,
+  pairs,
+  local,
+  drift,
+  annotations = 0,
+  stillWriting,
+  readAt,
+}: ApplyConfirmProps) {
   const tone = driftTone(drift);
   const lands = plan.landing.length;
   const dropped = plan.dropped.length;
@@ -64,12 +84,13 @@ export function ApplyConfirm({ isOpen, onClose, onConfirm, name, plan, pairs, lo
             Back to review
           </Button>
           <Button variant="accent" size="sm" onClick={onConfirm} data-testid="apply-confirm-button">
-            Apply {plural(lands, 'change')}
+            {stillWriting ? 'Apply anyway' : `Apply ${plural(lands, 'change')}`}
           </Button>
         </div>
       }
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <StillWritingNote stillWriting={stillWriting} readAt={readAt} />
         {tone === 'overlaps' && (
           <div className="drv-note" data-testid="apply-confirm-drift">
             {/* Only the lead is announced: the overlap list is uncapped, so it sits in a plain note. */}

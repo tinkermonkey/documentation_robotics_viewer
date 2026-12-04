@@ -1049,3 +1049,30 @@ button.drv-hood__node:focus-visible {
     opacity: 0.6;
   }
 }
+
+/* "Being written to" (stillWriting): a live dot, still for reduced motion. */
+.drv-live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+  animation: drv-live-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes drv-live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drv-live-dot { animation: none; }
+}
+
+.drv-still-writing {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

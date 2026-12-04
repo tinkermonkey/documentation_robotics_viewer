@@ -252,4 +252,29 @@ describe('ChangesetInbox', () => {
     expect(line).toHaveTextContent(message);
     expect(line).not.toHaveTextContent('restage it before you review');
   });
+
+  it('files a recorded changeset under History with its plan, not under the records (#667)', async () => {
+    serveList({
+      'cs-plan': { name: 'add-export', status: 'committed', created: '2026-11-26T10:00:00Z', changes_count: 12, purpose: 'plan', actions: [] },
+      'cs-rec': {
+        name: 'add-export-as-built', status: 'recorded', created: '2026-11-27T11:00:00Z', changes_count: 12,
+        purpose: 'verification', verifies: 'cs-plan', actions: ['discard'],
+      },
+    });
+    renderInbox();
+    await screen.findByTestId('inbox-history');
+    expect(screen.queryByTestId('inbox-record')).not.toBeInTheDocument();
+    const rows = screen.getAllByTestId('inbox-history-row');
+    const rec = rows.find((r) => r.getAttribute('data-status') === 'recorded')!;
+    expect(rec).toHaveTextContent('add-export-as-built');
+    expect(within(rec).getByTestId('recorded-chip')).toHaveTextContent('recorded');
+    // Not an applied change count: it holds what was built.
+    expect(rec).toHaveTextContent('12 as built');
+    expect(within(rec).getByTestId('inbox-history-verifies')).toHaveTextContent('verifies add-export');
+    expect(within(rec).queryByText('applied')).not.toBeInTheDocument();
+    // The plan keeps its own row, applied.
+    const plan = rows.find((r) => r.getAttribute('data-status') === 'committed')!;
+    expect(plan).toHaveTextContent('applied');
+    expect(plan).toHaveTextContent('12 changes');
+  });
 });

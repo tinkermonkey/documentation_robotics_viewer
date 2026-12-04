@@ -10,6 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Works with dr CLI 0.12.0.
 
 ### Added
+- **A `recorded` changeset reads as a record of what was built** (#667): a verification record whose plan landed is
+  filed under History (with the plan it verifies, "N as built" for its changes), badged as an outlined neutral
+  "recorded" (not emerald: it landed nothing itself), and its page says so, with every row "As built" and Discard
+  (the one move the server allows) as "Discard record".
+- **A warning when something may still be writing into a changeset** (#667): the dr CLI's `stillWriting` evidence shows as a
+  "being written to" chip, a note on the summary card and a note in the Apply dialog (whose button then reads "Apply
+  anyway"). It is the server's sentence, with when it was read and "Check again"; the dialog re-reads it as it opens.
+  A warning, never a gate: Apply stays enabled. The list endpoint carries no `stillWriting`, so the inbox shows none.
 - **Annotations staged in a changeset show** (#649, documentation_robotics#1447, #1493): while a changeset is active the
   dr CLI stages an annotation in the changeset's own folder, and it lands with the plan. The viewer marks such an
   annotation "staged · lands with the plan", lists the changeset's staged annotations in the Changesets inspector

@@ -58,11 +58,13 @@ import { ChangesetReviewPanel } from './ChangesetReviewPanel';
 import { ChangesetInbox } from './ChangesetInbox';
 import { ErrorBoundary } from './ErrorBoundary';
 import { DriftBadge } from './DriftNotice';
+import { StillWritingChip } from './StillWriting';
 import { useChatAnchor } from './chatAnchor';
 import { FoldableMarkdownText } from './MarkdownText';
 
-/** Status → swatch color (committed/discarded = emerald, staged = amber). */
+/** Status → swatch color (staged = amber, recorded = neutral: it landed nothing itself, else emerald). */
 function statusColor(status: string): string {
+  if (status === 'recorded') return '#94A3B8';
   return status === 'staged' ? '#FBBF24' : '#10B981';
 }
 
@@ -249,6 +251,7 @@ export function ChangesetCanvas() {
           actions={
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
               <DriftBadge drift={drift} />
+              {status === 'staged' && <StillWritingChip stillWriting={detail?.stillWriting} />}
               <Button
                 variant="ghost"
                 size="sm"
