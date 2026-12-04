@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.16.0
 created: 2026-03-19T22:01:43.778Z
-updated: 2026-12-04T14:57:22.862Z
+updated: 2026-12-04T18:10:01.059Z
 project:
   name: Documentation Robotics Viewer
   description: ""
@@ -119,7 +119,7 @@ layers:
       errorconfig: 1
       librarycomponent: 20
       statepattern: 1
-      subview: 17
+      subview: 18
       uxapplication: 1
       uxspec: 1
       view: 9
@@ -282,6 +282,9 @@ changeset_history:
     action: committed
   - name: c4-reads-the-spec-mapping
     committed_at: 2026-12-04T14:57:22.860Z
+    action: committed
+  - name: staged-annotations
+    committed_at: 2026-12-04T18:10:01.058Z
     action: committed
 reconciled:
   changeset: reconcile-0.15-0.17

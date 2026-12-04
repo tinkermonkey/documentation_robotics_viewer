@@ -25,7 +25,7 @@ import type { ChangesetReview, DecisionInput, UnstagedChange } from '@/apps/embe
 import type { ChangeRecord } from '@/apps/embedded/data/changesets';
 import { ApiError } from '@/core/services/generatedApiClient';
 import { renderWithProviders } from '../helpers/renderWithProviders';
-import { mswServer } from '../helpers/mswServer';
+import { mswServer, seedStagedAnnotation } from '../helpers/mswServer';
 import changesetDetail from '../fixtures/changeset-detail.json';
 import { websocketClient } from '@/apps/embedded/services/websocketClient';
 import {
@@ -428,6 +428,26 @@ describe('review — Apply', () => {
     await waitFor(() => expect(server.commits).toEqual([{ drop: [7], deleteBlockedLinks: [] }]));
     expect(server.puts).toEqual([]);
     expect(await screen.findByTestId('applied-undecided')).toHaveTextContent(/28 .*landed without a per-change decision/);
+  });
+
+  it('says how many annotations staged in the changeset land with it, before and after Apply (#649)', async () => {
+    seedStagedAnnotation({ id: 'ann-s1', elementId: 'application.service.billing', author: 'DrBot', content: 'Check retries.' }, ID);
+    seedStagedAnnotation({ id: 'ann-s2', elementId: 'api.operation.create-order', author: 'You', content: 'Unchanged element.' }, ID);
+    serve();
+    const user = userEvent.setup();
+    renderReview();
+
+    // The inspector lists them under the blast radius.
+    expect(await screen.findByTestId('changeset-annotations-lead')).toHaveTextContent('2 annotations will land with the plan');
+
+    await user.click(await screen.findByTestId('changeset-apply-button'));
+    const dialog = await screen.findByTestId('apply-confirm');
+    expect(within(dialog).getByTestId('apply-confirm-annotations')).toHaveTextContent(
+      '2 annotations staged in this changeset land with it',
+    );
+    await user.click(within(dialog).getByTestId('apply-confirm-button'));
+
+    expect(await screen.findByTestId('applied-annotations')).toHaveTextContent('2 annotations staged with it landed');
   });
 
   it('keeps Apply shut after it succeeds until the changeset reads as committed', async () => {

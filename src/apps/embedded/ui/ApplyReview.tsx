@@ -35,13 +35,15 @@ export interface ApplyConfirmProps {
    * it over its overlaps (`overlaps`): list each overlap's consequence first.
    */
   drift?: ChangesetDrift;
+  /** Annotations staged in the changeset (#649): they land in the base annotations with it. */
+  annotations?: number;
 }
 
 function itemText(item: ReviewItem): string {
   return item.kind === 'link-add' || item.kind === 'link-delete' ? item.summary : item.name;
 }
 
-export function ApplyConfirm({ isOpen, onClose, onConfirm, name, plan, pairs, local, drift }: ApplyConfirmProps) {
+export function ApplyConfirm({ isOpen, onClose, onConfirm, name, plan, pairs, local, drift, annotations = 0 }: ApplyConfirmProps) {
   const tone = driftTone(drift);
   const lands = plan.landing.length;
   const dropped = plan.dropped.length;
@@ -110,6 +112,13 @@ export function ApplyConfirm({ isOpen, onClose, onConfirm, name, plan, pairs, lo
           {deletes > 0 && <StatTile label="Delete" value={deletes} color="rose" />}
           {!local && <StatTile label="Left out" value={dropped} color="rose" />}
         </div>
+        {annotations > 0 && (
+          <p style={{ margin: 0, fontSize: 12.5, color: 'rgb(var(--canvas-fg-2))' }} data-testid="apply-confirm-annotations">
+            <strong>Annotations:</strong> {plural(annotations, 'annotation')} staged in this changeset{' '}
+            {annotations === 1 ? 'lands' : 'land'} with it, in{' '}
+            <span className="drv-mono">documentation-robotics/annotations/</span>.
+          </p>
+        )}
         {undecided > 0 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }} data-testid="apply-confirm-undecided">
             <span className="drv-eyebrow">Undecided, landing as kept</span>
@@ -179,10 +188,12 @@ export interface AppliedResultProps {
   linksDeleted?: number;
   /** How many landed with no per-change decision; undefined when that isn't known (verdicts kept in a browser). */
   undecidedLanded?: number;
+  /** Annotations staged in the changeset, which landed in the base annotations with it (#649). */
+  annotationsLanded?: number;
 }
 
 /** The changeset page once applied: what is in the model, by layer. */
-export function AppliedResult({ landed, leftOut, linksDeleted, undecidedLanded }: AppliedResultProps) {
+export function AppliedResult({ landed, leftOut, linksDeleted, undecidedLanded, annotationsLanded }: AppliedResultProps) {
   const setView = useUiStore((s) => s.setView);
   const selectLayer = useUiStore((s) => s.selectLayer);
   const byLayer = landedByLayer(landed);
@@ -198,6 +209,12 @@ export function AppliedResult({ landed, leftOut, linksDeleted, undecidedLanded }
           files in git.
           {linksDeleted ? ` ${plural(linksDeleted, 'link')} that still used deleted elements went with them.` : ''}
         </p>
+        {annotationsLanded ? (
+          <span className="drv-muted" style={{ fontSize: 12.5 }} data-testid="applied-annotations">
+            {plural(annotationsLanded, 'annotation')} staged with it landed in{' '}
+            <span className="drv-mono">documentation-robotics/annotations/</span>.
+          </span>
+        ) : null}
         {undecidedLanded ? (
           <span className="drv-muted" style={{ fontSize: 12.5 }} data-testid="applied-undecided">
             {undecidedLanded === landed.length ? `All ${undecidedLanded}` : `${undecidedLanded} of ${landed.length}`}{' '}

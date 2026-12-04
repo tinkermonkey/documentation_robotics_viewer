@@ -16,8 +16,8 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 50    |
-| Intra-Layer Relationships | 35    |
+| Elements                  | 51    |
+| Intra-Layer Relationships | 36    |
 | Inter-Layer Relationships | 622   |
 | Inbound Relationships     | 574   |
 | Outbound Relationships    | 48    |
@@ -61,6 +61,7 @@ User interface components, screens, and user experience elements.
 | `ux.subview.c4-export-menu`                     | `subview`          | 1             |
 | `ux.subview.c4-plan-comparison-bar`             | `subview`          | 1             |
 | `ux.subview.change-inspector-panel`             | `subview`          | 1             |
+| `ux.subview.changeset-annotations`              | `subview`          | 1             |
 | `ux.subview.changeset-impact-tab`               | `subview`          | 1             |
 | `ux.subview.changeset-inbox`                    | `subview`          | 1             |
 | `ux.subview.changeset-inspector`                | `subview`          | 0             |
@@ -76,7 +77,7 @@ User interface components, screens, and user experience elements.
 | `ux.uxspec.architecture-exploration-spec`       | `uxspec`           | 9             |
 | `ux.view.apply-review`                          | `view`             | 0             |
 | `ux.view.architecture-view`                     | `view`             | 6             |
-| `ux.view.changesets-view`                       | `view`             | 7             |
+| `ux.view.changesets-view`                       | `view`             | 8             |
 | `ux.view.checkout-picker-view`                  | `view`             | 1             |
 | `ux.view.dr-bot-chat-drawer`                    | `view`             | 1             |
 | `ux.view.inspector-drawer`                      | `view`             | 4             |
@@ -1279,7 +1280,7 @@ Standard data-loading state pattern used across all views; states: idle → load
 
 **Type**: `subview`
 
-Annotation threads on the selected element in the inspector: create, edit, resolve, delete and reply, refreshed live from the server's annotation.\* broadcasts.
+Annotation threads on the selected element in the inspector: create, edit, resolve, delete and reply, refreshed live from the server's annotation.\* broadcasts. An annotation staged in a changeset is marked as landing with the plan, and its edits and replies stay in that changeset.
 
 #### Attributes
 
@@ -1393,6 +1394,20 @@ The Changesets view's inspector with one change selected: layer band, labelled c
 | ----------- | ------------------------- | ---------- | --------- |
 | intra-layer | `ux.view.changesets-view` | `composes` | inbound   |
 
+### Changeset Annotations {#changeset-annotations}
+
+**ID**: `ux.subview.changeset-annotations`
+
+**Type**: `subview`
+
+The annotations staged in the open changeset, on any element (the plan's changes or not), with a note of how many land with the plan; a row opens the change on its element.
+
+#### Relationships
+
+| Type        | Related Element           | Predicate  | Direction |
+| ----------- | ------------------------- | ---------- | --------- |
+| intra-layer | `ux.view.changesets-view` | `composes` | inbound   |
+
 ### Changeset Impact Tab {#changeset-impact-tab}
 
 **ID**: `ux.subview.changeset-impact-tab`
@@ -1439,7 +1454,7 @@ The Changesets view with no changeset open: changesets sorted by purpose and wha
 
 **Type**: `subview`
 
-The Changesets view's right pane: status, the drift badge and base-drift section (what the base changed under the changeset), blast radius, added/modified/deleted counts, and Apply / Discard (behind confirmation) for a staged changeset.
+The Changesets view's right pane: status, the drift badge and base-drift section (what the base changed under the changeset), blast radius, the annotations staged in the changeset, added/modified/deleted counts, and Apply / Discard (behind confirmation) for a staged changeset.
 
 #### Attributes
 
@@ -1938,6 +1953,7 @@ One changeset: its change list (Changes) or its reach outside itself (Impact), w
 | inter-layer | `motivation.goal.enable-real-time-collaboration`                                                                                 | `supports`   | outbound  |
 | intra-layer | `ux.uxspec.architecture-exploration-spec`                                                                                        | `aggregates` | inbound   |
 | intra-layer | `ux.subview.change-inspector-panel`                                                                                              | `composes`   | outbound  |
+| intra-layer | `ux.subview.changeset-annotations`                                                                                               | `composes`   | outbound  |
 | intra-layer | `ux.subview.changeset-impact-tab`                                                                                                | `composes`   | outbound  |
 | intra-layer | `ux.subview.changeset-inbox`                                                                                                     | `composes`   | outbound  |
 | intra-layer | `ux.subview.changeset-review-list`                                                                                               | `composes`   | outbound  |
@@ -2323,4 +2339,4 @@ The search box in the topbar and its results popup, an overlay below it listing 
 
 ---
 
-Generated: 2026-12-04T14:57:22.864Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:10:01.063Z | Model Version: 0.1.0

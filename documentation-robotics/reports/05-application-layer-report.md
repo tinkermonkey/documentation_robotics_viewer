@@ -3528,7 +3528,7 @@ data/typeBands.ts: TYPE_BANDS (BuildLayeredIndexOptions, layerBy 'kind') for one
 
 **Type**: `applicationservice`
 
-React Query hooks for annotation CRUD and replies; useLiveAnnotationUpdates invalidates on the server's annotation broadcasts so comments written elsewhere appear without a reload.
+React Query hooks for annotation CRUD and replies, scoped to the checkout and, for annotations staged in a changeset, to that changeset (?changeset=): useChangesetAnnotations lists what a changeset stages; useLiveAnnotationUpdates invalidates on the server's annotation broadcasts so comments written elsewhere show without a reload.
 
 #### Attributes
 
@@ -4041,4 +4041,4 @@ Manages the persistent WebSocket connection to the DR CLI's central process (/ws
 
 ---
 
-Generated: 2026-12-04T14:57:22.864Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:10:01.063Z | Model Version: 0.1.0

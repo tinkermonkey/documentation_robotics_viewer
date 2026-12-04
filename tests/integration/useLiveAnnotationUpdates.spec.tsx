@@ -63,7 +63,8 @@ describe('useLiveAnnotationUpdates', () => {
       elementId: ELEMENT,
       timestamp: T,
     });
-    expect(invalidatedKeys()).toEqual([annotationsKey(REF, ELEMENT)]);
+    // The element's own lists, and every changeset-wide list (a staged annotation shows in its changeset's).
+    expect(invalidatedKeys()).toEqual([annotationsKey(REF, ELEMENT), annotationsKey(REF, '')]);
   });
 
   it('refetches every element list when a comment is updated (no elementId)', () => {
@@ -80,7 +81,7 @@ describe('useLiveAnnotationUpdates', () => {
       replyId: 'reply-1',
       timestamp: T,
     });
-    expect(invalidatedKeys()).toEqual([repliesKey(REF, ANNOTATION)]);
+    expect(invalidatedKeys()).toEqual([repliesKey(REF, ANNOTATION), annotationsKey(REF, '')]);
   });
 
   it('refetches every list, then drops the unobserved replies, when a comment is deleted', async () => {

@@ -17,6 +17,7 @@ import userEvent from '@testing-library/user-event';
 
 import { AnnotationsSection } from '@/apps/embedded/ui/AnnotationsSection';
 import { renderWithProviders } from '../helpers/renderWithProviders';
+import { annotationCallLog, seedStagedAnnotation } from '../helpers/mswServer';
 
 // Dotted id of the seeded element (two annotations + one with a reply).
 const ELEMENT_ID = 'motivation.goal.visualize-multi-layer-architecture-models';
@@ -161,5 +162,79 @@ describe('AnnotationsSection — replies', () => {
     expect(
       await within(firstItem).findByText('A brand new reply'),
     ).toBeInTheDocument();
+  });
+});
+
+describe('AnnotationsSection — staged in a changeset (#649)', () => {
+  const STAGED_ELEMENT = 'application.service.billing';
+  const CHANGESET = 'plan-billing';
+
+  it('marks a staged annotation, and reads the changeset it was given', async () => {
+    seedStagedAnnotation(
+      { id: 'ann-staged-1', elementId: STAGED_ELEMENT, author: 'DrBot', content: 'Check the retry budget.' },
+      CHANGESET,
+    );
+    renderWithProviders(<AnnotationsSection elementId={STAGED_ELEMENT} changeset={CHANGESET} />);
+
+    const item = await screen.findByTestId('annotation-item');
+    expect(within(item).getByTestId('annotation-staged-chip')).toHaveTextContent('lands with the plan');
+    expect(annotationCallLog()[0]).toEqual({ method: 'GET', path: '/annotations', changeset: CHANGESET });
+  });
+
+  it('stages a new comment in the open changeset', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<AnnotationsSection elementId={STAGED_ELEMENT} changeset={CHANGESET} />);
+    await screen.findByTestId('annotations-empty');
+
+    await user.type(screen.getByTestId('annotation-add-content'), 'Reviewer note');
+    await user.click(screen.getByTestId('annotation-add-submit'));
+
+    const item = await screen.findByTestId('annotation-item');
+    expect(within(item).getByTestId('annotation-staged-chip')).toBeInTheDocument();
+    expect(annotationCallLog().find((c) => c.method === 'POST')).toEqual({
+      method: 'POST',
+      path: '/annotations',
+      changeset: CHANGESET,
+    });
+  });
+
+  it('keeps a staged annotation\'s resolve and replies in the changeset that holds it', async () => {
+    const user = userEvent.setup();
+    seedStagedAnnotation(
+      { id: 'ann-staged-2', elementId: STAGED_ELEMENT, author: 'DrBot', content: 'Staged note.' },
+      CHANGESET,
+    );
+    renderWithProviders(<AnnotationsSection elementId={STAGED_ELEMENT} changeset={CHANGESET} />);
+    const item = await screen.findByTestId('annotation-item');
+
+    await user.click(within(item).getByTestId('row-menu-trigger'));
+    await user.click(await screen.findByText('Resolve'));
+    await waitFor(() => expect(screen.getByTestId('annotation-item')).toHaveAttribute('data-resolved', 'true'));
+
+    await user.click(within(item).getByTestId('annotation-replies-toggle'));
+    await user.type(await within(item).findByTestId('annotation-reply-input'), 'Agreed');
+    await user.click(within(item).getByTestId('annotation-reply-submit'));
+
+    await waitFor(() => {
+      const writes = annotationCallLog().filter((c) => c.method !== 'GET');
+      expect(writes).toEqual([
+        { method: 'PATCH', path: '/annotations/ann-staged-2', changeset: CHANGESET },
+        { method: 'POST', path: '/annotations/ann-staged-2/replies', changeset: CHANGESET },
+      ]);
+    });
+    // The replies read names it too.
+    expect(annotationCallLog().find((c) => c.path.endsWith('/replies') && c.method === 'GET')?.changeset).toBe(CHANGESET);
+  });
+
+  it('writes a base annotation with no changeset', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<AnnotationsSection elementId={ELEMENT_ID} />);
+    const first = (await screen.findAllByTestId('annotation-item'))[0];
+    expect(within(first).queryByTestId('annotation-staged-chip')).toBeNull();
+    await user.click(within(first).getByTestId('row-menu-trigger'));
+    await user.click(await screen.findByText('Resolve'));
+    await waitFor(() => expect(annotationCallLog().filter((c) => c.method === 'PATCH')).toEqual([
+      { method: 'PATCH', path: '/annotations/ann-fixture-0001', changeset: null },
+    ]));
   });
 });

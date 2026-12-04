@@ -286,6 +286,11 @@ function generateReactQueryHook(endpoint) {
       : `        console.warn('[WARNING] Unmapped cache invalidation for ${operationId}. Add to getInvalidationQueries().');
         queryClient.invalidateQueries({ queryKey: ['${operationId}'] });`;
 
+    // The client method takes path params, then the query object (when the operation has one), then the body.
+    const hasQuery = endpoint.parameters.some(p => p.in === 'query');
+    const bodyArgs = [...(pathParamCall ? [pathParamCall] : []), ...(hasQuery ? ['undefined'] : []), 'data'];
+    const bodyCall = `apiClient.${operationId}(${bodyArgs.join(', ')})`;
+
     if (hasBody) {
       return `
   /**
@@ -295,7 +300,7 @@ function generateReactQueryHook(endpoint) {
     const queryClient = useQueryClient();
 
     return useMutation({
-      mutationFn: (data: unknown) => ${pathParamCall ? `apiClient.${operationId}(${pathParamCall}, data)` : `apiClient.${operationId}(data)`},
+      mutationFn: (data: unknown) => ${bodyCall},
       onSuccess: () => {
 ${invalidationCode}
       },

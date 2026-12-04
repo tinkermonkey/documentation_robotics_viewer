@@ -174,11 +174,14 @@ function DecisionButtons({
   model,
   review,
   note,
+  changesetId,
 }: {
   item: ReviewItem;
   model: ReviewModel;
   review: ChangesetReviewState;
   note: string;
+  /** The staged changeset under review: an Ask note's comment is staged in it, so it lands or goes with the plan. */
+  changesetId?: string;
 }) {
   const createAnnotation = useCreateAnnotation();
   const current = model.decisions.get(item.seq)?.verdict;
@@ -198,7 +201,7 @@ function DecisionButtons({
     // through the changeset's review).
     if (next === 'ask' && note.trim() && canComment) {
       createAnnotation.mutate(
-        { elementId: target, content: note.trim(), tags: ['changeset-review'] },
+        { elementId: target, content: note.trim(), tags: ['changeset-review'], changeset: changesetId },
         { onError: (err) => setAnnotationError(err instanceof Error ? err.message : String(err)) },
       );
     }
@@ -337,12 +340,15 @@ export function ChangeInspector({
   model,
   review,
   staged,
+  changesetId,
   outcome = null,
 }: {
   item: ReviewItem;
   model: ReviewModel;
   review: ChangesetReviewState;
   staged: boolean;
+  /** The open changeset's id: with `staged`, comments made here are staged in it (#649). */
+  changesetId?: string;
   /** Set once the changeset is settled: shown in place of the reviewer's decision. */
   outcome?: ChangeOutcome | null;
 }) {
@@ -428,7 +434,7 @@ export function ChangeInspector({
 
       {staged && (
         <Section label="Decision" testId="change-decision">
-          <DecisionButtons item={item} model={model} review={review} note={note} />
+          <DecisionButtons item={item} model={model} review={review} note={note} changesetId={changesetId} />
           {review.error && (
             <div role="alert" className="drv-alert" data-testid="review-decision-error">
               Couldn&apos;t record the verdict: {review.error}
@@ -552,7 +558,7 @@ export function ChangeInspector({
       </Section>
 
       <div className="drv-ci-section">
-        <AnnotationsSection elementId={commentTarget(item)} />
+        <AnnotationsSection elementId={commentTarget(item)} changeset={staged ? changesetId : undefined} />
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T14:57:22.826Z
+# Last updated: 2026-12-04T18:10:01.014Z
 
 - source: motivation.stakeholder.architecture-team
   target: motivation.goal.visualize-multi-layer-architecture-models
@@ -14086,4 +14086,9 @@
   target: application.applicationservice.mapped-graph-client
   predicate: depends-on
   layer: application
+  category: structural
+- source: ux.view.changesets-view
+  target: ux.subview.changeset-annotations
+  predicate: composes
+  layer: ux
   category: structural

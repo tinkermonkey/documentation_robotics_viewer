@@ -1,0 +1,19 @@
+id: changeset-1796407787311-ua5jaay57
+name: extract-935b2c1..609bdce
+description: "As-built read of the staged-annotations build (viewer #649), verifying the plan."
+created: 2026-12-04T18:09:47.322Z
+modified: 2026-12-04T18:10:01.139Z
+status: recorded
+baseSnapshot: v2:sha256:905caeb80d7cb685af5eed6384452e1b14a9da392e25425da321f0359da292c3
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796407730596-pzxys7g99
+scope:
+  since: origin/main
+  codeCommit: 609bdcec2de0063776046ca668cc5c120c954800
+stats:
+  additions: 1
+  modifications: 0
+  deletions: 0
+lastSequence: 0
