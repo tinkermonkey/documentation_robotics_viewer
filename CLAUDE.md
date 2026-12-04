@@ -249,8 +249,9 @@ belongs to one checkout: switching checkout resets it (the greeting reseeds). `c
 **Auth:** Bearer token. `main.tsx` captures a magic-link token from the fragment (the CLI's links) or the query
 string, stores it, and cleans the URL; `utils/fetchInterceptor` adds the `Authorization` header; the WS
 authenticates via `Sec-WebSocket-Protocol` (a new token after a REST fallback makes it try the websocket again).
-For a live check use a scratch farm (`DR_FARM_PATH`, `DR_STATE_DIR`, `XDG_CONFIG_HOME`, `DR_VIEWER_PROCESS_SCAN=off`)
-and `dr serve --foreground`; the token is in `$DR_STATE_DIR/servers/<farm-hash>.token`.
+For a live check use a scratch farm (`DR_FARM_PATH`) and `dr serve`'s test mode:
+`dr serve --foreground --json --port <n> --state-dir <dir> --token-file <file>` (the token is the one you chose; the
+process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
 
 **Data-shape gotchas (see `data/modelGraph.ts`):**
 - `/api/model` `links[]` reference nodes by **UUID OR a canonical dotted id** `{layer}.{type}.{slug(name)}`.
@@ -850,10 +851,10 @@ The Heimdall-era suite (Vitest + Playwright) — see [documentation/TESTING_STRA
   `predicates`, and `c4/`: the C4 rules, model, views and layout over a hand-built model in `tests/unit/c4/fixture.ts`), `tests/integration/` infra over a mock WebSocket + MSW (the **WS double-emit** regression,
   `jsonRpcHandler`, `chatService` streaming, data hooks), `tests/components/` Testing Library renders of the
   `ui/` layer. Helpers + real API fixtures live in `tests/helpers/` + `tests/fixtures/`.
-- **Playwright** (`npm run test:e2e`, **92 tests** in `tests/e2e/`): drives the **production bundle** served
+- **Playwright** (`npm run test:e2e`, **92 tests** in `tests/e2e/`, 20 of them (Architecture, `c4MappingAvailable`) skipped against a CLI older than 0.12.0): drives the **production bundle** served
   by `dr serve` on a dedicated port (`scripts/e2e-server.sh`: a scratch farm whose one project, `viewer`, is a
-  clone of the repo's committed model, checkout `main`; `DR_CLI` overrides the command, e.g. a CLI built from
-  source). The central process makes a new token each start: the script writes it to `tests/e2e/.server.json`,
+  clone of the repo's committed model, checkout `main`, in `dr serve`'s test mode; `DR_CLI` overrides the command,
+  e.g. a CLI built from source). The script chooses the token and writes it to `tests/e2e/.server.json`,
   `tests/e2e/fixtures.ts` puts it in every page's localStorage and request header, so specs import `test` /
   `expect` from `./fixtures`, routes from `helpers.ts`'s `ROUTES` (`#/p/viewer/c/main/...`) and scoped API
   URLs from its `api()`. Shell, model/schema/changesets/architecture views, URL routing + localStorage

@@ -102,8 +102,9 @@ npm run test:e2e       # Playwright E2E + axe WCAG 2.1 AA, light and dark
 ```
 
 `npm run test:e2e` builds the bundle, and Playwright runs `scripts/e2e-server.sh`: `dr serve` on port 8099 in a
-scratch farm whose one project is a clone of the repository's committed model. It then drives every view. It needs
-a dr CLI with `dr serve`; until one is published, point it at one built from source:
+scratch farm whose one project is a clone of the repository's committed model, in `dr serve`'s test mode
+(`--state-dir`, dr CLI 0.9.0 or later). It then drives every view; the Architecture specs need dr CLI 0.12.0's C4
+mapping and skip against an older one. To use a CLI built from source:
 
 ```bash
 DR_CLI="node <documentation_robotics>/cli/dist/cli.js" npm run test:e2e

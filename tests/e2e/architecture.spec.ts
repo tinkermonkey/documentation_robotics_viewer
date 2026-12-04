@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { type Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
-import { gotoView, ROUTES } from './helpers';
+import { c4MappingAvailable, gotoView, ROUTES } from './helpers';
 
 function hashSearchParams(url: string): URLSearchParams {
   return new URLSearchParams(url.split('?')[1] ?? '');
@@ -23,6 +23,11 @@ async function diagramAt(page: Page, level: string) {
 }
 
 test.describe('Architecture view — C4 diagrams', () => {
+  // The diagrams draw from GET .../mappings/c4 (dr CLI 0.12.0): skip, not fail, against an older CLI.
+  test.beforeEach(async ({ request }) => {
+    test.skip(!(await c4MappingAvailable(request)), 'the dr CLI has no GET .../mappings/c4 (needs 0.12.0)');
+  });
+
   test('the Container diagram shows the people, the viewer app, its storage and the DR CLI server, and nothing from the technology layer', async ({
     page,
   }) => {
