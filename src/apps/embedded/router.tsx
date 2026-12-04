@@ -328,6 +328,9 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
   // The last push this tab made, so a repeat of it (a double-click) or the
   // recentre that follows it coalesces (see routes/historyPolicy.ts).
   const lastPushRef = useRef<LastPush | null>(null);
+  // The Architecture URL the URL → store effect last applied: it acts on a URL it hasn't read yet, never
+  // on its own re-run (#687).
+  const appliedArchUrlRef = useRef<string | null>(null);
 
   // URL → store: section/view (unchanged from before).
   useEffect(() => {
@@ -350,7 +353,15 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
     // as-built it is compared with). Its `node` is a C4
     // element id and its `changeset` the overlay's, so neither may reach the
     // Model selection or the Changesets view's changeset below.
+    if (section !== 'architecture') appliedArchUrlRef.current = null;
     if (section === 'architecture') {
+      // This effect also re-runs when the model arrives (its deps below), with the URL unchanged. By then
+      // ArchitectureCanvas may have resolved a link (`?node=` by dotted id) and restored the store, and the
+      // store → URL write has not reached the URL: re-applying that URL would undo the restore and leave the
+      // Context diagram (#687). Only a URL not yet applied (a deep link, Back / Forward) is applied.
+      const urlKey = JSON.stringify([search.level, search.scope, search.node, search.changeset, search.built]);
+      if (appliedArchUrlRef.current === urlKey) return;
+      appliedArchUrlRef.current = urlKey;
       const level = parseC4Level(search.level) ?? 'context';
       const scope = level === 'component' ? (search.scope ?? null) : null;
       const selected = search.node ?? null;
