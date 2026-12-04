@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Works with dr CLI 0.12.0.
 
+### Added
+- **Annotations staged in a changeset show** (#649, documentation_robotics#1447, #1493): while a changeset is active the
+  dr CLI stages an annotation in the changeset's own folder, and it lands with the plan. The viewer marks such an
+  annotation "staged · lands with the plan", lists the changeset's staged annotations in the Changesets inspector
+  (on any element, the plan's changes or not), and says how many land in the Apply confirm and the applied card. A
+  comment made in the change inspector while the changeset is staged, and an Ask DrBot note, is staged in that
+  changeset; edits, resolves, deletes and replies of a staged annotation stay in its changeset. Needs dr CLI 0.12.0;
+  an older CLI shows no staged annotations.
+
+### Fixed
+- **The API client generator passes a body after the query** (found in #649): an operation with both a query and a body
+  (the annotation writes now take `?changeset=`) had its generated React Query mutation hook send the body as the query.
+
 ### Changed
 - **The C4 diagrams read the dr CLI's `c4` mapping** (#662, documentation_robotics#1401): the rules that turn a model
   into a C4 model (`c4Rules.ts` and the mapping half of `c4Model.ts`) are removed from the viewer. It asks the CLI for the

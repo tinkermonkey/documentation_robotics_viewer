@@ -218,7 +218,12 @@ past slice 4B (not used).
   older dr CLI answers 404). Each change in `GET /api/changesets/:id` (and `unstaged[].change`) may carry
   `origin: { by: tier0|tier1|agent, rule?, provider?, model?, upstream?, p?: { layer, type }, confirmed? }`
 - Annotations CRUD: `GET/POST /api/annotations`, `GET/PATCH/DELETE /api/annotations/:id`,
-  `GET/POST /api/annotations/:id/replies`
+  `GET/POST /api/annotations/:id/replies`. Every route takes an optional `?changeset=` (id or name; dr CLI 0.12.0,
+  documentation_robotics#1493): while a changeset is active the CLI stages an annotation in that changeset's own
+  `annotations/` folder (it lands in the base annotations with the plan, is discarded with it, and its copy stays in
+  the changeset folder as the record). A list read is the base annotations plus the named (default: the active)
+  changeset's, each staged one marked `staged: { changeset: <name> }`. The REST commit result carries no
+  `annotationsLanded` (the MCP tool's does); the viewer counts the changeset's staged list instead.
 
 **WebSocket (JSON-RPC 2.0, `ws://:8080/ws`):** the client sends `{action: "subscribe" | "unsubscribe", project,
 checkout}` for the checkout shown (on open, after each reconnect, and on a switch); every plain event is stamped
@@ -659,6 +664,17 @@ and `dr serve --foreground`; the token is in `$DR_STATE_DIR/servers/<farm-hash>.
   through the MCP tools appear without a reload. It only invalidates, so the echo of the viewer's own writes
   never inserts twice. On a delete it drops the replies query only after the lists refetch and only if
   inactive — removing one a still-mounted thread observes refetches it, and that's a 404.
+  **Staged annotations** (#649): `useAnnotations(elementId, changeset?)` and every write take the changeset. A
+  staged annotation shows a "staged · lands with the plan" chip (`StagedChip`); its edit / resolve / delete /
+  replies name `annotation.staged.changeset` so they stay in that changeset's folder whichever is active. A NEW
+  comment goes to the `changeset` prop: the change inspector passes the open changeset while it is staged (so an
+  Ask DrBot note is staged with the plan), the Model inspector passes none (the server's default, the active
+  changeset, applies). Query keys extend `annotationsKey(ref, elementId)` with the changeset, so the live
+  handlers' prefix invalidation covers them; `changesetAnnotationsKey` is the changeset-wide list
+  (`useChangesetAnnotations`: the list read with the changeset named, cut to what it marks staged — it works for a
+  landed changeset too). `ui/ChangesetAnnotations.tsx` lists them in the Changesets inspector (any element, the
+  plan's or not; a row opens the change on its element when there is one), and the Apply confirm and the applied
+  card say "N annotations land with it". An older CLI ignores `?changeset=`, marks nothing, and shows none.
 - **Footer versions** (#573) — the rail's `SPEC` is `/api/spec`'s `schemas['manifest.json'].specVersion`
   (any schema's `specVersion` as fallback; `data/serverVersions.ts` `specVersionOf`, used by `useSpec`); the
   status bar's `cli` is `/health`'s `cliVersion` (`useCliVersion`). The top-level `version` of `/health` and

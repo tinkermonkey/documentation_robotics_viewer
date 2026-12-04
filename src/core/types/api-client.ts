@@ -197,6 +197,309 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/projects/:project/checkouts/:checkout/mappings/:id": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the model read through a spec mapping
+         * @description Apply a spec mapping (for example c4) to the model, with the active changeset projected, and return the mapped graph: elements, relationships, what each was made from, and what no rule placed. The mapping is a suggestion about how the model usually reads in the target; read unplaced and issues., in the named project's checkout
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The project's name in the farm */
+                    project: string;
+                    /** @description `main` for the main worktree, else the name git gives the linked worktree */
+                    checkout: string;
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Mapped graph */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description The mapping's id */
+                            mapping: string;
+                            /** @description The root element's id, when the mapping has one */
+                            rootId: string | null;
+                            /** @description Ordered by name, then id, in code-unit order */
+                            elements: {
+                                /** @description The `key` (else the id) of its first source node, or the structure's id for a synthetic element */
+                                id: string;
+                                /** @description A kind the mapping declares for its target (for C4: person, system, external-system, container, component) */
+                                kind: string;
+                                name: string;
+                                description?: string;
+                                /** @description Technology line: an attribute of the source, then the nodes folded onto it as technology */
+                                technology?: string;
+                                /** @description A shape the mapping declares for its target (for C4: datastore) */
+                                shape?: string;
+                                parentId: string | null;
+                                /** @description Ids of the model elements behind it */
+                                sources: string[];
+                                /** @description Model elements folded onto it, counted by node type */
+                                folded: {
+                                    [key: string]: number;
+                                };
+                                /**
+                                 * @description Not made from a model element: the root, or a stand-in home
+                                 * @enum {boolean}
+                                 */
+                                synthetic?: true;
+                                /** @description The element rule that made it; unset for a synthetic element */
+                                rule?: string;
+                            }[];
+                            relationships: {
+                                /** @description `sourceId>targetId` */
+                                id: string;
+                                sourceId: string;
+                                targetId: string;
+                                /** @description Label to how many model links carry it */
+                                labels: {
+                                    [key: string]: number;
+                                };
+                                /** @description The target relations (declared in the mapping) the rules gave it */
+                                relations: string[];
+                                /** @description The model links behind it */
+                                linkIds: string[];
+                                /** @description Ids of the derived rules that made it (empty for a direct link) */
+                                derivedBy: string[];
+                                /** @description Ids of every rule that made it */
+                                rules: string[];
+                            }[];
+                            /** @description Model element id to the element it is */
+                            elementOf: {
+                                [key: string]: string;
+                            };
+                            /** @description Model element id to the elements it is folded onto */
+                            anchorsOf: {
+                                [key: string]: string[];
+                            };
+                            /** @description Model elements no rule placed */
+                            unplaced: {
+                                total: number;
+                                byType: {
+                                    [key: string]: number;
+                                };
+                            };
+                            /** @description Links whose end is not an element of the model: not read */
+                            unresolvedLinks: string[];
+                            /** @description How many times each rule fired */
+                            fired: {
+                                [key: string]: number;
+                            };
+                            /** @description Placements the model left open, and what the engine added to stand in */
+                            issues: string[];
+                            /** @description The spec version the mapping was compiled against */
+                            specVersion: string | null;
+                            /** @description What could not be read from the model */
+                            sourceIssues: string[];
+                        };
+                    };
+                };
+                /** @description No such mapping; or the farm lists no such project or checkout, or the checkout is not on disk */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Error message */
+                            error: string;
+                        };
+                    };
+                };
+                /** @description Server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Error message */
+                            error: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Read a model you send through a spec mapping
+         * @description Apply a spec mapping (for example c4) to the model in the request (`nodes` and `links`, as `GET /model` returns them) and return the mapped graph, as GET does for the model this process holds. For a model that is not the checkout's: a changeset laid over it, or a plan beside what was built. Nothing is stored. A node may carry its dotted id as `path`; the mapped graph names an element by it., in the named project's checkout
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The project's name in the farm */
+                    project: string;
+                    /** @description `main` for the main worktree, else the name git gives the linked worktree */
+                    checkout: string;
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        nodes: {
+                            /** @description The element's UUID */
+                            id: string;
+                            /** @description Its dotted id, `layer.type.name`; derived from the name when absent */
+                            path?: string;
+                            type: string;
+                            layer_id: string;
+                            name: string;
+                            description?: string;
+                            attributes?: {
+                                [key: string]: unknown;
+                            };
+                        }[];
+                        links: {
+                            id: string;
+                            /** @description An element's UUID or dotted id */
+                            source: string;
+                            /** @description An element's UUID or dotted id */
+                            target: string;
+                            /** @description The predicate */
+                            type: string;
+                        }[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Mapped graph */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description The mapping's id */
+                            mapping: string;
+                            /** @description The root element's id, when the mapping has one */
+                            rootId: string | null;
+                            /** @description Ordered by name, then id, in code-unit order */
+                            elements: {
+                                /** @description The `key` (else the id) of its first source node, or the structure's id for a synthetic element */
+                                id: string;
+                                /** @description A kind the mapping declares for its target (for C4: person, system, external-system, container, component) */
+                                kind: string;
+                                name: string;
+                                description?: string;
+                                /** @description Technology line: an attribute of the source, then the nodes folded onto it as technology */
+                                technology?: string;
+                                /** @description A shape the mapping declares for its target (for C4: datastore) */
+                                shape?: string;
+                                parentId: string | null;
+                                /** @description Ids of the model elements behind it */
+                                sources: string[];
+                                /** @description Model elements folded onto it, counted by node type */
+                                folded: {
+                                    [key: string]: number;
+                                };
+                                /**
+                                 * @description Not made from a model element: the root, or a stand-in home
+                                 * @enum {boolean}
+                                 */
+                                synthetic?: true;
+                                /** @description The element rule that made it; unset for a synthetic element */
+                                rule?: string;
+                            }[];
+                            relationships: {
+                                /** @description `sourceId>targetId` */
+                                id: string;
+                                sourceId: string;
+                                targetId: string;
+                                /** @description Label to how many model links carry it */
+                                labels: {
+                                    [key: string]: number;
+                                };
+                                /** @description The target relations (declared in the mapping) the rules gave it */
+                                relations: string[];
+                                /** @description The model links behind it */
+                                linkIds: string[];
+                                /** @description Ids of the derived rules that made it (empty for a direct link) */
+                                derivedBy: string[];
+                                /** @description Ids of every rule that made it */
+                                rules: string[];
+                            }[];
+                            /** @description Model element id to the element it is */
+                            elementOf: {
+                                [key: string]: string;
+                            };
+                            /** @description Model element id to the elements it is folded onto */
+                            anchorsOf: {
+                                [key: string]: string[];
+                            };
+                            /** @description Model elements no rule placed */
+                            unplaced: {
+                                total: number;
+                                byType: {
+                                    [key: string]: number;
+                                };
+                            };
+                            /** @description Links whose end is not an element of the model: not read */
+                            unresolvedLinks: string[];
+                            /** @description How many times each rule fired */
+                            fired: {
+                                [key: string]: number;
+                            };
+                            /** @description Placements the model left open, and what the engine added to stand in */
+                            issues: string[];
+                            /** @description The spec version the mapping was compiled against */
+                            specVersion: string | null;
+                            /** @description What could not be read from the model */
+                            sourceIssues: string[];
+                        };
+                    };
+                };
+                /** @description No such mapping; or the farm lists no such project or checkout, or the checkout is not on disk */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Error message */
+                            error: string;
+                        };
+                    };
+                };
+                /** @description Server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Error message */
+                            error: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/projects/:project/checkouts/:checkout/layers/:layerName": {
         parameters: {
             query?: never;
@@ -596,6 +899,8 @@ export interface paths {
             parameters: {
                 query?: {
                     elementId?: string;
+                    /** @description Changeset (ID or name) whose staged annotations the call reads or writes. Default: the active changeset; with none active, the base annotations. */
+                    changeset?: string;
                     author?: string;
                     tags?: string;
                     resolved?: "true" | "false";
@@ -636,6 +941,11 @@ export interface paths {
                                 tags?: string[];
                                 /** @description Resolution status */
                                 resolved?: boolean;
+                                /** @description Set on an annotation staged in a changeset: it lands with the plan and is discarded with it */
+                                staged?: {
+                                    /** @description Name of the changeset holding it */
+                                    changeset: string;
+                                };
                                 /** @description Annotation replies */
                                 replies?: {
                                     id: string;
@@ -664,11 +974,14 @@ export interface paths {
         put?: never;
         /**
          * Create annotation
-         * @description Create a new annotation on a model element, in the named project's checkout
+         * @description Create a new annotation on a model element. It is staged in the changeset named by `changeset`, else the active one (it lands with the plan and is discarded with it); with none, it is written to the base annotations., in the named project's checkout
          */
         post: {
             parameters: {
-                query?: never;
+                query?: {
+                    /** @description Changeset (ID or name) whose staged annotations the call reads or writes. Default: the active changeset; with none active, the base annotations. */
+                    changeset?: string;
+                };
                 header?: never;
                 path: {
                     /** @description The project's name in the farm */
@@ -714,6 +1027,11 @@ export interface paths {
                             tags?: string[];
                             /** @description Resolution status */
                             resolved?: boolean;
+                            /** @description Set on an annotation staged in a changeset: it lands with the plan and is discarded with it */
+                            staged?: {
+                                /** @description Name of the changeset holding it */
+                                changeset: string;
+                            };
                             /** @description Annotation replies */
                             replies?: {
                                 id: string;
@@ -781,7 +1099,10 @@ export interface paths {
          */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    /** @description Changeset (ID or name) whose staged annotations the call reads or writes. Default: the active changeset; with none active, the base annotations. */
+                    changeset?: string;
+                };
                 header?: never;
                 path: {
                     /** @description The project's name in the farm */
@@ -817,6 +1138,11 @@ export interface paths {
                             tags?: string[];
                             /** @description Resolution status */
                             resolved?: boolean;
+                            /** @description Set on an annotation staged in a changeset: it lands with the plan and is discarded with it */
+                            staged?: {
+                                /** @description Name of the changeset holding it */
+                                changeset: string;
+                            };
                             /** @description Annotation replies */
                             replies?: {
                                 id: string;
@@ -859,7 +1185,10 @@ export interface paths {
          */
         put: {
             parameters: {
-                query?: never;
+                query?: {
+                    /** @description Changeset (ID or name) whose staged annotations the call reads or writes. Default: the active changeset; with none active, the base annotations. */
+                    changeset?: string;
+                };
                 header?: never;
                 path: {
                     /** @description The project's name in the farm */
@@ -903,6 +1232,11 @@ export interface paths {
                             tags?: string[];
                             /** @description Resolution status */
                             resolved?: boolean;
+                            /** @description Set on an annotation staged in a changeset: it lands with the plan and is discarded with it */
+                            staged?: {
+                                /** @description Name of the changeset holding it */
+                                changeset: string;
+                            };
                             /** @description Annotation replies */
                             replies?: {
                                 id: string;
@@ -946,7 +1280,10 @@ export interface paths {
          */
         delete: {
             parameters: {
-                query?: never;
+                query?: {
+                    /** @description Changeset (ID or name) whose staged annotations the call reads or writes. Default: the active changeset; with none active, the base annotations. */
+                    changeset?: string;
+                };
                 header?: never;
                 path: {
                     /** @description The project's name in the farm */
@@ -1000,7 +1337,10 @@ export interface paths {
          */
         patch: {
             parameters: {
-                query?: never;
+                query?: {
+                    /** @description Changeset (ID or name) whose staged annotations the call reads or writes. Default: the active changeset; with none active, the base annotations. */
+                    changeset?: string;
+                };
                 header?: never;
                 path: {
                     /** @description The project's name in the farm */
@@ -1044,6 +1384,11 @@ export interface paths {
                             tags?: string[];
                             /** @description Resolution status */
                             resolved?: boolean;
+                            /** @description Set on an annotation staged in a changeset: it lands with the plan and is discarded with it */
+                            staged?: {
+                                /** @description Name of the changeset holding it */
+                                changeset: string;
+                            };
                             /** @description Annotation replies */
                             replies?: {
                                 id: string;
@@ -1095,7 +1440,10 @@ export interface paths {
          */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    /** @description Changeset (ID or name) whose staged annotations the call reads or writes. Default: the active changeset; with none active, the base annotations. */
+                    changeset?: string;
+                };
                 header?: never;
                 path: {
                     /** @description The project's name in the farm */
@@ -1150,7 +1498,10 @@ export interface paths {
          */
         post: {
             parameters: {
-                query?: never;
+                query?: {
+                    /** @description Changeset (ID or name) whose staged annotations the call reads or writes. Default: the active changeset; with none active, the base annotations. */
+                    changeset?: string;
+                };
                 header?: never;
                 path: {
                     /** @description The project's name in the farm */

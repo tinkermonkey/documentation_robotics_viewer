@@ -14,6 +14,13 @@
  * and a `RowMenu` with Edit / Resolve(toggle) / Delete. Edit swaps content into a
  * `TextArea`; Delete opens a `ConfirmDialog`. Success/error surface via `Toast`.
  *
+ * A staged annotation (dr CLI 0.12.0: written while a changeset is active, it
+ * lands with that plan and goes with it if the plan is discarded) carries a
+ * "staged" chip naming the changeset. Its edits, replies and delete name that
+ * changeset, so they stay in its folder. A new comment goes to the `changeset`
+ * prop (the open, staged changeset) and else to wherever the server's default
+ * says (its active changeset, else the base); the chip on it says which.
+ *
  * Visual language matches the existing inspector: mono ids/eyebrows
  * (JetBrains Mono), `rgb(var(--canvas-*))` tokens (so `.dark-canvas` flips it),
  * and `inspector-panel__eyebrow`-style section labels.
@@ -100,10 +107,12 @@ const cardStyle: React.CSSProperties = {
 
 interface AddComposerProps {
   elementId: string;
+  /** The staged changeset a new comment goes into; unset: the server's default. */
+  changeset?: string;
   notify: (variant: ToastVariant, title: string) => void;
 }
 
-function AddComposer({ elementId, notify }: AddComposerProps) {
+function AddComposer({ elementId, changeset, notify }: AddComposerProps) {
   const [content, setContent] = useState('');
   const [tagsRaw, setTagsRaw] = useState('');
   const create = useCreateAnnotation();
@@ -120,7 +129,7 @@ function AddComposer({ elementId, notify }: AddComposerProps) {
   const submit = () => {
     if (!canSubmit) return;
     create.mutate(
-      { elementId, content: trimmed, tags },
+      { elementId, content: trimmed, tags, changeset },
       {
         onSuccess: () => {
           setContent('');
@@ -177,11 +186,13 @@ interface RepliesProps {
   annotationId: string;
   /** Replies are fetched only once the disclosure is expanded (lazy). */
   expanded: boolean;
+  /** The changeset holding the annotation, when it is staged: a reply stays staged with it. */
+  changeset?: string;
   notify: (variant: ToastVariant, title: string) => void;
 }
 
-function Replies({ annotationId, expanded, notify }: RepliesProps) {
-  const { data: replies = [], isLoading } = useReplies(annotationId, expanded);
+function Replies({ annotationId, expanded, changeset, notify }: RepliesProps) {
+  const { data: replies = [], isLoading } = useReplies(annotationId, expanded, changeset);
   const addReply = useAddReply();
   const [draft, setDraft] = useState('');
 
@@ -192,7 +203,7 @@ function Replies({ annotationId, expanded, notify }: RepliesProps) {
   const submit = () => {
     if (!canSubmit) return;
     addReply.mutate(
-      { annotationId, content: trimmed },
+      { annotationId, content: trimmed, changeset },
       {
         onSuccess: () => {
           setDraft('');
@@ -278,6 +289,23 @@ function Replies({ annotationId, expanded, notify }: RepliesProps) {
   );
 }
 
+/** Marks an annotation staged in a changeset: it lands with that plan. */
+export function StagedChip({ changeset, landed = false }: { changeset: string; landed?: boolean }) {
+  return (
+    <Chip
+      variant="cyan"
+      title={
+        landed
+          ? `Staged in ${changeset} and landed with it`
+          : `Staged in ${changeset}: it lands with the plan, and is discarded with it`
+      }
+      data-testid="annotation-staged-chip"
+    >
+      {landed ? 'landed with the plan' : 'staged · lands with the plan'}
+    </Chip>
+  );
+}
+
 // ─── Single annotation ────────────────────────────────────────────────────────
 
 interface AnnotationItemProps {
@@ -289,6 +317,8 @@ interface AnnotationItemProps {
 function AnnotationItem({ annotation, elementId, notify }: AnnotationItemProps) {
   const update = useUpdateAnnotation();
   const del = useDeleteAnnotation();
+  // A staged annotation's edits, replies and delete name the changeset that holds it.
+  const heldBy = annotation.staged?.changeset;
 
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(annotation.content);
@@ -305,7 +335,7 @@ function AnnotationItem({ annotation, elementId, notify }: AnnotationItemProps) 
   const saveEdit = () => {
     if (!canSave) return;
     update.mutate(
-      { id: annotation.id, elementId, content: trimmed },
+      { id: annotation.id, elementId, changeset: heldBy, content: trimmed },
       {
         onSuccess: () => {
           setEditing(false);
@@ -318,7 +348,7 @@ function AnnotationItem({ annotation, elementId, notify }: AnnotationItemProps) 
 
   const toggleResolve = () => {
     update.mutate(
-      { id: annotation.id, elementId, resolved: !annotation.resolved },
+      { id: annotation.id, elementId, changeset: heldBy, resolved: !annotation.resolved },
       {
         onSuccess: () =>
           notify('success', annotation.resolved ? 'Reopened' : 'Resolved'),
@@ -329,7 +359,7 @@ function AnnotationItem({ annotation, elementId, notify }: AnnotationItemProps) 
 
   const confirmDelete = () => {
     del.mutate(
-      { id: annotation.id, elementId },
+      { id: annotation.id, elementId, changeset: heldBy },
       {
         onSuccess: () => {
           setConfirmOpen(false);
@@ -377,6 +407,7 @@ function AnnotationItem({ annotation, elementId, notify }: AnnotationItemProps) 
             resolved
           </Chip>
         )}
+        {heldBy && <StagedChip changeset={heldBy} />}
         <div style={{ marginLeft: 'auto' }}>
           <RowMenu
             placement="bottom-end"
@@ -467,7 +498,7 @@ function AnnotationItem({ annotation, elementId, notify }: AnnotationItemProps) 
       </div>
 
       {repliesOpen && (
-        <Replies annotationId={annotation.id} expanded={repliesOpen} notify={notify} />
+        <Replies annotationId={annotation.id} expanded={repliesOpen} changeset={heldBy} notify={notify} />
       )}
 
       <ConfirmDialog
@@ -475,7 +506,11 @@ function AnnotationItem({ annotation, elementId, notify }: AnnotationItemProps) 
         onClose={() => setConfirmOpen(false)}
         onConfirm={confirmDelete}
         title="Delete annotation"
-        message="This permanently removes the annotation and its replies. Continue?"
+        message={
+          heldBy
+            ? `This removes the annotation and its replies from ${heldBy}, so they don't land with the plan. Continue?`
+            : 'This permanently removes the annotation and its replies. Continue?'
+        }
         confirmLabel={del.isPending ? 'Deleting…' : 'Delete'}
         variant="danger"
       />
@@ -494,10 +529,16 @@ interface ToastState {
 export interface AnnotationsSectionProps {
   /** Canonical DOTTED element id (`dottedId(selectedNode)`). */
   elementId: string;
+  /**
+   * The open changeset, when it is staged: the list reads it (so its staged
+   * annotations show) and a new comment is staged in it. Unset: the server's
+   * default (its active changeset, else the base annotations).
+   */
+  changeset?: string;
 }
 
-export function AnnotationsSection({ elementId }: AnnotationsSectionProps) {
-  const { data: annotations = [], isLoading, isError } = useAnnotations(elementId);
+export function AnnotationsSection({ elementId, changeset }: AnnotationsSectionProps) {
+  const { data: annotations = [], isLoading, isError } = useAnnotations(elementId, changeset);
   const [toast, setToast] = useState<ToastState>({
     open: false,
     variant: 'success',
@@ -525,7 +566,7 @@ export function AnnotationsSection({ elementId }: AnnotationsSectionProps) {
         </span>
       </div>
 
-      <AddComposer elementId={elementId} notify={notify} />
+      <AddComposer elementId={elementId} changeset={changeset} notify={notify} />
 
       {isLoading ? (
         <span style={monoMeta}>loading…</span>

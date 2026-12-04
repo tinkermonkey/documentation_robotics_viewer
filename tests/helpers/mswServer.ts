@@ -31,6 +31,8 @@ interface AnnotationRecord {
   updatedAt?: string;
   tags: string[];
   resolved: boolean;
+  /** Staged in a changeset (dr CLI 0.12.0): the changeset's name. */
+  staged?: { changeset: string };
 }
 
 interface ReplyRecord {
@@ -45,8 +47,34 @@ interface ReplyRecord {
 let annotationStore: AnnotationRecord[] = [];
 let replyStore: Record<string, ReplyRecord[]> = {};
 let idCounter = 0;
+/** Every annotation call the server saw: what was asked of which changeset. */
+let annotationCalls: { method: string; path: string; changeset: string | null }[] = [];
+
+function logAnnotationCall(method: string, request: Request): string | null {
+  const url = new URL(request.url);
+  const changeset = url.searchParams.get('changeset');
+  annotationCalls.push({ method, path: url.pathname.replace(/^.*\/annotations/, '/annotations'), changeset });
+  return changeset;
+}
+
+/** The annotation calls made since the last reset (method, path under /annotations, `?changeset=`). */
+export function annotationCallLog() {
+  return annotationCalls;
+}
+
+/** Stage an annotation in a changeset (by name), as the dr CLI does for one made while it is active. */
+export function seedStagedAnnotation(record: Omit<AnnotationRecord, 'staged' | 'tags' | 'resolved' | 'createdAt'> & Partial<AnnotationRecord>, changeset: string): void {
+  annotationStore.push({
+    tags: [],
+    resolved: false,
+    createdAt: '2026-12-03T10:00:00.000Z',
+    ...record,
+    staged: { changeset },
+  });
+}
 
 export function resetMswState(): void {
+  annotationCalls = [];
   annotationStore = (annotationsFixture.annotations as AnnotationRecord[]).map((a) => ({
     ...a,
     tags: [...a.tags],
@@ -92,17 +120,20 @@ export const handlers = [
   // ── Annotations: list (filtered by elementId) ─────────────────────────────
   http.get('*/api/projects/:project/checkouts/:checkout/annotations', ({ request }) => {
     const url = new URL(request.url);
+    const changeset = logAnnotationCall('GET', request);
     const elementId = url.searchParams.get('elementId');
-    const annotations = elementId
-      ? annotationStore.filter((a) => a.elementId === elementId)
-      : annotationStore;
+    // As the dr CLI answers: the base annotations, plus the named changeset's staged ones (marked).
+    const visible = annotationStore.filter((a) => !a.staged || (changeset !== null && a.staged.changeset === changeset));
+    const annotations = elementId ? visible.filter((a) => a.elementId === elementId) : visible;
     return HttpResponse.json({ annotations });
   }),
 
   // ── Annotations: create ───────────────────────────────────────────────────
   http.post('*/api/projects/:project/checkouts/:checkout/annotations', async ({ request }) => {
     const body = (await request.json()) as Partial<AnnotationRecord>;
+    const changeset = logAnnotationCall('POST', request);
     const record: AnnotationRecord = {
+      ...(changeset ? { staged: { changeset } } : {}),
       id: `ann-created-${++idCounter}`,
       elementId: body.elementId ?? '',
       author: body.author ?? 'You',
@@ -118,6 +149,7 @@ export const handlers = [
   // ── Annotations: patch ────────────────────────────────────────────────────
   http.patch('*/api/projects/:project/checkouts/:checkout/annotations/:id', async ({ params, request }) => {
     const body = (await request.json()) as Partial<AnnotationRecord>;
+    logAnnotationCall('PATCH', request);
     const record = annotationStore.find((a) => a.id === params.id);
     if (!record) {
       return HttpResponse.json({ error: 'not found' }, { status: 404 });
@@ -130,7 +162,8 @@ export const handlers = [
   }),
 
   // ── Annotations: delete ───────────────────────────────────────────────────
-  http.delete('*/api/projects/:project/checkouts/:checkout/annotations/:id', ({ params }) => {
+  http.delete('*/api/projects/:project/checkouts/:checkout/annotations/:id', ({ params, request }) => {
+    logAnnotationCall('DELETE', request);
     const idx = annotationStore.findIndex((a) => a.id === params.id);
     if (idx === -1) {
       return HttpResponse.json({ error: 'not found' }, { status: 404 });
@@ -140,13 +173,15 @@ export const handlers = [
   }),
 
   // ── Annotations: replies (list + create) ──────────────────────────────────
-  http.get('*/api/projects/:project/checkouts/:checkout/annotations/:id/replies', ({ params }) => {
+  http.get('*/api/projects/:project/checkouts/:checkout/annotations/:id/replies', ({ params, request }) => {
+    logAnnotationCall('GET', request);
     const replies = replyStore[params.id as string] ?? [];
     return HttpResponse.json({ replies });
   }),
 
   http.post('*/api/projects/:project/checkouts/:checkout/annotations/:id/replies', async ({ params, request }) => {
     const body = (await request.json()) as Partial<ReplyRecord>;
+    logAnnotationCall('POST', request);
     const record: ReplyRecord = {
       id: `reply-created-${++idCounter}`,
       author: body.author ?? 'You',

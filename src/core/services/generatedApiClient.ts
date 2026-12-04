@@ -139,6 +139,50 @@ export class ApiClient {
     return response.json();
   }
 
+  async getapiprojectsprojectcheckoutscheckoutmappingsid(project: string, checkout: string, id: string): Promise<unknown> {
+    const baseUrl = this.getBaseUrl();
+    const pathStr = `/api/projects/${encodeURIComponent(project)}/checkouts/${encodeURIComponent(checkout)}/mappings/${encodeURIComponent(id)}`;
+    const url = `${baseUrl}${pathStr}`;
+
+    const options: RequestInit = {
+      method: 'GET',
+      headers: this.getHeaders(),
+      credentials: 'include'
+    };
+
+    
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+      throw new ApiError('GET /api/projects/:project/checkouts/:checkout/mappings/:id', response.status, await response.text());
+    }
+
+    return response.json();
+  }
+
+  async postapiprojectsprojectcheckoutscheckoutmappingsid(project: string, checkout: string, id: string, body?: unknown): Promise<unknown> {
+    const baseUrl = this.getBaseUrl();
+    const pathStr = `/api/projects/${encodeURIComponent(project)}/checkouts/${encodeURIComponent(checkout)}/mappings/${encodeURIComponent(id)}`;
+    const url = `${baseUrl}${pathStr}`;
+
+    const options: RequestInit = {
+      method: 'POST',
+      headers: this.getHeaders(),
+      credentials: 'include'
+    };
+
+    if (body) options.body = JSON.stringify(body);
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+      throw new ApiError('POST /api/projects/:project/checkouts/:checkout/mappings/:id', response.status, await response.text());
+    }
+
+    return response.json();
+  }
+
   async getapiprojectsprojectcheckoutscheckoutlayerslayerName(project: string, checkout: string, layerName: string): Promise<unknown> {
     const baseUrl = this.getBaseUrl();
     const pathStr = `/api/projects/${encodeURIComponent(project)}/checkouts/${encodeURIComponent(checkout)}/layers/${encodeURIComponent(layerName)}`;
@@ -249,7 +293,7 @@ export class ApiClient {
     return response.json();
   }
 
-  async getapiprojectsprojectcheckoutscheckoutannotations(project: string, checkout: string, query?: { elementId?: string, author?: string, tags?: string, resolved?: string }): Promise<unknown> {
+  async getapiprojectsprojectcheckoutscheckoutannotations(project: string, checkout: string, query?: { elementId?: string, changeset?: string, author?: string, tags?: string, resolved?: string }): Promise<unknown> {
     const baseUrl = this.getBaseUrl();
     const pathStr = `/api/projects/${encodeURIComponent(project)}/checkouts/${encodeURIComponent(checkout)}/annotations`;
     
@@ -282,10 +326,21 @@ export class ApiClient {
     return response.json();
   }
 
-  async postapiprojectsprojectcheckoutscheckoutannotations(project: string, checkout: string, body?: unknown): Promise<unknown> {
+  async postapiprojectsprojectcheckoutscheckoutannotations(project: string, checkout: string, query?: { changeset?: string }, body?: unknown): Promise<unknown> {
     const baseUrl = this.getBaseUrl();
     const pathStr = `/api/projects/${encodeURIComponent(project)}/checkouts/${encodeURIComponent(checkout)}/annotations`;
-    const url = `${baseUrl}${pathStr}`;
+    
+    const queryString = new URLSearchParams();
+    if (query) {
+      Object.entries(query).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          queryString.append(key, value);
+        }
+      });
+    }
+    const url = queryString.toString()
+      ? `${baseUrl}${pathStr}?${queryString.toString()}`
+      : `${baseUrl}${pathStr}`;
 
     const options: RequestInit = {
       method: 'POST',
@@ -304,10 +359,21 @@ export class ApiClient {
     return response.json();
   }
 
-  async getapiprojectsprojectcheckoutscheckoutannotationsannotationId(project: string, checkout: string, annotationId: string): Promise<unknown> {
+  async getapiprojectsprojectcheckoutscheckoutannotationsannotationId(project: string, checkout: string, annotationId: string, query?: { changeset?: string }): Promise<unknown> {
     const baseUrl = this.getBaseUrl();
     const pathStr = `/api/projects/${encodeURIComponent(project)}/checkouts/${encodeURIComponent(checkout)}/annotations/${encodeURIComponent(annotationId)}`;
-    const url = `${baseUrl}${pathStr}`;
+    
+    const queryString = new URLSearchParams();
+    if (query) {
+      Object.entries(query).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          queryString.append(key, value);
+        }
+      });
+    }
+    const url = queryString.toString()
+      ? `${baseUrl}${pathStr}?${queryString.toString()}`
+      : `${baseUrl}${pathStr}`;
 
     const options: RequestInit = {
       method: 'GET',
@@ -326,10 +392,21 @@ export class ApiClient {
     return response.json();
   }
 
-  async putapiprojectsprojectcheckoutscheckoutannotationsannotationId(project: string, checkout: string, annotationId: string, body?: unknown): Promise<unknown> {
+  async putapiprojectsprojectcheckoutscheckoutannotationsannotationId(project: string, checkout: string, annotationId: string, query?: { changeset?: string }, body?: unknown): Promise<unknown> {
     const baseUrl = this.getBaseUrl();
     const pathStr = `/api/projects/${encodeURIComponent(project)}/checkouts/${encodeURIComponent(checkout)}/annotations/${encodeURIComponent(annotationId)}`;
-    const url = `${baseUrl}${pathStr}`;
+    
+    const queryString = new URLSearchParams();
+    if (query) {
+      Object.entries(query).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          queryString.append(key, value);
+        }
+      });
+    }
+    const url = queryString.toString()
+      ? `${baseUrl}${pathStr}?${queryString.toString()}`
+      : `${baseUrl}${pathStr}`;
 
     const options: RequestInit = {
       method: 'PUT',
@@ -348,10 +425,21 @@ export class ApiClient {
     return response.json();
   }
 
-  async patchapiprojectsprojectcheckoutscheckoutannotationsannotationId(project: string, checkout: string, annotationId: string, body?: unknown): Promise<unknown> {
+  async patchapiprojectsprojectcheckoutscheckoutannotationsannotationId(project: string, checkout: string, annotationId: string, query?: { changeset?: string }, body?: unknown): Promise<unknown> {
     const baseUrl = this.getBaseUrl();
     const pathStr = `/api/projects/${encodeURIComponent(project)}/checkouts/${encodeURIComponent(checkout)}/annotations/${encodeURIComponent(annotationId)}`;
-    const url = `${baseUrl}${pathStr}`;
+    
+    const queryString = new URLSearchParams();
+    if (query) {
+      Object.entries(query).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          queryString.append(key, value);
+        }
+      });
+    }
+    const url = queryString.toString()
+      ? `${baseUrl}${pathStr}?${queryString.toString()}`
+      : `${baseUrl}${pathStr}`;
 
     const options: RequestInit = {
       method: 'PATCH',
@@ -370,10 +458,21 @@ export class ApiClient {
     return response.json();
   }
 
-  async deleteapiprojectsprojectcheckoutscheckoutannotationsannotationId(project: string, checkout: string, annotationId: string): Promise<unknown> {
+  async deleteapiprojectsprojectcheckoutscheckoutannotationsannotationId(project: string, checkout: string, annotationId: string, query?: { changeset?: string }): Promise<unknown> {
     const baseUrl = this.getBaseUrl();
     const pathStr = `/api/projects/${encodeURIComponent(project)}/checkouts/${encodeURIComponent(checkout)}/annotations/${encodeURIComponent(annotationId)}`;
-    const url = `${baseUrl}${pathStr}`;
+    
+    const queryString = new URLSearchParams();
+    if (query) {
+      Object.entries(query).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          queryString.append(key, value);
+        }
+      });
+    }
+    const url = queryString.toString()
+      ? `${baseUrl}${pathStr}?${queryString.toString()}`
+      : `${baseUrl}${pathStr}`;
 
     const options: RequestInit = {
       method: 'DELETE',
@@ -395,10 +494,21 @@ export class ApiClient {
     return response.json();
   }
 
-  async getapiprojectsprojectcheckoutscheckoutannotationsannotationIdreplies(project: string, checkout: string, annotationId: string): Promise<unknown> {
+  async getapiprojectsprojectcheckoutscheckoutannotationsannotationIdreplies(project: string, checkout: string, annotationId: string, query?: { changeset?: string }): Promise<unknown> {
     const baseUrl = this.getBaseUrl();
     const pathStr = `/api/projects/${encodeURIComponent(project)}/checkouts/${encodeURIComponent(checkout)}/annotations/${encodeURIComponent(annotationId)}/replies`;
-    const url = `${baseUrl}${pathStr}`;
+    
+    const queryString = new URLSearchParams();
+    if (query) {
+      Object.entries(query).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          queryString.append(key, value);
+        }
+      });
+    }
+    const url = queryString.toString()
+      ? `${baseUrl}${pathStr}?${queryString.toString()}`
+      : `${baseUrl}${pathStr}`;
 
     const options: RequestInit = {
       method: 'GET',
@@ -417,10 +527,21 @@ export class ApiClient {
     return response.json();
   }
 
-  async postapiprojectsprojectcheckoutscheckoutannotationsannotationIdreplies(project: string, checkout: string, annotationId: string, body?: unknown): Promise<unknown> {
+  async postapiprojectsprojectcheckoutscheckoutannotationsannotationIdreplies(project: string, checkout: string, annotationId: string, query?: { changeset?: string }, body?: unknown): Promise<unknown> {
     const baseUrl = this.getBaseUrl();
     const pathStr = `/api/projects/${encodeURIComponent(project)}/checkouts/${encodeURIComponent(checkout)}/annotations/${encodeURIComponent(annotationId)}/replies`;
-    const url = `${baseUrl}${pathStr}`;
+    
+    const queryString = new URLSearchParams();
+    if (query) {
+      Object.entries(query).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          queryString.append(key, value);
+        }
+      });
+    }
+    const url = queryString.toString()
+      ? `${baseUrl}${pathStr}?${queryString.toString()}`
+      : `${baseUrl}${pathStr}`;
 
     const options: RequestInit = {
       method: 'POST',
@@ -817,6 +938,34 @@ const apiClient = getApiClient();
   }
 
   /**
+   * React Query hook for getapiprojectsprojectcheckoutscheckoutmappingsid
+   * Auto-manages caching and invalidation
+   */
+  export function useGetapiprojectsprojectcheckoutscheckoutmappingsid(project: string, checkout: string, id: string, options?: QueryOptions) {
+    return useQuery({
+      queryKey: ['getapiprojectsprojectcheckoutscheckoutmappingsid', project, checkout, id],
+      queryFn: () => apiClient.getapiprojectsprojectcheckoutscheckoutmappingsid(project, checkout, id),
+      ...options
+    });
+  }
+
+  /**
+   * React Query mutation hook for postapiprojectsprojectcheckoutscheckoutmappingsid
+   */
+  export function usePostapiprojectsprojectcheckoutscheckoutmappingsid(project: string, checkout: string, id: string, options?: MutationOptions) {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+      mutationFn: (data: unknown) => apiClient.postapiprojectsprojectcheckoutscheckoutmappingsid(project, checkout, id, data),
+      onSuccess: () => {
+        console.warn('[WARNING] Unmapped cache invalidation for postapiprojectsprojectcheckoutscheckoutmappingsid. Add to getInvalidationQueries().');
+        queryClient.invalidateQueries({ queryKey: ['postapiprojectsprojectcheckoutscheckoutmappingsid'] });
+      },
+      ...options
+    } as any);
+  }
+
+  /**
    * React Query hook for getapiprojectsprojectcheckoutscheckoutlayerslayerName
    * Auto-manages caching and invalidation
    */
@@ -895,7 +1044,7 @@ const apiClient = getApiClient();
     const queryClient = useQueryClient();
 
     return useMutation({
-      mutationFn: (data: unknown) => apiClient.postapiprojectsprojectcheckoutscheckoutannotations(project, checkout, data),
+      mutationFn: (data: unknown) => apiClient.postapiprojectsprojectcheckoutscheckoutannotations(project, checkout, undefined, data),
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['getapiprojectsprojectcheckoutscheckoutannotations', project, checkout] });
       },
@@ -922,7 +1071,7 @@ const apiClient = getApiClient();
     const queryClient = useQueryClient();
 
     return useMutation({
-      mutationFn: (data: unknown) => apiClient.putapiprojectsprojectcheckoutscheckoutannotationsannotationId(project, checkout, annotationId, data),
+      mutationFn: (data: unknown) => apiClient.putapiprojectsprojectcheckoutscheckoutannotationsannotationId(project, checkout, annotationId, undefined, data),
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['getapiprojectsprojectcheckoutscheckoutannotationsannotationId', project, checkout, annotationId] });
         queryClient.invalidateQueries({ queryKey: ['getapiprojectsprojectcheckoutscheckoutannotations', project, checkout] });
@@ -938,7 +1087,7 @@ const apiClient = getApiClient();
     const queryClient = useQueryClient();
 
     return useMutation({
-      mutationFn: (data: unknown) => apiClient.patchapiprojectsprojectcheckoutscheckoutannotationsannotationId(project, checkout, annotationId, data),
+      mutationFn: (data: unknown) => apiClient.patchapiprojectsprojectcheckoutscheckoutannotationsannotationId(project, checkout, annotationId, undefined, data),
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['getapiprojectsprojectcheckoutscheckoutannotationsannotationId', project, checkout, annotationId] });
         queryClient.invalidateQueries({ queryKey: ['getapiprojectsprojectcheckoutscheckoutannotations', project, checkout] });
@@ -982,7 +1131,7 @@ const apiClient = getApiClient();
     const queryClient = useQueryClient();
 
     return useMutation({
-      mutationFn: (data: unknown) => apiClient.postapiprojectsprojectcheckoutscheckoutannotationsannotationIdreplies(project, checkout, annotationId, data),
+      mutationFn: (data: unknown) => apiClient.postapiprojectsprojectcheckoutscheckoutannotationsannotationIdreplies(project, checkout, annotationId, undefined, data),
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['getapiprojectsprojectcheckoutscheckoutannotationsannotationIdreplies', project, checkout, annotationId] });
       },

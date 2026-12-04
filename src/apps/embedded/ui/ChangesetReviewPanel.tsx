@@ -91,6 +91,7 @@ import { canDo } from '../data/changesetPurpose';
 import { DriftApplyNote } from './DriftNotice';
 import { CommitProgressBar } from './CommitProgressBar';
 import { markOwnCommit, useCommitProgress } from '../data/commitProgress';
+import { useChangesetAnnotations } from '../data/useAnnotations';
 
 /**
  * The bulk keep's label: "Keep all N" before anything is decided, "Keep the
@@ -465,6 +466,8 @@ function SummaryCard({
   // The moves the server allows (a verification record: Discard only).
   const canApply = canDo(detail, 'commit');
   const canDiscard = canDo(detail, 'discard');
+  // Annotations staged in this changeset land with it (#649).
+  const stagedAnnotations = useChangesetAnnotations(detail.id).data?.length ?? 0;
 
   // "Keep the other N": undecided changes, except blocked deletes (keeping
   // one deletes its links too, which wants its own look).
@@ -680,6 +683,7 @@ function SummaryCard({
         pairs={model.pairs}
         local={local}
         drift={canApply ? detail.drift : undefined}
+        annotations={stagedAnnotations}
       />
       <ConfirmDialog
         isOpen={confirming === 'discard'}
@@ -721,6 +725,7 @@ export function ChangesetReviewPanel({
   const [result, setResult] = useState<ChangesetActionResult | null>(null);
   const [toast, setToast] = useState<ToastState>({ open: false, variant: 'success', title: '' });
   const clearLocal = useLocalReviewStore((s) => s.clear);
+  const landedAnnotations = useChangesetAnnotations(detail.status === 'committed' ? detail.id : null).data?.length ?? 0;
 
   // Who decided the changes (codebase_extract): empty when none says, and then no filter is offered.
   const originOptions = useMemo(() => (model ? originFilterOptions(model.items.map((i) => i.record)) : []), [model]);
@@ -777,6 +782,7 @@ export function ChangesetReviewPanel({
           linksDeleted={result?.linksDeleted}
           // Verdicts kept in this browser are cleared on Apply, so only the server's record can say.
           undecidedLanded={review.mode === 'server' ? model.apply.undecided.length : undefined}
+          annotationsLanded={landedAnnotations}
         />
       )}
       {detail.status === 'discarded' && (

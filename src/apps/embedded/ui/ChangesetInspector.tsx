@@ -21,6 +21,8 @@
  * quiet line; "couldn't be checked" said plainly; a verification record's
  * message as information.
  *
+ * Annotations staged in the changeset (`ChangesetAnnotations`, #649) list under the blast radius.
+ *
  * Above them, a blast-radius summary (`BlastRadius`): how many elements outside
  * the changeset its changes reach, per layer, at the inspector's follow depth
  * — the same reach the canvas's Impact tab draws as lanes.
@@ -36,6 +38,7 @@ import { useUiStore } from './uiStore';
 import { layerColor, layerLabel } from './domain';
 import { ChangeInspector } from './ChangeInspector';
 import { ErrorBoundary } from './ErrorBoundary';
+import { ChangesetAnnotations } from './ChangesetAnnotations';
 import { DriftSection } from './DriftNotice';
 import { useModel } from '../data/useModel';
 import { useChangesetImpact } from '../data/changesetImpact';
@@ -224,6 +227,7 @@ export function ChangesetInspector() {
               model={review.model}
               review={review}
               staged={detail.status === 'staged'}
+              changesetId={detail.id}
               outcome={outcomeOf(detail.status)}
             />
           </ErrorBoundary>
@@ -328,6 +332,8 @@ export function ChangesetInspector() {
             />
 
             <BlastRadius detail={detail} />
+
+            <ChangesetAnnotations changesetId={detail.id} status={detail.status} model={review.model} />
 
             {detail.status === 'staged' && (
               <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.5, color: 'rgb(var(--canvas-fg-2))' }}>
