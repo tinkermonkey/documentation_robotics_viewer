@@ -666,3 +666,25 @@ describe('NavTree — on the Sidebar', () => {
     expect(row).toHaveAttribute('title', row.getAttribute('aria-label'));
   });
 });
+
+describe('NavTree — nested Architecture rows', () => {
+  it('collapses and re-opens a row with nested parts', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<NavTree />);
+    await user.click((await screen.findByText('Architecture')).closest('button')!);
+    await waitFor(() => expect(c4Rows().length).toBeGreaterThan(0));
+    const collapse = await screen.findAllByRole('button', { name: /^Collapse / });
+    const toggle = collapse.find((b) => b.closest('.sidebar__row')?.querySelector('[data-testid^="nav-c4-"]'))!;
+    expect(toggle).toBeDefined();
+    const ids = c4Rows().map((r) => r.getAttribute('data-testid')!);
+    const total = ids.length;
+    await user.click(toggle);
+    expect(c4Rows().length).toBeLessThan(total);
+    // A nested scope drawn from elsewhere (breadcrumb, link) opens its ancestors.
+    const hiddenId = ids.find((id) => !screen.queryByTestId(id))!.replace('nav-c4-', '');
+    act(() => useUiStore.getState().showC4('component', hiddenId));
+    await waitFor(() => expect(c4Rows().length).toBe(total));
+    await user.click(screen.getAllByRole('button', { name: /^Collapse / }).find((b) => b.closest('.sidebar__row')?.querySelector('[data-testid^="nav-c4-"]'))!);
+    expect(c4Rows().length).toBeLessThan(total);
+  });
+});

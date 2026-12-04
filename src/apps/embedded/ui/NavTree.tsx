@@ -441,7 +441,7 @@ export function NavTree() {
   useEffect(() => {
     if (!drawn) return;
     const ancestors: string[] = [];
-    for (let id = c4ParentOf.get(drawn); id; id = c4ParentOf.get(id.replace(/^c4row:/, ''))) ancestors.push(id);
+    for (let id = c4ParentOf.get(drawn); id; id = c4ParentOf.get(id)) ancestors.push(c4RowId(id));
     if (ancestors.length === 0) return;
     setClosedC4((prev) => {
       if (!ancestors.some((id) => prev.has(id))) return prev;
