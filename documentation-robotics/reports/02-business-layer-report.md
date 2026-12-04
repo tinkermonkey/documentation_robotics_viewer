@@ -18,8 +18,8 @@ Business processes, functions, roles, and services.
 | ------------------------- | ----- |
 | Elements                  | 14    |
 | Intra-Layer Relationships | 16    |
-| Inter-Layer Relationships | 188   |
-| Inbound Relationships     | 181   |
+| Inter-Layer Relationships | 194   |
+| Inbound Relationships     | 187   |
 | Outbound Relationships    | 7     |
 
 **Cross-Layer References**:
@@ -251,6 +251,12 @@ flowchart TB
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-before-apply-on-a-newer-dr-cli-words-a-drifted-plan-with-no-listed-overlaps-bcda36e2`                               | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-before-apply-says-plainly-when-drift-could-not-be-checked-without-holding-apply`                                    | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-before-apply-shows-no-drift-badge-on-a-verification-record-or-on-content-free-drift`                                | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-reads-the-rest-of-the-base-84aea15c`                       | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-a-changeset-was-re-c3e5e294`                          | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-it-for-content-free-77239ea4`                         | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-so-when-the-next-page-6a4ccb45`                       | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-nothing-about-drift-3434d880`                        | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-what-landing-did-about-3bdd6f01`                     | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-progress-while-apply-commits-drops-the-stopped-bar-once-a-decision-changes-after-a-refusal`                               | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-progress-while-apply-commits-is-indeterminate-until-the-server-reports-then-fills-with-the-6367e235`                      | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-progress-while-apply-commits-shows-a-refusal-inline-after-the-progress-it-got-to`                                         | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
@@ -608,6 +614,12 @@ Review a changeset before it lands, change by change: each change labelled with 
 | inter-layer | `testing.testcasesketch.review-drift-before-apply-on-a-newer-dr-cli-words-a-drifted-plan-with-no-listed-overlaps-bcda36e2`                               | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.review-drift-before-apply-says-plainly-when-drift-could-not-be-checked-without-holding-apply`                                    | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.review-drift-before-apply-shows-no-drift-badge-on-a-verification-record-or-on-content-free-drift`                                | `tests`    | inbound   |
+| inter-layer | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-reads-the-rest-of-the-base-84aea15c`                       | `tests`    | inbound   |
+| inter-layer | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-a-changeset-was-re-c3e5e294`                          | `tests`    | inbound   |
+| inter-layer | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-it-for-content-free-77239ea4`                         | `tests`    | inbound   |
+| inter-layer | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-so-when-the-next-page-6a4ccb45`                       | `tests`    | inbound   |
+| inter-layer | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-nothing-about-drift-3434d880`                        | `tests`    | inbound   |
+| inter-layer | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-what-landing-did-about-3bdd6f01`                     | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.review-progress-while-apply-commits-drops-the-stopped-bar-once-a-decision-changes-after-a-refusal`                               | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.review-progress-while-apply-commits-is-indeterminate-until-the-server-reports-then-fills-with-the-6367e235`                      | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.review-progress-while-apply-commits-shows-a-refusal-inline-after-the-progress-it-got-to`                                         | `tests`    | inbound   |
@@ -671,4 +683,4 @@ Browse and inspect layer specification schemas to understand the architecture me
 
 ---
 
-Generated: 2026-11-25T14:21:11.200Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:32:47.147Z | Model Version: 0.1.0

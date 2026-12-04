@@ -367,7 +367,7 @@ application.applicationservice.use-changesets:
   type: applicationservice
   layer_id: application
   name: useChangesets
-  description: React Query hooks over GET /api/changesets and /api/changesets/:id (with each changeset's purpose, allowed actions and base drift, validated; the plan a verification record verifies and, in the detail, what its extraction read), Apply (commit) and Discard with their refusal messages, including the 409 for a verification record; useLiveChangesetUpdates refetches on changesets.updated, which the server also sends after a model reload, so drift stays current.
+  description: React Query hooks over GET /api/changesets and /api/changesets/:id (with each changeset's purpose, allowed actions and base drift, validated; the plan a verification record verifies and, in the detail, what its extraction read), Apply (commit) and Discard with their refusal messages, including the 409 for a verification record; toActionResult validates the commit result's drift; useDriftBasePages reads the pages of base changes after the first on request (driftOffset, driftLimit); useLiveChangesetUpdates refetches on changesets.updated, which the server also sends after a model reload, so drift stays current.
   attributes:
     serviceType: synchronous
   source_reference:
@@ -633,7 +633,7 @@ application.applicationservice.changeset-drift:
   type: applicationservice
   layer_id: application
   name: Changeset Drift
-  description: "Reads a changeset's base drift from the dr CLI's changeset endpoints (drift on GET /api/changesets and /api/changesets/:id): state (none, content-free, drifted, not-applicable, unknown), blocksCommit and the server's message, and on the detail the overlaps and what changed in the base (counts, per-layer, cut lists with truncated). Validated from the wire like tier1.ts: malformed values are dropped, an older dr CLI's missing drift reads as none known. driftTone says whether drift is a problem to warn about (blocks a commit), a quiet note (content-free), unchecked (unknown) or nothing to show."
+  description: "Reads a changeset's base drift from the dr CLI's changeset endpoints (drift on GET /api/changesets and /api/changesets/:id): state (none, content-free, drifted, not-applicable, unknown), blocksCommit and the server's message, and on the detail the overlaps, when the changeset was re-baselined (rebaselined: when and how often) and what changed in the base (counts, per-layer, lists that are a page with truncated). mergeBaseChanges folds the next page into what is shown. toCommitDrift reads the drift a commit result carries when it landed over drift. Validated from the wire like tier1.ts: malformed values are dropped, an older dr CLI's missing drift reads as none known. driftTone says whether drift is a problem to warn about (blocks a commit), a quiet note (content-free), unchecked (unknown) or nothing to show."
   attributes:
     serviceType: synchronous
   source_reference:

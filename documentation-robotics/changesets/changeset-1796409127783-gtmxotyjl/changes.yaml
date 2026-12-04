@@ -1,0 +1,468 @@
+- type: add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-reads-the-rest-of-the-base-84aea15c
+  layerName: testing
+  after:
+    id: a7be4b58-c5d3-41b2-a57a-5e7f7fb70b7b
+    path: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-reads-the-rest-of-the-base-84aea15c
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: review — drift detail (re-baselined, paged base changes, landed over drift) > reads the rest of the base changes a page at a time until there are none (#651)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: review — drift detail (re-baselined, paged base changes, landed over drift) > reads the rest of the base changes a page at a time until there are none (#651)
+    metadata:
+      created_at: 2026-12-04T18:32:07.005Z
+      updated_at: 2026-12-04T18:32:07.005Z
+      version: 1
+  timestamp: 2026-12-04T18:32:07.795Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:suggestion
+    suggestedBy: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-a-changeset-was-re-c3e5e294
+  layerName: testing
+  after:
+    id: 79f70d85-4b0b-47ff-94a1-821cd92c7acb
+    path: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-a-changeset-was-re-c3e5e294
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: review — drift detail (re-baselined, paged base changes, landed over drift) > says a changeset was re-baselined, and that its overlaps remain (#650)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: review — drift detail (re-baselined, paged base changes, landed over drift) > says a changeset was re-baselined, and that its overlaps remain (#650)
+    metadata:
+      created_at: 2026-12-04T18:32:07.005Z
+      updated_at: 2026-12-04T18:32:07.005Z
+      version: 1
+  timestamp: 2026-12-04T18:32:07.795Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:suggestion
+    suggestedBy: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-it-for-content-free-77239ea4
+  layerName: testing
+  after:
+    id: 24d4abbc-06b8-4ca3-8253-0ea1360504f2
+    path: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-it-for-content-free-77239ea4
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: review — drift detail (re-baselined, paged base changes, landed over drift) > says it for content-free drift too, and drops a malformed one
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: review — drift detail (re-baselined, paged base changes, landed over drift) > says it for content-free drift too, and drops a malformed one
+    metadata:
+      created_at: 2026-12-04T18:32:07.005Z
+      updated_at: 2026-12-04T18:32:07.005Z
+      version: 1
+  timestamp: 2026-12-04T18:32:07.795Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:suggestion
+    suggestedBy: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-so-when-the-next-page-6a4ccb45
+  layerName: testing
+  after:
+    id: 3d4843a0-3974-4057-b269-8513de5a9d73
+    path: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-so-when-the-next-page-6a4ccb45
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: review — drift detail (re-baselined, paged base changes, landed over drift) > says so when the next page cannot be read, and keeps what it has
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: review — drift detail (re-baselined, paged base changes, landed over drift) > says so when the next page cannot be read, and keeps what it has
+    metadata:
+      created_at: 2026-12-04T18:32:07.005Z
+      updated_at: 2026-12-04T18:32:07.005Z
+      version: 1
+  timestamp: 2026-12-04T18:32:07.795Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    rule: project:suggestion
+    suggestedBy: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-nothing-about-drift-3434d880
+  layerName: testing
+  after:
+    id: d4fa78d7-d8aa-456d-a707-d49d2a41e851
+    path: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-nothing-about-drift-3434d880
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: review — drift detail (re-baselined, paged base changes, landed over drift) > shows nothing about drift after an Apply that landed over none
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: review — drift detail (re-baselined, paged base changes, landed over drift) > shows nothing about drift after an Apply that landed over none
+    metadata:
+      created_at: 2026-12-04T18:32:07.005Z
+      updated_at: 2026-12-04T18:32:07.005Z
+      version: 1
+  timestamp: 2026-12-04T18:32:07.795Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    rule: project:suggestion
+    suggestedBy: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-what-landing-did-about-3bdd6f01
+  layerName: testing
+  after:
+    id: 16129682-b939-4481-93ee-f745f4b6be83
+    path: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-what-landing-did-about-3bdd6f01
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: review — drift detail (re-baselined, paged base changes, landed over drift) > shows what landing did about drift from the commit result (#652)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: review — drift detail (re-baselined, paged base changes, landed over drift) > shows what landing did about drift from the commit result (#652)
+    metadata:
+      created_at: 2026-12-04T18:32:07.005Z
+      updated_at: 2026-12-04T18:32:07.005Z
+      version: 1
+  timestamp: 2026-12-04T18:32:07.795Z
+  sequenceNumber: 5
+  origin:
+    by: agent
+    rule: project:suggestion
+    suggestedBy: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.changeset-drift-folds-the-next-page-of-base-changes-into-what-is-shown
+  layerName: testing
+  after:
+    id: d89b9dd1-a5ea-474b-b495-4f504e64040f
+    path: testing.testcasesketch.changeset-drift-folds-the-next-page-of-base-changes-into-what-is-shown
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: changesetDrift > folds the next page of base changes into what is shown
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/changesetDrift.spec.ts
+          symbol: changesetDrift > folds the next page of base changes into what is shown
+    metadata:
+      created_at: 2026-12-04T18:32:07.005Z
+      updated_at: 2026-12-04T18:32:07.005Z
+      version: 1
+  timestamp: 2026-12-04T18:32:07.795Z
+  sequenceNumber: 6
+  origin:
+    by: agent
+    rule: project:suggestion
+    suggestedBy: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.changeset-drift-reads-the-drift-a-commit-landed-over-and-nothing-malformed
+  layerName: testing
+  after:
+    id: e35164aa-9ccf-4ad4-b8a7-85957e53b43c
+    path: testing.testcasesketch.changeset-drift-reads-the-drift-a-commit-landed-over-and-nothing-malformed
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: changesetDrift > reads the drift a commit landed over, and nothing malformed
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/changesetDrift.spec.ts
+          symbol: changesetDrift > reads the drift a commit landed over, and nothing malformed
+    metadata:
+      created_at: 2026-12-04T18:32:07.005Z
+      updated_at: 2026-12-04T18:32:07.005Z
+      version: 1
+  timestamp: 2026-12-04T18:32:07.795Z
+  sequenceNumber: 7
+  origin:
+    by: agent
+    rule: project:suggestion
+    suggestedBy: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.changeset-drift-reads-when-a-changeset-was-re-baselined-and-drops-a-malformed-record
+  layerName: testing
+  after:
+    id: a8f6d8af-0041-40c9-b314-066807fadc5b
+    path: testing.testcasesketch.changeset-drift-reads-when-a-changeset-was-re-baselined-and-drops-a-malformed-record
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: changesetDrift > reads when a changeset was re-baselined, and drops a malformed record
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/changesetDrift.spec.ts
+          symbol: changesetDrift > reads when a changeset was re-baselined, and drops a malformed record
+    metadata:
+      created_at: 2026-12-04T18:32:07.005Z
+      updated_at: 2026-12-04T18:32:07.005Z
+      version: 1
+  timestamp: 2026-12-04T18:32:07.795Z
+  sequenceNumber: 8
+  origin:
+    by: agent
+    rule: project:suggestion
+    suggestedBy: js_test_case_call
+- type: relationship-add
+  elementId: testing.testcasesketch.changeset-drift-folds-the-next-page-of-base-changes-into-what-is-shown::tests::application.applicationservice.changeset-drift
+  layerName: testing
+  after:
+    source: testing.testcasesketch.changeset-drift-folds-the-next-page-of-base-changes-into-what-is-shown
+    target: application.applicationservice.changeset-drift
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T18:32:21.248Z
+  sequenceNumber: 9
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.changeset-drift-reads-the-drift-a-commit-landed-over-and-nothing-malformed::tests::application.applicationservice.changeset-drift
+  layerName: testing
+  after:
+    source: testing.testcasesketch.changeset-drift-reads-the-drift-a-commit-landed-over-and-nothing-malformed
+    target: application.applicationservice.changeset-drift
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T18:32:21.248Z
+  sequenceNumber: 10
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.changeset-drift-reads-when-a-changeset-was-re-baselined-and-drops-a-malformed-record::tests::application.applicationservice.changeset-drift
+  layerName: testing
+  after:
+    source: testing.testcasesketch.changeset-drift-reads-when-a-changeset-was-re-baselined-and-drops-a-malformed-record
+    target: application.applicationservice.changeset-drift
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T18:32:21.248Z
+  sequenceNumber: 11
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-reads-the-rest-of-the-base-84aea15c::tests::business.businessservice.changeset-review
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-reads-the-rest-of-the-base-84aea15c
+    target: business.businessservice.changeset-review
+    predicate: tests
+    layer: testing
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T18:32:21.248Z
+  sequenceNumber: 12
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-reads-the-rest-of-the-base-84aea15c::tests::ux.subview.changeset-inspector
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-reads-the-rest-of-the-base-84aea15c
+    target: ux.subview.changeset-inspector
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:32:21.248Z
+  sequenceNumber: 13
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-a-changeset-was-re-c3e5e294::tests::business.businessservice.changeset-review
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-a-changeset-was-re-c3e5e294
+    target: business.businessservice.changeset-review
+    predicate: tests
+    layer: testing
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T18:32:21.248Z
+  sequenceNumber: 14
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-a-changeset-was-re-c3e5e294::tests::ux.subview.changeset-inspector
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-a-changeset-was-re-c3e5e294
+    target: ux.subview.changeset-inspector
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:32:21.248Z
+  sequenceNumber: 15
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-it-for-content-free-77239ea4::tests::business.businessservice.changeset-review
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-it-for-content-free-77239ea4
+    target: business.businessservice.changeset-review
+    predicate: tests
+    layer: testing
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T18:32:21.248Z
+  sequenceNumber: 16
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-it-for-content-free-77239ea4::tests::ux.subview.changeset-inspector
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-it-for-content-free-77239ea4
+    target: ux.subview.changeset-inspector
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:32:21.248Z
+  sequenceNumber: 17
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-so-when-the-next-page-6a4ccb45::tests::business.businessservice.changeset-review
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-so-when-the-next-page-6a4ccb45
+    target: business.businessservice.changeset-review
+    predicate: tests
+    layer: testing
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T18:32:21.248Z
+  sequenceNumber: 18
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-so-when-the-next-page-6a4ccb45::tests::ux.subview.changeset-inspector
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-so-when-the-next-page-6a4ccb45
+    target: ux.subview.changeset-inspector
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:32:21.248Z
+  sequenceNumber: 19
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-nothing-about-drift-3434d880::tests::business.businessservice.changeset-review
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-nothing-about-drift-3434d880
+    target: business.businessservice.changeset-review
+    predicate: tests
+    layer: testing
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T18:32:21.248Z
+  sequenceNumber: 20
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-nothing-about-drift-3434d880::tests::ux.subview.changeset-inspector
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-nothing-about-drift-3434d880
+    target: ux.subview.changeset-inspector
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:32:21.248Z
+  sequenceNumber: 21
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-what-landing-did-about-3bdd6f01::tests::business.businessservice.changeset-review
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-what-landing-did-about-3bdd6f01
+    target: business.businessservice.changeset-review
+    predicate: tests
+    layer: testing
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T18:32:21.248Z
+  sequenceNumber: 22
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-what-landing-did-about-3bdd6f01::tests::ux.subview.changeset-inspector
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-what-landing-did-about-3bdd6f01
+    target: ux.subview.changeset-inspector
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:32:21.248Z
+  sequenceNumber: 23
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS

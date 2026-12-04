@@ -18,8 +18,8 @@ User interface components, screens, and user experience elements.
 | ------------------------- | ----- |
 | Elements                  | 51    |
 | Intra-Layer Relationships | 36    |
-| Inter-Layer Relationships | 622   |
-| Inbound Relationships     | 574   |
+| Inter-Layer Relationships | 628   |
+| Inbound Relationships     | 580   |
 | Outbound Relationships    | 48    |
 
 **Cross-Layer References**:
@@ -620,6 +620,12 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.subview`          | `testing.testcasesketch.review-drift-before-apply-says-plainly-when-drift-could-not-be-checked-without-holding-apply`                                    | `ux.subview.changeset-review-list`                              | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent` | `testing.testcasesketch.review-drift-before-apply-shows-no-drift-badge-on-a-verification-record-or-on-content-free-drift`                                | `ux.librarycomponent.drift-notice`                              | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`          | `testing.testcasesketch.review-drift-before-apply-shows-no-drift-badge-on-a-verification-record-or-on-content-free-drift`                                | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`          | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-reads-the-rest-of-the-base-84aea15c`                       | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`          | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-a-changeset-was-re-c3e5e294`                          | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`          | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-it-for-content-free-77239ea4`                         | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`          | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-so-when-the-next-page-6a4ccb45`                       | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`          | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-nothing-about-drift-3434d880`                        | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`          | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-what-landing-did-about-3bdd6f01`                     | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`          | `testing.testcasesketch.review-progress-while-apply-commits-drops-the-stopped-bar-once-a-decision-changes-after-a-refusal`                               | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`          | `testing.testcasesketch.review-progress-while-apply-commits-is-indeterminate-until-the-server-reports-then-fills-with-the-6367e235`                      | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`          | `testing.testcasesketch.review-progress-while-apply-commits-shows-a-refusal-inline-after-the-progress-it-got-to`                                         | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
@@ -840,7 +846,7 @@ ui/CommitProgressBar.tsx: a Heimdall ProgressBar for a commit in flight. Determi
 
 **Type**: `librarycomponent`
 
-How a changeset's base drift reads in the Changesets view: the 'Base changed since this was staged' badge (inbox card, canvas header, inspector) for a plan whose drift blocks a commit, the summary card's note before Apply (the server will likely refuse the commit; ask DrBot to restage; the viewer can't land it anyway, the commit route takes no force; Apply stays enabled), and the inspector overview's drift section (message, the staged changes the base now overlaps, per-layer base change counts, a cut list said as cut). Content-free drift is a quiet note, unknown says it couldn't be checked, a verification record or settled changeset only shows the server's message.
+How a changeset's base drift reads in the Changesets view: the 'Base changed since this was staged' badge (inbox card, canvas header, inspector) for a plan whose drift blocks a commit, the summary card's note before Apply (the server will likely refuse the commit; ask DrBot to restage; the viewer can't land it anyway, the commit route takes no force; Apply stays enabled), and the inspector overview's drift section (message, the staged changes the base now overlaps, a note when the changeset was re-baselined, per-layer base change counts, a cut list said as cut with Show more to read the next page). Content-free drift is a quiet note, unknown says it couldn't be checked, a verification record or settled changeset only shows the server's message. The overlap list also serves the applied card, which shows what landing did about drift.
 
 #### Attributes
 
@@ -1523,6 +1529,12 @@ The Changesets view's right pane: status, the drift badge and base-drift section
 | inter-layer | `testing.testcasesketch.review-drift-before-apply-on-a-newer-dr-cli-words-a-drifted-plan-with-no-listed-overlaps-bcda36e2`                               | `tests`   | inbound   |
 | inter-layer | `testing.testcasesketch.review-drift-before-apply-says-plainly-when-drift-could-not-be-checked-without-holding-apply`                                    | `tests`   | inbound   |
 | inter-layer | `testing.testcasesketch.review-drift-before-apply-shows-no-drift-badge-on-a-verification-record-or-on-content-free-drift`                                | `tests`   | inbound   |
+| inter-layer | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-reads-the-rest-of-the-base-84aea15c`                       | `tests`   | inbound   |
+| inter-layer | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-a-changeset-was-re-c3e5e294`                          | `tests`   | inbound   |
+| inter-layer | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-it-for-content-free-77239ea4`                         | `tests`   | inbound   |
+| inter-layer | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-so-when-the-next-page-6a4ccb45`                       | `tests`   | inbound   |
+| inter-layer | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-nothing-about-drift-3434d880`                        | `tests`   | inbound   |
+| inter-layer | `testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-what-landing-did-about-3bdd6f01`                     | `tests`   | inbound   |
 | inter-layer | `testing.testcasesketch.review-progress-while-apply-commits-drops-the-stopped-bar-once-a-decision-changes-after-a-refusal`                               | `tests`   | inbound   |
 | inter-layer | `testing.testcasesketch.review-progress-while-apply-commits-is-indeterminate-until-the-server-reports-then-fills-with-the-6367e235`                      | `tests`   | inbound   |
 | inter-layer | `testing.testcasesketch.review-progress-while-apply-commits-shows-a-refusal-inline-after-the-progress-it-got-to`                                         | `tests`   | inbound   |
@@ -2339,4 +2351,4 @@ The search box in the topbar and its results popup, an overlay below it listing 
 
 ---
 
-Generated: 2026-12-04T18:10:01.063Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:32:47.147Z | Model Version: 0.1.0

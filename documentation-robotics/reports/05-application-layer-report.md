@@ -18,8 +18,8 @@ Application components, services, and interactions.
 | ------------------------- | ----- |
 | Elements                  | 77    |
 | Intra-Layer Relationships | 132   |
-| Inter-Layer Relationships | 1108  |
-| Inbound Relationships     | 875   |
+| Inter-Layer Relationships | 1111  |
+| Inbound Relationships     | 878   |
 | Outbound Relationships    | 233   |
 
 **Cross-Layer References**:
@@ -592,11 +592,14 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.changeset-action-error-message-falls-back-to-the-raw-body-then-the-error-message`                                              | `application.applicationservice.use-changesets`                     | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.changeset-action-error-message-returns-the-servers-error-message`                                                              | `application.applicationservice.generated-api-client`               | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.changeset-action-error-message-returns-the-servers-error-message`                                                              | `application.applicationservice.use-changesets`                     | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.changeset-drift-folds-the-next-page-of-base-changes-into-what-is-shown`                                                        | `application.applicationservice.changeset-drift`                    | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.changeset-drift-keeps-the-details-overlaps-and-base-changes-dropping-malformed-entries`                                        | `application.applicationservice.changeset-drift`                    | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.changeset-drift-reads-a-missing-blocks-commit-deprecated-as-false-but-drops-a-non-boolean-one`                                 | `application.applicationservice.changeset-drift`                    | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.changeset-drift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-not-checked-the-page-8489ed02`                        | `application.applicationservice.changeset-drift`                    | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.changeset-drift-reads-no-drift-from-an-older-dr-cli`                                                                           | `application.applicationservice.changeset-drift`                    | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.changeset-drift-reads-the-drift-a-commit-landed-over-and-nothing-malformed`                                                    | `application.applicationservice.changeset-drift`                    | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.changeset-drift-reads-the-summary-and-drops-a-malformed-drift`                                                                 | `application.applicationservice.changeset-drift`                    | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.changeset-drift-reads-when-a-changeset-was-re-baselined-and-drops-a-malformed-record`                                          | `application.applicationservice.changeset-drift`                    | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.changeset-drift-tells-a-blocking-drift-from-a-quiet-note-and-an-unchecked-one`                                                 | `application.applicationservice.changeset-drift`                    | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.changeset-groups-puts-staged-changesets-in-open-and-every-other-status-in-closed`                                              | `application.applicationservice.nav-tree-changeset-groups`          | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.changeset-groups-puts-staged-changesets-in-open-and-every-other-status-in-closed`                                              | `application.applicationservice.nav-tree-groups`                    | `application` | `tests`      | many-to-many | medium   |
@@ -2026,7 +2029,7 @@ Tier 1 wire types aliased from the generated client, and the checks that keep a 
 
 **Type**: `applicationservice`
 
-Reads a changeset's base drift from the dr CLI's changeset endpoints (drift on GET /api/changesets and /api/changesets/:id): state (none, content-free, drifted, not-applicable, unknown), blocksCommit and the server's message, and on the detail the overlaps and what changed in the base (counts, per-layer, cut lists with truncated). Validated from the wire like tier1.ts: malformed values are dropped, an older dr CLI's missing drift reads as none known. driftTone says whether drift is a problem to warn about (blocks a commit), a quiet note (content-free), unchecked (unknown) or nothing to show.
+Reads a changeset's base drift from the dr CLI's changeset endpoints (drift on GET /api/changesets and /api/changesets/:id): state (none, content-free, drifted, not-applicable, unknown), blocksCommit and the server's message, and on the detail the overlaps, when the changeset was re-baselined (rebaselined: when and how often) and what changed in the base (counts, per-layer, lists that are a page with truncated). mergeBaseChanges folds the next page into what is shown. toCommitDrift reads the drift a commit result carries when it landed over drift. Validated from the wire like tier1.ts: malformed values are dropped, an older dr CLI's missing drift reads as none known. driftTone says whether drift is a problem to warn about (blocks a commit), a quiet note (content-free), unchecked (unknown) or nothing to show.
 
 #### Attributes
 
@@ -2040,11 +2043,14 @@ Reads a changeset's base drift from the dr CLI's changeset endpoints (drift on G
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `business.businessservice.changeset-review`                                                                                     | `realizes`   | outbound  |
 | inter-layer | `motivation.requirement.drift-shows-before-apply`                                                                               | `satisfies`  | outbound  |
+| inter-layer | `testing.testcasesketch.changeset-drift-folds-the-next-page-of-base-changes-into-what-is-shown`                                 | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-drift-keeps-the-details-overlaps-and-base-changes-dropping-malformed-entries`                 | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-drift-reads-a-missing-blocks-commit-deprecated-as-false-but-drops-a-non-boolean-one`          | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-drift-reads-a-newer-dr-cli-consequence-and-resolve-per-overlap-not-checked-the-page-8489ed02` | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-drift-reads-no-drift-from-an-older-dr-cli`                                                    | `tests`      | inbound   |
+| inter-layer | `testing.testcasesketch.changeset-drift-reads-the-drift-a-commit-landed-over-and-nothing-malformed`                             | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-drift-reads-the-summary-and-drops-a-malformed-drift`                                          | `tests`      | inbound   |
+| inter-layer | `testing.testcasesketch.changeset-drift-reads-when-a-changeset-was-re-baselined-and-drops-a-malformed-record`                   | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-drift-tells-a-blocking-drift-from-a-quiet-note-and-an-unchecked-one`                          | `tests`      | inbound   |
 | inter-layer | `testing.testcoveragetarget.service-and-store-unit-test-coverage`                                                               | `covers`     | inbound   |
 | intra-layer | `application.applicationservice.generated-api-client`                                                                           | `depends-on` | outbound  |
@@ -3640,7 +3646,7 @@ Per-change verdicts (keep, drop, ask) through PUT /api/changesets/:id/review, op
 
 **Type**: `applicationservice`
 
-React Query hooks over GET /api/changesets and /api/changesets/:id (with each changeset's purpose, allowed actions and base drift, validated; the plan a verification record verifies and, in the detail, what its extraction read), Apply (commit) and Discard with their refusal messages, including the 409 for a verification record; useLiveChangesetUpdates refetches on changesets.updated, which the server also sends after a model reload, so drift stays current.
+React Query hooks over GET /api/changesets and /api/changesets/:id (with each changeset's purpose, allowed actions and base drift, validated; the plan a verification record verifies and, in the detail, what its extraction read), Apply (commit) and Discard with their refusal messages, including the 409 for a verification record; toActionResult validates the commit result's drift; useDriftBasePages reads the pages of base changes after the first on request (driftOffset, driftLimit); useLiveChangesetUpdates refetches on changesets.updated, which the server also sends after a model reload, so drift stays current.
 
 #### Attributes
 
@@ -4041,4 +4047,4 @@ Manages the persistent WebSocket connection to the DR CLI's central process (/ws
 
 ---
 
-Generated: 2026-12-04T18:10:01.063Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:32:47.147Z | Model Version: 0.1.0

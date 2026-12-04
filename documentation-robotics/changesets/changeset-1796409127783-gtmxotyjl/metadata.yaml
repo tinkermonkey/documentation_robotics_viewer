@@ -1,0 +1,19 @@
+id: changeset-1796409127783-gtmxotyjl
+name: extract-16c343d..b6ffcf3
+description: "As-built record of the code that shows the rest of drift (#650, #651, #652)."
+created: 2026-12-04T18:32:07.792Z
+modified: 2026-12-04T18:32:47.211Z
+status: recorded
+baseSnapshot: v2:sha256:885f8f21538491dca81872c7a894bc6e9dfd170c35325c9af0ac0ada752ddffb
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796409065825-xmy6yt8as
+scope:
+  since: origin/main
+  codeCommit: b6ffcf3dde0ba85de3a9f7a8347d23502222b3de
+stats:
+  additions: 24
+  modifications: 0
+  deletions: 0
+lastSequence: 23
