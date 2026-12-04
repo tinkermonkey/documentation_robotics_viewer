@@ -50,6 +50,9 @@ Works with dr CLI 0.12.0.
 - **The Architecture E2E specs ran against the real mapping for the first time** (found running them on dr CLI 0.12.0):
   the Container diagram spec no longer asserts which technology elements the CLI's mapping leaves out (it is the CLI's
   rule, and 0.12.0 draws them), and the export spec accepts the PNG status's "at 1.88x (too large for 2x)" suffix.
+- **A link naming an element by its dotted id could lose its selection** (found by the Architecture E2E specs in CI against
+  dr CLI 0.12.0): when the C4 mapping answered before the model read, the diagram counted as settled while the dotted id
+  could not yet be resolved, and the link's selection was dropped. It now waits for both reads.
 - **The checkout-unavailable page was unreadable on its dark background** (found in #669): its title and Buttons failed WCAG contrast;
   it now sits on a canvas card.
 - **The API client generator passes a body after the query** (found in #649): an operation with both a query and a body

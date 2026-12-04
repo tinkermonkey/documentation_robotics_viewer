@@ -507,7 +507,7 @@ export function ArchitectureCanvas() {
   const selectC4 = useUiStore((s) => s.selectC4);
   const restoreC4 = useUiStore((s) => s.restoreC4);
 
-  const { derived: raw } = useModel();
+  const { derived: raw, isLoading: modelLoading } = useModel();
   const uuidOf = useCallback((id: string) => buildModelIndex(raw).byEndpoint.get(id)?.id, [raw]);
   const { model, isLoading, isError } = useC4Model();
   // A plan compared with what was built, or else the plain overlay: never both.
@@ -565,7 +565,9 @@ export function ArchitectureCanvas() {
   // A selected box this diagram doesn't draw (a ghost of another changeset, a
   // box the overlay took away) is let go, once the diagram it's checked against
   // is the one that will be drawn.
-  const settled = !isLoading && !isError && !empty && !overlayState.isLoading && !compareState.isLoading;
+  // The model read too: a link's dotted id resolves through it (`uuidOf`), and the mapped graph can answer first,
+  // which dropped the link's selection (found in CI against dr CLI 0.12.0).
+  const settled = !isLoading && !modelLoading && !isError && !empty && !overlayState.isLoading && !compareState.isLoading;
   useEffect(() => {
     if (!settled) return;
     // A link names a scope or box by a model element's id (dotted id or UUID):
