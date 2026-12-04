@@ -22,7 +22,7 @@ ux.subview.changeset-review-list:
   type: subview
   layer_id: ux
   name: Changeset Review List
-  description: "The Changesets view's Review tab: labelled columns, change chips, decision pills and link chains."
+  description: "The Changesets view's Review tab: labelled columns, change chips, decision pills and link chains. A recorded changeset opens as a record of what was built (neutral 'recorded' chip, 'what was built' legend, Discard only). A staged one that something is still writing to shows the still-writing chip and note on the summary card."
   attributes:
     title: Review
   source_reference:
@@ -60,7 +60,7 @@ ux.subview.changeset-inbox:
   type: subview
   layer_id: ux
   name: Changeset Inbox
-  description: "The Changesets view with no changeset open: changesets sorted by purpose and what they need (waiting on you or on DrBot, ready to land as built, verification records paired with their plan), then the history with each one's purpose."
+  description: "The Changesets view with no changeset open: changesets sorted by purpose and what they need (waiting on you or on DrBot, ready to land as built, verification records paired with their plan), then the history with each one's purpose. A recorded changeset (a verification record whose plan landed) sits in the history with a neutral 'recorded' chip, how many changes were built, and a link to the plan it verifies; it is not flagged as needing anything."
   attributes:
     title: Inbox
   source_reference:

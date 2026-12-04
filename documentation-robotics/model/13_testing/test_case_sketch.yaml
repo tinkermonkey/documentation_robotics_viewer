@@ -21560,3 +21560,105 @@ testing.testcasesketch.changeset-drift-reads-when-a-changeset-was-re-baselined-a
     created_at: 2026-12-04T18:32:38.804Z
     updated_at: 2026-12-04T18:32:38.804Z
     version: 1
+testing.testcasesketch.review-recorded-shows-a-record-of-what-was-built-with-discard-only:
+  id: ba010049-4a3b-4d88-94e1-6a84d270388b
+  path: testing.testcasesketch.review-recorded-shows-a-record-of-what-was-built-with-discard-only
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Review: recorded shows a record of what was built with Discard only"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/components/ChangesetReview.spec.tsx
+  metadata:
+    created_at: 2026-12-04T18:41:34.846Z
+    updated_at: 2026-12-04T18:41:34.846Z
+    version: 1
+testing.testcasesketch.review-still-writing-warns-without-holding-apply:
+  id: 9005c22a-361c-4e64-969d-85931a7898f1
+  path: testing.testcasesketch.review-still-writing-warns-without-holding-apply
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Review: still writing warns without holding Apply"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/components/ChangesetReview.spec.tsx
+  metadata:
+    created_at: 2026-12-04T18:41:34.846Z
+    updated_at: 2026-12-04T18:41:34.846Z
+    version: 1
+testing.testcasesketch.review-still-writing-re-reads-on-check-again-and-clears-when-the-evidence-is-gone:
+  id: 500d5caa-7ee3-40b2-b12c-62c9bcb5cf96
+  path: testing.testcasesketch.review-still-writing-re-reads-on-check-again-and-clears-when-the-evidence-is-gone
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Review: still writing re-reads on Check again and clears when the evidence is gone"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/components/ChangesetReview.spec.tsx
+  metadata:
+    created_at: 2026-12-04T18:41:34.846Z
+    updated_at: 2026-12-04T18:41:34.846Z
+    version: 1
+testing.testcasesketch.review-apply-re-reads-the-detail-so-the-dialog-never-shows-an-older-warning:
+  id: 59f2d415-cfba-4f1e-9ae9-6a28d432b4f5
+  path: testing.testcasesketch.review-apply-re-reads-the-detail-so-the-dialog-never-shows-an-older-warning
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Review: Apply re-reads the detail so the dialog never shows an older warning"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/components/ChangesetReview.spec.tsx
+  metadata:
+    created_at: 2026-12-04T18:41:34.847Z
+    updated_at: 2026-12-04T18:41:34.847Z
+    version: 1
+testing.testcasesketch.review-says-nothing-about-writing-when-the-server-reports-none:
+  id: e11796d2-0a88-4662-9151-6706c1e19fed
+  path: testing.testcasesketch.review-says-nothing-about-writing-when-the-server-reports-none
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Review: says nothing about writing when the server reports none"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/components/ChangesetReview.spec.tsx
+  metadata:
+    created_at: 2026-12-04T18:41:34.847Z
+    updated_at: 2026-12-04T18:41:34.847Z
+    version: 1
+testing.testcasesketch.changeset-inbox-files-a-recorded-changeset-under-history-with-its-plan:
+  id: cc288a70-910e-469e-b66b-e20d4b28738a
+  path: testing.testcasesketch.changeset-inbox-files-a-recorded-changeset-under-history-with-its-plan
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Changeset Inbox: files a recorded changeset under History with its plan"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/components/ChangesetInbox.spec.tsx
+  metadata:
+    created_at: 2026-12-04T18:41:34.847Z
+    updated_at: 2026-12-04T18:41:34.847Z
+    version: 1

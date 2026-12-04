@@ -1008,16 +1008,19 @@ export const KIND_COLOR: Record<ChangeKind, 'emerald' | 'cyan' | 'rose'> = {
 /**
  * What became of a settled changeset's changes: every change still listed in
  * a committed changeset landed (those dropped at Apply are tombstones, shown
- * as left out), and none of a discarded one did. Null while it is staged,
+ * as left out), and none of a discarded one did. A `recorded` changeset (a
+ * verification record whose plan landed) holds what was built: `as-built`. Null while it is staged,
  * when the rows show the reviewer's decision instead. A changeset applied
  * without a change-by-change review has no decisions, so showing them there
  * would read "Needs decision" on every row.
  */
-export type ChangeOutcome = 'landed' | 'not-applied';
+export type ChangeOutcome = 'landed' | 'not-applied' | 'as-built';
 
 export function outcomeOf(status: string | undefined): ChangeOutcome | null {
   if (status === 'committed') return 'landed';
   if (status === 'discarded') return 'not-applied';
+  // A verification record whose plan landed: nothing left to decide, and nothing of its own landed.
+  if (status === 'recorded') return 'as-built';
   return null;
 }
 

@@ -18,9 +18,9 @@ Application components, services, and interactions.
 | ------------------------- | ----- |
 | Elements                  | 77    |
 | Intra-Layer Relationships | 132   |
-| Inter-Layer Relationships | 1111  |
+| Inter-Layer Relationships | 1112  |
 | Inbound Relationships     | 878   |
-| Outbound Relationships    | 233   |
+| Outbound Relationships    | 234   |
 
 **Cross-Layer References**:
 
@@ -363,6 +363,7 @@ flowchart TB
 | `application.applicationservice.accesses.data-model.objectschema`                    | `application.applicationservice.use-changesets`                                                                                                        | `data-model.objectschema.changeset-summary`                         | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                    | `application.applicationservice.use-changesets`                                                                                                        | `data-model.objectschema.plan-verification`                         | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`                   | `application.applicationservice.use-changesets`                                                                                                        | `business.businessservice.changeset-review`                         | `business`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`                    | `application.applicationservice.use-changesets`                                                                                                        | `motivation.requirement.writing-in-progress-shows-before-apply`     | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.serves.business.businessprocess`                     | `application.applicationservice.use-changesets`                                                                                                        | `business.businessprocess.changeset-review-flow`                    | `business`    | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`                                      | `application.applicationservice.use-changesets`                                                                                                        | `ux.view.changesets-view`                                           | `ux`          | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`                                      | `application.applicationservice.use-edge-interaction`                                                                                                  | `ux.view.model-view`                                                | `ux`          | `serves`     | many-to-many | medium   |
@@ -2239,7 +2240,7 @@ Reads a changeset's purpose (plan, chat, bootstrap, reconcile, verification) and
 
 **Type**: `applicationservice`
 
-Pure review model over a changeset: review items, groups, cancel-out pairs, effective decisions, drop cascade, conflicts, since-your-review diff and the apply plan. A link item carries each end's name, type, the type's display name, layer and whether this changeset adds it (replacing the 'new source' / 'new target' / 'both ends new' chips); an element item counts its new links out and in. Types read by their display name (#605): the caller passes typeNameOf (the spec's title), else the type id is split into words. Apply needs a decision only where one is required (#573): canApply holds while a blocked delete is undecided, a change waits on DrBot or a drop conflicts, and otherwise undecided changes land as kept (apply.undecided lists them); ready still means every change has a verdict. The commit body is unchanged: drop names only dropped changes, deleteBlockedLinks only kept blocked deletes.
+Pure review model over a changeset: review items, groups, cancel-out pairs, effective decisions, drop cascade, conflicts, since-your-review diff and the apply plan. A link item carries each end's name, type, the type's display name, layer and whether this changeset adds it; an element item counts its new links out and in. Types read by their display name (#605). Apply needs a decision only where one is required (#573): canApply holds while a blocked delete is undecided, a change waits on DrBot or a drop conflicts, and otherwise undecided changes land as kept (apply.undecided lists them); ready still means every change has a verdict. The commit body is unchanged: drop names only dropped changes, deleteBlockedLinks only kept blocked deletes. A recorded changeset's changes read as 'as-built' outcomes (#667).
 
 #### Attributes
 
@@ -3646,7 +3647,7 @@ Per-change verdicts (keep, drop, ask) through PUT /api/changesets/:id/review, op
 
 **Type**: `applicationservice`
 
-React Query hooks over GET /api/changesets and /api/changesets/:id (with each changeset's purpose, allowed actions and base drift, validated; the plan a verification record verifies and, in the detail, what its extraction read), Apply (commit) and Discard with their refusal messages, including the 409 for a verification record; toActionResult validates the commit result's drift; useDriftBasePages reads the pages of base changes after the first on request (driftOffset, driftLimit); useLiveChangesetUpdates refetches on changesets.updated, which the server also sends after a model reload, so drift stays current.
+React Query hooks over GET /api/changesets and /api/changesets/:id (with each changeset's purpose, allowed actions and base drift, validated; the plan a verification record verifies and, in the detail, what its extraction read; for a staged changeset, the stillWriting string with the time it was read), Apply (commit) and Discard with their refusal messages, including the 409 for a verification record; toActionResult validates the commit result's drift; useDriftBasePages reads the pages of base changes after the first on request (driftOffset, driftLimit); useRefreshChangeset reads one changeset's detail again (Check again, and as Apply opens); useLiveChangesetUpdates refetches on changesets.updated, which the server also sends after a model reload, so drift stays current.
 
 #### Attributes
 
@@ -3665,6 +3666,7 @@ React Query hooks over GET /api/changesets and /api/changesets/:id (with each ch
 | inter-layer | `data-model.objectschema.changeset-summary`                                                                               | `accesses`   | outbound  |
 | inter-layer | `data-model.objectschema.plan-verification`                                                                               | `accesses`   | outbound  |
 | inter-layer | `business.businessservice.changeset-review`                                                                               | `realizes`   | outbound  |
+| inter-layer | `motivation.requirement.writing-in-progress-shows-before-apply`                                                           | `satisfies`  | outbound  |
 | inter-layer | `business.businessprocess.changeset-review-flow`                                                                          | `serves`     | outbound  |
 | inter-layer | `ux.view.changesets-view`                                                                                                 | `serves`     | outbound  |
 | inter-layer | `testing.testcasesketch.changeset-action-error-message-falls-back-to-the-raw-body-then-the-error-message`                 | `tests`      | inbound   |
@@ -4047,4 +4049,4 @@ Manages the persistent WebSocket connection to the DR CLI's central process (/ws
 
 ---
 
-Generated: 2026-12-04T18:32:47.147Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:43:05.259Z | Model Version: 0.1.0

@@ -355,7 +355,8 @@ function ChangesetRows({ groups: groupState }: { groups: ChangesetGroupState }) 
                 const active = view === 'changesets' && changesetId === cs.id;
                 // The purpose (a dr CLI with purposes) rides in the row's name and tooltip: NavItem has no slot for it.
                 const purpose = purposeLabel(cs.purpose);
-                const label = purpose ? `${cs.name} · ${purpose}` : cs.name;
+                // A recorded record says so: nothing else tells it from an applied one in the Closed group.
+                const label = [cs.name, purpose, cs.status === 'recorded' ? 'recorded' : null].filter(Boolean).join(' · ');
                 return (
                   <div key={cs.id} style={{ position: 'relative' }}>
                     <NavItem

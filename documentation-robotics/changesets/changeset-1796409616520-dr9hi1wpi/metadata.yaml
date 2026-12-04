@@ -1,0 +1,20 @@
+id: changeset-1796409616520-dr9hi1wpi
+name: show-recorded-and-still-writing
+description: |-
+  Show the `recorded` changeset status and warn about `stillWriting` before Apply (#667), as agreed in the House task's UX design.
+
+  **In scope:** `ux.subview.changeset-inbox` (recorded in History with its plan, "N as built"), `ux.subview.changeset-review-list` (a recorded changeset's card, Discard record only; the still-writing note on the summary card), `ux.view.apply-review` (the warning in the confirm dialog, "Apply anyway"), `application.applicationservice.changeset-review-model` (`outcomeOf`: `as-built`), `application.applicationservice.use-changesets` (`stillWriting`, `useRefreshChangeset`), and a new `ux.librarycomponent.still-writing` satisfying a new requirement.
+
+  **Done when:** a recorded changeset reads as the record of what was built, and a reviewer is warned (not blocked) that something may still be writing before they Apply.
+created: 2026-12-04T18:40:16.531Z
+modified: 2026-12-04T18:43:05.254Z
+status: committed
+baseSnapshot: v2:sha256:07b82d77400f5489f503a0e730cffb726c3f74bb9dcf8f02f71296ebe20cd154
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 16
+  modifications: 5
+  deletions: 0
+lastSequence: 20

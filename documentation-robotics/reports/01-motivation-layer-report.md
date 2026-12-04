@@ -16,10 +16,10 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 32    |
+| Elements                  | 33    |
 | Intra-Layer Relationships | 37    |
-| Inter-Layer Relationships | 99    |
-| Inbound Relationships     | 99    |
+| Inter-Layer Relationships | 101   |
+| Inbound Relationships     | 101   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -61,6 +61,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.plan-outcome-reads-as-architecture`         | `requirement` | 1             |
 | `motivation.requirement.viewer-covers-every-spec-layer`             | `requirement` | 1             |
 | `motivation.requirement.wcag-21-aa-compliance`                      | `requirement` | 4             |
+| `motivation.requirement.writing-in-progress-shows-before-apply`     | `requirement` | 0             |
 | `motivation.stakeholder.architecture-team`                          | `stakeholder` | 2             |
 | `motivation.stakeholder.development-team`                           | `stakeholder` | 2             |
 | `motivation.stakeholder.dr-cli-server`                              | `stakeholder` | 2             |
@@ -126,6 +127,7 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.search-index`                                                                                       | `motivation.requirement.find-anything-by-name`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.shell-params`                                                                                       | `motivation.requirement.back-and-forward-replay-graph-moves`        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.use-changeset-review`                                                                               | `motivation.requirement.each-review-change-reads-on-its-own`        | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.use-changesets`                                                                                     | `motivation.requirement.writing-in-progress-shows-before-apply`     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.use-viewport-history`                                                                               | `motivation.requirement.back-and-forward-replay-graph-moves`        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.web-socket-client`                                                                                  | `motivation.requirement.keep-checkouts-apart-in-one-browser`        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `business.businessservice.realizes.motivation.goal`                                   | `business.businessservice.schema-exploration`                                                                                       | `motivation.goal.visualize-multi-layer-architecture-models`         | `motivation` | `realizes`   | many-to-many | medium   |
@@ -182,6 +184,7 @@ flowchart TB
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.escape-inside-the-drbot-panel-closes-it-and-returns-focus-to-the-launcher`                                  | `motivation.requirement.wcag-21-aa-compliance`                      | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.topbar-search-keyboard-slash-and-cmd-k-focus-it-arrows-move-aria-activedescendant-escape-closes`            | `motivation.requirement.wcag-21-aa-compliance`                      | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.topbar-search-typing-lists-grouped-results-and-enter-on-an-element-navigates-as-a-nav-tree-leaf-does`       | `motivation.requirement.find-anything-by-name`                      | `motivation` | `satisfies`  | many-to-many | high     |
+| `ux.librarycomponent.satisfies.motivation.requirement`                                | `ux.librarycomponent.still-writing`                                                                                                 | `motivation.requirement.writing-in-progress-shows-before-apply`     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.uxspec.satisfies.motivation.requirement`                                          | `ux.uxspec.architecture-exploration-spec`                                                                                           | `motivation.requirement.viewer-covers-every-spec-layer`             | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                                            | `ux.view.architecture-view`                                                                                                         | `motivation.requirement.architecture-reads-as-c4-diagrams`          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                                            | `ux.view.architecture-view`                                                                                                         | `motivation.requirement.changesets-read-as-architecture-change`     | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -922,6 +925,28 @@ All interactive components must pass axe-core automated accessibility testing an
 | intra-layer | `motivation.goal.ensure-accessible-architecture-views`                                                                              | `realizes`        | outbound  |
 | intra-layer | `motivation.stakeholder.development-team`                                                                                           | `associated-with` | inbound   |
 
+### Writing in progress shows before Apply {#writing-in-progress-shows-before-apply}
+
+**ID**: `motivation.requirement.writing-in-progress-shows-before-apply`
+
+**Type**: `requirement`
+
+A reviewer is told, before confirming Apply, when something is still writing to a staged changeset's files (a snapshot that ages out), and can check again; the warning never blocks Apply.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | medium     |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                 | Predicate   | Direction |
+| ----------- | ----------------------------------------------- | ----------- | --------- |
+| inter-layer | `application.applicationservice.use-changesets` | `satisfies` | inbound   |
+| inter-layer | `ux.librarycomponent.still-writing`             | `satisfies` | inbound   |
+
 ### Architecture Team {#architecture-team}
 
 **ID**: `motivation.stakeholder.architecture-team`
@@ -989,4 +1014,4 @@ System dependency: DR CLI server that must be running to serve model data to the
 
 ---
 
-Generated: 2026-12-04T14:57:22.864Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:43:05.259Z | Model Version: 0.1.0

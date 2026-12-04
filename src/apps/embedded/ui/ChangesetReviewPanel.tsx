@@ -49,6 +49,7 @@ import {
   OpChip,
   OriginBadge,
   OutcomeChip,
+  RecordedChip,
   VerdictChip,
   chipTone,
   linkEndsLabel,
@@ -65,6 +66,8 @@ import {
   isVerificationRecordRefusal,
   type ChangesetActionResult,
   toActionResult,
+  useChangesets,
+  useRefreshChangeset,
   type ChangesetDetail,
 } from '../data/useChangesets';
 import { mutateWithBody, type ChangesetReviewState } from '../data/useChangesetReview';
@@ -90,6 +93,7 @@ import {
 import { originFilterOptions, originOf, passesOriginFilter, type OriginFilter } from '../data/tier1';
 import { canDo } from '../data/changesetPurpose';
 import { DriftApplyNote } from './DriftNotice';
+import { StillWritingNote } from './StillWriting';
 import { CommitProgressBar } from './CommitProgressBar';
 import { markOwnCommit, useCommitProgress } from '../data/commitProgress';
 import { useChangesetAnnotations } from '../data/useAnnotations';
@@ -187,7 +191,7 @@ function ReviewLegend({ outcome }: { outcome: ChangeOutcome | null }) {
         <span className="drv-legend__item">
           <span className="drv-toolbar__label">OUTCOME</span>
           <OutcomeChip outcome={outcome} />
-          {outcome === 'landed' ? 'in the model' : 'never reached the model'}
+          {outcome === 'landed' ? 'in the model' : outcome === 'as-built' ? 'what was built' : 'never reached the model'}
         </span>
       ) : (
         <span className="drv-legend__item">
@@ -426,6 +430,7 @@ function SummaryCard({
 }) {
   const queryClient = useQueryClient();
   const ref = useCheckoutRef();
+  const refresh = useRefreshChangeset(detail.id);
   const commit = usePostapiprojectsprojectcheckoutscheckoutchangesetschangesetIdcommit(
     ref?.project ?? '',
     ref?.checkout ?? '',
@@ -598,7 +603,11 @@ function SummaryCard({
                 size="sm"
                 disabled={busy || !model.canApply}
                 title={why}
-                onClick={() => setConfirming('apply')}
+                onClick={() => {
+                  setConfirming('apply');
+                  // The evidence ages out in 30 s: never confirm against an older note.
+                  if (detail.stillWriting) void refresh();
+                }}
                 data-testid="changeset-apply-button"
               >
                 {applying
@@ -656,6 +665,7 @@ function SummaryCard({
           )}
         </>
       )}
+      {canApply && <StillWritingNote stillWriting={detail.stillWriting} readAt={detail.readAt} onRecheck={() => void refresh()} />}
       {canApply && <DriftApplyNote drift={detail.drift} />}
       {local && (
         <p className="drv-note" style={{ margin: 0 }} data-testid="review-local-note">
@@ -685,6 +695,8 @@ function SummaryCard({
         local={local}
         drift={canApply ? detail.drift : undefined}
         annotations={stagedAnnotations}
+        stillWriting={detail.stillWriting}
+        readAt={detail.readAt}
       />
       <ConfirmDialog
         isOpen={confirming === 'discard'}
@@ -692,6 +704,85 @@ function SummaryCard({
         onConfirm={runDiscard}
         title="Discard changeset"
         message={`Throw away the ${plural(detail.changesCount, 'change')} in "${detail.name}"? The model is not changed, and this can't be undone.`}
+        confirmLabel="Discard"
+        variant="danger"
+      />
+    </section>
+  );
+}
+
+// ─── A recorded changeset ─────────────────────────────────────────────────────
+
+/**
+ * A `recorded` changeset (#667): a verification record whose plan landed. It
+ * is never applied, and Discard is the only move the server allows; it removes
+ * the record, and the plan stays applied.
+ */
+function RecordedCard({
+  detail,
+  onResult,
+}: {
+  detail: ChangesetDetail;
+  onResult: (result: ChangesetActionResult, toast: string) => void;
+}) {
+  const ref = useCheckoutRef();
+  const { derived: registry } = useChangesets();
+  const selectChangeset = useUiStore((s) => s.selectChangeset);
+  const discard = usePostapiprojectsprojectcheckoutscheckoutchangesetschangesetIddiscard(
+    ref?.project ?? '',
+    ref?.checkout ?? '',
+    detail.id,
+  );
+  const [confirming, setConfirming] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const plan = detail.verifies ? registry.list.find((c) => c.id === detail.verifies) : undefined;
+  const busy = discard.isPending;
+
+  const runDiscard = () => {
+    setConfirming(false);
+    setError(null);
+    mutateWithBody(discard.mutate)(undefined, {
+      onSuccess: (data) => onResult(toActionResult(data), `Discarded ${detail.name}`),
+      onError: (err) => setError(changesetActionErrorMessage(err)),
+    });
+  };
+
+  return (
+    <section className="drv-card drv-card--ok drv-summary" aria-label="Recorded" data-testid="review-recorded">
+      <div className="drv-summary__top">
+        <RecordedChip />
+        <span className="drv-summary__headline">Recorded</span>
+        {canDo(detail, 'discard') && (
+          <div className="drv-summary__actions">
+            <Button variant="secondary" size="sm" disabled={busy} onClick={() => setConfirming(true)} data-testid="changeset-discard-button">
+              {busy ? 'Discarding…' : 'Discard record'}
+            </Button>
+          </div>
+        )}
+      </div>
+      <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: 'rgb(var(--canvas-fg-2))' }}>
+        Its plan,{' '}
+        {plan ? (
+          <button type="button" className="drv-linkbtn" onClick={() => selectChangeset(plan.id)} data-testid="recorded-plan-link">
+            {plan.name}
+          </button>
+        ) : (
+          <span className="drv-mono">{detail.verifies ?? 'a plan that is no longer listed'}</span>
+        )}
+        , landed. This record stays in git as what was built. It is never applied. Discard removes only the record;
+        the plan stays applied.
+      </p>
+      {error && (
+        <div role="alert" className="drv-alert" data-testid="changeset-action-error">
+          {error}
+        </div>
+      )}
+      <ConfirmDialog
+        isOpen={confirming}
+        onClose={() => setConfirming(false)}
+        onConfirm={runDiscard}
+        title="Discard record"
+        message={`Remove "${detail.name}"? Its plan stays applied, and the record of what was built is gone. This can't be undone.`}
         confirmLabel="Discard"
         variant="danger"
       />
@@ -787,6 +878,7 @@ export function ChangesetReviewPanel({
           drift={result?.drift}
         />
       )}
+      {detail.status === 'recorded' && <RecordedCard detail={detail} onResult={onResult} />}
       {detail.status === 'discarded' && (
         <div className="drv-card drv-summary" data-testid="review-discarded">
           <span className="drv-summary__headline">Discarded</span>

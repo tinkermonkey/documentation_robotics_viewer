@@ -85,6 +85,7 @@ interface ChangesetEntry {
   actions?: unknown;
   verifies?: unknown;
   drift?: unknown;
+  stillWriting?: unknown;
   [key: string]: unknown;
 }
 
@@ -199,6 +200,15 @@ export interface ChangesetDetail {
   scope?: ChangesetScope;
   /** Base drift with what changed in the base (a dr CLI that reports it; validated). */
   drift?: ChangesetDrift;
+  /**
+   * Evidence that something is still writing into this staged changeset (a
+   * lock held by a write, or another writer staged into it in the last 30 s):
+   * the server's own sentence. A snapshot that ages out; warn before Apply,
+   * never block it. Absent when there is none, or from an older dr CLI.
+   */
+  stillWriting?: string;
+  /** When this read of the detail was made (ms), so the warning can say how old it is. */
+  readAt?: number;
 }
 
 /** Spreads `drift` only when the server sent a usable one. */
@@ -250,8 +260,11 @@ export function useChangeset(id: string | null) {
       ...purposeFields(raw),
       ...(scope ? { scope } : {}),
       ...withDrift(toDrift(raw.drift)),
+      ...(typeof raw.stillWriting === 'string' && raw.stillWriting.trim() ? { stillWriting: raw.stillWriting } : {}),
+      readAt: query.dataUpdatedAt,
     };
-  }, [raw, id]);
+    // `query.dataUpdatedAt` moves with `raw`: a refetch that answers the same body is still a newer read.
+  }, [raw, id, query.dataUpdatedAt]);
 
   return { ...query, detail, emptyStats: EMPTY_STATS };
 }
@@ -475,4 +488,17 @@ export function useDriftBasePages(changesetId: string, first: DriftBaseChanges |
   }, [ref, shown, nextOffset, limit, changesetId, key, first]);
 
   return { changes: shown, hasMore: nextOffset !== undefined, loadMore, loading, error };
+}
+
+/**
+ * Read a changeset's detail again now (the still-writing evidence ages out in
+ * 30 s, so it is re-read on demand). Resolves when the new read is in.
+ */
+export function useRefreshChangeset(id: string): () => Promise<unknown> {
+  const queryClient = useQueryClient();
+  const ref = useCheckoutRef();
+  return useCallback(
+    () => queryClient.refetchQueries({ queryKey: scopedKey(SCOPED_QUERY.changeset, ref, id) }),
+    [queryClient, ref, id],
+  );
 }

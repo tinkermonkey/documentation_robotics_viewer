@@ -212,6 +212,13 @@ past slice 4B (not used).
   often and when; counts then run from the re-baselined base and no overlap is cleared) beside the overlaps, a
   "Show more" that reads the next base-change page (`useDriftBasePages`, `?driftOffset=` = `page.nextOffset`, same
   `limit`), and the commit result's `drift` on the applied card (`toActionResult` validates it).
+- Changeset status `recorded` (dr CLI, a verification record whose plan landed; `actions: ['discard']`) and the detail's
+  `stillWriting` (a staged changeset only: the server's sentence when something is staging into it, or holds its
+  lock, in the last 30 s; a snapshot that ages out). The viewer files `recorded` under History / Closed, outlined
+  neutral (`RecordedChip`), `outcomeOf` says `as-built`, and the page shows `RecordedCard` (Discard record only).
+  `stillWriting` warns (`StillWriting.tsx`: header chip, summary-card note with "Check again", the Apply dialog,
+  which re-reads the detail as it opens and says "Apply anyway"); it never blocks Apply. The list carries no
+  `stillWriting`. Design: the House task's "Agreed UX design".
 - `GET /api/changesets/:id/verification?against=<as-built id>` (dr CLI with documentation_robotics' verification
   route; older: a non-JSON 404) → `changeset_verify`'s report for the plan `:id` against an as-built changeset:
   per element / relationship `matched` (exact | probable), `divergent`, `missing`, `unverifiable`, `unplanned`,

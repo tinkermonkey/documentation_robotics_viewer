@@ -1,0 +1,354 @@
+- type: add
+  elementId: ux.librarycomponent.still-writing-note
+  layerName: ux
+  after:
+    id: 4ffbae1d-ae24-4ae8-b929-3d4fb8ebea62
+    path: ux.librarycomponent.still-writing-note
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: StillWritingNote
+    description: The warning. `onRecheck` re-reads the detail; omitted (the confirm dialog, which re-reads as it opens), the note says it was just read.
+    attributes:
+      type: feedback
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/StillWriting.tsx
+          symbol: StillWritingNote
+    metadata:
+      created_at: 2026-12-04T18:42:16.310Z
+      updated_at: 2026-12-04T18:42:16.310Z
+      version: 1
+  timestamp: 2026-12-04T18:42:17.069Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
+- type: add
+  elementId: testing.testcasesketch.changeset-inbox-files-a-recorded-changeset-under-history-with-its-plan-not-under-the-records-667
+  layerName: testing
+  after:
+    id: d8bc91ec-a0e3-497a-8571-caf8d468802d
+    path: testing.testcasesketch.changeset-inbox-files-a-recorded-changeset-under-history-with-its-plan-not-under-the-records-667
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: ChangesetInbox > files a recorded changeset under History with its plan, not under the records (#667)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetInbox.spec.tsx
+          symbol: ChangesetInbox > files a recorded changeset under History with its plan, not under the records (#667)
+    metadata:
+      created_at: 2026-12-04T18:42:16.310Z
+      updated_at: 2026-12-04T18:42:16.310Z
+      version: 1
+  timestamp: 2026-12-04T18:42:17.069Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:suggestion-testcase-in-tests
+    suggestedBy: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.review-recorded-and-still-being-written-667-re-reads-the-detail-as-apply-opens-so-the-dialog-never-d7305d9d
+  layerName: testing
+  after:
+    id: 73a4d903-1a27-4d28-9192-99af2f84ec82
+    path: testing.testcasesketch.review-recorded-and-still-being-written-667-re-reads-the-detail-as-apply-opens-so-the-dialog-never-d7305d9d
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: review — recorded and still being written (#667) > re-reads the detail as Apply opens, so the dialog never shows an older warning
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: review — recorded and still being written (#667) > re-reads the detail as Apply opens, so the dialog never shows an older warning
+    metadata:
+      created_at: 2026-12-04T18:42:16.310Z
+      updated_at: 2026-12-04T18:42:16.310Z
+      version: 1
+  timestamp: 2026-12-04T18:42:17.069Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:suggestion-testcase-in-tests
+    suggestedBy: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.review-recorded-and-still-being-written-667-reads-the-detail-again-on-check-again-and-the-note-goes-8142200d
+  layerName: testing
+  after:
+    id: 929da29e-b016-46bf-a065-8d09703579cc
+    path: testing.testcasesketch.review-recorded-and-still-being-written-667-reads-the-detail-again-on-check-again-and-the-note-goes-8142200d
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: review — recorded and still being written (#667) > reads the detail again on "Check again", and the note goes when the evidence is gone
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: review — recorded and still being written (#667) > reads the detail again on "Check again", and the note goes when the evidence is gone
+    metadata:
+      created_at: 2026-12-04T18:42:16.310Z
+      updated_at: 2026-12-04T18:42:16.310Z
+      version: 1
+  timestamp: 2026-12-04T18:42:17.069Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    rule: project:suggestion-testcase-in-tests
+    suggestedBy: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.review-recorded-and-still-being-written-667-says-nothing-about-writing-when-the-server-reports-none
+  layerName: testing
+  after:
+    id: 1bb73936-4a78-4a55-85b0-b4d51e8553e9
+    path: testing.testcasesketch.review-recorded-and-still-being-written-667-says-nothing-about-writing-when-the-server-reports-none
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: review — recorded and still being written (#667) > says nothing about writing when the server reports none
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: review — recorded and still being written (#667) > says nothing about writing when the server reports none
+    metadata:
+      created_at: 2026-12-04T18:42:16.310Z
+      updated_at: 2026-12-04T18:42:16.310Z
+      version: 1
+  timestamp: 2026-12-04T18:42:17.069Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    rule: project:suggestion-testcase-in-tests
+    suggestedBy: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.review-recorded-and-still-being-written-667-shows-a-recorded-changeset-as-a-record-of-what-was-0eaa515d
+  layerName: testing
+  after:
+    id: 7bcccb17-eaa9-4a00-a35b-7d72d25b2048
+    path: testing.testcasesketch.review-recorded-and-still-being-written-667-shows-a-recorded-changeset-as-a-record-of-what-was-0eaa515d
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: review — recorded and still being written (#667) > shows a recorded changeset as a record of what was built, with Discard only
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: review — recorded and still being written (#667) > shows a recorded changeset as a record of what was built, with Discard only
+    metadata:
+      created_at: 2026-12-04T18:42:16.310Z
+      updated_at: 2026-12-04T18:42:16.310Z
+      version: 1
+  timestamp: 2026-12-04T18:42:17.069Z
+  sequenceNumber: 5
+  origin:
+    by: agent
+    rule: project:suggestion-testcase-in-tests
+    suggestedBy: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.review-recorded-and-still-being-written-667-warns-that-something-is-still-writing-without-holding-55993c84
+  layerName: testing
+  after:
+    id: cd17a972-26fc-46d8-9023-afbbbea12e1a
+    path: testing.testcasesketch.review-recorded-and-still-being-written-667-warns-that-something-is-still-writing-without-holding-55993c84
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: review — recorded and still being written (#667) > warns that something is still writing, without holding Apply (#667)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: review — recorded and still being written (#667) > warns that something is still writing, without holding Apply (#667)
+    metadata:
+      created_at: 2026-12-04T18:42:16.310Z
+      updated_at: 2026-12-04T18:42:16.310Z
+      version: 1
+  timestamp: 2026-12-04T18:42:17.069Z
+  sequenceNumber: 6
+  origin:
+    by: agent
+    rule: project:suggestion-testcase-in-tests
+    suggestedBy: js_test_case_call
+- type: relationship-add
+  elementId: testing.testcasesketch.changeset-inbox-files-a-recorded-changeset-under-history-with-its-plan-not-under-the-records-667::tests::business.businessservice.changeset-review
+  layerName: testing
+  after:
+    source: testing.testcasesketch.changeset-inbox-files-a-recorded-changeset-under-history-with-its-plan-not-under-the-records-667
+    target: business.businessservice.changeset-review
+    predicate: tests
+    layer: testing
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T18:42:42.266Z
+  sequenceNumber: 7
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-recorded-and-still-being-written-667-re-reads-the-detail-as-apply-opens-so-the-dialog-never-d7305d9d::tests::business.businessservice.changeset-review
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-recorded-and-still-being-written-667-re-reads-the-detail-as-apply-opens-so-the-dialog-never-d7305d9d
+    target: business.businessservice.changeset-review
+    predicate: tests
+    layer: testing
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T18:42:42.266Z
+  sequenceNumber: 8
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-recorded-and-still-being-written-667-re-reads-the-detail-as-apply-opens-so-the-dialog-never-d7305d9d::tests::ux.subview.changeset-inspector
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-recorded-and-still-being-written-667-re-reads-the-detail-as-apply-opens-so-the-dialog-never-d7305d9d
+    target: ux.subview.changeset-inspector
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:42:42.266Z
+  sequenceNumber: 9
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-recorded-and-still-being-written-667-reads-the-detail-again-on-check-again-and-the-note-goes-8142200d::tests::business.businessservice.changeset-review
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-recorded-and-still-being-written-667-reads-the-detail-again-on-check-again-and-the-note-goes-8142200d
+    target: business.businessservice.changeset-review
+    predicate: tests
+    layer: testing
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T18:42:42.266Z
+  sequenceNumber: 10
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-recorded-and-still-being-written-667-reads-the-detail-again-on-check-again-and-the-note-goes-8142200d::tests::ux.subview.changeset-inspector
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-recorded-and-still-being-written-667-reads-the-detail-again-on-check-again-and-the-note-goes-8142200d
+    target: ux.subview.changeset-inspector
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:42:42.266Z
+  sequenceNumber: 11
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-recorded-and-still-being-written-667-says-nothing-about-writing-when-the-server-reports-none::tests::business.businessservice.changeset-review
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-recorded-and-still-being-written-667-says-nothing-about-writing-when-the-server-reports-none
+    target: business.businessservice.changeset-review
+    predicate: tests
+    layer: testing
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T18:42:42.266Z
+  sequenceNumber: 12
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-recorded-and-still-being-written-667-says-nothing-about-writing-when-the-server-reports-none::tests::ux.subview.changeset-inspector
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-recorded-and-still-being-written-667-says-nothing-about-writing-when-the-server-reports-none
+    target: ux.subview.changeset-inspector
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:42:42.266Z
+  sequenceNumber: 13
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-recorded-and-still-being-written-667-shows-a-recorded-changeset-as-a-record-of-what-was-0eaa515d::tests::business.businessservice.changeset-review
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-recorded-and-still-being-written-667-shows-a-recorded-changeset-as-a-record-of-what-was-0eaa515d
+    target: business.businessservice.changeset-review
+    predicate: tests
+    layer: testing
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T18:42:42.266Z
+  sequenceNumber: 14
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-recorded-and-still-being-written-667-shows-a-recorded-changeset-as-a-record-of-what-was-0eaa515d::tests::ux.subview.changeset-inspector
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-recorded-and-still-being-written-667-shows-a-recorded-changeset-as-a-record-of-what-was-0eaa515d
+    target: ux.subview.changeset-inspector
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:42:42.266Z
+  sequenceNumber: 15
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-recorded-and-still-being-written-667-warns-that-something-is-still-writing-without-holding-55993c84::tests::business.businessservice.changeset-review
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-recorded-and-still-being-written-667-warns-that-something-is-still-writing-without-holding-55993c84
+    target: business.businessservice.changeset-review
+    predicate: tests
+    layer: testing
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T18:42:42.266Z
+  sequenceNumber: 16
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.review-recorded-and-still-being-written-667-warns-that-something-is-still-writing-without-holding-55993c84::tests::ux.subview.changeset-inspector
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-recorded-and-still-being-written-667-warns-that-something-is-still-writing-without-holding-55993c84
+    target: ux.subview.changeset-inspector
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:42:42.266Z
+  sequenceNumber: 17
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS

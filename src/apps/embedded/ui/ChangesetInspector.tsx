@@ -56,6 +56,8 @@ function statusBadge(status: string): { color: BadgeColor; label: string } {
   if (status === 'staged') return { color: 'amber', label: 'STAGED' };
   if (status === 'discarded') return { color: 'neutral', label: 'DISCARDED' };
   if (status === 'committed') return { color: 'emerald', label: 'COMMITTED' };
+  // Not emerald: a record landed nothing itself (its plan did).
+  if (status === 'recorded') return { color: 'neutral', label: 'RECORDED' };
   return { color: 'neutral', label: status.toUpperCase() };
 }
 

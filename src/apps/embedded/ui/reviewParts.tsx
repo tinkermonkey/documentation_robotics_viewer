@@ -56,6 +56,7 @@ export function VerdictChip({ state }: { state: ItemState }) {
 const OUTCOME = {
   landed: { label: 'Landed', glyph: '✓', color: 'emerald' },
   'not-applied': { label: 'Not applied', glyph: '–', color: 'neutral' },
+  'as-built': { label: 'As built', glyph: '·', color: 'neutral' },
 } as const;
 
 /** A settled changeset's change: what became of it, in the decision pill's shape. */
@@ -65,6 +66,28 @@ export function OutcomeChip({ outcome }: { outcome: ChangeOutcome }) {
     <span className={`drv-verdict drv-verdict--${o.color}`} data-testid="review-outcome-chip" data-outcome={outcome}>
       <span aria-hidden="true">{o.glyph}</span>
       {o.label}
+    </span>
+  );
+}
+
+/** What `recorded` means, as the chip's tooltip. */
+export const RECORDED_TITLE = 'Its plan landed. Kept as the record of what was built.';
+
+/**
+ * The `recorded` status: a verification record whose plan landed. An outlined
+ * neutral pill with a history glyph, never emerald (emerald means "landed in
+ * the model", and a record landed nothing), so it is told apart from
+ * "discarded" by its shape and label, not colour alone.
+ */
+export function RecordedChip() {
+  return (
+    <span className="drv-verdict drv-verdict--neutral" title={RECORDED_TITLE} data-testid="recorded-chip">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+        <path d="M12 7v5l3 2" />
+      </svg>
+      recorded
     </span>
   );
 }

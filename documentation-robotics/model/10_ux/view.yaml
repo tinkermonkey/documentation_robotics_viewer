@@ -185,7 +185,7 @@ ux.view.apply-review:
   type: view
   layer_id: ux
   name: Apply Review
-  description: Apply confirmation (what lands, what's left out, links deleted with their elements, and how many undecided changes land as kept) and the applied result, landed by layer, with how many changes landed without a per-change decision. A landed-by-layer row keeps the layer name and its counts apart at any inspector width.
+  description: Apply confirmation (what lands, what's left out, links deleted with their elements, how many undecided changes land as kept, and a still-writing note when something is writing to the changeset, whose button then reads 'Apply anyway') and the applied result, landed by layer, with how many changes landed without a per-change decision. A landed-by-layer row keeps the layer name and its counts apart at any inspector width.
   attributes:
     type: dialog
     routable: false

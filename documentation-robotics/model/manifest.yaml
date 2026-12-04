@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.16.0
 created: 2026-03-19T22:01:43.778Z
-updated: 2026-12-04T18:32:47.144Z
+updated: 2026-12-04T18:43:05.256Z
 project:
   name: Documentation Robotics Viewer
   description: ""
@@ -20,7 +20,7 @@ layers:
       driver: 2
       goal: 4
       principle: 3
-      requirement: 17
+      requirement: 18
       stakeholder: 3
   business:
     order: 2
@@ -117,7 +117,7 @@ layers:
     enabled: true
     elements:
       errorconfig: 1
-      librarycomponent: 20
+      librarycomponent: 21
       statepattern: 1
       subview: 18
       uxapplication: 1
@@ -156,7 +156,7 @@ layers:
       contextvariation: 1
       coveragerequirement: 1
       coveragesummary: 1
-      testcasesketch: 1195
+      testcasesketch: 1201
       testcoveragemodel: 1
       testcoveragetarget: 2
 changeset_history:
@@ -288,6 +288,9 @@ changeset_history:
     action: committed
   - name: show-the-rest-of-drift
     committed_at: 2026-12-04T18:32:47.139Z
+    action: committed
+  - name: show-recorded-and-still-writing
+    committed_at: 2026-12-04T18:43:05.254Z
     action: committed
 reconciled:
   changeset: reconcile-0.15-0.17
