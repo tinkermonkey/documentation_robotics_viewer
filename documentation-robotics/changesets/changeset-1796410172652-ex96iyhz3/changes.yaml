@@ -1,0 +1,108 @@
+- type: add
+  elementId: testing.testcasesketch.review-apply-shows-the-applied-result-from-the-commit-response-not-from-the-refetch-of-the-539c3937
+  layerName: testing
+  after:
+    id: cb78e7f8-d61d-4619-973a-b1dba5924c88
+    path: testing.testcasesketch.review-apply-shows-the-applied-result-from-the-commit-response-not-from-the-refetch-of-the-539c3937
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: review — Apply > shows the applied result from the commit response, not from the refetch of the changeset (#665)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: review — Apply > shows the applied result from the commit response, not from the refetch of the changeset (#665)
+    metadata:
+      created_at: 2026-12-04T18:49:31.879Z
+      updated_at: 2026-12-04T18:49:31.879Z
+      version: 1
+  timestamp: 2026-12-04T18:49:32.666Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:suggestion-testcase-in-tests
+    suggestedBy: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them
+  layerName: testing
+  after:
+    id: c73c0f58-d847-4707-8a9e-e7fed8867436
+    path: testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: a page load > asks for projects, checkouts and changesets once, however many components read them
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/integration/pageLoadRequests.spec.tsx
+          symbol: a page load > asks for projects, checkouts and changesets once, however many components read them
+    metadata:
+      created_at: 2026-12-04T18:49:31.879Z
+      updated_at: 2026-12-04T18:49:31.879Z
+      version: 1
+  timestamp: 2026-12-04T18:49:32.666Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:suggestion-testcase-in-tests
+    suggestedBy: js_test_case_call
+- type: delete
+  elementId: testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed
+  layerName: testing
+  before:
+    id: 73ac6334-6fe5-4522-ace2-f90127009df2
+    path: testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: review — Apply > keeps Apply shut after it succeeds until the changeset reads as committed
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: review — Apply > keeps Apply shut after it succeeds until the changeset reads as committed
+    metadata:
+      created_at: 2026-11-18T16:22:43.196Z
+      updated_at: 2026-11-18T16:22:43.196Z
+      version: 1
+  timestamp: 2026-12-04T18:49:47.505Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:symbol-missing
+- type: relationship-delete
+  elementId: testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed::tests::business.businessservice.changeset-review
+  layerName: testing
+  before:
+    source: testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed
+    target: business.businessservice.changeset-review
+    predicate: tests
+    layer: testing
+    targetLayer: business
+  timestamp: 2026-12-04T18:49:47.505Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:symbol-missing
+- type: relationship-delete
+  elementId: testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed::tests::ux.subview.changeset-inspector
+  layerName: testing
+  before:
+    source: testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed
+    target: ux.subview.changeset-inspector
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+  timestamp: 2026-12-04T18:49:47.505Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:symbol-missing

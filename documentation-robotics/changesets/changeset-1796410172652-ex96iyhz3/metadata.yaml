@@ -1,0 +1,19 @@
+id: changeset-1796410172652-ex96iyhz3
+name: extract-665
+description: As-built record of Apply showing the commit result and one request per list per page load (#665), verifying apply-shows-commit-result
+created: 2026-12-04T18:49:32.662Z
+modified: 2026-12-04T18:50:03.826Z
+status: recorded
+baseSnapshot: v2:sha256:16f218c35717f1ddc78e42e4473ef4d1dcfa1d324f5203a072dd5e184094b430
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796410129110-5hmgmhosf
+scope:
+  since: origin/main
+  codeCommit: 7a639e70cad531fb658c8d942f32cc801f8cd616
+stats:
+  additions: 2
+  modifications: 0
+  deletions: 3
+lastSequence: 4

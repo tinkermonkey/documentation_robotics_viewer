@@ -1,0 +1,71 @@
+id: changeset-1796410129110-5hmgmhosf
+name: apply-shows-commit-result
+description: |-
+  Apply shows its final state from the commit response, and a page load asks for projects, checkouts and changesets once (#665).
+
+  In scope: ux.subview.changeset-review-list (the applied result shows when the commit says committed, not when the refetch catches up) and two test sketches (the applied result from the commit response; one request each per page load).
+
+  Done when: after Apply the card never sits on Applying while the detail still says staged.
+created: 2026-12-04T18:48:49.152Z
+modified: 2026-12-04T18:50:03.701Z
+status: committed
+baseSnapshot: v2:sha256:16f218c35717f1ddc78e42e4473ef4d1dcfa1d324f5203a072dd5e184094b430
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 4
+  modifications: 1
+  deletions: 3
+lastSequence: 9
+unstaged:
+  - sequence: 1
+    removedAt: 8
+    change:
+      type: add
+      elementId: testing.testcasesketch.review-shows-the-applied-result-from-the-commit-response-not-from-the-refetch
+      layerName: testing
+      after:
+        id: e63766f2-2d46-461a-9337-f5fe8c6b0098
+        path: testing.testcasesketch.review-shows-the-applied-result-from-the-commit-response-not-from-the-refetch
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: "Review: shows the applied result from the commit response, not from the refetch"
+        attributes:
+          status: automated
+        source_reference:
+          provenance: manual
+          locations:
+            - file: tests/components/ChangesetReview.spec.tsx
+        metadata:
+          created_at: 2026-12-04T18:48:54.320Z
+          updated_at: 2026-12-04T18:48:54.320Z
+          version: 1
+      timestamp: 2026-12-04T18:48:54.331Z
+    rewritten: true
+  - sequence: 2
+    removedAt: 9
+    change:
+      type: add
+      elementId: testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them
+      layerName: testing
+      after:
+        id: 1c701301-2597-4366-a049-e71d7536a459
+        path: testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: "A page load: asks for projects, checkouts and changesets once, however many components read them"
+        attributes:
+          status: automated
+        source_reference:
+          provenance: manual
+          locations:
+            - file: tests/integration/pageLoadRequests.spec.tsx
+        metadata:
+          created_at: 2026-12-04T18:48:54.320Z
+          updated_at: 2026-12-04T18:48:54.320Z
+          version: 1
+      timestamp: 2026-12-04T18:48:54.331Z
+    rewritten: true

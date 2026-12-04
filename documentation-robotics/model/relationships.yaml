@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T18:43:05.221Z
+# Last updated: 2026-12-04T18:50:03.611Z
 
 - source: motivation.stakeholder.architecture-team
   target: motivation.goal.visualize-multi-layer-architecture-models
@@ -2399,12 +2399,6 @@
   targetLayer: business
   category: structural
 - source: testing.testcasesketch.review-apply-discards-after-confirmation
-  target: business.businessservice.changeset-review
-  predicate: tests
-  layer: testing
-  targetLayer: business
-  category: structural
-- source: testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed
   target: business.businessservice.changeset-review
   predicate: tests
   layer: testing
@@ -11015,12 +11009,6 @@
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed
-  target: ux.subview.changeset-inspector
-  predicate: tests
-  layer: testing
-  targetLayer: ux
-  category: structural
 - source: testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list
   target: ux.subview.changeset-inspector
   predicate: tests
@@ -14229,4 +14217,16 @@
   predicate: tests
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.review-shows-the-applied-result-from-the-commit-response-not-from-the-refetch
+  target: ux.subview.changeset-review-list
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them
+  target: application.applicationservice.use-changesets
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural

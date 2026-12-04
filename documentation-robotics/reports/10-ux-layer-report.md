@@ -585,7 +585,6 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.subview`              | `testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to`                       | `ux.subview.changeset-review-list`                              | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                 | `testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to`                       | `ux.view.apply-review`                                          | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`              | `testing.testcasesketch.review-apply-discards-after-confirmation`                                                                                        | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.ux.subview`              | `testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed`                                          | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`              | `testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list`                                              | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`              | `testing.testcasesketch.review-apply-names-the-links-a-refused-delete-still-has-422-blockers`                                                            | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                 | `testing.testcasesketch.review-apply-re-reads-the-detail-so-the-dialog-never-shows-an-older-warning`                                                     | `ux.view.apply-review`                                          | `ux`         | `tests`      | many-to-many | medium   |
@@ -643,6 +642,7 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.subview`              | `testing.testcasesketch.review-put-ordering-and-rollback-serialises-back-to-back-puts-in-order-and-keeps-both-verdicts`                                  | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`              | `testing.testcasesketch.review-recorded-shows-a-record-of-what-was-built-with-discard-only`                                                              | `ux.subview.changeset-review-list`                              | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent`     | `testing.testcasesketch.review-says-nothing-about-writing-when-the-server-reports-none`                                                                  | `ux.librarycomponent.still-writing`                             | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`              | `testing.testcasesketch.review-shows-the-applied-result-from-the-commit-response-not-from-the-refetch`                                                   | `ux.subview.changeset-review-list`                              | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`              | `testing.testcasesketch.review-since-your-last-review-opens-on-what-dr-bot-changed-revised-new-and-withdrawn`                                            | `ux.subview.changeset-inspector`                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent`     | `testing.testcasesketch.review-still-writing-re-reads-on-check-again-and-clears-when-the-evidence-is-gone`                                               | `ux.librarycomponent.still-writing`                             | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent`     | `testing.testcasesketch.review-still-writing-warns-without-holding-apply`                                                                                | `ux.librarycomponent.still-writing`                             | `ux`         | `tests`      | many-to-many | medium   |
@@ -1533,7 +1533,6 @@ The Changesets view's right pane: status, the drift badge and base-drift section
 | inter-layer | `testing.testcasesketch.review-an-older-dr-cli-no-review-api-keeps-verdicts-in-this-browser-hides-drop-and-applies-without-3e32c29d`                     | `tests`   | inbound   |
 | inter-layer | `testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to`                       | `tests`   | inbound   |
 | inter-layer | `testing.testcasesketch.review-apply-discards-after-confirmation`                                                                                        | `tests`   | inbound   |
-| inter-layer | `testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed`                                          | `tests`   | inbound   |
 | inter-layer | `testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list`                                              | `tests`   | inbound   |
 | inter-layer | `testing.testcasesketch.review-apply-names-the-links-a-refused-delete-still-has-422-blockers`                                                            | `tests`   | inbound   |
 | inter-layer | `testing.testcasesketch.review-apply-says-nothing-was-written-when-the-model-drifted-409`                                                                | `tests`   | inbound   |
@@ -1584,7 +1583,7 @@ The Changesets view's right pane: status, the drift badge and base-drift section
 
 **Type**: `subview`
 
-The Changesets view's Review tab: labelled columns, change chips, decision pills and link chains. A recorded changeset opens as a record of what was built (neutral 'recorded' chip, 'what was built' legend, Discard only). A staged one that something is still writing to shows the still-writing chip and note on the summary card.
+The Changesets view's Review tab: labelled columns, change chips, decision pills and link chains. A recorded changeset opens as a record of what was built (neutral 'recorded' chip, 'what was built' legend, Discard only). A staged one that something is still writing to shows the still-writing chip and note on the summary card. After Apply the applied result shows as soon as the commit response says committed, not when the refetch of the changeset catches up.
 
 #### Attributes
 
@@ -1607,6 +1606,7 @@ The Changesets view's Review tab: labelled columns, change chips, decision pills
 | inter-layer | `testing.testcasesketch.review-purpose-and-actions-keeps-apply-and-discard-on-an-older-dr-cli-that-sends-no-actions`                                     | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.review-purpose-and-actions-offers-a-verification-record-discard-but-no-apply`                                                    | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.review-recorded-shows-a-record-of-what-was-built-with-discard-only`                                                              | `tests`    | inbound   |
+| inter-layer | `testing.testcasesketch.review-shows-the-applied-result-from-the-commit-response-not-from-the-refetch`                                                   | `tests`    | inbound   |
 | intra-layer | `ux.view.changesets-view`                                                                                                                                | `composes` | inbound   |
 
 ### Checkout Switcher {#checkout-switcher}
@@ -2385,4 +2385,4 @@ The search box in the topbar and its results popup, an overlay below it listing 
 
 ---
 
-Generated: 2026-12-04T18:43:05.259Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:50:03.710Z | Model Version: 0.1.0

@@ -18,8 +18,8 @@ Application components, services, and interactions.
 | ------------------------- | ----- |
 | Elements                  | 77    |
 | Intra-Layer Relationships | 132   |
-| Inter-Layer Relationships | 1112  |
-| Inbound Relationships     | 878   |
+| Inter-Layer Relationships | 1113  |
+| Inbound Relationships     | 879   |
 | Outbound Relationships    | 234   |
 
 **Cross-Layer References**:
@@ -408,6 +408,7 @@ flowchart TB
 | `navigation.route.uses.application.applicationservice`                               | `navigation.route.checkout-shell-route`                                                                                                                | `application.applicationservice.history-policy`                     | `application` | `uses`       | many-to-many | medium   |
 | `technology.technologyservice.serves.application.applicationservice`                 | `technology.technologyservice.dr-cli-rest-server`                                                                                                      | `application.applicationservice.mapped-graph-client`                | `application` | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.application.applicationservice`                 | `technology.technologyservice.web-socket-model-service`                                                                                                | `application.applicationservice.commit-progress`                    | `application` | `serves`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them`                                 | `application.applicationservice.use-changesets`                     | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.annotations-mutations-invalidate-refetch-create-adds-an-annotation-and-the-element-list-refetches-2bad9889`                    | `application.applicationservice.use-annotations`                    | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.annotations-mutations-invalidate-refetch-delete-removes-an-annotation-and-the-list-refetches-cdc2828e`                         | `application.applicationservice.use-annotations`                    | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.annotations-mutations-invalidate-refetch-patch-updates-content-resolved-and-the-list-reflects-it-accf90b4`                     | `application.applicationservice.use-annotations`                    | `application` | `tests`      | many-to-many | medium   |
@@ -3669,6 +3670,7 @@ React Query hooks over GET /api/changesets and /api/changesets/:id (with each ch
 | inter-layer | `motivation.requirement.writing-in-progress-shows-before-apply`                                                           | `satisfies`  | outbound  |
 | inter-layer | `business.businessprocess.changeset-review-flow`                                                                          | `serves`     | outbound  |
 | inter-layer | `ux.view.changesets-view`                                                                                                 | `serves`     | outbound  |
+| inter-layer | `testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them`    | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-action-error-message-falls-back-to-the-raw-body-then-the-error-message`                 | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-action-error-message-returns-the-servers-error-message`                                 | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.use-changesets-maps-the-api-changesets-fixture-lists-changeset-summaries-newest-first`            | `tests`      | inbound   |
@@ -4049,4 +4051,4 @@ Manages the persistent WebSocket connection to the DR CLI's central process (/ws
 
 ---
 
-Generated: 2026-12-04T18:43:05.259Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:50:03.710Z | Model Version: 0.1.0
