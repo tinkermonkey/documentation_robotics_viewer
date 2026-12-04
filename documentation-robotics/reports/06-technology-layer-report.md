@@ -334,7 +334,7 @@ JavaScript runtime environment powering the build toolchain, dev server, and tes
 
 **Type**: `systemsoftware`
 
-@playwright/test 1.60 — end-to-end browser automation framework; runs the tests/e2e suite (~20 tests) against the built production bundle served by dr visualize, including @axe-core/playwright WCAG 2.1 AA checks on every view in light + dark. No longer used for unit/integration tests or Storybook (both removed in the Heimdall rebuild) — those run under Vitest.
+@playwright/test 1.60 — end-to-end browser automation framework; runs the tests/e2e suite (92 tests) against the built production bundle served by a `dr serve` of its own (scripts/e2e-server.sh: its test mode, with --state-dir, --token-file and --json, over a scratch farm holding a clone of the committed model), including @axe-core/playwright WCAG 2.1 AA checks on every view in light + dark. The Architecture specs skip against a dr CLI without the C4 mapping route (0.12.0). No longer used for unit/integration tests or Storybook (both removed in the Heimdall rebuild) — those run under Vitest.
 
 #### Attributes
 
@@ -621,4 +621,4 @@ Persistent WebSocket messaging service on the DR CLI server; delivers real-time 
 
 ---
 
-Generated: 2026-12-04T14:57:22.864Z | Model Version: 0.1.0
+Generated: 2026-12-04T19:04:12.304Z | Model Version: 0.1.0

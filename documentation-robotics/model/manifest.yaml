@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.16.0
 created: 2026-03-19T22:01:43.778Z
-updated: 2026-12-04T18:50:03.704Z
+updated: 2026-12-04T19:04:12.299Z
 project:
   name: Documentation Robotics Viewer
   description: ""
@@ -294,6 +294,9 @@ changeset_history:
     action: committed
   - name: apply-shows-commit-result
     committed_at: 2026-12-04T18:50:03.700Z
+    action: committed
+  - name: e2e-on-dr-serve-test-mode
+    committed_at: 2026-12-04T19:04:12.298Z
     action: committed
 reconciled:
   changeset: reconcile-0.15-0.17

@@ -105,6 +105,16 @@ export async function nodeTypeCount(request: APIRequestContext, layerId: string)
 }
 
 /**
+ * Whether the dr CLI serves the C4 mapping (`GET .../mappings/c4`, dr CLI 0.12.0): the Architecture view
+ * draws from it. An older CLI answers 404 or 405, so the specs that need it skip with that reason instead
+ * of failing, and run as soon as the CLI in use has the route (CI installs the latest published one).
+ */
+export async function c4MappingAvailable(request: APIRequestContext): Promise<boolean> {
+  const res = await request.get(scopedApi('/mappings/c4'));
+  return res.status() !== 404 && res.status() !== 405;
+}
+
+/**
  * Chat SDK availability gate, read over the WebSocket JSON-RPC `chat.status`
  * method (there is no REST equivalent). Returns `false` if the SDK is
  * unavailable or the probe times out, so the chat spec can skip cleanly.

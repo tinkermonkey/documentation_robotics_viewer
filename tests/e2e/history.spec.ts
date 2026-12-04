@@ -10,7 +10,7 @@
 
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './fixtures';
-import { gotoView, openChangesetGroups, openLayer, ROUTES } from './helpers';
+import { c4MappingAvailable, gotoView, openChangesetGroups, openLayer, ROUTES } from './helpers';
 
 function hashSearchParams(url: string): URLSearchParams {
   return new URLSearchParams(url.split('?')[1] ?? '');
@@ -187,7 +187,8 @@ test.describe('Back and Forward replay graph moves (#619)', () => {
     await expect(page.getByTestId('impact-focus')).toBeVisible();
   });
 
-  test('Architecture: each box selected is a step; a settled zoom replaces and Back restores it', async ({ page }) => {
+  test('Architecture: each box selected is a step; a settled zoom replaces and Back restores it', async ({ page, request }) => {
+    test.skip(!(await c4MappingAvailable(request)), 'the dr CLI has no GET .../mappings/c4 (needs 0.12.0)');
     await gotoView(page, `${ROUTES.architecture}?level=container`);
     await expect(page.getByTestId('c4-diagram')).toHaveAttribute('data-level', 'container');
     const diagram = page.getByTestId('c4-diagram');
