@@ -396,3 +396,22 @@ ux.librarycomponent.still-writing:
     created_at: 2026-12-04T18:41:34.846Z
     updated_at: 2026-12-04T18:41:34.846Z
     version: 1
+ux.librarycomponent.error-state:
+  id: a3e0f8c5-2f1f-4f11-88ce-f0a52db5aefe
+  path: ux.librarycomponent.error-state
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Error State
+  description: "ui/ErrorState.tsx: the one layout for an error the viewer shows: title and lead (what happened), advice, actions (the way back), and the id or address asked for in a copyable code box. A page variant on a canvas card over the shell, a region variant inside a canvas; a role=alert region."
+  attributes:
+    type: feedback
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/ErrorState.tsx
+        symbol: ErrorState
+  metadata:
+    created_at: 2026-12-04T21:15:09.966Z
+    updated_at: 2026-12-04T21:15:09.966Z
+    version: 1

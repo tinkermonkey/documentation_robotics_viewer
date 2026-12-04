@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 52    |
+| Elements                  | 53    |
 | Intra-Layer Relationships | 36    |
-| Inter-Layer Relationships | 637   |
+| Inter-Layer Relationships | 639   |
 | Inbound Relationships     | 587   |
-| Outbound Relationships    | 50    |
+| Outbound Relationships    | 52    |
 
 **Cross-Layer References**:
 
@@ -40,6 +40,7 @@ User interface components, screens, and user experience elements.
 | `ux.librarycomponent.commit-progress-bar`       | `librarycomponent` | 1             |
 | `ux.librarycomponent.drift-notice`              | `librarycomponent` | 0             |
 | `ux.librarycomponent.error-boundary`            | `librarycomponent` | 0             |
+| `ux.librarycomponent.error-state`               | `librarycomponent` | 0             |
 | `ux.librarycomponent.left-rail`                 | `librarycomponent` | 2             |
 | `ux.librarycomponent.load-status`               | `librarycomponent` | 1             |
 | `ux.librarycomponent.markdown-text`             | `librarycomponent` | 0             |
@@ -705,6 +706,8 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.view`                 | `testing.testcasesketch.topbar-search-says-so-when-nothing-matches`                                                                                      | `ux.view.topbar-search`                                         | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                 | `testing.testcasesketch.topbar-search-typing-lists-grouped-results-and-enter-on-an-element-navigates-as-a-nav-tree-leaf-does`                            | `ux.view.topbar-search`                                         | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`              | `testing.testcasesketch.warming-words-a-duration-and-the-share-of-cards-done`                                                                            | `ux.subview.tier1-panel`                                        | `ux`         | `tests`      | many-to-many | medium   |
+| `ux.librarycomponent.realizes.product.feature`         | `ux.librarycomponent.error-state`                                                                                                                        | `product.feature.consistent-error-states`                       | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.librarycomponent.satisfies.motivation.requirement` | `ux.librarycomponent.error-state`                                                                                                                        | `motivation.requirement.wcag-21-aa-compliance`                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.requirement` | `ux.librarycomponent.still-writing`                                                                                                                      | `motivation.requirement.writing-in-progress-shows-before-apply` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.uxspec.satisfies.motivation.requirement`           | `ux.uxspec.architecture-exploration-spec`                                                                                                                | `motivation.requirement.viewer-covers-every-spec-layer`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`         | `ux.view.architecture-view`                                                                                                                              | `technology.systemsoftware.elk`                                 | `technology` | `depends-on` | many-to-many | medium   |
@@ -893,6 +896,27 @@ React error boundary that wraps the changeset review panel, the change inspector
 | inter-layer | `testing.testcasesketch.error-boundary-gets-a-fresh-try-when-its-key-changes`                     | `tests`   | inbound   |
 | inter-layer | `testing.testcasesketch.error-boundary-renders-its-children-when-nothing-throws`                  | `tests`   | inbound   |
 | inter-layer | `testing.testcasesketch.error-boundary-shows-what-failed-in-place-and-keeps-the-rest-of-the-view` | `tests`   | inbound   |
+
+### Error State {#error-state}
+
+**ID**: `ux.librarycomponent.error-state`
+
+**Type**: `librarycomponent`
+
+ui/ErrorState.tsx: the one layout for an error the viewer shows: title and lead (what happened), advice, actions (the way back), and the id or address asked for in a copyable code box. A page variant on a canvas card over the shell, a region variant inside a canvas; a role=alert region.
+
+#### Attributes
+
+| Name | Value    |
+| ---- | -------- |
+| type | feedback |
+
+#### Relationships
+
+| Type        | Related Element                                | Predicate   | Direction |
+| ----------- | ---------------------------------------------- | ----------- | --------- |
+| inter-layer | `product.feature.consistent-error-states`      | `realizes`  | outbound  |
+| inter-layer | `motivation.requirement.wcag-21-aa-compliance` | `satisfies` | outbound  |
 
 ### Left Rail {#left-rail}
 
@@ -2389,4 +2413,4 @@ The search box in the topbar and its results popup, an overlay below it listing 
 
 ---
 
-Generated: 2026-12-04T21:03:36.294Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:15:46.370Z | Model Version: 0.1.0

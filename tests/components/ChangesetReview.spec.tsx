@@ -925,9 +925,28 @@ describe('ChangesetCanvas — purpose', () => {
     // Opened again (a link, back/forward): the server answers 404, and the page says it is gone.
     act(() => useUiStore.getState().selectChangeset(ID));
     const gone = await screen.findByTestId('changeset-gone', {}, { timeout: 4000 });
-    expect(gone).toHaveTextContent('A discarded changeset is deleted');
+    // What it says: what happened, the id asked for (copyable), and the way back.
+    expect(gone).toHaveTextContent("This changeset isn't here");
+    expect(within(gone).getByTestId('error-asked-value')).toHaveTextContent(ID);
+    expect(within(gone).getByTestId('error-asked-copy')).toBeInTheDocument();
     await user.click(within(gone).getByTestId('changeset-gone-back'));
     expect(useUiStore.getState().changesetId).toBeNull();
+  });
+
+  it('says what an unknown changeset id means, with the id and the way back (#669)', async () => {
+    serve({ purpose: 'plan', actions: ['commit', 'discard'] });
+    mswServer.use(
+      http.get('*/api/projects/:project/checkouts/:checkout/changesets/cs-mistyped', () =>
+        HttpResponse.json({ error: 'Changeset not found' }, { status: 404 }),
+      ),
+    );
+    renderReview();
+    await screen.findByTestId('changeset-discard-button');
+    act(() => useUiStore.getState().selectChangeset('cs-mistyped'));
+    const gone = await screen.findByTestId('changeset-gone', {}, { timeout: 4000 });
+    await waitFor(() => expect(gone).toHaveTextContent('no staged, applied or recorded changeset with this id'));
+    expect(within(gone).getByTestId('error-asked-value')).toHaveTextContent('cs-mistyped');
+    expect(within(gone).getByTestId('changeset-gone-retry')).toBeInTheDocument();
   });
 });
 

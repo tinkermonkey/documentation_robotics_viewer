@@ -18,8 +18,8 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | ------------------------- | ----- |
 | Elements                  | 33    |
 | Intra-Layer Relationships | 37    |
-| Inter-Layer Relationships | 101   |
-| Inbound Relationships     | 101   |
+| Inter-Layer Relationships | 102   |
+| Inbound Relationships     | 102   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -184,6 +184,7 @@ flowchart TB
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.escape-inside-the-drbot-panel-closes-it-and-returns-focus-to-the-launcher`                                  | `motivation.requirement.wcag-21-aa-compliance`                      | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.topbar-search-keyboard-slash-and-cmd-k-focus-it-arrows-move-aria-activedescendant-escape-closes`            | `motivation.requirement.wcag-21-aa-compliance`                      | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.topbar-search-typing-lists-grouped-results-and-enter-on-an-element-navigates-as-a-nav-tree-leaf-does`       | `motivation.requirement.find-anything-by-name`                      | `motivation` | `satisfies`  | many-to-many | high     |
+| `ux.librarycomponent.satisfies.motivation.requirement`                                | `ux.librarycomponent.error-state`                                                                                                   | `motivation.requirement.wcag-21-aa-compliance`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.requirement`                                | `ux.librarycomponent.still-writing`                                                                                                 | `motivation.requirement.writing-in-progress-shows-before-apply`     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.uxspec.satisfies.motivation.requirement`                                          | `ux.uxspec.architecture-exploration-spec`                                                                                           | `motivation.requirement.viewer-covers-every-spec-layer`             | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                                            | `ux.view.architecture-view`                                                                                                         | `motivation.requirement.architecture-reads-as-c4-diagrams`          | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -915,6 +916,7 @@ All interactive components must pass axe-core automated accessibility testing an
 | inter-layer | `testing.testcasesketch.c4diagram-keyboard-moves-between-cards-with-the-arrow-keys-and-drills-in-with-enter`                        | `satisfies`       | inbound   |
 | inter-layer | `testing.testcasesketch.escape-inside-the-drbot-panel-closes-it-and-returns-focus-to-the-launcher`                                  | `satisfies`       | inbound   |
 | inter-layer | `testing.testcasesketch.topbar-search-keyboard-slash-and-cmd-k-focus-it-arrows-move-aria-activedescendant-escape-closes`            | `satisfies`       | inbound   |
+| inter-layer | `ux.librarycomponent.error-state`                                                                                                   | `satisfies`       | inbound   |
 | inter-layer | `ux.view.architecture-view`                                                                                                         | `satisfies`       | inbound   |
 | inter-layer | `ux.view.changesets-view`                                                                                                           | `satisfies`       | inbound   |
 | inter-layer | `ux.view.model-view`                                                                                                                | `satisfies`       | inbound   |
@@ -1014,4 +1016,4 @@ System dependency: DR CLI server that must be running to serve model data to the
 
 ---
 
-Generated: 2026-12-04T18:43:05.259Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:15:46.370Z | Model Version: 0.1.0

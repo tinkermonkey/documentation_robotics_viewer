@@ -28,6 +28,7 @@ import {
 } from '../data/useProjects';
 import { useCheckoutStore, type CheckoutRef, type CheckoutUnavailable } from '../stores/checkoutStore';
 import { useUiStore } from './uiStore';
+import { ErrorState } from './ErrorState';
 import { checkoutBase, parseNext, type PendingDestination } from '../routes/checkoutLinks';
 
 const SelectItem = Select.Item;
@@ -259,21 +260,29 @@ const UNAVAILABLE_TEXT: Record<CheckoutUnavailable['reason'], (ref: CheckoutRef)
 export function CheckoutUnavailablePage({ checkout, unavailable }: { checkout: CheckoutRef; unavailable: CheckoutUnavailable }) {
   const navigate = useNavigate();
   return (
-    <main style={pageStyle} data-testid="checkout-unavailable">
-      <div style={panelStyle}>
-        <Heading title="This checkout can't be shown" lead={UNAVAILABLE_TEXT[unavailable.reason](checkout)} />
-        {unavailable.message && (
-          <p style={{ margin: 0, fontSize: 12, color: 'rgb(var(--shell-fg-3))', fontFamily: "'JetBrains Mono',monospace" }}>
-            {unavailable.message}
-          </p>
-        )}
-        <div>
+    <ErrorState
+      variant="page"
+      data-testid="checkout-unavailable"
+      title="This checkout can't be shown"
+      lead={UNAVAILABLE_TEXT[unavailable.reason](checkout)}
+      asked={{ label: 'Checkout asked for', value: `${checkout.project} / ${checkout.checkout}` }}
+      actions={
+        <>
           <Button variant="primary" onClick={() => void navigate({ to: '/' } as never)} data-testid="checkout-unavailable-picker">
             Choose another checkout
           </Button>
-        </div>
-      </div>
-    </main>
+          {unavailable.reason !== 'stopping' && (
+            <Button variant="secondary" onClick={() => window.location.reload()} data-testid="checkout-unavailable-retry">
+              Try again
+            </Button>
+          )}
+        </>
+      }
+    >
+      {unavailable.message && (
+        <p style={{ margin: 0, fontSize: 12, fontFamily: "'JetBrains Mono',monospace" }}>The server said: {unavailable.message}</p>
+      )}
+    </ErrorState>
   );
 }
 

@@ -16,10 +16,10 @@ Product features, capabilities, personas, and milestones.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 35    |
-| Intra-Layer Relationships | 70    |
-| Inter-Layer Relationships | 114   |
-| Inbound Relationships     | 83    |
+| Elements                  | 36    |
+| Intra-Layer Relationships | 72    |
+| Inter-Layer Relationships | 115   |
+| Inbound Relationships     | 84    |
 | Outbound Relationships    | 31    |
 
 **Cross-Layer References**:
@@ -41,6 +41,7 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.change-origin-badges`            | `feature`            | 2             |
 | `product.feature.changeset-impact-tab`            | `feature`            | 3             |
 | `product.feature.changeset-inbox`                 | `feature`            | 3             |
+| `product.feature.consistent-error-states`         | `feature`            | 2             |
 | `product.feature.cross-layer-follow`              | `feature`            | 2             |
 | `product.feature.dr-bot-chat-drawer`              | `feature`            | 2             |
 | `product.feature.element-annotations`             | `feature`            | 2             |
@@ -56,12 +57,12 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.tier1-spend-panel`               | `feature`            | 4             |
 | `product.feature.tier1-warming-progress`          | `feature`            | 3             |
 | `product.feature.topbar-search`                   | `feature`            | 4             |
-| `product.persona.architecture-reviewer`           | `persona`            | 19            |
+| `product.persona.architecture-reviewer`           | `persona`            | 20            |
 | `product.persona.model-author`                    | `persona`            | 11            |
 | `product.softwarecapability.changeset-review`     | `softwarecapability` | 8             |
 | `product.softwarecapability.model-annotation`     | `softwarecapability` | 1             |
 | `product.softwarecapability.model-chat`           | `softwarecapability` | 1             |
-| `product.softwarecapability.model-visualization`  | `softwarecapability` | 12            |
+| `product.softwarecapability.model-visualization`  | `softwarecapability` | 13            |
 | `product.softwarecapability.schema-exploration`   | `softwarecapability` | 2             |
 | `product.userworkflow.review-a-staged-changeset`  | `userworkflow`       | 5             |
 | `product.workflowstep.apply-the-kept-changes`     | `workflowstep`       | 3             |
@@ -197,6 +198,7 @@ flowchart TB
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.topbar-search-a-node-type-result-opens-it-in-the-schema-view`                                                 | `product.feature.topbar-search`                                    | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.topbar-search-says-so-when-nothing-matches`                                                                   | `product.feature.topbar-search`                                    | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.topbar-search-typing-lists-grouped-results-and-enter-on-an-element-navigates-as-a-nav-tree-leaf-does`         | `product.feature.topbar-search`                                    | `product`    | `tests`      | many-to-many | medium   |
+| `ux.librarycomponent.realizes.product.feature`                       | `ux.librarycomponent.error-state`                                                                                                     | `product.feature.consistent-error-states`                          | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.architecture-view`                                                                                                           | `product.feature.c4-architecture-diagrams`                         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.architecture-view`                                                                                                           | `product.feature.c4-changeset-overlay`                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.architecture-view`                                                                                                           | `product.feature.c4-diagram-export`                                | `product`    | `realizes`   | many-to-many | medium   |
@@ -452,6 +454,30 @@ Changesets sorted by what they need from you: plans and DrBot's changes waiting 
 | intra-layer | `product.softwarecapability.changeset-review`     | `realizes` | outbound  |
 | intra-layer | `product.persona.architecture-reviewer`           | `serves`   | outbound  |
 | intra-layer | `product.workflowstep.pick-a-changeset-to-review` | `uses`     | inbound   |
+
+### Consistent Error States {#consistent-error-states}
+
+**ID**: `product.feature.consistent-error-states`
+
+**Type**: `feature`
+
+What the viewer can't show (a missing element link, an unknown route, an unavailable checkout, a changeset the server doesn't have, a failed read) says the same four things: what happened, what to do, a way back that needs no back button, and the id or address asked for, copyable.
+
+#### Attributes
+
+| Name     | Value   |
+| -------- | ------- |
+| priority | medium  |
+| size     | s       |
+| status   | planned |
+
+#### Relationships
+
+| Type        | Related Element                                  | Predicate  | Direction |
+| ----------- | ------------------------------------------------ | ---------- | --------- |
+| inter-layer | `ux.librarycomponent.error-state`                | `realizes` | inbound   |
+| intra-layer | `product.softwarecapability.model-visualization` | `realizes` | outbound  |
+| intra-layer | `product.persona.architecture-reviewer`          | `serves`   | outbound  |
 
 ### Cross-Layer Follow {#cross-layer-follow}
 
@@ -883,6 +909,7 @@ Reads a DR model and the changesets proposed against it, decides each change, an
 | intra-layer | `product.feature.change-origin-badges`           | `serves`     | inbound   |
 | intra-layer | `product.feature.changeset-impact-tab`           | `serves`     | inbound   |
 | intra-layer | `product.feature.changeset-inbox`                | `serves`     | inbound   |
+| intra-layer | `product.feature.consistent-error-states`        | `serves`     | inbound   |
 | intra-layer | `product.feature.cross-layer-follow`             | `serves`     | inbound   |
 | intra-layer | `product.feature.element-annotations`            | `serves`     | inbound   |
 | intra-layer | `product.feature.links-by-element-id`            | `serves`     | inbound   |
@@ -1027,6 +1054,7 @@ Render a DR model layer by layer as a navigable graph or as pages, with relation
 | intra-layer | `product.feature.c4-diagram-export`                          | `realizes` | inbound   |
 | intra-layer | `product.feature.c4-overlay-change-counts`                   | `realizes` | inbound   |
 | intra-layer | `product.feature.c4-plan-vs-as-built`                        | `realizes` | inbound   |
+| intra-layer | `product.feature.consistent-error-states`                    | `realizes` | inbound   |
 | intra-layer | `product.feature.cross-layer-follow`                         | `realizes` | inbound   |
 | intra-layer | `product.feature.links-by-element-id`                        | `realizes` | inbound   |
 | intra-layer | `product.feature.model-graph-view`                           | `realizes` | inbound   |
@@ -1179,4 +1207,4 @@ The reviewer sees which staged changesets wait on them and opens one.
 
 ---
 
-Generated: 2026-12-04T21:03:36.294Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:15:46.370Z | Model Version: 0.1.0
