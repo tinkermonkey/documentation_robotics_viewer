@@ -7,7 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Works with dr CLI 0.12.0.
+## [0.19.0] - 2026-12-04
+
+Works with dr CLI 0.12.0. Built on heimdall-ui 0.19. The Changesets view shows the rest of the drift contract (re-baselined changesets, paged base changes, the commit's drift, `recorded` changesets, `stillWriting`) and annotations staged in a changeset; links take an element's dotted id; error states read the same everywhere.
 
 ### Added
 - **A `recorded` changeset reads as a record of what was built** (#667): a verification record whose plan landed is
