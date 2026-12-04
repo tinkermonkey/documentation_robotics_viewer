@@ -5,7 +5,8 @@
  */
 import { describe, it, expect } from 'vitest';
 
-import { C4_SYSTEM_ID, buildC4Model, c4Ancestors } from '@/apps/embedded/data/c4/c4Model';
+import { C4_SYSTEM_ID, c4Ancestors } from '@/apps/embedded/data/c4/c4Model';
+import { buildC4Model } from '../../helpers/c4Mapped';
 import { OUTSIDE_CAP } from '@/apps/embedded/data/c4/c4Views';
 import { diffC4, isEmptyC4Diff, unionC4, unionC4View } from '@/apps/embedded/data/c4/c4Diff';
 import { EMPTY_TRACE, overlayModel } from '@/apps/embedded/data/modelOverlay';

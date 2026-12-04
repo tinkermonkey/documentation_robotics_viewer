@@ -1,0 +1,177 @@
+- type: add
+  elementId: application.applicationservice.mapped-graph-client
+  layerName: application
+  after:
+    id: 1a42e22f-3b4a-4266-b879-7a7e3494b82d
+    path: application.applicationservice.mapped-graph-client
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Mapped Graph Client
+    description: "`data/mapping/mappedGraph.ts` + `useMappedGraph`: reads a model through a spec mapping on the DR CLI, whatever the mapping (C4 is the first). `GET .../mappings/{id}` for the checkout's model (React Query, refetched when the model changes); `POST .../mappings/{id}` for a model the viewer builds itself, a changeset laid over the model or a plan beside what was built, cached per model payload. The wire types are declared here, from the CLI's `MappedGraph`. The rules and the engine are the CLI's: the viewer never applies a mapping."
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/data/mapping/mappedGraph.ts
+          symbol: fetchMappedGraph
+    metadata:
+      created_at: 2026-12-04T14:46:31.335Z
+      updated_at: 2026-12-04T14:46:31.335Z
+      version: 1
+  timestamp: 2026-12-04T14:46:31.347Z
+  sequenceNumber: 0
+- type: add
+  elementId: data-model.objectschema.mapped-graph
+  layerName: data-model
+  after:
+    id: e7f80cf2-8180-4b3a-8407-3b2c0e345c0f
+    path: data-model.objectschema.mapped-graph
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Mapped Graph
+    description: "The wire shape of a model read through a spec mapping: elements (id, kind, name, technology, parent, the ids of the model elements behind each, what was folded onto it), relationships (labels with counts, the links behind each, the rules that made it), the model-element to mapped-element indexes, what no rule placed, and the issues."
+    attributes:
+      type: object
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/data/mapping/mappedGraph.ts
+          symbol: MappedGraph
+    metadata:
+      created_at: 2026-12-04T14:46:31.335Z
+      updated_at: 2026-12-04T14:46:31.335Z
+      version: 1
+  timestamp: 2026-12-04T14:46:31.347Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: application.applicationservice.mapped-graph-client::realizes::product.feature.c4-architecture-diagrams
+  layerName: application
+  after:
+    source: application.applicationservice.mapped-graph-client
+    target: product.feature.c4-architecture-diagrams
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T14:46:31.347Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: application.applicationservice.mapped-graph-client::satisfies::motivation.requirement.architecture-reads-as-c4-diagrams
+  layerName: application
+  after:
+    source: application.applicationservice.mapped-graph-client
+    target: motivation.requirement.architecture-reads-as-c4-diagrams
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T14:46:31.347Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationservice.mapped-graph-client::accesses::data-model.objectschema.mapped-graph
+  layerName: application
+  after:
+    source: application.applicationservice.mapped-graph-client
+    target: data-model.objectschema.mapped-graph
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T14:46:31.347Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: application.applicationservice.c4-model-transform::depends-on::application.applicationservice.mapped-graph-client
+  layerName: application
+  after:
+    source: application.applicationservice.c4-model-transform
+    target: application.applicationservice.mapped-graph-client
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T14:46:31.347Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: application.applicationservice.c4-model-transform::accesses::data-model.objectschema.mapped-graph
+  layerName: application
+  after:
+    source: application.applicationservice.c4-model-transform
+    target: data-model.objectschema.mapped-graph
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T14:46:31.347Z
+  sequenceNumber: 6
+- type: update
+  elementId: application.applicationservice.c4-model-transform
+  layerName: application
+  before:
+    id: 28041603-690b-4ffd-a8a4-409b578995e4
+    path: application.applicationservice.c4-model-transform
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: C4 Model Transform
+    description: "data/c4/c4Rules.ts + c4Model.ts: a pure transform from the model (nodes and resolved links) to a C4 model. Rules are data keyed on spec type ids: element rules (type plus an attribute guard to a C4 kind: person, external system, container, component; application components, services, functions and processes, and the ux layer's views, sub-views and library components, are components), identity merges (a persona and the business role it references are one person; same-named actors and stakeholders one external system), containment (composes between application components, a view composing its sub-views and a library component composing another, a service under the component that realizes it, unowned components in the app container), folds (tests, features, schemas and API operations attach to the C4 element they cover) and relationship rules (keep, flip serves, skip structure, plus path-derived ones such as person uses what realizes a feature that serves them). Every C4 element and relationship keeps the dotted ids of its sources. Rules that name a type or relationship the loaded spec doesn't define are reported, not applied."
+    attributes: &a1
+      serviceType: synchronous
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/c4/c4Model.ts
+          symbol: buildC4Model
+    metadata: &a3
+      created_at: 2026-11-20T15:40:02.898Z
+      updated_at: 2026-11-20T15:40:02.898Z
+      version: 1
+  after:
+    id: 28041603-690b-4ffd-a8a4-409b578995e4
+    path: application.applicationservice.c4-model-transform
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: C4 Model Transform
+    description: "`data/c4/c4Model.ts`: the adapter from a mapped graph (the DR CLI's spec mapping `c4`, read by `Mapped Graph Client`) to the C4 model the diagrams draw. It makes the Maps the views need (element by id, children, model element to C4 element, what was folded where), names each source with the element it came from, and keeps the C4 kinds. The C4 rules (which model types are people, containers or components, what folds onto what, which arrows are derived) are the CLI's, in `spec/mappings/c4`, and maintained through Context Studio; the viewer has none. Every C4 element and relationship keeps the dotted ids of its sources."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-04T14:46:33.714Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: technology.technologyservice.dr-cli-rest-server::serves::application.applicationservice.mapped-graph-client
+  layerName: technology
+  after:
+    source: technology.technologyservice.dr-cli-rest-server
+    target: application.applicationservice.mapped-graph-client
+    predicate: serves
+    layer: technology
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T14:46:35.753Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: application.applicationservice.mapped-graph-client::serves::ux.view.architecture-view
+  layerName: application
+  after:
+    source: application.applicationservice.mapped-graph-client
+    target: ux.view.architecture-view
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T14:46:38.907Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: application.applicationservice.use-c4model::depends-on::application.applicationservice.mapped-graph-client
+  layerName: application
+  after:
+    source: application.applicationservice.use-c4model
+    target: application.applicationservice.mapped-graph-client
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T14:46:38.907Z
+  sequenceNumber: 10

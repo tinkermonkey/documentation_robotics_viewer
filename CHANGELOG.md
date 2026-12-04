@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Works with dr CLI 0.12.0.
+
+### Changed
+- **The C4 diagrams read the dr CLI's `c4` mapping** (#662, documentation_robotics#1401): the rules that turn a model
+  into a C4 model (`c4Rules.ts` and the mapping half of `c4Model.ts`) are removed from the viewer. It asks the CLI for the
+  mapped graph (`GET .../mappings/c4`), and for a changeset overlay or a plan compared with what was built it sends the
+  model it built to the same mapping (`POST`, new in 0.12.0), so every C4 reading is the CLI's engine's. Layout, marks,
+  diffs, plan comparison, export and the UI are the viewer's own and unchanged. The client is generic: a second mapping
+  needs a presentation, not a second client. Needs dr CLI 0.12.0; an older CLI shows the system alone with a reason.
+
 ## [0.18.0] - 2026-12-01
 
 Works with dr CLI 0.11.0: the plan-vs-as-built comparison no longer needs the overall verdict the CLI removed, and the C4

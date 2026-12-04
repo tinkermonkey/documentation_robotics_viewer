@@ -77,8 +77,8 @@ src/
 │   │   ├── changesetImpact.ts # changeset over the model → multi-origin reach subgraph + per-layer blast radius
 │   │   ├── modelOverlay.ts    # the model with a changeset applied (staged) or reverted (applied); netChanges is shared
 │   │   ├── changesetReview.ts useChangesetReview.ts  # pure review model + verdict hook (server or localStorage)
-│   │   ├── c4/                # the model as a C4 model (pure): c4Rules.ts (rules as data, checked against the spec),
-│   │   │                      # c4Model.ts (elements, containment, folds, relationships), c4Views.ts (one diagram per level + scope),
+│   │   ├── c4/                # the model as a C4 model: c4Model.ts (the dr CLI's `c4` mapping adapted: no C4 rule lives here),
+│   │   │                      # mapping/ (mappedGraph.ts, useMappedGraph.ts: a model read through any spec mapping), c4Views.ts (one diagram per level + scope),
 │   │   │                      # c4Layout.ts (ELK adapter, lazy), c4Level.ts, useC4Model.ts (shared hook, useC4Overlay,
 │   │   │                      # layout query), c4Diff.ts (a changeset's C4 diff + union view),
 │   │   │                      # c4PlanCompare.ts (a plan verification's verdicts lifted onto C4 boxes/arrows),
@@ -278,26 +278,28 @@ and `dr serve --foreground`; the token is in `$DR_STATE_DIR/servers/<farm-hash>.
   cardinality).
 - **Architecture view: C4 diagrams** (proof of concept) — a fourth top-level view (`#/architecture/diagram`,
   first in the nav accordion) that draws the model as C4 System Context, Container and Component diagrams.
-  `data/c4/` is the transformation layer, pure and keyed on spec ids:
-  - `c4Rules.ts`: the rules as data. Element rules (a node type plus an attribute guard → person / external
-    system / container / component; the ux layer's views, sub-views and library components are components too,
-    as spec 0.16 models front-end components there, #670), identity (a persona and the business role it
-    `references` are one person; same-named people or external systems merge), containment (`composes` strict
-    between application components and between library components; view `composes` sub-view, `assigned-to` and
-    `realizes` shared: a part several parents claim goes to their nearest common ancestor), folds (a test, feature, schema
-    or API operation attaches to the element it tests, realizes, accesses or references, 2 links deep; system
-    software that `serves` a component becomes its technology line), relationship rules (keep, or flip `serves`
-    to read "uses"; structure and tests draw no arrow) and derived rules (an arrow the model holds as two links
-    through a node that isn't a C4 element: persona ← feature ← service, component → collection ← database,
-    element → constraint ← external system). `checkRules` drops and reports any rule naming a type, predicate or
-    relationship the loaded spec doesn't define.
-  - `c4Model.ts`: `buildC4Model` → elements (id = the dotted id of the first source), relationships (with the
-    model `linkIds` behind them), `elementOf` / `anchorsOf` (model element → the C4 element it is, or is folded
-    onto: slice 2's changeset overlay reads these), `unplaced` (counted, never dropped silently) and `issues`.
-    The spec has no "software system" type, so the system is ONE synthetic box (`C4_SYSTEM_ID`, named
-    "Software system": `/api/model` carries no project name). Components nothing owns go into the model's one
-    application container (`ux.uxapplication`); with none a stand-in container, with several an "Unassigned"
-    one, each with an issue. The technology layer has no element rules yet (Deployment diagram: later slice).
+  The reading itself is the dr CLI's: the `c4` spec mapping (rules as data in documentation_robotics'
+  `spec/mappings/c4`, maintained through Context Studio) applied by the CLI's engine. The viewer holds no C4 rule
+  and never applies one: it asks (documentation_robotics#1401, viewer #662).
+  - `data/mapping/mappedGraph.ts` (generic, nothing C4 specific): the wire types (`MappedGraph`), `fetchMappedGraph`
+    (`GET /api/projects/{p}/checkouts/{c}/mappings/{id}`: the checkout's model, active changeset projected) and
+    `postMappedGraph` (`POST` the same route with `{ nodes, links }`: a model the viewer built, read the same
+    way; nothing is stored). `toMappingPayload` sends each node with its dotted id as `path`, so a mapped element
+    is named as the viewer names it. An older CLI without the route (404 with no JSON `error`, or an answer
+    that isn't a mapped graph) is `MappingRequestError` status 0, `isMappingUnavailable`, and isn't asked again.
+    `useMappedGraph(id)` / `useMappedModel(id, base, model, key)` (`useMappedGraph.ts`) are the React Query
+    reads, scoped `[mapped-graph, project, checkout, ...]` and invalidated on the websocket `model.updated`
+    (`useLiveModelUpdates`). A second mapping needs a presentation, not a second client.
+  - `c4Model.ts`: `c4FromMapped(graph, model)` adapts the mapped graph into what the diagrams draw: elements (id =
+    the dotted id of the first source), relationships (with the model `linkIds` behind them), `elementOf` /
+    `anchorsOf` (model element → the C4 element it is, or is folded onto), `unplaced` (counted, never dropped
+    silently) and `issues` (the engine's and the CLI's own). The mapping makes the one synthetic system box
+    (`C4_SYSTEM_ID`), and stand-in containers (`container:app`, `container:unassigned`) with an issue each.
+    `EMPTY_C4_MODEL` (the system alone) is drawn while the answer is on its way.
+  - `useC4Model.ts`: `useC4Model()` reads the checkout's mapped graph; `useC4Overlay` and `useC4PlanComparison`
+    build the changeset-overlaid model client-side (`modelOverlay.ts`: that stays here, it is a view of a
+    changeset) and send it to the mapping (`POST`), cached per base model and changeset revision. `c4OverlayOf`
+    is the pure diff of the two sides.
   - `c4Views.ts`: `buildC4View(model, level, scope)`. Outside elements lift to their nearest ancestor that isn't
     an ancestor of the scope; relationships merge per pair (labels, link count). Context and Container show
     every person and external system, linked or not; a Component diagram shows linked outsiders, capped at

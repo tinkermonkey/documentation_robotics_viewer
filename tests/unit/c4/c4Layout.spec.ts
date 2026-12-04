@@ -6,7 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 
-import { buildC4Model } from '@/apps/embedded/data/c4/c4Model';
+import { buildC4Model } from '../../helpers/c4Mapped';
 import { buildC4View } from '@/apps/embedded/data/c4/c4Views';
 import { C4_CARD, c4EdgeLabel, layoutC4View, type C4Box } from '@/apps/embedded/data/c4/c4Layout';
 import { ref, sampleModel } from './fixture';

@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { buildC4Model } from '@/apps/embedded/data/c4/c4Model';
+import { buildC4Model } from '../../helpers/c4Mapped';
 import { buildC4View } from '@/apps/embedded/data/c4/c4Views';
 import { compareC4Plan, rollUpTotal, viewArrowVerdicts, worstVerdict } from '@/apps/embedded/data/c4/c4PlanCompare';
 import { comparisonModel } from '@/apps/embedded/data/c4/useC4Model';
