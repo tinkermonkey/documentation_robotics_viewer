@@ -1,0 +1,20 @@
+id: changeset-1796407730596-pzxys7g99
+name: staged-annotations
+description: |-
+  Show annotations staged in a changeset (viewer #649, CLI 0.12.0).
+
+  **In scope:** `ux.subview.changeset-annotations` (new, in the Changeset Inspector), `application.applicationservice.use-annotations`, `ux.subview.annotations-section`, `ux.subview.changeset-inspector`.
+
+  **Done when:** a staged annotation is marked, listed per changeset, counted in Apply, and writes to it stay in its changeset.
+created: 2026-12-04T18:08:50.607Z
+modified: 2026-12-04T18:10:01.058Z
+status: committed
+baseSnapshot: v2:sha256:905caeb80d7cb685af5eed6384452e1b14a9da392e25425da321f0359da292c3
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 2
+  modifications: 4
+  deletions: 0
+lastSequence: 5

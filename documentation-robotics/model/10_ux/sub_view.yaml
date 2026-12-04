@@ -238,7 +238,7 @@ ux.subview.changeset-inspector:
   type: subview
   layer_id: ux
   name: Changeset Inspector
-  description: "The Changesets view's right pane: status, the drift badge and base-drift section (what the base changed under the changeset), blast radius, added/modified/deleted counts, and Apply / Discard (behind confirmation) for a staged changeset."
+  description: "The Changesets view's right pane: status, the drift badge and base-drift section (what the base changed under the changeset), blast radius, the annotations staged in the changeset, added/modified/deleted counts, and Apply / Discard (behind confirmation) for a staged changeset."
   attributes:
     title: Changeset inspector
   source_reference:
@@ -257,7 +257,7 @@ ux.subview.annotations-section:
   type: subview
   layer_id: ux
   name: Annotations Section
-  description: "Annotation threads on the selected element in the inspector: create, edit, resolve, delete and reply, refreshed live from the server's annotation.* broadcasts."
+  description: "Annotation threads on the selected element in the inspector: create, edit, resolve, delete and reply, refreshed live from the server's annotation.* broadcasts. An annotation staged in a changeset is marked as landing with the plan, and its edits and replies stay in that changeset."
   attributes:
     title: Annotations
   source_reference:
@@ -306,4 +306,21 @@ ux.subview.relationships-with-tooltips:
   metadata:
     created_at: 2026-11-29T11:29:51.358Z
     updated_at: 2026-11-29T11:29:51.358Z
+    version: 1
+ux.subview.changeset-annotations:
+  id: 55720ce5-686e-45c8-aa34-623413777d41
+  path: ux.subview.changeset-annotations
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Changeset Annotations
+  description: The annotations staged in the open changeset, on any element (the plan's changes or not), with a note of how many land with the plan; a row opens the change on its element.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ChangesetAnnotations.tsx
+        symbol: ChangesetAnnotations
+  metadata:
+    created_at: 2026-12-04T18:08:53.340Z
+    updated_at: 2026-12-04T18:08:53.340Z
     version: 1
