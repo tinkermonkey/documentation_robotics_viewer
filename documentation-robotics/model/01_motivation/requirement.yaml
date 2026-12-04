@@ -5,10 +5,7 @@ motivation.requirement.wcag-21-aa-compliance:
   type: requirement
   layer_id: motivation
   name: WCAG 2.1 AA Compliance
-  description: All interactive components must pass axe-core automated
-    accessibility testing and meet WCAG 2.1 Level AA; verified via
-    @axe-core/playwright in tests/e2e/a11y.spec.ts against every view in light +
-    dark canvas mode
+  description: All interactive components must pass axe-core automated accessibility testing and meet WCAG 2.1 Level AA; verified via @axe-core/playwright in tests/e2e/a11y.spec.ts against every view in light + dark canvas mode
   attributes:
     requirementType: quality
     priority: high
@@ -28,8 +25,7 @@ motivation.requirement.dr-cli-server-integration:
   type: requirement
   layer_id: motivation
   name: DR CLI Server Integration
-  description: Viewer must connect to DR CLI REST API and WebSocket JSON-RPC
-    endpoint to load and sync model data
+  description: Viewer must connect to DR CLI REST API and WebSocket JSON-RPC endpoint to load and sync model data
   attributes:
     requirementType: functional
     priority: critical
@@ -48,8 +44,7 @@ motivation.requirement.embedded-deployment-mode:
   type: requirement
   layer_id: motivation
   name: Embedded Deployment Mode
-  description: Viewer must support deployment as an embedded iframe within the DR
-    CLI local web interface using hash-based routing
+  description: Viewer must support deployment as an embedded iframe within the DR CLI local web interface using hash-based routing
   attributes:
     requirementType: functional
     priority: high
@@ -68,19 +63,11 @@ motivation.requirement.each-review-change-reads-on-its-own:
   type: requirement
   layer_id: motivation
   name: Each review change reads on its own
-  description: "A reviewer can judge any change in a changeset from the review
-    list and the change inspector alone: what it does, what they decided, which
-    layer it lands in, and how a link's ends connect, without reading its raw
-    id."
+  description: "A reviewer can judge any change in a changeset from the review list and the change inspector alone: what it does, what they decided, which layer it lands in, and how a link's ends connect, without reading its raw id."
   attributes:
     requirementType: functional
     priority: high
-    documentation: "Verified on a large changeset (mcp-gateway-use-cases, 293
-      changes): the change chip and the decision are labelled and shaped
-      differently; no chip reuses the word 'source' for anything but a source
-      reference; a link shows source → predicate → target with each end's type,
-      layer and whether this changeset adds it; an element's links list
-      direction, predicate and the other end's type and layer."
+    documentation: "Verified on a large changeset (mcp-gateway-use-cases, 293 changes): the change chip and the decision are labelled and shaped differently; no chip reuses the word 'source' for anything but a source reference; a link shows source → predicate → target with each end's type, layer and whether this changeset adds it; an element's links list direction, predicate and the other end's type and layer."
   metadata:
     created_at: 2026-11-17T22:03:39.502Z
     updated_at: 2026-11-17T22:03:39.502Z
@@ -92,15 +79,11 @@ motivation.requirement.viewer-covers-every-spec-layer:
   type: requirement
   layer_id: motivation
   name: Viewer covers every spec layer
-  description: Every layer in the DR spec the server reports has a colour, a label
-    and a place in the layer order; nothing falls back to grey, and no count of
-    layers is written into the UI.
+  description: Every layer in the DR spec the server reports has a colour, a label and a place in the layer order; nothing falls back to grey, and no count of layers is written into the UI.
   attributes:
     requirementType: functional
     priority: high
-    documentation: Spec 0.12+ has 13 layers with Product as layer 3; the viewer knew
-      12, so Product elements rendered with a grey swatch and the left rail said
-      '12 layers'.
+    documentation: Spec 0.12+ has 13 layers with Product as layer 3; the viewer knew 12, so Product elements rendered with a grey swatch and the left rail said '12 layers'.
   metadata:
     created_at: 2026-11-17T22:03:39.519Z
     updated_at: 2026-11-17T22:03:39.519Z
@@ -112,10 +95,7 @@ motivation.requirement.drift-shows-before-apply:
   type: requirement
   layer_id: motivation
   name: Drift shows before Apply
-  description: A reviewer learns that a changeset's base changed under it before
-    reviewing and before confirming Apply, not from the commit's refusal; drift
-    that doesn't block (content-free, a verification record, a settled
-    changeset) is never shown as a problem.
+  description: A reviewer learns that a changeset's base changed under it before reviewing and before confirming Apply, not from the commit's refusal; drift that doesn't block (content-free, a verification record, a settled changeset) is never shown as a problem.
   attributes:
     requirementType: functional
     priority: high
@@ -130,10 +110,7 @@ motivation.requirement.only-the-servers-allowed-moves-are-offered:
   type: requirement
   layer_id: motivation
   name: Only the server's allowed moves are offered
-  description: "The viewer offers Apply and Discard for a changeset only when the
-    dr CLI's actions allow them, and treats each changeset by its declared
-    purpose: a verification record is never offered as a plan to apply. An older
-    dr CLI that sends no purpose or actions keeps today's behaviour."
+  description: "The viewer offers Apply and Discard for a changeset only when the dr CLI's actions allow them, and treats each changeset by its declared purpose: a verification record is never offered as a plan to apply. An older dr CLI that sends no purpose or actions keeps today's behaviour."
   attributes:
     requirementType: functional
     priority: high
@@ -148,9 +125,7 @@ motivation.requirement.find-anything-by-name:
   type: requirement
   layer_id: motivation
   name: Find anything by name
-  description: From any view, a person can reach any model element or spec node
-    type by typing part of its name, without knowing its layer or browsing the
-    nav tree, using the keyboard alone.
+  description: From any view, a person can reach any model element or spec node type by typing part of its name, without knowing its layer or browsing the nav tree, using the keyboard alone.
   attributes:
     requirementType: functional
     priority: medium
@@ -165,22 +140,16 @@ motivation.requirement.dr-bot-opens-without-reflowing-the-canvas:
   type: requirement
   layer_id: motivation
   name: DrBot opens without reflowing the canvas
-  description: Opening DrBot must not resize the canvas, wrap the page header or
-    cover the Inspector drawer or the graph toolbar while there is room for
-    both.
+  description: Opening DrBot must not resize the canvas, wrap the page header or cover the Inspector drawer or the graph toolbar while there is room for both.
   attributes:
     requirementType: non-functional
     priority: medium
-    documentation: "Acceptance: with the Inspector open at 1440px wide, opening
-      DrBot leaves the canvas width and the page header unchanged and the panel
-      sits left of the drawer; on a window too narrow for both, the panel takes
-      the drawer's place until DrBot closes. Source: issue #597."
+    documentation: "Acceptance: with the Inspector open at 1440px wide, opening DrBot leaves the canvas width and the page header unchanged and the panel sits left of the drawer; on a window too narrow for both, the panel takes the drawer's place until DrBot closes. Source: issue #597."
   accepted_gaps:
     - direction: incoming
       predicate: satisfies
       other_spec_node_id: application.applicationservice
-      reason: A layout requirement met by the DrBot panel component and the feature;
-        no data service is involved.
+      reason: A layout requirement met by the DrBot panel component and the feature; no data service is involved.
       decided_by: agent
       decided_at: 2026-11-19T18:03:19.619Z
       changeset: changeset-1795111363578-veav9pv4c
@@ -195,11 +164,7 @@ motivation.requirement.architecture-reads-as-c4-diagrams:
   type: requirement
   layer_id: motivation
   name: Architecture reads as C4 diagrams
-  description: A person can read the modelled system as the established C4
-    diagrams (Context, Container, Component), derived from the DR model by rule,
-    without learning DR's layers or node types. Every box and arrow traces back
-    to the model elements it came from, and nothing is drawn that the model
-    doesn't hold.
+  description: A person can read the modelled system as the established C4 diagrams (Context, Container, Component), derived from the DR model by rule, without learning DR's layers or node types. Every box and arrow traces back to the model elements it came from, and nothing is drawn that the model doesn't hold.
   attributes:
     requirementType: functional
     priority: high
@@ -214,9 +179,7 @@ motivation.requirement.changesets-read-as-architecture-change:
   type: requirement
   layer_id: motivation
   name: Changesets read as architecture change
-  description: A reviewer can see what a changeset does to the C4 diagrams (boxes
-    and arrows added, removed or changed) before Apply, each mark traced to the
-    changes behind it.
+  description: A reviewer can see what a changeset does to the C4 diagrams (boxes and arrows added, removed or changed) before Apply, each mark traced to the changes behind it.
   attributes:
     requirementType: functional
     priority: high
@@ -231,10 +194,7 @@ motivation.requirement.plan-outcome-reads-as-architecture:
   type: requirement
   layer_id: motivation
   name: Plan outcome reads as architecture
-  description: "A person can see, on the C4 diagrams, whether a plan was built as
-    planned: which planned boxes and arrows were built, which were not, and what
-    was built that the plan didn't name. The verdicts are the ones the dr CLI's
-    plan verification gives, never a second matcher of the viewer's own."
+  description: "A person can see, on the C4 diagrams, whether a plan was built as planned: which planned boxes and arrows were built, which were not, and what was built that the plan didn't name. The verdicts are the ones the dr CLI's plan verification gives, never a second matcher of the viewer's own."
   attributes:
     requirementType: functional
     priority: high
@@ -249,10 +209,7 @@ motivation.requirement.diagrams-travel-outside-the-viewer:
   type: requirement
   layer_id: motivation
   name: Diagrams travel outside the viewer
-  description: A C4 diagram on screen, with its changeset overlay or plan
-    comparison, can be taken out of the viewer as an image (SVG, PNG) or as
-    diagram source the C4 tools read (Structurizr DSL, C4-PlantUML), so it can
-    go into a document, a review or another tool without a screenshot.
+  description: A C4 diagram on screen, with its changeset overlay or plan comparison, can be taken out of the viewer as an image (SVG, PNG) or as diagram source the C4 tools read (Structurizr DSL, C4-PlantUML), so it can go into a document, a review or another tool without a screenshot.
   attributes:
     requirementType: functional
     priority: medium
@@ -267,11 +224,7 @@ motivation.requirement.open-the-checkout-a-link-names:
   type: requirement
   layer_id: motivation
   name: Open the Checkout a Link Names
-  description: A viewer link from the dr CLI's central process (review_open,
-    project_status, dr visualize) of the form
-    /#/p/<project>/c/<checkout>/[changesets/<id>[?element=<id>] |
-    elements/<id>]?token=<token> opens that project's checkout, and the
-    changeset or element it names, never the process's default checkout.
+  description: A viewer link from the dr CLI's central process (review_open, project_status, dr visualize) of the form /#/p/<project>/c/<checkout>/[changesets/<id>[?element=<id>] | elements/<id>]?token=<token> opens that project's checkout, and the changeset or element it names, never the process's default checkout.
   attributes:
     requirementType: functional
     priority: critical
@@ -286,8 +239,7 @@ motivation.requirement.keep-checkouts-apart-in-one-browser:
   type: requirement
   layer_id: motivation
   name: Keep Checkouts Apart in One Browser
-  description: "Two tabs on two checkouts of one project never cross: each tab's
-    data, websocket events and DrBot chat belong to the checkout it shows."
+  description: "Two tabs on two checkouts of one project never cross: each tab's data, websocket events and DrBot chat belong to the checkout it shows."
   attributes:
     requirementType: functional
     priority: high
@@ -302,11 +254,7 @@ motivation.requirement.apply-shows-commit-progress:
   type: requirement
   layer_id: motivation
   name: Apply shows commit progress
-  description: While a changeset commits, the person who pressed Apply sees how
-    far it has got (applied of total, and the phase when the server says), or at
-    least that it is still working on a dr CLI that reports no progress; Apply
-    stays shut until the commit answers. Progress is announced to assistive
-    technology now and then, not on every update.
+  description: While a changeset commits, the person who pressed Apply sees how far it has got (applied of total, and the phase when the server says), or at least that it is still working on a dr CLI that reports no progress; Apply stays shut until the commit answers. Progress is announced to assistive technology now and then, not on every update.
   attributes:
     requirementType: functional
     priority: medium
@@ -321,14 +269,26 @@ motivation.requirement.back-and-forward-replay-graph-moves:
   type: requirement
   layer_id: motivation
   name: Back and Forward replay graph moves
-  description: In the Model, Schema, Impact, by-type lanes and Architecture views,
-    Back undoes the last graph move (selection, recentre, focus, expand) and
-    Forward redoes it, with the viewport restored; a copied URL reopens that
-    state; panning and zooming alone never add history entries (#619).
+  description: In the Model, Schema, Impact, by-type lanes and Architecture views, Back undoes the last graph move (selection, recentre, focus, expand) and Forward redoes it, with the viewport restored; a copied URL reopens that state; panning and zooming alone never add history entries (#619).
   attributes:
     requirementType: functional
     priority: medium
   metadata:
     created_at: 2026-11-24T15:09:41.757Z
     updated_at: 2026-11-24T15:09:41.757Z
+    version: 1
+motivation.requirement.writing-in-progress-shows-before-apply:
+  id: 91b43304-8974-4f14-8fb9-1c59885aeada
+  path: motivation.requirement.writing-in-progress-shows-before-apply
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Writing in progress shows before Apply
+  description: A reviewer is told, before confirming Apply, when something is still writing to a staged changeset's files (a snapshot that ages out), and can check again; the warning never blocks Apply.
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T18:41:34.846Z
+    updated_at: 2026-12-04T18:41:34.846Z
     version: 1

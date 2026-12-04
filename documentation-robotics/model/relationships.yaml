@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T18:32:47.078Z
+# Last updated: 2026-12-04T18:43:05.221Z
 
 - source: motivation.stakeholder.architecture-team
   target: motivation.goal.visualize-multi-layer-architecture-models
@@ -14178,6 +14178,54 @@
   category: structural
 - source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-what-landing-did-about-3bdd6f01
   target: ux.subview.changeset-inspector
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: ux.librarycomponent.still-writing
+  target: motivation.requirement.writing-in-progress-shows-before-apply
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.use-changesets
+  target: motivation.requirement.writing-in-progress-shows-before-apply
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.review-recorded-shows-a-record-of-what-was-built-with-discard-only
+  target: ux.subview.changeset-review-list
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.review-still-writing-warns-without-holding-apply
+  target: ux.librarycomponent.still-writing
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.review-still-writing-re-reads-on-check-again-and-clears-when-the-evidence-is-gone
+  target: ux.librarycomponent.still-writing
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.review-apply-re-reads-the-detail-so-the-dialog-never-shows-an-older-warning
+  target: ux.view.apply-review
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.review-says-nothing-about-writing-when-the-server-reports-none
+  target: ux.librarycomponent.still-writing
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.changeset-inbox-files-a-recorded-changeset-under-history-with-its-plan
+  target: ux.subview.changeset-inbox
   predicate: tests
   layer: testing
   targetLayer: ux

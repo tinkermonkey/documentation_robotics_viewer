@@ -1,0 +1,448 @@
+- type: add
+  elementId: motivation.requirement.writing-in-progress-shows-before-apply
+  layerName: motivation
+  after:
+    id: 91b43304-8974-4f14-8fb9-1c59885aeada
+    path: motivation.requirement.writing-in-progress-shows-before-apply
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Writing in progress shows before Apply
+    description: A reviewer is told, before confirming Apply, when something is still writing to a staged changeset's files (a snapshot that ages out), and can check again; the warning never blocks Apply.
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-04T18:41:34.846Z
+      updated_at: 2026-12-04T18:41:34.846Z
+      version: 1
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 0
+- type: add
+  elementId: ux.librarycomponent.still-writing
+  layerName: ux
+  after:
+    id: 9dd8aa75-ec0d-4416-ba53-c23ca350face
+    path: ux.librarycomponent.still-writing
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: Still Writing
+    description: "The 'still writing' signal on a staged changeset: a pulsing chip on the canvas header, a note on the summary card with a 'Check again' control that re-reads the detail, and the same note in the Apply confirmation, whose button then reads 'Apply anyway'. Warns, never blocks. Motion stops under reduced-motion."
+    attributes:
+      type: feedback
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/StillWriting.tsx
+          symbol: StillWritingNote
+    metadata:
+      created_at: 2026-12-04T18:41:34.846Z
+      updated_at: 2026-12-04T18:41:34.846Z
+      version: 1
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 1
+- type: add
+  elementId: testing.testcasesketch.review-recorded-shows-a-record-of-what-was-built-with-discard-only
+  layerName: testing
+  after:
+    id: ba010049-4a3b-4d88-94e1-6a84d270388b
+    path: testing.testcasesketch.review-recorded-shows-a-record-of-what-was-built-with-discard-only
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "Review: recorded shows a record of what was built with Discard only"
+    attributes:
+      status: automated
+    metadata:
+      created_at: 2026-12-04T18:41:34.846Z
+      updated_at: 2026-12-04T18:41:34.846Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 2
+- type: add
+  elementId: testing.testcasesketch.review-still-writing-warns-without-holding-apply
+  layerName: testing
+  after:
+    id: 9005c22a-361c-4e64-969d-85931a7898f1
+    path: testing.testcasesketch.review-still-writing-warns-without-holding-apply
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "Review: still writing warns without holding Apply"
+    attributes:
+      status: automated
+    metadata:
+      created_at: 2026-12-04T18:41:34.846Z
+      updated_at: 2026-12-04T18:41:34.846Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 3
+- type: add
+  elementId: testing.testcasesketch.review-still-writing-re-reads-on-check-again-and-clears-when-the-evidence-is-gone
+  layerName: testing
+  after:
+    id: 500d5caa-7ee3-40b2-b12c-62c9bcb5cf96
+    path: testing.testcasesketch.review-still-writing-re-reads-on-check-again-and-clears-when-the-evidence-is-gone
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "Review: still writing re-reads on Check again and clears when the evidence is gone"
+    attributes:
+      status: automated
+    metadata:
+      created_at: 2026-12-04T18:41:34.846Z
+      updated_at: 2026-12-04T18:41:34.846Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 4
+- type: add
+  elementId: testing.testcasesketch.review-apply-re-reads-the-detail-so-the-dialog-never-shows-an-older-warning
+  layerName: testing
+  after:
+    id: 59f2d415-cfba-4f1e-9ae9-6a28d432b4f5
+    path: testing.testcasesketch.review-apply-re-reads-the-detail-so-the-dialog-never-shows-an-older-warning
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "Review: Apply re-reads the detail so the dialog never shows an older warning"
+    attributes:
+      status: automated
+    metadata:
+      created_at: 2026-12-04T18:41:34.847Z
+      updated_at: 2026-12-04T18:41:34.847Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 5
+- type: add
+  elementId: testing.testcasesketch.review-says-nothing-about-writing-when-the-server-reports-none
+  layerName: testing
+  after:
+    id: e11796d2-0a88-4662-9151-6706c1e19fed
+    path: testing.testcasesketch.review-says-nothing-about-writing-when-the-server-reports-none
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "Review: says nothing about writing when the server reports none"
+    attributes:
+      status: automated
+    metadata:
+      created_at: 2026-12-04T18:41:34.847Z
+      updated_at: 2026-12-04T18:41:34.847Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 6
+- type: add
+  elementId: testing.testcasesketch.changeset-inbox-files-a-recorded-changeset-under-history-with-its-plan
+  layerName: testing
+  after:
+    id: cc288a70-910e-469e-b66b-e20d4b28738a
+    path: testing.testcasesketch.changeset-inbox-files-a-recorded-changeset-under-history-with-its-plan
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "Changeset Inbox: files a recorded changeset under History with its plan"
+    attributes:
+      status: automated
+    metadata:
+      created_at: 2026-12-04T18:41:34.847Z
+      updated_at: 2026-12-04T18:41:34.847Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/components/ChangesetInbox.spec.tsx
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: ux.librarycomponent.still-writing::satisfies::motivation.requirement.writing-in-progress-shows-before-apply
+  layerName: ux
+  after:
+    source: ux.librarycomponent.still-writing
+    target: motivation.requirement.writing-in-progress-shows-before-apply
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: application.applicationservice.use-changesets::satisfies::motivation.requirement.writing-in-progress-shows-before-apply
+  layerName: application
+  after:
+    source: application.applicationservice.use-changesets
+    target: motivation.requirement.writing-in-progress-shows-before-apply
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: testing.testcasesketch.review-recorded-shows-a-record-of-what-was-built-with-discard-only::tests::ux.subview.changeset-review-list
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-recorded-shows-a-record-of-what-was-built-with-discard-only
+    target: ux.subview.changeset-review-list
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: testing.testcasesketch.review-still-writing-warns-without-holding-apply::tests::ux.librarycomponent.still-writing
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-still-writing-warns-without-holding-apply
+    target: ux.librarycomponent.still-writing
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: testing.testcasesketch.review-still-writing-re-reads-on-check-again-and-clears-when-the-evidence-is-gone::tests::ux.librarycomponent.still-writing
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-still-writing-re-reads-on-check-again-and-clears-when-the-evidence-is-gone
+    target: ux.librarycomponent.still-writing
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: testing.testcasesketch.review-apply-re-reads-the-detail-so-the-dialog-never-shows-an-older-warning::tests::ux.view.apply-review
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-apply-re-reads-the-detail-so-the-dialog-never-shows-an-older-warning
+    target: ux.view.apply-review
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: testing.testcasesketch.review-says-nothing-about-writing-when-the-server-reports-none::tests::ux.librarycomponent.still-writing
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-says-nothing-about-writing-when-the-server-reports-none
+    target: ux.librarycomponent.still-writing
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: testing.testcasesketch.changeset-inbox-files-a-recorded-changeset-under-history-with-its-plan::tests::ux.subview.changeset-inbox
+  layerName: testing
+  after:
+    source: testing.testcasesketch.changeset-inbox-files-a-recorded-changeset-under-history-with-its-plan
+    target: ux.subview.changeset-inbox
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:41:34.853Z
+  sequenceNumber: 15
+- type: update
+  elementId: ux.subview.changeset-inbox
+  layerName: ux
+  before:
+    id: abdbb642-4f0d-4f9e-a97f-02c6465ec7ab
+    path: ux.subview.changeset-inbox
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Changeset Inbox
+    description: "The Changesets view with no changeset open: changesets sorted by purpose and what they need (waiting on you or on DrBot, ready to land as built, verification records paired with their plan), then the history with each one's purpose."
+    attributes: &a1
+      title: Inbox
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/ChangesetInbox.tsx
+          symbol: ChangesetInbox
+    metadata: &a3
+      created_at: 2026-11-18T16:27:42.057Z
+      updated_at: 2026-11-18T16:27:42.057Z
+      version: 1
+  after:
+    id: abdbb642-4f0d-4f9e-a97f-02c6465ec7ab
+    path: ux.subview.changeset-inbox
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Changeset Inbox
+    description: "The Changesets view with no changeset open: changesets sorted by purpose and what they need (waiting on you or on DrBot, ready to land as built, verification records paired with their plan), then the history with each one's purpose. A recorded changeset (a verification record whose plan landed) sits in the history with a neutral 'recorded' chip, how many changes were built, and a link to the plan it verifies; it is not flagged as needing anything."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-04T18:41:40.426Z
+  sequenceNumber: 16
+- type: update
+  elementId: ux.subview.changeset-review-list
+  layerName: ux
+  before:
+    id: bc016545-eff2-494c-b257-99682e2af843
+    path: ux.subview.changeset-review-list
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Changeset Review List
+    description: "The Changesets view's Review tab: labelled columns, change chips, decision pills and link chains."
+    attributes: &a4
+      title: Review
+    source_reference: &a5
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/ChangesetReviewPanel.tsx
+          symbol: ChangesetReviewPanel
+    metadata: &a6
+      created_at: 2026-11-17T22:03:39.531Z
+      updated_at: 2026-11-17T22:03:39.531Z
+      version: 1
+  after:
+    id: bc016545-eff2-494c-b257-99682e2af843
+    path: ux.subview.changeset-review-list
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Changeset Review List
+    description: "The Changesets view's Review tab: labelled columns, change chips, decision pills and link chains. A recorded changeset opens as a record of what was built (neutral 'recorded' chip, 'what was built' legend, Discard only). A staged one that something is still writing to shows the still-writing chip and note on the summary card."
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-04T18:41:40.451Z
+  sequenceNumber: 17
+- type: update
+  elementId: ux.view.apply-review
+  layerName: ux
+  before:
+    id: 6fa06008-110f-46c8-bdb1-65334631285a
+    path: ux.view.apply-review
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Apply Review
+    description: Apply confirmation (what lands, what's left out, links deleted with their elements, and how many undecided changes land as kept) and the applied result, landed by layer, with how many changes landed without a per-change decision. A landed-by-layer row keeps the layer name and its counts apart at any inspector width.
+    attributes: &a7
+      type: dialog
+      routable: false
+    source_reference: &a8
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/ApplyReview.tsx
+          symbol: ApplyConfirm
+    metadata: &a9
+      created_at: 2026-11-29T11:29:51.358Z
+      updated_at: 2026-11-29T11:29:51.358Z
+      version: 1
+  after:
+    id: 6fa06008-110f-46c8-bdb1-65334631285a
+    path: ux.view.apply-review
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Apply Review
+    description: Apply confirmation (what lands, what's left out, links deleted with their elements, how many undecided changes land as kept, and a still-writing note when something is writing to the changeset, whose button then reads 'Apply anyway') and the applied result, landed by layer, with how many changes landed without a per-change decision. A landed-by-layer row keeps the layer name and its counts apart at any inspector width.
+    attributes: *a7
+    source_reference: *a8
+    metadata: *a9
+  timestamp: 2026-12-04T18:41:40.463Z
+  sequenceNumber: 18
+- type: update
+  elementId: application.applicationservice.changeset-review-model
+  layerName: application
+  before:
+    id: fc29b9bf-4f62-4236-a64d-6c17a31a5380
+    path: application.applicationservice.changeset-review-model
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Changeset Review Model
+    description: "Pure review model over a changeset: review items, groups, cancel-out pairs, effective decisions, drop cascade, conflicts, since-your-review diff and the apply plan. A link item carries each end's name, type, the type's display name, layer and whether this changeset adds it (replacing the 'new source' / 'new target' / 'both ends new' chips); an element item counts its new links out and in. Types read by their display name (#605): the caller passes typeNameOf (the spec's title), else the type id is split into words. Apply needs a decision only where one is required (#573): canApply holds while a blocked delete is undecided, a change waits on DrBot or a drop conflicts, and otherwise undecided changes land as kept (apply.undecided lists them); ready still means every change has a verdict. The commit body is unchanged: drop names only dropped changes, deleteBlockedLinks only kept blocked deletes."
+    attributes: &a10
+      serviceType: synchronous
+    source_reference: &a11
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/data/changesetReview.ts
+          symbol: buildReviewModel
+    metadata: &a12
+      created_at: 2026-11-17T22:03:59.328Z
+      updated_at: 2026-11-17T22:03:59.328Z
+      version: 1
+  after:
+    id: fc29b9bf-4f62-4236-a64d-6c17a31a5380
+    path: application.applicationservice.changeset-review-model
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Changeset Review Model
+    description: "Pure review model over a changeset: review items, groups, cancel-out pairs, effective decisions, drop cascade, conflicts, since-your-review diff and the apply plan. A link item carries each end's name, type, the type's display name, layer and whether this changeset adds it; an element item counts its new links out and in. Types read by their display name (#605). Apply needs a decision only where one is required (#573): canApply holds while a blocked delete is undecided, a change waits on DrBot or a drop conflicts, and otherwise undecided changes land as kept (apply.undecided lists them); ready still means every change has a verdict. The commit body is unchanged: drop names only dropped changes, deleteBlockedLinks only kept blocked deletes. A recorded changeset's changes read as 'as-built' outcomes (#667)."
+    attributes: *a10
+    source_reference: *a11
+    metadata: *a12
+  timestamp: 2026-12-04T18:41:40.474Z
+  sequenceNumber: 19
+- type: update
+  elementId: application.applicationservice.use-changesets
+  layerName: application
+  before:
+    id: cf6d77ed-cd1b-4d0a-9cb5-ab22b9f0a202
+    path: application.applicationservice.use-changesets
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: useChangesets
+    description: React Query hooks over GET /api/changesets and /api/changesets/:id (with each changeset's purpose, allowed actions and base drift, validated; the plan a verification record verifies and, in the detail, what its extraction read), Apply (commit) and Discard with their refusal messages, including the 409 for a verification record; toActionResult validates the commit result's drift; useDriftBasePages reads the pages of base changes after the first on request (driftOffset, driftLimit); useLiveChangesetUpdates refetches on changesets.updated, which the server also sends after a model reload, so drift stays current.
+    attributes: &a13
+      serviceType: synchronous
+    source_reference: &a14
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/useChangesets.ts
+          symbol: useChangesets
+    metadata: &a15
+      created_at: 2026-11-18T16:26:33.167Z
+      updated_at: 2026-11-18T16:26:33.167Z
+      version: 1
+  after:
+    id: cf6d77ed-cd1b-4d0a-9cb5-ab22b9f0a202
+    path: application.applicationservice.use-changesets
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: useChangesets
+    description: React Query hooks over GET /api/changesets and /api/changesets/:id (with each changeset's purpose, allowed actions and base drift, validated; the plan a verification record verifies and, in the detail, what its extraction read; for a staged changeset, the stillWriting string with the time it was read), Apply (commit) and Discard with their refusal messages, including the 409 for a verification record; toActionResult validates the commit result's drift; useDriftBasePages reads the pages of base changes after the first on request (driftOffset, driftLimit); useRefreshChangeset reads one changeset's detail again (Check again, and as Apply opens); useLiveChangesetUpdates refetches on changesets.updated, which the server also sends after a model reload, so drift stays current.
+    attributes: *a13
+    source_reference: *a14
+    metadata: *a15
+  timestamp: 2026-12-04T18:41:40.487Z
+  sequenceNumber: 20

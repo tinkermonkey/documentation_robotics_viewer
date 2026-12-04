@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 1201  |
+| Elements                  | 1207  |
 | Intra-Layer Relationships | 5     |
-| Inter-Layer Relationships | 1543  |
+| Inter-Layer Relationships | 1549  |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 1543  |
+| Outbound Relationships    | 1549  |
 
 **Cross-Layer References**:
 
@@ -335,6 +335,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.changeset-impact-reach-and-blast-radius-summarizes-reached-elements-outside-the-changeset-per-layer-40c51d6e`                    | `testcasesketch`      | 0             |
 | `testing.testcasesketch.changeset-inbox-badges-a-drifted-plan-on-its-card-and-not-a-record-or-content-free-drift`                                        | `testcasesketch`      | 0             |
 | `testing.testcasesketch.changeset-inbox-counts-verdicts-kept-in-this-browser-for-an-older-dr-cli-by-the-shared-definition`                               | `testcasesketch`      | 0             |
+| `testing.testcasesketch.changeset-inbox-files-a-recorded-changeset-under-history-with-its-plan`                                                          | `testcasesketch`      | 0             |
 | `testing.testcasesketch.changeset-inbox-keeps-a-verification-record-out-of-waiting-on-you-and-pairs-it-with-its-plan`                                    | `testcasesketch`      | 0             |
 | `testing.testcasesketch.changeset-inbox-lists-an-upgrade-record-under-its-own-heading-never-under-waiting-on-you`                                        | `testcasesketch`      | 0             |
 | `testing.testcasesketch.changeset-inbox-opens-a-changeset-from-its-card`                                                                                 | `testcasesketch`      | 0             |
@@ -921,6 +922,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed`                                          | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list`                                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-apply-names-the-links-a-refused-delete-still-has-422-blockers`                                                            | `testcasesketch`      | 0             |
+| `testing.testcasesketch.review-apply-re-reads-the-detail-so-the-dialog-never-shows-an-older-warning`                                                     | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-apply-says-nothing-was-written-when-the-model-drifted-409`                                                                | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-apply-shows-the-servers-reason-for-any-other-refusal`                                                                     | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-apply-waits-on-dr-bot-while-a-change-is-asked-about`                                                                      | `testcasesketch`      | 0             |
@@ -964,7 +966,11 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.review-purpose-and-actions-offers-an-upgrade-record-discard-but-no-apply-and-says-what-to-do-with-it`                            | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-put-ordering-and-rollback-on-a-refused-put-restores-only-the-verdict-keeping-a-refetch-that-f02fdd5f`                     | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-put-ordering-and-rollback-serialises-back-to-back-puts-in-order-and-keeps-both-verdicts`                                  | `testcasesketch`      | 0             |
+| `testing.testcasesketch.review-recorded-shows-a-record-of-what-was-built-with-discard-only`                                                              | `testcasesketch`      | 0             |
+| `testing.testcasesketch.review-says-nothing-about-writing-when-the-server-reports-none`                                                                  | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-since-your-last-review-opens-on-what-dr-bot-changed-revised-new-and-withdrawn`                                            | `testcasesketch`      | 0             |
+| `testing.testcasesketch.review-still-writing-re-reads-on-check-again-and-clears-when-the-evidence-is-gone`                                               | `testcasesketch`      | 0             |
+| `testing.testcasesketch.review-still-writing-warns-without-holding-apply`                                                                                | `testcasesketch`      | 0             |
 | `testing.testcasesketch.revision-diff-via-build-review-model-is-null-before-any-review`                                                                  | `testcasesketch`      | 0             |
 | `testing.testcasesketch.revision-diff-via-build-review-model-splits-revised-new-withdrawn-and-carried-over`                                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.revision-diff-via-build-review-model-the-since-filter-shows-only-revised-and-new-changes`                                        | `testcasesketch`      | 0             |
@@ -1687,6 +1693,7 @@ flowchart TB
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-inbox-badges-a-drifted-plan-on-its-card-and-not-a-record-or-content-free-drift`                                        | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-inbox-badges-a-drifted-plan-on-its-card-and-not-a-record-or-content-free-drift`                                        | `ux.subview.changeset-inbox`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-inbox-counts-verdicts-kept-in-this-browser-for-an-older-dr-cli-by-the-shared-definition`                               | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-inbox-files-a-recorded-changeset-under-history-with-its-plan`                                                          | `ux.subview.changeset-inbox`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-inbox-keeps-a-verification-record-out-of-waiting-on-you-and-pairs-it-with-its-plan`                                    | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.changeset-inbox-keeps-a-verification-record-out-of-waiting-on-you-and-pairs-it-with-its-plan`                                    | `ux.subview.changeset-inbox`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.changeset-inbox-lists-an-upgrade-record-under-its-own-heading-never-under-waiting-on-you`                                        | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
@@ -2378,6 +2385,7 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list`                                              | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-names-the-links-a-refused-delete-still-has-422-blockers`                                                            | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-apply-names-the-links-a-refused-delete-still-has-422-blockers`                                                            | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.review-apply-re-reads-the-detail-so-the-dialog-never-shows-an-older-warning`                                                     | `ux.view.apply-review`                                             | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-says-nothing-was-written-when-the-model-drifted-409`                                                                | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-apply-says-nothing-was-written-when-the-model-drifted-409`                                                                | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-shows-the-servers-reason-for-any-other-refusal`                                                                     | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
@@ -2473,8 +2481,12 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-put-ordering-and-rollback-on-a-refused-put-restores-only-the-verdict-keeping-a-refetch-that-f02fdd5f`                     | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-put-ordering-and-rollback-serialises-back-to-back-puts-in-order-and-keeps-both-verdicts`                                  | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-put-ordering-and-rollback-serialises-back-to-back-puts-in-order-and-keeps-both-verdicts`                                  | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-recorded-shows-a-record-of-what-was-built-with-discard-only`                                                              | `ux.subview.changeset-review-list`                                 | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.review-says-nothing-about-writing-when-the-server-reports-none`                                                                  | `ux.librarycomponent.still-writing`                                | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-since-your-last-review-opens-on-what-dr-bot-changed-revised-new-and-withdrawn`                                            | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-since-your-last-review-opens-on-what-dr-bot-changed-revised-new-and-withdrawn`                                            | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.review-still-writing-re-reads-on-check-again-and-clears-when-the-evidence-is-gone`                                               | `ux.librarycomponent.still-writing`                                | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.review-still-writing-warns-without-holding-apply`                                                                                | `ux.librarycomponent.still-writing`                                | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.revision-diff-via-build-review-model-is-null-before-any-review`                                                                  | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.revision-diff-via-build-review-model-splits-revised-new-withdrawn-and-carried-over`                                              | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.revision-diff-via-build-review-model-the-since-filter-shows-only-revised-and-new-changes`                                        | `application.applicationservice.changeset-review-model`            | `application` | `tests`     | many-to-many | medium   |
@@ -8367,6 +8379,24 @@ A list mixing staged, committed, discarded and unknown statuses: staged ones go 
 | Type        | Related Element                             | Predicate | Direction |
 | ----------- | ------------------------------------------- | --------- | --------- |
 | inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
+
+### Changeset Inbox: files a recorded changeset under History with its plan {#changeset-inbox-files-a-recorded-changeset-under-history-with-its-plan}
+
+**ID**: `testing.testcasesketch.changeset-inbox-files-a-recorded-changeset-under-history-with-its-plan`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element              | Predicate | Direction |
+| ----------- | ---------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.changeset-inbox` | `tests`   | outbound  |
 
 ### ChangesetInbox &gt; keeps a verification record out of Waiting on you and pairs it with its plan {#changesetinbox-keeps-a-verification-record-out-of-waiting-on-you-and-pairs-it-with-its-plan}
 
@@ -19030,6 +19060,24 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 | inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
 | inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
+### Review: Apply re-reads the detail so the dialog never shows an older warning {#review-apply-re-reads-the-detail-so-the-dialog-never-shows-an-older-warning}
+
+**ID**: `testing.testcasesketch.review-apply-re-reads-the-detail-so-the-dialog-never-shows-an-older-warning`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element        | Predicate | Direction |
+| ----------- | ---------------------- | --------- | --------- |
+| inter-layer | `ux.view.apply-review` | `tests`   | outbound  |
+
 ### review — Apply &gt; says nothing was written when the model drifted (409) {#review-apply-says-nothing-was-written-when-the-model-drifted-409}
 
 **ID**: `testing.testcasesketch.review-apply-says-nothing-was-written-when-the-model-drifted-409`
@@ -19857,6 +19905,42 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 | inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
 | inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
+### Review: recorded shows a record of what was built with Discard only {#review-recorded-shows-a-record-of-what-was-built-with-discard-only}
+
+**ID**: `testing.testcasesketch.review-recorded-shows-a-record-of-what-was-built-with-discard-only`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.changeset-review-list` | `tests`   | outbound  |
+
+### Review: says nothing about writing when the server reports none {#review-says-nothing-about-writing-when-the-server-reports-none}
+
+**ID**: `testing.testcasesketch.review-says-nothing-about-writing-when-the-server-reports-none`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.still-writing` | `tests`   | outbound  |
+
 ### review — since your last review &gt; opens on what DrBot changed: revised, new and withdrawn {#review-since-your-last-review-opens-on-what-drbot-changed-revised-new-and-withdrawn}
 
 **ID**: `testing.testcasesketch.review-since-your-last-review-opens-on-what-dr-bot-changed-revised-new-and-withdrawn`
@@ -19875,6 +19959,42 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 | ----------- | ------------------------------------------- | --------- | --------- |
 | inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
 | inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
+
+### Review: still writing re-reads on Check again and clears when the evidence is gone {#review-still-writing-re-reads-on-check-again-and-clears-when-the-evidence-is-gone}
+
+**ID**: `testing.testcasesketch.review-still-writing-re-reads-on-check-again-and-clears-when-the-evidence-is-gone`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.still-writing` | `tests`   | outbound  |
+
+### Review: still writing warns without holding Apply {#review-still-writing-warns-without-holding-apply}
+
+**ID**: `testing.testcasesketch.review-still-writing-warns-without-holding-apply`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `ux.librarycomponent.still-writing` | `tests`   | outbound  |
 
 ### revisionDiff (via buildReviewModel) &gt; is null before any review {#revisiondiff-via-buildreviewmodel-is-null-before-any-review}
 
@@ -24816,4 +24936,4 @@ Coverage target for unit testing of all core services (dataLoader, nodeTransform
 
 ---
 
-Generated: 2026-12-04T18:32:47.147Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:43:05.259Z | Model Version: 0.1.0

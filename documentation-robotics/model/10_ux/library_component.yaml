@@ -377,3 +377,22 @@ ux.librarycomponent.load-status:
     created_at: 2026-11-29T11:29:51.362Z
     updated_at: 2026-11-29T11:29:51.362Z
     version: 1
+ux.librarycomponent.still-writing:
+  id: 9dd8aa75-ec0d-4416-ba53-c23ca350face
+  path: ux.librarycomponent.still-writing
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: Still Writing
+  description: "The 'still writing' signal on a staged changeset: a pulsing chip on the canvas header, a note on the summary card with a 'Check again' control that re-reads the detail, and the same note in the Apply confirmation, whose button then reads 'Apply anyway'. Warns, never blocks. Motion stops under reduced-motion."
+  attributes:
+    type: feedback
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/StillWriting.tsx
+        symbol: StillWritingNote
+  metadata:
+    created_at: 2026-12-04T18:41:34.846Z
+    updated_at: 2026-12-04T18:41:34.846Z
+    version: 1

@@ -1,0 +1,19 @@
+id: changeset-1796409737056-ag912v8hg
+name: extract-5174278..cf64e12
+description: As-built record of recorded status and still-writing warning (#667), verifying show-recorded-and-still-writing
+created: 2026-12-04T18:42:17.066Z
+modified: 2026-12-04T18:43:05.320Z
+status: recorded
+baseSnapshot: v2:sha256:07b82d77400f5489f503a0e730cffb726c3f74bb9dcf8f02f71296ebe20cd154
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796409616520-dr9hi1wpi
+scope:
+  since: origin/main
+  codeCommit: cf64e1210164b453cf032c26fb932cf69d76b4c9
+stats:
+  additions: 18
+  modifications: 0
+  deletions: 0
+lastSequence: 17
