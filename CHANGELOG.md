@@ -47,6 +47,10 @@ Works with dr CLI 0.12.0.
   failed to load.
 
 ### Fixed
+- **An Architecture link by a dotted id could land on the Context diagram** (#687, a defect in #654): when the model read
+  arrived after the diagram first drew, the router's URL to store effect re-ran on the model's arrival and re-applied the
+  link's stale URL over the restore the diagram had just made. That effect now applies an Architecture URL once, so it
+  never undoes a restore. An E2E spec delays the model read to cover it.
 - **The Architecture E2E specs ran against the real mapping for the first time** (found running them on dr CLI 0.12.0):
   the Container diagram spec no longer asserts which technology elements the CLI's mapping leaves out (it is the CLI's
   rule, and 0.12.0 draws them), and the export spec accepts the PNG status's "at 1.88x (too large for 2x)" suffix.

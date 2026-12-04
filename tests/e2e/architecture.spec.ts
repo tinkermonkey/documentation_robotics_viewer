@@ -65,6 +65,23 @@ test.describe('Architecture view — C4 diagrams', () => {
     expect(hashSearchParams(page.url()).get('level')).toBe('component');
   });
 
+  test('a dotted-id link still lands on its component diagram when the model read is slow (#687)', async ({ page }) => {
+    // The diagram first draws from the mapping alone; the link can only be resolved once the model read
+    // lands. The router must not write a default `level=context` that wins over the link's restore.
+    await page.route(/\/api\/projects\/[^/]+\/checkouts\/[^/]+\/model(\?.*)?$/, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+      await route.continue();
+    });
+    await gotoView(page, `${ROUTES.architecture}?node=ux.subview.changeset-inbox`);
+    await diagramAt(page, 'component');
+    await expect(card(page, 'Changeset Inbox')).toHaveClass(/c4-card--selected/);
+    await expect.poll(() => hashSearchParams(page.url()).get('level')).toBe('component');
+    expect(hashSearchParams(page.url()).get('scope')).toBe('ux.view.changesets-view');
+    // And it stays there: nothing re-applies the stale level afterwards.
+    await page.waitForTimeout(1000);
+    await diagramAt(page, 'component');
+  });
+
   test('drills from a container into its UI components and down to Left Rail, and Back returns', async ({ page }) => {
     await gotoView(page, `${ROUTES.architecture}?level=container`);
     await diagramAt(page, 'container');
