@@ -112,7 +112,7 @@ src/
 
 ## Design System: Heimdall
 
-Package `@tinkermonkey/heimdall-ui`, published to npm and pinned to an exact version (0.16.0 today; no `^`/`~` range —
+Package `@tinkermonkey/heimdall-ui`, published to npm and pinned to an exact version (0.19.0 today; no `^`/`~` range —
 `npm view @tinkermonkey/heimdall-ui versions` before bumping, and confirm `package-lock.json` actually
 resolves it via `https://registry.npmjs.org/...` rather than reusing a stale git-resolved lockfile entry;
 `npm install` alone won't force that switch if the currently-locked version number already satisfies the
@@ -861,7 +861,7 @@ The Heimdall-era suite (Vitest + Playwright) — see [documentation/TESTING_STRA
   `predicates`, and `c4/`: the C4 rules, model, views and layout over a hand-built model in `tests/unit/c4/fixture.ts`), `tests/integration/` infra over a mock WebSocket + MSW (the **WS double-emit** regression,
   `jsonRpcHandler`, `chatService` streaming, data hooks), `tests/components/` Testing Library renders of the
   `ui/` layer. Helpers + real API fixtures live in `tests/helpers/` + `tests/fixtures/`.
-- **Playwright** (`npm run test:e2e`, **92 tests** in `tests/e2e/`, 20 of them (Architecture, `c4MappingAvailable`) skipped against a CLI older than 0.12.0): drives the **production bundle** served
+- **Playwright** (`npm run test:e2e`, **94+ tests** in `tests/e2e/`, 20 of them (Architecture, `c4MappingAvailable`) skipped only against a CLI older than 0.12.0; CI installs the latest CLI, so they run there): drives the **production bundle** served
   by `dr serve` on a dedicated port (`scripts/e2e-server.sh`: a scratch farm whose one project, `viewer`, is a
   clone of the repo's committed model, checkout `main`, in `dr serve`'s test mode; `DR_CLI` overrides the command,
   e.g. a CLI built from source). The script chooses the token and writes it to `tests/e2e/.server.json`,

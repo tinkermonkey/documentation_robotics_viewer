@@ -132,6 +132,8 @@ export function typeBands(
     bands,
     layering: {
       layerBy: 'kind',
+      // A band is a node type: Heimdall 0.19 words its accessible names and reach summaries "type", not "layer".
+      layerNoun: 'type',
       // The lane tint follows Heimdall's palette so neighbouring bands stay
       // apart. The title carries the type's full count: Heimdall's own count
       // is of the nodes drawn, which a capped lane ("+N more") undercounts, so

@@ -28,7 +28,7 @@ test.describe('Architecture view — C4 diagrams', () => {
     test.skip(!(await c4MappingAvailable(request)), 'the dr CLI has no GET .../mappings/c4 (needs 0.12.0)');
   });
 
-  test('the Container diagram shows the people, the viewer app, its storage and the DR CLI server, and nothing from the technology layer', async ({
+  test('the Container diagram shows the people, the viewer app, its storage and the DR CLI server', async ({
     page,
   }) => {
     await gotoView(page, `${ROUTES.architecture}?level=container`);
@@ -42,12 +42,10 @@ test.describe('Architecture view — C4 diagrams', () => {
     await expect(card(page, 'Architecture Reviewer')).toHaveAttribute('data-kind', 'person');
     await expect(card(page, 'DR CLI Server')).toHaveAttribute('data-kind', 'external-system');
 
-    // System software is a technology line on a card, never a card.
+    // Which model elements become cards is the dr CLI's mapping (0.12.0 maps technology elements too), not the
+    // viewer's: only the kinds drawn are asserted here.
     const kinds = await page.locator('[data-testid="c4-card"]').evaluateAll((els) => els.map((el) => el.getAttribute('data-kind')));
     expect(new Set(kinds)).toEqual(new Set(['person', 'external-system', 'container']));
-    for (const name of ['React 19', 'Heimdall UI', 'Vite Dev Server', 'Docker Agent Container']) {
-      await expect(page.locator('.c4-card__name', { hasText: name })).toHaveCount(0);
-    }
 
     // The arrows the model supports, as the text list assistive technology reads.
     const arrows = page.getByTestId('c4-relationship-list').locator('li');
@@ -347,7 +345,10 @@ test.describe('Architecture view — C4 diagrams', () => {
             if (overlaid) expect(text).toMatch(/data-c4="card"[^>]*data-status=/);
           }
           if (id === 'plantuml' && overlaid) expect(text).toContain('SHOW_LEGEND()');
-          await expect(page.getByTestId('c4-export-status')).toHaveText(`Downloaded container-software-system${ext}`);
+          await expect(page.getByTestId('c4-export-status')).toHaveText(
+            // A PNG too large for 2x says so after the name: "... at 1.88x (too large for 2x)".
+            new RegExp(`^Downloaded container-software-system${ext.replace('.', '\\.')}( at [\\d.]+x.*)?$`),
+          );
         }
       });
     }

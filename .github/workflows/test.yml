@@ -91,8 +91,8 @@ jobs:
       # The viewer is served by the `dr` CLI's central process: the suite needs a
       # CLI with `dr serve`'s test mode (`--state-dir`, documentation_robotics#1376,
       # CLI 0.9.0), so the job skips until one is installed. The latest published CLI is
-      # installed; specs that need a newer route (the C4 mapping, 0.12.0) skip against an
-      # older one and run once it is published. Guarded so a private-registry failure does
+      # installed; the C4 mapping specs (route new in 0.12.0) skip against an older one and
+      # run against 0.12.0 or later. Guarded so a private-registry failure does
       # not crash the step graph.
       - name: Install dr CLI (global)
         id: install-dr

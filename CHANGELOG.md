@@ -47,6 +47,9 @@ Works with dr CLI 0.12.0.
   failed to load.
 
 ### Fixed
+- **The Architecture E2E specs ran against the real mapping for the first time** (found running them on dr CLI 0.12.0):
+  the Container diagram spec no longer asserts which technology elements the CLI's mapping leaves out (it is the CLI's
+  rule, and 0.12.0 draws them), and the export spec accepts the PNG status's "at 1.88x (too large for 2x)" suffix.
 - **The checkout-unavailable page was unreadable on its dark background** (found in #669): its title and Buttons failed WCAG contrast;
   it now sits on a canvas card.
 - **The API client generator passes a body after the query** (found in #649): an operation with both a query and a body
@@ -55,13 +58,19 @@ Works with dr CLI 0.12.0.
   --state-dir --token-file` (dr CLI 0.9.0) instead of setting `DR_STATE_DIR`, `XDG_CONFIG_HOME` and
   `DR_VIEWER_PROCESS_SCAN`, and picks its own token instead of reading one out of the state dir. The Architecture
   specs, which need dr CLI 0.12.0's C4 mapping route, skip against an older CLI, so the E2E job in CI (the latest
-  published CLI, 0.11.0) is green and runs them once 0.12.0 is published.
+  published CLI, 0.11.0) is green and runs them once 0.12.0 is published. With 0.12.0 on npm they run, and the CI job
+  installs the latest.
 - **Apply shows its final state from the commit response** (#665): once the commit says the changeset landed, the
   applied result shows at once, not after the refetch of the changeset, so the card never waits on "Applying…" with a
   stale "staged" detail. A test now holds that one page load asks for projects, checkouts and changesets once however
   many components read them (measured against `dr serve` 0.11.0: one request each).
 
 ### Changed
+- **Heimdall 0.19.0** (was 0.16.0): the viewer's Graph and inspector screens take its compound-layout and edge-label
+  wrapping additions as they come, and the by-type views (Lanes, Hive) now pass `layerNoun: 'type'`, so their accessible
+  names and reach summaries say "type" where Heimdall would say "layer". The inspectors' domain chip is a Heimdall `Chip`
+  now: DR layers have no entry in `domainVariants`, so it stays neutral, as before. The viewer's own `.graph-toolbar`
+  buttons on the C4 diagram stay for now (#656).
 - **The C4 diagrams read the dr CLI's `c4` mapping** (#662, documentation_robotics#1401): the rules that turn a model
   into a C4 model (`c4Rules.ts` and the mapping half of `c4Model.ts`) are removed from the viewer. It asks the CLI for the
   mapped graph (`GET .../mappings/c4`), and for a changeset overlay or a plan compared with what was built it sends the
