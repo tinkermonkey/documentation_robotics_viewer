@@ -61,6 +61,7 @@ src/
 │   │   ├── ChatDrawer.tsx ChatPanel.tsx chatAdapter.ts   # DrBot live chat (floating panel / Dock)
 │   │   ├── chatPanelLayout.ts chatAnchor.ts  # DrBot panel placement rule + the view area it anchors to
 │   │   ├── LoadStatus.tsx     # the Loading… / failed-read line that replaces an empty hint on first load (#636)
+│   │   ├── ErrorState.tsx     # the one layout for what the viewer can't show: what happened, what to do, a way back, the id asked for (#669)
 │   │   ├── MarkdownText.tsx   # untrusted model prose as markdown (Heimdall ChatMarkdownContent): node pages, changeset descriptions
 │   │   ├── markdownExcerpt.ts # pure: a card's one-paragraph excerpt of markdown, as inline tokens (inbox, #588)
 │   │   ├── AnnotationsSection.tsx                 # Inspector annotations (Model elements)
@@ -176,7 +177,10 @@ waits for a selection), and `architecture/diagram?node=` / `?scope=` take a mode
 is the picker (`GET /api/projects`; one checkout in the farm opens directly); an old `/#/:section/:view` link opens
 the picker, which carries its page over (`?next=`-style `formatNext`/`parseNext`). The topbar's `CheckoutSwitcher`
 (Heimdall `Select`s; `GET /api/projects/{project}/checkouts`) sets the hash (no router hooks in `ui/`). A 404 on the
-model read, `checkout.removed` or `server.stopping` shows `CheckoutUnavailablePage`. A restarted process has a
+model read, `checkout.removed` or `server.stopping` shows `CheckoutUnavailablePage`. That page, a missing element link (`elements/<id>`), an unknown route (the router's `defaultNotFoundComponent`) and a changeset the
+server doesn't have (`ChangesetGone`; it says whether the list shows it) all use `ui/ErrorState.tsx` (#669): a title and lead (what
+happened), advice, `actions` (the way back, no back button needed) and `asked` (the id or address, in a copyable code box).
+A new error state uses it; `variant="page"` sits on a canvas card over the shell because Heimdall's Buttons are made for canvas tokens. A restarted process has a
 NEW token: open tabs can't reconnect until opened from a new link. The unscoped routes answer 410 on a CLI
 past slice 4B (not used).
 

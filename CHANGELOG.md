@@ -40,7 +40,15 @@ Works with dr CLI 0.12.0.
   and open the C4 diagram that shows its box (or the box it is folded onto), with it selected, so a link needs no
   `?level=`.
 
+- **Not-found and other error states say the same four things** (#669): what happened, what to do, a way back that
+  needs no back button, and the id or address asked for, in a copyable box (`ui/ErrorState.tsx`). It is used by a missing
+  element link, an unknown route (new: it used to render nothing), a checkout that can't be served, a changeset the server
+  doesn't have (it now says whether the changeset list shows it, and offers "Try again") and a changeset whose detail
+  failed to load.
+
 ### Fixed
+- **The checkout-unavailable page was unreadable on its dark background** (found in #669): its title and Buttons failed WCAG contrast;
+  it now sits on a canvas card.
 - **The API client generator passes a body after the query** (found in #649): an operation with both a query and a body
   (the annotation writes now take `?changeset=`) had its generated React Query mutation hook send the body as the query.
 - **The E2E server runs in `dr serve`'s test mode** (#661): `scripts/e2e-server.sh` starts `dr serve --foreground --json

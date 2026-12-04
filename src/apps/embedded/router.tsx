@@ -8,7 +8,9 @@ import {
   useSearch,
   createHashHistory,
 } from '@tanstack/react-router';
+import { Button } from '@tinkermonkey/heimdall-ui';
 import { AppShell } from './ui/AppShell';
+import { ErrorState } from './ui/ErrorState';
 import {
   CHECKOUT_SHELL_PATH,
   CheckoutPickerPage,
@@ -802,29 +804,34 @@ function ElementLink({ checkout, elementId }: { checkout: CheckoutRef; elementId
       </p>
     );
   }
+  const openModel = () =>
+    router.navigate({
+      to: CHECKOUT_SHELL_PATH,
+      params: { project: checkout.project, checkout: checkout.checkout, section: 'model', view: 'graph' },
+      search: {},
+      replace: true,
+    });
   return (
-    <main
+    <ErrorState
+      variant="page"
       data-testid="element-link-missing"
-      style={{ padding: 24, color: 'rgb(var(--shell-fg-1))', background: 'rgb(var(--shell-bg))', minHeight: '100vh' }}
+      title="No element with this id"
+      lead={`The model of checkout ${checkout.checkout} of project ${checkout.project} has no element ${elementId}.`}
+      asked={{ label: 'Element id', value: elementId }}
+      actions={
+        <>
+          <Button variant="primary" onClick={openModel}>
+            Open the model
+          </Button>
+          <Button variant="secondary" onClick={() => router.navigate({ to: '/' })}>
+            Choose another checkout
+          </Button>
+        </>
+      }
     >
-      <p style={{ fontSize: 14 }}>
-        The model of checkout {checkout.checkout} of project {checkout.project} has no element {elementId}.
-      </p>
-      <button
-        type="button"
-        className="drv-linkbtn"
-        onClick={() =>
-          router.navigate({
-            to: CHECKOUT_SHELL_PATH,
-            params: { project: checkout.project, checkout: checkout.checkout, section: 'model', view: 'graph' },
-            search: {},
-            replace: true,
-          })
-        }
-      >
-        Open the model
-      </button>
-    </main>
+      The link may be for another checkout, or the element may have been renamed or removed since it was made.
+      Open the model and search for it by name.
+    </ErrorState>
   );
 }
 
@@ -886,9 +893,31 @@ const checkoutShellRoute = createRoute({
 
 const routeTree = rootRoute.addChildren([indexRoute, legacyShellRoute, checkoutIndexRoute, checkoutShellRoute]);
 
+/** An address that matches no route: say so, with the address, and the way to a checkout. */
+function RouteNotFound() {
+  return (
+    <ErrorState
+      variant="page"
+      data-testid="route-not-found"
+      title="This address doesn't open anything"
+      lead="The viewer has no page at this address."
+      asked={{ label: 'Address', value: window.location.hash || window.location.href }}
+      actions={
+        <Button variant="primary" onClick={() => router.navigate({ to: '/' })}>
+          Choose a checkout
+        </Button>
+      }
+    >
+      Links from the dr CLI look like #/p/&lt;project&gt;/c/&lt;checkout&gt;/. Check the address, or open the viewer
+      again from its link.
+    </ErrorState>
+  );
+}
+
 export const router = createRouter({
   routeTree,
   history: createHashHistory(),
+  defaultNotFoundComponent: RouteNotFound,
 });
 
 declare module '@tanstack/react-router' {

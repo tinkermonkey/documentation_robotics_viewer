@@ -9,9 +9,10 @@
  *   - back/forward restore the store without pushing duplicate entries
  */
 
+import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './fixtures';
 import { dottedId } from '../../src/apps/embedded/data/modelGraph';
-import { gotoView, ROUTES, fetchModel, openLayer } from './helpers';
+import { CHECKOUT, gotoView, ROUTES, fetchModel, openLayer } from './helpers';
 
 /** The hash route's own search params (after the `?` inside the `#...` fragment —
  *  NOT `new URL(url).searchParams`, which only sees a REAL query string, not one
@@ -79,6 +80,36 @@ test.describe('URL routing — left-panel selections', () => {
     await expect(page).toHaveURL(new RegExp(`[?&]node=${apmNode.id}(&|$)`));
     await expect(page).toHaveURL(/[?&]layer=apm(&|$)/);
     await expect(page.getByTestId('inspector').getByTestId('inspector-id')).toHaveText(dotted);
+  });
+
+  test('an element link to nothing says what happened, echoes the id and offers the way back (#669)', async ({ page }) => {
+    await page.goto(`/${CHECKOUT}/elements/api.operation.no-such-element`);
+    const missing = page.getByTestId('element-link-missing');
+    await expect(missing).toBeVisible();
+    await expect(missing.getByTestId('error-asked-value')).toHaveText('api.operation.no-such-element');
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    expect(axe.violations).toEqual([]);
+    await missing.getByRole('button', { name: 'Open the model' }).click();
+    await expect(page.getByTestId('app-shell')).toBeVisible();
+  });
+
+  test('an address that matches no route says so, with the address and a way to a checkout (#669)', async ({ page }) => {
+    await page.goto('/#/p/viewer/c/main/model/graph/too/many/segments');
+    const notFound = page.getByTestId('route-not-found');
+    await expect(notFound).toBeVisible();
+    await expect(notFound.getByTestId('error-asked-value')).toContainText('too/many/segments');
+    await expect(notFound.getByRole('button', { name: 'Choose a checkout' })).toBeVisible();
+  });
+
+  test('a changeset link to a changeset that is not there says so, with the id and the way back (#669)', async ({ page }) => {
+    await page.goto(`/${CHECKOUT}/changesets/changeset-0-nothere`);
+    const gone = page.getByTestId('changeset-gone');
+    await expect(gone).toBeVisible();
+    await expect(gone.getByTestId('error-asked-value')).toHaveText('changeset-0-nothere');
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    expect(axe.violations).toEqual([]);
+    await gone.getByTestId('changeset-gone-back').click();
+    await expect(page.getByTestId('changeset-inbox')).toBeVisible();
   });
 
   test('selecting a changeset updates the URL with ?changeset=', async ({ page }) => {

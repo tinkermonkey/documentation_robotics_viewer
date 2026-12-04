@@ -57,6 +57,7 @@ import { ChangesetImpactView } from './ChangesetImpactView';
 import { ChangesetReviewPanel } from './ChangesetReviewPanel';
 import { ChangesetInbox } from './ChangesetInbox';
 import { ErrorBoundary } from './ErrorBoundary';
+import { ErrorState } from './ErrorState';
 import { DriftBadge } from './DriftNotice';
 import { StillWritingChip } from './StillWriting';
 import { useChatAnchor } from './chatAnchor';
@@ -69,10 +70,9 @@ function statusColor(status: string): string {
 }
 
 /** Empty state shown when no changeset is selected. */
-function ChangesetEmptyState({ message, alert = false }: { message: string; alert?: boolean }) {
+function ChangesetEmptyState({ message }: { message: string }) {
   return (
     <div
-      role={alert ? 'alert' : undefined}
       style={{
         flex: 1,
         display: 'grid',
@@ -88,23 +88,82 @@ function ChangesetEmptyState({ message, alert = false }: { message: string; aler
   );
 }
 
-/** The changeset is gone (404): say so, and offer the way back. */
-function ChangesetGone({ onBack }: { onBack: () => void }) {
+/**
+ * The changeset is gone (404): say what became of it as far as the list shows,
+ * what to do, and the way back, with the id asked for (#669).
+ */
+function ChangesetGone({
+  id,
+  listed,
+  listLoaded,
+  onBack,
+  onRetry,
+}: {
+  id: string;
+  /** The list's entry for this id, if it has one. */
+  listed: ChangesetSummary | undefined;
+  listLoaded: boolean;
+  onBack: () => void;
+  onRetry: () => void;
+}) {
+  const lead = listed
+    ? `The changeset list shows "${listed.name}" as ${listed.status}, but the server can't read it now.`
+    : listLoaded
+      ? 'The server has no staged, applied or recorded changeset with this id. A discarded changeset is deleted, so a link to one ends here; the id may also be mistyped.'
+      : CHANGESET_GONE_MESSAGE;
   return (
-    <div
-      role="alert"
-      style={{ flex: 1, display: 'grid', placeItems: 'center', padding: 24 }}
+    <ErrorState
       data-testid="changeset-gone"
+      title="This changeset isn't here"
+      lead={lead}
+      asked={{ label: 'Changeset id', value: id }}
+      actions={
+        <>
+          <Button variant="primary" size="sm" onClick={onBack} data-testid="changeset-gone-back">
+            ← All changesets
+          </Button>
+          <Button variant="secondary" size="sm" onClick={onRetry} data-testid="changeset-gone-retry">
+            Try again
+          </Button>
+        </>
+      }
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', maxWidth: 520 }}>
-        <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'rgb(var(--canvas-fg-2))', textAlign: 'center' }}>
-          {CHANGESET_GONE_MESSAGE}
-        </p>
-        <Button variant="secondary" size="sm" onClick={onBack} data-testid="changeset-gone-back">
-          ← All changesets
-        </Button>
-      </div>
-    </div>
+      {listed
+        ? 'Try again in a moment; the list is the server’s own record of what exists.'
+        : 'Open All changesets: a changeset that was applied is listed under History, with its changes.'}
+    </ErrorState>
+  );
+}
+
+/** A changeset's detail failed to load for a reason other than 404: what failed, retry, the way back. */
+function ChangesetLoadFailed({
+  id,
+  message,
+  onBack,
+  onRetry,
+}: {
+  id: string;
+  message: string;
+  onBack: () => void;
+  onRetry: () => void;
+}) {
+  return (
+    <ErrorState
+      data-testid="changeset-load-failed"
+      title="This changeset couldn't be loaded"
+      lead={message}
+      asked={{ label: 'Changeset id', value: id }}
+      actions={
+        <>
+          <Button variant="primary" size="sm" onClick={onRetry}>
+            Try again
+          </Button>
+          <Button variant="secondary" size="sm" onClick={onBack}>
+            ← All changesets
+          </Button>
+        </>
+      }
+    />
   );
 }
 
@@ -177,8 +236,8 @@ export function ChangesetCanvas() {
   // The floating DrBot panel sits at the body's top-right, below the header.
   const bodyRef = useRef<HTMLDivElement>(null);
   useChatAnchor(bodyRef);
-  const { derived: registry } = useChangesets();
-  const { detail, error } = useChangeset(changesetId);
+  const { derived: registry, isSuccess: listLoaded } = useChangesets();
+  const { detail, error, refetch } = useChangeset(changesetId);
   const { derived: model } = useModel();
   const review = useChangesetReview(detail);
   const impact = useChangesetImpact(model, tab === 'impact' ? detail : null, follow);
@@ -319,9 +378,20 @@ export function ChangesetCanvas() {
             <ChangesetInbox />
           </div>
         ) : gone ? (
-          <ChangesetGone onBack={() => selectChangeset(null)} />
+          <ChangesetGone
+            id={changesetId}
+            listed={summaryEntry}
+            listLoaded={listLoaded}
+            onBack={() => selectChangeset(null)}
+            onRetry={() => void refetch()}
+          />
         ) : !detail && error ? (
-          <ChangesetEmptyState message={changesetLoadErrorMessage(error)} alert />
+          <ChangesetLoadFailed
+            id={changesetId}
+            message={changesetLoadErrorMessage(error)}
+            onBack={() => selectChangeset(null)}
+            onRetry={() => void refetch()}
+          />
         ) : !detail ? (
           <ChangesetEmptyState message="loading changeset…" />
         ) : tab === 'impact' ? (
