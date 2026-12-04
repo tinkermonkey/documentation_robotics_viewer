@@ -22,7 +22,7 @@ ux.subview.changeset-review-list:
   type: subview
   layer_id: ux
   name: Changeset Review List
-  description: "The Changesets view's Review tab: labelled columns, change chips, decision pills and link chains. A recorded changeset opens as a record of what was built (neutral 'recorded' chip, 'what was built' legend, Discard only). A staged one that something is still writing to shows the still-writing chip and note on the summary card."
+  description: "The Changesets view's Review tab: labelled columns, change chips, decision pills and link chains. A recorded changeset opens as a record of what was built (neutral 'recorded' chip, 'what was built' legend, Discard only). A staged one that something is still writing to shows the still-writing chip and note on the summary card. After Apply the applied result shows as soon as the commit response says committed, not when the refetch of the changeset catches up."
   attributes:
     title: Review
   source_reference:

@@ -18,8 +18,8 @@ Business processes, functions, roles, and services.
 | ------------------------- | ----- |
 | Elements                  | 14    |
 | Intra-Layer Relationships | 16    |
-| Inter-Layer Relationships | 194   |
-| Inbound Relationships     | 187   |
+| Inter-Layer Relationships | 193   |
+| Inbound Relationships     | 186   |
 | Outbound Relationships    | 7     |
 
 **Cross-Layer References**:
@@ -222,7 +222,6 @@ flowchart TB
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-an-older-dr-cli-no-review-api-keeps-verdicts-in-this-browser-hides-drop-and-applies-without-3e32c29d`                     | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to`                       | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-discards-after-confirmation`                                                                                        | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed`                                          | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list`                                              | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-names-the-links-a-refused-delete-still-has-422-blockers`                                                            | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-says-nothing-was-written-when-the-model-drifted-409`                                                                | `business.businessservice.changeset-review`                  | `business`   | `tests`      | many-to-many | medium   |
@@ -585,7 +584,6 @@ Review a changeset before it lands, change by change: each change labelled with 
 | inter-layer | `testing.testcasesketch.review-an-older-dr-cli-no-review-api-keeps-verdicts-in-this-browser-hides-drop-and-applies-without-3e32c29d`                     | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to`                       | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.review-apply-discards-after-confirmation`                                                                                        | `tests`    | inbound   |
-| inter-layer | `testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed`                                          | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list`                                              | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.review-apply-names-the-links-a-refused-delete-still-has-422-blockers`                                                            | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.review-apply-says-nothing-was-written-when-the-model-drifted-409`                                                                | `tests`    | inbound   |
@@ -683,4 +681,4 @@ Browse and inspect layer specification schemas to understand the architecture me
 
 ---
 
-Generated: 2026-12-04T18:32:47.147Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:50:03.710Z | Model Version: 0.1.0

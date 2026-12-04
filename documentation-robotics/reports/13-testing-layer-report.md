@@ -16,7 +16,7 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 1207  |
+| Elements                  | 1208  |
 | Intra-Layer Relationships | 5     |
 | Inter-Layer Relationships | 1549  |
 | Inbound Relationships     | 0     |
@@ -35,6 +35,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.contextvariation.functional-unit-test-context`                                                                                                  | `contextvariation`    | 1             |
 | `testing.coveragerequirement.all-partitions-unit-test-requirement`                                                                                       | `coveragerequirement` | 1             |
 | `testing.coveragesummary.overall-test-coverage-summary`                                                                                                  | `coveragesummary`     | 1             |
+| `testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them`                                   | `testcasesketch`      | 0             |
 | `testing.testcasesketch.accessibility-axe-wcag-2-1-aa-page-view-mode-view-name-view-page-mode-tone-canvas-zero-serious-80c4c060`                         | `testcasesketch`      | 0             |
 | `testing.testcasesketch.accessibility-axe-wcag-2-1-aa-topbar-search-open-topbar-search-with-results-open-tone-canvas-zero-e9283739`                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.accessibility-axe-wcag-2-1-aa-view-name-view-tone-canvas-no-serious-critical-violations-except-f5cdbb26`                         | `testcasesketch`      | 0             |
@@ -919,7 +920,6 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.review-an-older-dr-cli-no-review-api-keeps-verdicts-in-this-browser-hides-drop-and-applies-without-3e32c29d`                     | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to`                       | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-apply-discards-after-confirmation`                                                                                        | `testcasesketch`      | 0             |
-| `testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed`                                          | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list`                                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-apply-names-the-links-a-refused-delete-still-has-422-blockers`                                                            | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-apply-re-reads-the-detail-so-the-dialog-never-shows-an-older-warning`                                                     | `testcasesketch`      | 0             |
@@ -968,6 +968,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.review-put-ordering-and-rollback-serialises-back-to-back-puts-in-order-and-keeps-both-verdicts`                                  | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-recorded-shows-a-record-of-what-was-built-with-discard-only`                                                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-says-nothing-about-writing-when-the-server-reports-none`                                                                  | `testcasesketch`      | 0             |
+| `testing.testcasesketch.review-shows-the-applied-result-from-the-commit-response-not-from-the-refetch`                                                   | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-since-your-last-review-opens-on-what-dr-bot-changed-revised-new-and-withdrawn`                                            | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-still-writing-re-reads-on-check-again-and-clears-when-the-evidence-is-gone`                                               | `testcasesketch`      | 0             |
 | `testing.testcasesketch.review-still-writing-warns-without-holding-apply`                                                                                | `testcasesketch`      | 0             |
@@ -1282,6 +1283,7 @@ flowchart TB
 | `de956804-eabb-4548-8389-73cb6c63ef2f-satisfies-e748118c-b989-43fe-b0d2-9121e931fcd2` | `de956804-eabb-4548-8389-73cb6c63ef2f`                                                                                                                   | `e748118c-b989-43fe-b0d2-9121e931fcd2`                             | `motivation`  | `satisfies` | unknown      | unknown  |
 | `de956804-eabb-4548-8389-73cb6c63ef2f-supports-462e2931-4c7c-4051-a9ac-8817c270d650`  | `de956804-eabb-4548-8389-73cb6c63ef2f`                                                                                                                   | `462e2931-4c7c-4051-a9ac-8817c270d650`                             | `motivation`  | `supports`  | unknown      | unknown  |
 | `de956804-eabb-4548-8389-73cb6c63ef2f-supports-ef84b64d-883c-4471-9b56-a58574bac2b9`  | `de956804-eabb-4548-8389-73cb6c63ef2f`                                                                                                                   | `ef84b64d-883c-4471-9b56-a58574bac2b9`                             | `motivation`  | `supports`  | unknown      | unknown  |
+| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them`                                   | `application.applicationservice.use-changesets`                    | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.accessibility-axe-wcag-2-1-aa-page-view-mode-view-name-view-page-mode-tone-canvas-zero-serious-80c4c060`                         | `ux.librarycomponent.app-shell`                                    | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.accessibility-axe-wcag-2-1-aa-topbar-search-open-topbar-search-with-results-open-tone-canvas-zero-e9283739`                      | `motivation.requirement.wcag-21-aa-compliance`                     | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.accessibility-axe-wcag-2-1-aa-topbar-search-open-topbar-search-with-results-open-tone-canvas-zero-e9283739`                      | `ux.view.topbar-search`                                            | `ux`          | `tests`     | many-to-many | medium   |
@@ -2379,8 +2381,6 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.review-apply-applies-with-changes-undecided-says-how-many-land-as-kept-and-drops-nothing-it-wasnt-told-to`                       | `ux.view.apply-review`                                             | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-discards-after-confirmation`                                                                                        | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-apply-discards-after-confirmation`                                                                                        | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed`                                          | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed`                                          | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list`                                              | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list`                                              | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-apply-names-the-links-a-refused-delete-still-has-422-blockers`                                                            | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
@@ -2483,6 +2483,7 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-put-ordering-and-rollback-serialises-back-to-back-puts-in-order-and-keeps-both-verdicts`                                  | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-recorded-shows-a-record-of-what-was-built-with-discard-only`                                                              | `ux.subview.changeset-review-list`                                 | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.review-says-nothing-about-writing-when-the-server-reports-none`                                                                  | `ux.librarycomponent.still-writing`                                | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-shows-the-applied-result-from-the-commit-response-not-from-the-refetch`                                                   | `ux.subview.changeset-review-list`                                 | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`                               | `testing.testcasesketch.review-since-your-last-review-opens-on-what-dr-bot-changed-revised-new-and-withdrawn`                                            | `business.businessservice.changeset-review`                        | `business`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                                             | `testing.testcasesketch.review-since-your-last-review-opens-on-what-dr-bot-changed-revised-new-and-withdrawn`                                            | `ux.subview.changeset-inspector`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent`                                    | `testing.testcasesketch.review-still-writing-re-reads-on-check-again-and-clears-when-the-evidence-is-gone`                                               | `ux.librarycomponent.still-writing`                                | `ux`          | `tests`     | many-to-many | medium   |
@@ -2888,6 +2889,24 @@ Aggregate coverage status across the full test suite: Vitest unit/integration/co
 | Type        | Related Element                                        | Predicate  | Direction |
 | ----------- | ------------------------------------------------------ | ---------- | --------- |
 | intra-layer | `testing.testcoveragemodel.viewer-test-coverage-model` | `composes` | inbound   |
+
+### A page load: asks for projects, checkouts and changesets once, however many components read them {#a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them}
+
+**ID**: `testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                 | Predicate | Direction |
+| ----------- | ----------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.use-changesets` | `tests`   | outbound  |
 
 ### accessibility (axe / WCAG 2.1 AA) — page view mode &gt; $\{view.name\} view, page mode — $\{tone\} canvas: zero serious/critical violations {#accessibility-axe-wcag-2-1-aa-page-view-mode-view-name-view-page-mode-tone-canvas-zero-serious-critical-violations}
 
@@ -19003,25 +19022,6 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 | inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
 | inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
 
-### review — Apply &gt; keeps Apply shut after it succeeds until the changeset reads as committed {#review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed}
-
-**ID**: `testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed`
-
-**Type**: `testcasesketch`
-
-#### Attributes
-
-| Name   | Value     |
-| ------ | --------- |
-| status | automated |
-
-#### Relationships
-
-| Type        | Related Element                             | Predicate | Direction |
-| ----------- | ------------------------------------------- | --------- | --------- |
-| inter-layer | `business.businessservice.changeset-review` | `tests`   | outbound  |
-| inter-layer | `ux.subview.changeset-inspector`            | `tests`   | outbound  |
-
 ### review — Apply &gt; lists what lands and what is left out, then commits with the drop list {#review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list}
 
 **ID**: `testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list`
@@ -19940,6 +19940,24 @@ Planned unit test, tests/unit/planVerification.spec.ts: malformed entries droppe
 | Type        | Related Element                     | Predicate | Direction |
 | ----------- | ----------------------------------- | --------- | --------- |
 | inter-layer | `ux.librarycomponent.still-writing` | `tests`   | outbound  |
+
+### review — Apply &gt; shows the applied result from the commit response, not from the refetch of the changeset (#665) {#review-apply-shows-the-applied-result-from-the-commit-response-not-from-the-refetch-of-the-changeset-665}
+
+**ID**: `testing.testcasesketch.review-shows-the-applied-result-from-the-commit-response-not-from-the-refetch`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.changeset-review-list` | `tests`   | outbound  |
 
 ### review — since your last review &gt; opens on what DrBot changed: revised, new and withdrawn {#review-since-your-last-review-opens-on-what-drbot-changed-revised-new-and-withdrawn}
 
@@ -24936,4 +24954,4 @@ Coverage target for unit testing of all core services (dataLoader, nodeTransform
 
 ---
 
-Generated: 2026-12-04T18:43:05.259Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:50:03.710Z | Model Version: 0.1.0

@@ -1618,24 +1618,6 @@ testing.testcasesketch.review-apply-discards-after-confirmation:
     created_at: 2026-11-18T16:22:43.196Z
     updated_at: 2026-11-18T16:22:43.196Z
     version: 1
-testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed:
-  id: 73ac6334-6fe5-4522-ace2-f90127009df2
-  path: testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: review — Apply > keeps Apply shut after it succeeds until the changeset reads as committed
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/components/ChangesetReview.spec.tsx
-        symbol: review — Apply > keeps Apply shut after it succeeds until the changeset reads as committed
-  metadata:
-    created_at: 2026-11-18T16:22:43.196Z
-    updated_at: 2026-11-18T16:22:43.196Z
-    version: 1
 testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list:
   id: 97631e69-a157-47d7-9726-3dc2f297958a
   path: testing.testcasesketch.review-apply-lists-what-lands-and-what-is-left-out-then-commits-with-the-drop-list
@@ -21661,4 +21643,40 @@ testing.testcasesketch.changeset-inbox-files-a-recorded-changeset-under-history-
   metadata:
     created_at: 2026-12-04T18:41:34.847Z
     updated_at: 2026-12-04T18:41:34.847Z
+    version: 1
+testing.testcasesketch.review-shows-the-applied-result-from-the-commit-response-not-from-the-refetch:
+  id: e63766f2-2d46-461a-9337-f5fe8c6b0098
+  path: testing.testcasesketch.review-shows-the-applied-result-from-the-commit-response-not-from-the-refetch
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: review — Apply > shows the applied result from the commit response, not from the refetch of the changeset (#665)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/components/ChangesetReview.spec.tsx
+        symbol: review — Apply > shows the applied result from the commit response, not from the refetch of the changeset (#665)
+  metadata:
+    created_at: 2026-12-04T18:48:54.320Z
+    updated_at: 2026-12-04T18:48:54.320Z
+    version: 1
+testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them:
+  id: 1c701301-2597-4366-a049-e71d7536a459
+  path: testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "A page load: asks for projects, checkouts and changesets once, however many components read them"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/integration/pageLoadRequests.spec.tsx
+        symbol: a page load > asks for projects, checkouts and changesets once, however many components read them
+  metadata:
+    created_at: 2026-12-04T18:48:54.320Z
+    updated_at: 2026-12-04T18:48:54.320Z
     version: 1

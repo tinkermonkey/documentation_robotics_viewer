@@ -1,0 +1,150 @@
+- type: update
+  elementId: ux.subview.changeset-review-list
+  layerName: ux
+  before:
+    id: bc016545-eff2-494c-b257-99682e2af843
+    path: ux.subview.changeset-review-list
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Changeset Review List
+    description: "The Changesets view's Review tab: labelled columns, change chips, decision pills and link chains. A recorded changeset opens as a record of what was built (neutral 'recorded' chip, 'what was built' legend, Discard only). A staged one that something is still writing to shows the still-writing chip and note on the summary card."
+    attributes: &a1
+      title: Review
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/ChangesetReviewPanel.tsx
+          symbol: ChangesetReviewPanel
+    metadata: &a3
+      created_at: 2026-11-17T22:03:39.531Z
+      updated_at: 2026-11-17T22:03:39.531Z
+      version: 1
+  after:
+    id: bc016545-eff2-494c-b257-99682e2af843
+    path: ux.subview.changeset-review-list
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Changeset Review List
+    description: "The Changesets view's Review tab: labelled columns, change chips, decision pills and link chains. A recorded changeset opens as a record of what was built (neutral 'recorded' chip, 'what was built' legend, Discard only). A staged one that something is still writing to shows the still-writing chip and note on the summary card. After Apply the applied result shows as soon as the commit response says committed, not when the refetch of the changeset catches up."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-04T18:48:52.358Z
+  sequenceNumber: 0
+- type: add
+  elementId: testing.testcasesketch.review-shows-the-applied-result-from-the-commit-response-not-from-the-refetch
+  layerName: testing
+  after:
+    id: e63766f2-2d46-461a-9337-f5fe8c6b0098
+    path: testing.testcasesketch.review-shows-the-applied-result-from-the-commit-response-not-from-the-refetch
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: review — Apply > shows the applied result from the commit response, not from the refetch of the changeset (#665)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: review — Apply > shows the applied result from the commit response, not from the refetch of the changeset (#665)
+    metadata:
+      created_at: 2026-12-04T18:48:54.320Z
+      updated_at: 2026-12-04T18:48:54.320Z
+      version: 1
+  timestamp: 2026-12-04T18:49:58.634Z
+  sequenceNumber: 1
+- type: add
+  elementId: testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them
+  layerName: testing
+  after:
+    id: 1c701301-2597-4366-a049-e71d7536a459
+    path: testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "A page load: asks for projects, checkouts and changesets once, however many components read them"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/integration/pageLoadRequests.spec.tsx
+          symbol: a page load > asks for projects, checkouts and changesets once, however many components read them
+    metadata:
+      created_at: 2026-12-04T18:48:54.320Z
+      updated_at: 2026-12-04T18:48:54.320Z
+      version: 1
+  timestamp: 2026-12-04T18:49:58.651Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: testing.testcasesketch.review-shows-the-applied-result-from-the-commit-response-not-from-the-refetch::tests::ux.subview.changeset-review-list
+  layerName: testing
+  after:
+    source: testing.testcasesketch.review-shows-the-applied-result-from-the-commit-response-not-from-the-refetch
+    target: ux.subview.changeset-review-list
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T18:48:54.331Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them::tests::application.applicationservice.use-changesets
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them
+    target: application.applicationservice.use-changesets
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T18:48:54.331Z
+  sequenceNumber: 4
+- type: delete
+  elementId: testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed
+  layerName: testing
+  before:
+    id: 73ac6334-6fe5-4522-ace2-f90127009df2
+    path: testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: review — Apply > keeps Apply shut after it succeeds until the changeset reads as committed
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: review — Apply > keeps Apply shut after it succeeds until the changeset reads as committed
+    metadata:
+      created_at: 2026-11-18T16:22:43.196Z
+      updated_at: 2026-11-18T16:22:43.196Z
+      version: 1
+  timestamp: 2026-12-04T18:49:50.345Z
+  sequenceNumber: 5
+- type: relationship-delete
+  elementId: testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed::tests::business.businessservice.changeset-review
+  layerName: testing
+  before:
+    source: testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed
+    target: business.businessservice.changeset-review
+    predicate: tests
+    layer: testing
+    targetLayer: business
+  timestamp: 2026-12-04T18:49:50.348Z
+  sequenceNumber: 6
+- type: relationship-delete
+  elementId: testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed::tests::ux.subview.changeset-inspector
+  layerName: testing
+  before:
+    source: testing.testcasesketch.review-apply-keeps-apply-shut-after-it-succeeds-until-the-changeset-reads-as-committed
+    target: ux.subview.changeset-inspector
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+  timestamp: 2026-12-04T18:49:50.354Z
+  sequenceNumber: 7

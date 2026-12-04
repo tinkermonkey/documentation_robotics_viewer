@@ -477,7 +477,7 @@ describe('review — Apply', () => {
     expect(await screen.findByTestId('applied-annotations')).toHaveTextContent('2 annotations staged with it landed');
   });
 
-  it('keeps Apply shut after it succeeds until the changeset reads as committed', async () => {
+  it('shows the applied result from the commit response, not from the refetch of the changeset (#665)', async () => {
     const server = serve({ review: keepAll(), staleAfterCommit: true });
     const user = userEvent.setup();
     renderReview();
@@ -489,11 +489,12 @@ describe('review — Apply', () => {
 
     await waitFor(() => expect(server.commits).toHaveLength(1));
     await screen.findByText('Applied 30 changes to the model');
-    // The detail still says staged: the card stays, but can't be applied again.
-    const stale = screen.getByTestId('changeset-apply-button');
-    expect(stale).toBeDisabled();
-    expect(stale).toHaveTextContent('Applying…');
-    expect(screen.getByTestId('changeset-discard-button')).toBeDisabled();
+    // The detail still says staged, but the commit said committed: the result shows, and no
+    // card is left on "Applying…" with Apply or Discard to press again.
+    expect(await screen.findByTestId('applied-result')).toBeInTheDocument();
+    expect(screen.queryByTestId('review-summary')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('changeset-apply-button')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('changeset-discard-button')).not.toBeInTheDocument();
   });
 
   it('waits on DrBot while a change is asked about', async () => {

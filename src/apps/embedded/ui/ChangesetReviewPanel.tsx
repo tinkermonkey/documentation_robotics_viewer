@@ -809,15 +809,19 @@ export function ChangesetReviewPanel({
   onGone?: (toast: string) => void;
 }) {
   const model = review.model;
-  const staged = detail.status === 'staged';
-  const outcome = outcomeOf(detail.status);
+  const [result, setResult] = useState<ChangesetActionResult | null>(null);
+  // The commit response says it landed: show that now, not once the refetch of
+  // this changeset catches up (#665), so the card never sits on "Applying…".
+  const appliedNow = result?.status === 'committed';
+  const committed = detail.status === 'committed' || appliedNow;
+  const staged = detail.status === 'staged' && !appliedNow;
+  const outcome = outcomeOf(appliedNow ? 'committed' : detail.status);
   const [filter, setFilter] = useState<ShowFilter>(() => (model ? defaultFilter(model, staged) : 'all'));
   const [groupBy, setGroupBy] = useState<GroupBy>('weight');
   const [originFilter, setOriginFilter] = useState<OriginFilter>('all');
-  const [result, setResult] = useState<ChangesetActionResult | null>(null);
   const [toast, setToast] = useState<ToastState>({ open: false, variant: 'success', title: '' });
   const clearLocal = useLocalReviewStore((s) => s.clear);
-  const landedAnnotations = useChangesetAnnotations(detail.status === 'committed' ? detail.id : null).data?.length ?? 0;
+  const landedAnnotations = useChangesetAnnotations(committed ? detail.id : null).data?.length ?? 0;
 
   // Who decided the changes (codebase_extract): empty when none says, and then no filter is offered.
   const originOptions = useMemo(() => (model ? originFilterOptions(model.items.map((i) => i.record)) : []), [model]);
@@ -867,7 +871,7 @@ export function ChangesetReviewPanel({
   return (
     <div className="drv-review" data-testid="review-panel">
       {staged && <SummaryCard detail={detail} review={review} model={model} onResult={onResult} />}
-      {detail.status === 'committed' && (
+      {committed && (
         <AppliedResult
           landed={model.items}
           leftOut={leftOut}

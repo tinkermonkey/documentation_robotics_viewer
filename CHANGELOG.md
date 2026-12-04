@@ -37,6 +37,10 @@ Works with dr CLI 0.12.0.
 ### Fixed
 - **The API client generator passes a body after the query** (found in #649): an operation with both a query and a body
   (the annotation writes now take `?changeset=`) had its generated React Query mutation hook send the body as the query.
+- **Apply shows its final state from the commit response** (#665): once the commit says the changeset landed, the
+  applied result shows at once, not after the refetch of the changeset, so the card never waits on "Applying…" with a
+  stale "staged" detail. A test now holds that one page load asks for projects, checkouts and changesets once however
+  many components read them (measured against `dr serve` 0.11.0: one request each).
 
 ### Changed
 - **The C4 diagrams read the dr CLI's `c4` mapping** (#662, documentation_robotics#1401): the rules that turn a model
