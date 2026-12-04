@@ -322,6 +322,8 @@ interface UiState {
   toggleSection: (sectionId: string) => void;
   /** Toggle a layer row's expanded state under a section. */
   toggleLayer: (sectionId: string, layerId: string) => void;
+  /** Open or close a layer row without selecting it (the row's chevron). */
+  toggleLayerExpanded: (sectionId: string, layerId: string) => void;
   setGraphLayout: (layout: GraphLayout) => void;
   toggleClusterBoundaries: () => void;
   toggleShowAllRelations: () => void;
@@ -349,7 +351,8 @@ function applyCanvasDark(dark: boolean): void {
   }
 }
 
-const layerKey = (sectionId: string, layerId: string) =>
+/** The key of a layer row's open state in `expandedLayers`: `<section>:<layer slug>`. */
+export const layerKey = (sectionId: string, layerId: string) =>
   `${sectionId}:${layerId}`;
 
 /** localStorage key for the persisted preference subset (see the module doc
@@ -696,6 +699,14 @@ export const useUiStore = create<UiState>()(
               ? { selectedId: null, selectedEdgeId: null, highlightedEdgeId: null, focus: 'layer' as const, openGroups: [] }
               : {}),
           };
+        }),
+
+      toggleLayerExpanded: (sectionId, layerId) =>
+        set((s) => {
+          const key = layerKey(sectionId, layerId);
+          const expandedLayers = new Set(s.expandedLayers);
+          if (!expandedLayers.delete(key)) expandedLayers.add(key);
+          return { expandedLayers };
         }),
 
       toggleLayer: (sectionId, layerId) =>

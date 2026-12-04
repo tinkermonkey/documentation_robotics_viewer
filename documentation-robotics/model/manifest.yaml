@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.16.0
 created: 2026-03-19T22:01:43.778Z
-updated: 2026-12-04T21:15:46.367Z
+updated: 2026-12-04T23:55:12.390Z
 project:
   name: Documentation Robotics Viewer
   description: ""
@@ -303,6 +303,9 @@ changeset_history:
     action: committed
   - name: consistent-error-states
     committed_at: 2026-12-04T21:15:46.366Z
+    action: committed
+  - name: navtree-on-sidebar
+    committed_at: 2026-12-04T23:55:12.389Z
     action: committed
 reconciled:
   changeset: reconcile-0.15-0.17

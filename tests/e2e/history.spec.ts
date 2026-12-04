@@ -116,7 +116,7 @@ test.describe('Back and Forward replay graph moves (#619)', () => {
   test('Changesets review: each change opened is a step (?seq=)', async ({ page }) => {
     await gotoView(page, ROUTES.changesets);
     await openChangesetGroups(page);
-    await page.getByTestId('nav-tree').locator('.drv-nav-l2').first().click();
+    await page.getByTestId('nav-tree').locator('.sidebar__item--nested:not([data-testid])').first().click();
     await expect(page.getByTestId('review-panel')).toBeVisible({ timeout: 15_000 });
     const showFilter = page.getByTestId('review-filter');
     if ((await showFilter.count()) > 0) await showFilter.getByRole('radio', { name: /^All/ }).click();
@@ -161,7 +161,7 @@ test.describe('Back and Forward replay graph moves (#619)', () => {
     await gotoView(page, ROUTES.changesets);
     await openChangesetGroups(page);
     // The first staged changeset (the Open group lists first).
-    await page.getByTestId('nav-tree').locator('.drv-nav-l2').first().click();
+    await page.getByTestId('nav-tree').locator('.sidebar__item--nested:not([data-testid])').first().click();
     await page.getByTestId('changeset-tab-control').getByRole('radio', { name: /Impact/ }).click();
     await expect.poll(() => param(page, 'tab')).toBe('impact');
     await expect(page.getByTestId('changeset-impact')).toBeVisible();

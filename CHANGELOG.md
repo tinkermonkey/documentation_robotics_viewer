@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **The nav tree is built on Heimdall's `Sidebar`** (#675): `NavTree` hands the Sidebar one item tree (heimdall-ui 0.19:
+  nesting to any depth, `selectable` parents, `attributes`, `ariaLabel`, status rows) and drops its `NavItem` + `drv-nav-l2`
+  / `drv-nav-l3` / `drv-chev` helper CSS. Every row keeps its `data-testid`, accessible name and tooltip; changeset rows keep
+  `data-purpose` and gain `data-recorded`. What differs on screen: rows are Heimdall's (sans labels, its chevrons and
+  indents) instead of the viewer's mono leaves; the highlight marks the one deepest visible row holding the selection
+  (the section no longer lights up beside its layer); a layer's chevron now opens it without selecting it (its label still
+  selects and toggles); Architecture rows can be collapsed; "Loading…", a failed read and the empty hints are Sidebar status
+  rows, shown at once (no longer announced after mount) and a failed read is a polite status, not plain text. A layer with
+  nothing in it has no chevron.
+
 ## [0.19.0] - 2026-12-04
 
 Works with dr CLI 0.12.0. Built on heimdall-ui 0.19. The Changesets view shows the rest of the drift contract (re-baselined changesets, paged base changes, the commit's drift, `recorded` changesets, `stillWriting`) and annotations staged in a changeset; links take an element's dotted id; error states read the same everywhere.

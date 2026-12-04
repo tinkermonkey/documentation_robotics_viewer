@@ -1,0 +1,35 @@
+- type: update
+  elementId: ux.librarycomponent.nav-tree
+  layerName: ux
+  before:
+    id: 6d90f893-ec62-49d9-b183-5cdcc18c5eca
+    path: ux.librarycomponent.nav-tree
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: Nav Tree
+    description: "Sidebar navigation: an accordion of Architecture / Model / Schema / Changesets sections. Architecture lists the C4 levels (Context, Containers) and, under Containers, each container with its components nested as the C4 model nests them; a row opens that diagram scope. Model, Schema and Changesets each have the spec's layers (in the order the spec gives). A Model layer opens onto its node types (count, A–Z, collapsed), each holding its elements (A–Z); a Schema layer lists its node types; Changesets groups the changesets under Open (staged, expanded) and Closed (applied / discarded, collapsed), each with its count, an empty group hidden. Opening a type group or a changeset group is local tree state and pushes no history. Reveals the current selection, opening its type group or changeset group and scrolling it into view after any navigation, including a deep link whose element rows only appear once the model or changesets load."
+    attributes: &a1
+      type: navigation
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/NavTree.tsx
+          symbol: NavTree
+    metadata: &a3
+      created_at: 2026-11-29T11:29:51.362Z
+      updated_at: 2026-11-29T11:29:51.362Z
+      version: 1
+  after:
+    id: 6d90f893-ec62-49d9-b183-5cdcc18c5eca
+    path: ux.librarycomponent.nav-tree
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: Nav Tree
+    description: "Sidebar navigation, built on Heimdall's Sidebar: an accordion of Architecture / Model / Schema / Changesets sections. Architecture lists the C4 levels (Context, Containers) and, under Containers, each container with its components nested as the C4 model nests them; a row opens that diagram scope. Model, Schema and Changesets each have the spec's layers (in the order the spec gives). A layer's label selects it and toggles it; its chevron only opens or closes it. A Model layer opens onto its node types (count, A–Z, collapsed), each holding its elements (A–Z); a Schema layer lists its node types; Changesets groups the changesets under Open (staged, expanded) and Closed (applied / discarded, collapsed), each with its count, an empty group hidden. The Sidebar highlights one row: the deepest visible one holding the selection. Opening a type group or a changeset group is local tree state and pushes no history. Reveals the current selection, opening its type group or changeset group and scrolling it into view after any navigation, including a deep link whose element rows only appear once the model or changesets load. First load and failed reads are status rows."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-04T23:55:07.634Z
+  sequenceNumber: 0

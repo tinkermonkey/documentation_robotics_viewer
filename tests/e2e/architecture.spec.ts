@@ -120,7 +120,7 @@ test.describe('Architecture view — C4 diagrams', () => {
     await expect(card(page, 'Changeset Inbox')).toHaveClass(/c4-card--selected/);
     await expect(page.getByTestId('c4-details')).toContainText('Changeset Inbox');
     // The nav tree marks the same scope.
-    await expect(page.getByTestId('nav-c4-ux.view.changesets-view')).toHaveClass(/nav-item--active/);
+    await expect(page.getByTestId('nav-c4-ux.view.changesets-view')).toHaveAttribute('aria-current', 'page');
 
     await page.reload();
     await diagramAt(page, 'component');

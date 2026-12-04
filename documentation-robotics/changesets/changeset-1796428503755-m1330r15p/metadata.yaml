@@ -1,0 +1,20 @@
+id: changeset-1796428503755-m1330r15p
+name: navtree-on-sidebar
+description: |-
+  NavTree is rebuilt on Heimdall's Sidebar (#675).
+
+  **In scope:** `ux.librarycomponent.nav-tree` description.
+
+  **Done when:** the description says the tree is a Sidebar and how selection and expansion work.
+created: 2026-12-04T23:55:03.768Z
+modified: 2026-12-04T23:55:12.389Z
+status: committed
+baseSnapshot: v2:sha256:d4c18212cfd220f432827061d02fdbedca2512160800bb5087a427ce8e9b3c2f
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 1
+  deletions: 0
+lastSequence: 0
