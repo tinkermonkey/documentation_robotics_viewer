@@ -1,0 +1,19 @@
+id: changeset-1796418933368-5hmf90p5w
+name: extract-cbaf099..06f777a
+description: "As-built of consistent error states (#669): the code at HEAD since origin/main."
+created: 2026-12-04T21:15:33.384Z
+modified: 2026-12-04T21:15:46.386Z
+status: recorded
+baseSnapshot: v2:sha256:e9ae790fc228719193fdad7cf5d5e9bc8b462e125762ab23aef93ba03c0cf129
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796418901822-96kpf0p98
+scope:
+  since: origin/main
+  codeCommit: 06f777ab877e498fdce16f6f1e871f4a8b19d42c
+stats:
+  additions: 8
+  modifications: 0
+  deletions: 0
+lastSequence: 7

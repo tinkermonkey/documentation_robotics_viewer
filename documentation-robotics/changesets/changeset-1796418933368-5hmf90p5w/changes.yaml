@@ -1,0 +1,208 @@
+- type: add
+  elementId: ux.librarycomponent.error-state
+  layerName: ux
+  after:
+    id: fd1fad45-b4ad-48aa-809c-d2f68321f444
+    path: ux.librarycomponent.error-state
+    spec_node_id: ux.librarycomponent
+    type: librarycomponent
+    layer_id: ux
+    name: ErrorState
+    attributes:
+      type: feedback
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/ErrorState.tsx
+          symbol: ErrorState
+    metadata:
+      created_at: 2026-12-04T21:15:32.542Z
+      updated_at: 2026-12-04T21:15:32.542Z
+      version: 1
+  timestamp: 2026-12-04T21:15:33.389Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:librarycomponent-symbol-errorstate-in-src-apps-embedded-ui-e
+- type: add
+  elementId: testing.testcasesketch.changeset-canvas-purpose-says-what-an-unknown-changeset-id-means-with-the-id-and-the-way-back-669
+  layerName: testing
+  after:
+    id: f104a202-d187-4f99-948d-e3e1a72a9c4d
+    path: testing.testcasesketch.changeset-canvas-purpose-says-what-an-unknown-changeset-id-means-with-the-id-and-the-way-back-669
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: ChangesetCanvas — purpose > says what an unknown changeset id means, with the id and the way back (#669)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ChangesetReview.spec.tsx
+          symbol: ChangesetCanvas — purpose > says what an unknown changeset id means, with the id and the way back (#669)
+    metadata:
+      created_at: 2026-12-04T21:15:32.542Z
+      updated_at: 2026-12-04T21:15:32.542Z
+      version: 1
+  timestamp: 2026-12-04T21:15:33.389Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-components-errorstate-spec-
+- type: add
+  elementId: testing.testcasesketch.error-state-copies-the-id-and-says-so
+  layerName: testing
+  after:
+    id: 9a08c3f0-492f-4494-83a4-f55382a805dc
+    path: testing.testcasesketch.error-state-copies-the-id-and-says-so
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: ErrorState > copies the id and says so
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ErrorState.spec.tsx
+          symbol: ErrorState > copies the id and says so
+    metadata:
+      created_at: 2026-12-04T21:15:32.542Z
+      updated_at: 2026-12-04T21:15:32.542Z
+      version: 1
+  timestamp: 2026-12-04T21:15:33.389Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-components-errorstate-spec-
+- type: add
+  elementId: testing.testcasesketch.error-state-says-what-happened-what-to-do-offers-the-way-back-and-echoes-the-id-asked-for
+  layerName: testing
+  after:
+    id: a6787003-73d1-4adc-9d1b-e8dcf1ec9df7
+    path: testing.testcasesketch.error-state-says-what-happened-what-to-do-offers-the-way-back-and-echoes-the-id-asked-for
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: ErrorState > says what happened, what to do, offers the way back and echoes the id asked for
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ErrorState.spec.tsx
+          symbol: ErrorState > says what happened, what to do, offers the way back and echoes the id asked for
+    metadata:
+      created_at: 2026-12-04T21:15:32.542Z
+      updated_at: 2026-12-04T21:15:32.542Z
+      version: 1
+  timestamp: 2026-12-04T21:15:33.389Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-components-errorstate-spec-
+- type: add
+  elementId: testing.testcasesketch.error-state-shows-no-asked-block-when-nothing-was-asked-for
+  layerName: testing
+  after:
+    id: 239d0f29-d95a-446c-99a0-fc754ba2bff1
+    path: testing.testcasesketch.error-state-shows-no-asked-block-when-nothing-was-asked-for
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: ErrorState > shows no asked block when nothing was asked for
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/components/ErrorState.spec.tsx
+          symbol: ErrorState > shows no asked block when nothing was asked for
+    metadata:
+      created_at: 2026-12-04T21:15:32.542Z
+      updated_at: 2026-12-04T21:15:32.542Z
+      version: 1
+  timestamp: 2026-12-04T21:15:33.389Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-components-errorstate-spec-
+- type: add
+  elementId: testing.testcasesketch.url-routing-left-panel-selections-a-changeset-link-to-a-changeset-that-is-not-there-says-so-with-803ea4af
+  layerName: testing
+  after:
+    id: 72ee9f2f-2bdd-4f83-b59a-e7411b3fbc39
+    path: testing.testcasesketch.url-routing-left-panel-selections-a-changeset-link-to-a-changeset-that-is-not-there-says-so-with-803ea4af
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: URL routing — left-panel selections > a changeset link to a changeset that is not there says so, with the id and the way back (#669)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/e2e/routing.spec.ts
+          symbol: URL routing — left-panel selections > a changeset link to a changeset that is not there says so, with the id and the way back (#669)
+    metadata:
+      created_at: 2026-12-04T21:15:32.542Z
+      updated_at: 2026-12-04T21:15:32.542Z
+      version: 1
+  timestamp: 2026-12-04T21:15:33.389Z
+  sequenceNumber: 5
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-components-errorstate-spec-
+- type: add
+  elementId: testing.testcasesketch.url-routing-left-panel-selections-an-address-that-matches-no-route-says-so-with-the-address-and-a-12e6211c
+  layerName: testing
+  after:
+    id: 46783c37-405e-4e07-afc8-d21c98caa119
+    path: testing.testcasesketch.url-routing-left-panel-selections-an-address-that-matches-no-route-says-so-with-the-address-and-a-12e6211c
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: URL routing — left-panel selections > an address that matches no route says so, with the address and a way to a checkout (#669)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/e2e/routing.spec.ts
+          symbol: URL routing — left-panel selections > an address that matches no route says so, with the address and a way to a checkout (#669)
+    metadata:
+      created_at: 2026-12-04T21:15:32.542Z
+      updated_at: 2026-12-04T21:15:32.542Z
+      version: 1
+  timestamp: 2026-12-04T21:15:33.389Z
+  sequenceNumber: 6
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-components-errorstate-spec-
+- type: add
+  elementId: testing.testcasesketch.url-routing-left-panel-selections-an-element-link-to-nothing-says-what-happened-echoes-the-id-and-55b94661
+  layerName: testing
+  after:
+    id: adc2c93b-e28c-4da9-a4bb-eef9c13def39
+    path: testing.testcasesketch.url-routing-left-panel-selections-an-element-link-to-nothing-says-what-happened-echoes-the-id-and-55b94661
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: URL routing — left-panel selections > an element link to nothing says what happened, echoes the id and offers the way back (#669)
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/e2e/routing.spec.ts
+          symbol: URL routing — left-panel selections > an element link to nothing says what happened, echoes the id and offers the way back (#669)
+    metadata:
+      created_at: 2026-12-04T21:15:32.542Z
+      updated_at: 2026-12-04T21:15:32.542Z
+      version: 1
+  timestamp: 2026-12-04T21:15:33.389Z
+  sequenceNumber: 7
+  origin:
+    by: agent
+    rule: project:testcasesketch-testcase-in-tests-components-errorstate-spec-

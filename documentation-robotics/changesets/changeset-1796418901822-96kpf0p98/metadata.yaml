@@ -1,0 +1,15 @@
+id: changeset-1796418901822-96kpf0p98
+name: consistent-error-states
+description: "One treatment for what the viewer can't show (#669): what happened, what to do, a way back, and the id asked for, copyable. **In scope:** `ux.librarycomponent.error-state` (ui/ErrorState.tsx), `product.feature.consistent-error-states`, used by the missing element link, the unknown route, the unavailable checkout, a changeset the server doesn't have and a changeset that failed to load. **Done when:** each of those shows the same four things."
+created: 2026-12-04T21:15:01.833Z
+modified: 2026-12-04T21:15:46.367Z
+status: committed
+baseSnapshot: v2:sha256:e9ae790fc228719193fdad7cf5d5e9bc8b462e125762ab23aef93ba03c0cf129
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 6
+  modifications: 0
+  deletions: 0
+lastSequence: 5
