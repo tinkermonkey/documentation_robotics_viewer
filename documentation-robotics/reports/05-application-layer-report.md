@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 77    |
-| Intra-Layer Relationships | 132   |
-| Inter-Layer Relationships | 1113  |
+| Elements                  | 78    |
+| Intra-Layer Relationships | 133   |
+| Inter-Layer Relationships | 1116  |
 | Inbound Relationships     | 879   |
-| Outbound Relationships    | 234   |
+| Outbound Relationships    | 237   |
 
 **Cross-Layer References**:
 
@@ -51,9 +51,10 @@ Application components, services, and interactions.
 | `application.applicationservice.c4-diagram-export`               | `applicationservice`   | 3             |
 | `application.applicationservice.c4-diagram-layout`               | `applicationservice`   | 3             |
 | `application.applicationservice.c4-diagram-marks`                | `applicationservice`   | 2             |
+| `application.applicationservice.c4-link-resolution`              | `applicationservice`   | 1             |
 | `application.applicationservice.c4-model-transform`              | `applicationservice`   | 6             |
 | `application.applicationservice.c4-plan-comparison`              | `applicationservice`   | 4             |
-| `application.applicationservice.c4-view-scoping`                 | `applicationservice`   | 5             |
+| `application.applicationservice.c4-view-scoping`                 | `applicationservice`   | 6             |
 | `application.applicationservice.change-origin-helpers`           | `applicationservice`   | 1             |
 | `application.applicationservice.changeset-drift`                 | `applicationservice`   | 2             |
 | `application.applicationservice.changeset-impact-analysis`       | `applicationservice`   | 6             |
@@ -209,6 +210,9 @@ flowchart TB
 | `application.applicationservice.realizes.business.businessservice`                   | `application.applicationservice.c4-diagram-marks`                                                                                                      | `business.businessservice.architecture-model-visualization`         | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`                            | `application.applicationservice.c4-diagram-marks`                                                                                                      | `product.feature.c4-changeset-overlay`                              | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`                            | `application.applicationservice.c4-diagram-marks`                                                                                                      | `product.feature.c4-plan-vs-as-built`                               | `product`     | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`                    | `application.applicationservice.c4-link-resolution`                                                                                                    | `data-model.objectschema.c4-model`                                  | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`                            | `application.applicationservice.c4-link-resolution`                                                                                                    | `product.feature.links-by-element-id`                               | `product`     | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view`                                      | `application.applicationservice.c4-link-resolution`                                                                                                    | `ux.view.architecture-view`                                         | `ux`          | `serves`     | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                    | `application.applicationservice.c4-model-transform`                                                                                                    | `data-model.objectschema.c4-model`                                  | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                    | `application.applicationservice.c4-model-transform`                                                                                                    | `data-model.objectschema.mapped-graph`                              | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                    | `application.applicationservice.c4-model-transform`                                                                                                    | `data-model.objectschema.plan-verification`                         | `data-model`  | `accesses`   | many-to-many | medium   |
@@ -1782,6 +1786,29 @@ ui/c4DiagramMarks.ts: one mark resolution for a C4 box or arrow (cardMark / edge
 | intra-layer | `application.applicationservice.c4-diagram-export`                                                                                    | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.verdict-styles`                                                                                       | `depends-on` | outbound  |
 
+### C4 Link Resolution {#c4-link-resolution}
+
+**ID**: `application.applicationservice.c4-link-resolution`
+
+**Type**: `applicationservice`
+
+data/c4/c4Link.ts: a pure function from a C4 model and a link's level, scope and node (model element ids: dotted id or UUID, or C4 ids) to the C4 ids and the diagram that shows the box: a person, system or external system on Context, a container on Container, a component on its parent's Component diagram. Reads the C4 model's elementOf / anchorsOf; holds no C4 rule.
+
+#### Attributes
+
+| Name        | Value       |
+| ----------- | ----------- |
+| serviceType | synchronous |
+
+#### Relationships
+
+| Type        | Related Element                                  | Predicate    | Direction |
+| ----------- | ------------------------------------------------ | ------------ | --------- |
+| inter-layer | `data-model.objectschema.c4-model`               | `accesses`   | outbound  |
+| inter-layer | `product.feature.links-by-element-id`            | `realizes`   | outbound  |
+| inter-layer | `ux.view.architecture-view`                      | `serves`     | outbound  |
+| intra-layer | `application.applicationservice.c4-view-scoping` | `depends-on` | outbound  |
+
 ### C4 Model Transform {#c4-model-transform}
 
 **ID**: `application.applicationservice.c4-model-transform`
@@ -1973,6 +2000,7 @@ data/c4/c4Views.ts: a pure function from the C4 model, a level (context, contain
 | inter-layer | `testing.testcoveragetarget.service-and-store-unit-test-coverage`                                                                     | `covers`     | inbound   |
 | intra-layer | `application.applicationservice.c4-changeset-diff`                                                                                    | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.c4-diagram-layout`                                                                                    | `depends-on` | inbound   |
+| intra-layer | `application.applicationservice.c4-link-resolution`                                                                                   | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.c4-model-transform`                                                                                   | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.chat-context-builder`                                                                                 | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.use-c4model`                                                                                          | `depends-on` | inbound   |
@@ -4051,4 +4079,4 @@ Manages the persistent WebSocket connection to the DR CLI's central process (/ws
 
 ---
 
-Generated: 2026-12-04T18:50:03.710Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:03:36.294Z | Model Version: 0.1.0

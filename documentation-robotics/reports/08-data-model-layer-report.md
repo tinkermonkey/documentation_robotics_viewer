@@ -18,8 +18,8 @@ Data entities, relationships, and data structure definitions.
 | ------------------------- | ----- |
 | Elements                  | 41    |
 | Intra-Layer Relationships | 14    |
-| Inter-Layer Relationships | 85    |
-| Inbound Relationships     | 69    |
+| Inter-Layer Relationships | 86    |
+| Inbound Relationships     | 70    |
 | Outbound Relationships    | 16    |
 
 **Cross-Layer References**:
@@ -126,6 +126,7 @@ flowchart TB
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.c4-diagram-marks`                                                                                     | `data-model.objectschema.c4-export-mark`          | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.c4-diagram-marks`                                                                                     | `data-model.objectschema.c4-view`                 | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.c4-diagram-marks`                                                                                     | `data-model.objectschema.plan-verification`       | `data-model` | `accesses`   | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.c4-link-resolution`                                                                                   | `data-model.objectschema.c4-model`                | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.c4-model-transform`                                                                                   | `data-model.objectschema.c4-model`                | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.c4-model-transform`                                                                                   | `data-model.objectschema.mapped-graph`            | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.c4-model-transform`                                                                                   | `data-model.objectschema.plan-verification`       | `data-model` | `accesses`   | many-to-many | medium   |
@@ -297,6 +298,7 @@ The C4 reading of a DR model: elements (id, kind, name, technology, description,
 | ----------- | --------------------------------------------------- | ---------- | --------- |
 | inter-layer | `application.applicationservice.c4-changeset-diff`  | `accesses` | inbound   |
 | inter-layer | `application.applicationservice.c4-diagram-export`  | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.c4-link-resolution` | `accesses` | inbound   |
 | inter-layer | `application.applicationservice.c4-model-transform` | `accesses` | inbound   |
 | inter-layer | `application.applicationservice.c4-plan-comparison` | `accesses` | inbound   |
 | inter-layer | `application.applicationservice.c4-view-scoping`    | `accesses` | inbound   |
@@ -1082,4 +1084,4 @@ Branded string type for architecture element IDs (dot-notation format: layer.typ
 
 ---
 
-Generated: 2026-12-04T14:57:22.864Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:03:36.294Z | Model Version: 0.1.0

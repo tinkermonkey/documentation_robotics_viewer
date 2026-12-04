@@ -5,8 +5,7 @@ product.feature.model-graph-view:
   type: feature
   layer_id: product
   name: Model Graph View
-  description: Per-layer instance graph with Clustered, Organic and Orthogonal
-    layouts, card or pill nodes and the inspector drawer.
+  description: Per-layer instance graph with Clustered, Organic and Orthogonal layouts, card or pill nodes and the inspector drawer.
   attributes:
     priority: critical
     status: delivered
@@ -36,8 +35,7 @@ product.feature.page-view:
   type: feature
   layer_id: product
   name: Page View
-  description: Layer, node type and element detail pages with tables and a
-    neighbourhood graph.
+  description: Layer, node type and element detail pages with tables and a neighbourhood graph.
   attributes:
     priority: medium
     status: delivered
@@ -52,8 +50,7 @@ product.feature.cross-layer-follow:
   type: feature
   layer_id: product
   name: Cross-Layer Follow
-  description: "The inspector's Followed across layers section: the selection's
-    reach past its direct links, by layer."
+  description: "The inspector's Followed across layers section: the selection's reach past its direct links, by layer."
   attributes:
     priority: medium
     status: delivered
@@ -68,10 +65,7 @@ product.feature.changeset-inbox:
   type: feature
   layer_id: product
   name: Changeset Inbox
-  description: "Changesets sorted by what they need from you: plans and DrBot's
-    changes waiting on you or on DrBot (with review progress), extracted changes
-    ready to land as built, verification records paired with the plan they
-    verify, then the history."
+  description: "Changesets sorted by what they need from you: plans and DrBot's changes waiting on you or on DrBot (with review progress), extracted changes ready to land as built, verification records paired with the plan they verify, then the history."
   attributes:
     priority: high
     status: delivered
@@ -86,8 +80,7 @@ product.feature.per-change-review:
   type: feature
   layer_id: product
   name: Per-Change Review
-  description: Keep, Drop or Ask DrBot on each change, grouped by review weight,
-    with the change inspector and Apply of the kept ones.
+  description: Keep, Drop or Ask DrBot on each change, grouped by review weight, with the change inspector and Apply of the kept ones.
   attributes:
     priority: critical
     status: delivered
@@ -117,8 +110,7 @@ product.feature.change-origin-badges:
   type: feature
   layer_id: product
   name: Change Origin Badges
-  description: Who decided each staged change (Tier 0 rule, Tier 1 model, agent),
-    with a Decided by filter.
+  description: Who decided each staged change (Tier 0 rule, Tier 1 model, agent), with a Decided by filter.
   attributes:
     priority: medium
     status: delivered
@@ -133,9 +125,7 @@ product.feature.tier1-spend-panel:
   type: feature
   layer_id: product
   name: Tier1 Spend Panel
-  description: Tier 1's state and this month's spend against the cap, in the
-    changeset inbox. The warming progress and the mode and routing rows build on
-    it.
+  description: Tier 1's state and this month's spend against the cap, in the changeset inbox. The warming progress and the mode and routing rows build on it.
   attributes:
     priority: low
     status: delivered
@@ -150,9 +140,7 @@ product.feature.dr-bot-chat-drawer:
   type: feature
   layer_id: product
   name: DrBot Chat Drawer
-  description: Streaming chat with DrBot that carries the current view and
-    selection as context, in a floating panel that leaves the canvas and the
-    Inspector in place (or a docked column, by choice).
+  description: Streaming chat with DrBot that carries the current view and selection as context, in a floating panel that leaves the canvas and the Inspector in place (or a docked column, by choice).
   attributes:
     priority: high
     status: delivered
@@ -167,8 +155,7 @@ product.feature.element-annotations:
   type: feature
   layer_id: product
   name: Element Annotations
-  description: Comments and replies on model elements in the inspector, resolved
-    or edited in place.
+  description: Comments and replies on model elements in the inspector, resolved or edited in place.
   attributes:
     priority: medium
     status: delivered
@@ -183,10 +170,7 @@ product.feature.tier1-warming-progress:
   type: feature
   layer_id: product
   name: Tier1 Warming Progress
-  description: While Tier 1 warms up (a codebase_index job filling the answer
-    cache), the Tier 1 panel shows how many cards are done out of the total (or
-    that the cards are still being built), when the fill started, about how long
-    it has left and what it has cost so far, and refreshes until the fill ends.
+  description: While Tier 1 warms up (a codebase_index job filling the answer cache), the Tier 1 panel shows how many cards are done out of the total (or that the cards are still being built), when the fill started, about how long it has left and what it has cost so far, and refreshes until the fill ends.
   attributes:
     priority: low
     status: planned
@@ -202,10 +186,7 @@ product.feature.tier1-mode-and-routing:
   type: feature
   layer_id: product
   name: Tier1 Mode And Routing
-  description: The Tier 1 panel says whether Tier 1 stages changes without the
-    agent or only suggests them (with the server's reason), and, for OpenRouter,
-    which upstreams may receive card text, with no fallbacks, no data collection
-    and zero data retention when set.
+  description: The Tier 1 panel says whether Tier 1 stages changes without the agent or only suggests them (with the server's reason), and, for OpenRouter, which upstreams may receive card text, with no fallbacks, no data collection and zero data retention when set.
   attributes:
     priority: low
     status: planned
@@ -221,11 +202,7 @@ product.feature.nav-tree-type-groups:
   type: feature
   layer_id: product
   name: Nav Tree Type Groups
-  description: The left rail's Model tree groups each layer's elements under their
-    node type with a count (Layer › Node type (n) › Element). Groups start
-    collapsed and sort A–Z by type label, elements A–Z inside; a type with one
-    element still gets a group. The selected element's group opens wherever it
-    was chosen. Opening a group pushes no history. The Schema tree is unchanged.
+  description: The left rail's Model tree groups each layer's elements under their node type with a count (Layer › Node type (n) › Element). Groups start collapsed and sort A–Z by type label, elements A–Z inside; a type with one element still gets a group. The selected element's group opens wherever it was chosen. Opening a group pushes no history. The Schema tree is unchanged.
   attributes:
     priority: medium
     status: planned
@@ -234,9 +211,7 @@ product.feature.nav-tree-type-groups:
     - direction: incoming
       predicate: realizes
       other_spec_node_id: ux.view
-      reason: The nav tree is shell chrome in the left rail, not a view; the model has
-        no UX element for the rail, and the feature is realized by the nav-tree
-        component and its grouping service.
+      reason: The nav tree is shell chrome in the left rail, not a view; the model has no UX element for the rail, and the feature is realized by the nav-tree component and its grouping service.
       decided_by: agent
       decided_at: 2026-11-19T17:48:21.827Z
       changeset: changeset-1795110463195-az6w0eh20
@@ -251,10 +226,7 @@ product.feature.topbar-search:
   type: feature
   layer_id: product
   name: Topbar Search
-  description: "Find an element or a Schema node type by name from the topbar:
-    type-ahead results grouped by layer (swatch, name, type, the match
-    highlighted); choosing one goes there as the nav tree does. `/` or ⌘K/Ctrl+K
-    focuses it."
+  description: "Find an element or a Schema node type by name from the topbar: type-ahead results grouped by layer (swatch, name, type, the match highlighted); choosing one goes there as the nav tree does. `/` or ⌘K/Ctrl+K focuses it."
   attributes:
     priority: medium
     status: planned
@@ -270,9 +242,7 @@ product.feature.model-view-by-type:
   type: feature
   layer_id: product
   name: Model View by Type
-  description: "See one DR layer's elements grouped by node type: lanes (one per
-    type, linked types adjacent) or a hive (one axis per type), chosen in the
-    Model view's View control beside Layout."
+  description: "See one DR layer's elements grouped by node type: lanes (one per type, linked types adjacent) or a hive (one axis per type), chosen in the Model view's View control beside Layout."
   attributes:
     priority: medium
     status: planned
@@ -288,13 +258,7 @@ product.feature.c4-architecture-diagrams:
   type: feature
   layer_id: product
   name: C4 Architecture Diagrams
-  description: "The model as a C4 diagram set in a top-level Architecture view:
-    System Context, Containers and Components, with drill-down into any
-    container or component that has parts. People, the system, external systems,
-    containers and components are derived from the DR model by rules keyed on
-    spec types; a box opens the model elements behind it. Proof of concept:
-    Deployment and Dynamic diagrams not yet; the changeset overlay is the C4
-    Changeset Overlay feature."
+  description: "The model as a C4 diagram set in a top-level Architecture view: System Context, Containers and Components, with drill-down into any container or component that has parts. People, the system, external systems, containers and components are derived from the DR model by rules keyed on spec types; a box opens the model elements behind it. Proof of concept: Deployment and Dynamic diagrams not yet; the changeset overlay is the C4 Changeset Overlay feature."
   attributes:
     priority: high
     status: planned
@@ -310,13 +274,7 @@ product.feature.c4-changeset-overlay:
   type: feature
   layer_id: product
   name: C4 Changeset Overlay
-  description: "A changeset laid over the Architecture view's C4 diagrams: op
-    marks on cards and arrows (never colour alone), roll-up counts on boxes
-    whose parts changed, removed boxes and arrows drawn back as ghosts, and an
-    \"In this changeset\" drawer section. Opened with `?changeset=` from a
-    picker in the Architecture view or from the Changesets view. A staged
-    changeset reads base to after; an applied one is reverted, before to
-    current."
+  description: 'A changeset laid over the Architecture view''s C4 diagrams: op marks on cards and arrows (never colour alone), roll-up counts on boxes whose parts changed, removed boxes and arrows drawn back as ghosts, and an "In this changeset" drawer section. Opened with `?changeset=` from a picker in the Architecture view or from the Changesets view. A staged changeset reads base to after; an applied one is reverted, before to current.'
   attributes:
     priority: high
     status: planned
@@ -332,14 +290,7 @@ product.feature.c4-plan-vs-as-built:
   type: feature
   layer_id: product
   name: C4 Plan vs As-Built
-  description: "A plan changeset compared with what was built, on the Architecture
-    view's C4 diagrams. The diagram is the model as the plan leaves it, with the
-    as-built record's unplanned elements laid over it. Each box and arrow gets
-    the plan verification's verdict (built as planned, probable, built
-    differently, planned but not built, can't be checked, built but not
-    planned): a glyph and a line style, never colour alone, rolled up to the
-    boxes above it. A verification record pairs with the plan it verifies; any
-    as-built or reconcile changeset can be picked by hand."
+  description: "A plan changeset compared with what was built, on the Architecture view's C4 diagrams. The diagram is the model as the plan leaves it, with the as-built record's unplanned elements laid over it. Each box and arrow gets the plan verification's verdict (built as planned, probable, built differently, planned but not built, can't be checked, built but not planned): a glyph and a line style, never colour alone, rolled up to the boxes above it. A verification record pairs with the plan it verifies; any as-built or reconcile changeset can be picked by hand."
   attributes:
     priority: high
     status: planned
@@ -355,11 +306,7 @@ product.feature.c4-diagram-export:
   type: feature
   layer_id: product
   name: C4 Diagram Export
-  description: "An Export menu in the Architecture view's header: the diagram on
-    screen as SVG, PNG, Structurizr DSL or C4-PlantUML, downloaded as a file
-    named after the diagram. The export holds exactly the boxes, boundary and
-    arrows drawn; an overlay's or a comparison's marks go with it (drawn in the
-    images, tags in the text formats)."
+  description: "An Export menu in the Architecture view's header: the diagram on screen as SVG, PNG, Structurizr DSL or C4-PlantUML, downloaded as a file named after the diagram. The export holds exactly the boxes, boundary and arrows drawn; an overlay's or a comparison's marks go with it (drawn in the images, tags in the text formats)."
   attributes:
     priority: medium
     status: planned
@@ -375,14 +322,7 @@ product.feature.nav-tree-changeset-groups:
   type: feature
   layer_id: product
   name: Nav Tree Changeset Groups
-  description: The left rail's Changesets section groups its rows under Open
-    (staged changesets, expanded by default) and Closed (applied and discarded,
-    collapsed by default), each with its count in the badge and an accessible
-    name like "Open, 3 changesets". An empty group is hidden; the "no
-    changesets" hint shows only when both are empty. Opening or closing a group
-    pushes no history. The selected changeset's group opens on every selection,
-    so a deep link to an applied changeset shows its row. Each row keeps its
-    purpose in its title and accessible name.
+  description: The left rail's Changesets section groups its rows under Open (staged changesets, expanded by default) and Closed (applied and discarded, collapsed by default), each with its count in the badge and an accessible name like "Open, 3 changesets". An empty group is hidden; the "no changesets" hint shows only when both are empty. Opening or closing a group pushes no history. The selected changeset's group opens on every selection, so a deep link to an applied changeset shows its row. Each row keeps its purpose in its title and accessible name.
   attributes:
     priority: medium
     status: planned
@@ -391,9 +331,7 @@ product.feature.nav-tree-changeset-groups:
     - direction: incoming
       predicate: realizes
       other_spec_node_id: ux.view
-      reason: The nav tree is shell chrome in the left rail, not a view; the model has
-        no UX element for the rail (as for nav-tree-type-groups). The feature is
-        realized by the nav-tree component and its grouping service.
+      reason: The nav tree is shell chrome in the left rail, not a view; the model has no UX element for the rail (as for nav-tree-type-groups). The feature is realized by the nav-tree component and its grouping service.
       decided_by: agent
       decided_at: 2026-11-24T14:01:55.572Z
       changeset: changeset-1795528893717-1yg9qsu8u
@@ -408,13 +346,7 @@ product.feature.c4-overlay-change-counts:
   type: feature
   layer_id: product
   name: C4 Overlay Change Counts
-  description: "With a changeset overlaid on the C4 diagrams, each marked box and
-    arrow says how many of the changeset's changes are behind it (\"~ changed ·
-    12 changes\", \"+ uses · 4 changes\", none when it is 1), in its chip,
-    label, accessible name and the hidden arrow list; the changeset bar states
-    the total for the drawn scope (\"37 changes in Web App, each counted once\")
-    so a reader can check it against the \"N changes inside\" chip they
-    followed. Issue #629."
+  description: 'With a changeset overlaid on the C4 diagrams, each marked box and arrow says how many of the changeset''s changes are behind it ("~ changed · 12 changes", "+ uses · 4 changes", none when it is 1), in its chip, label, accessible name and the hidden arrow list; the changeset bar states the total for the drawn scope ("37 changes in Web App, each counted once") so a reader can check it against the "N changes inside" chip they followed. Issue #629.'
   attributes:
     priority: medium
     status: planned
@@ -427,4 +359,25 @@ product.feature.c4-overlay-change-counts:
   metadata:
     created_at: 2026-11-24T14:02:29.158Z
     updated_at: 2026-11-24T14:02:29.158Z
+    version: 1
+product.feature.links-by-element-id:
+  id: b8d0d0b2-aeb9-4fc5-88ce-b67113adb6c3
+  path: product.feature.links-by-element-id
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Links by Element Id
+  description: "A link names an element by the dotted id an agent knows (`api.operation.get-mcp`), not an internal UUID: `model/graph?node=` selects it on its layer, and `architecture/diagram?node=` / `?scope=` open the C4 diagram that shows its box (the box it is, or the one it is folded onto). Companion to the dr CLI's viewer_link (documentation_robotics#1430)."
+  attributes:
+    priority: high
+    status: planned
+    size: s
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/router.tsx
+        symbol: AppShellRoute
+  metadata:
+    created_at: 2026-12-04T21:02:02.788Z
+    updated_at: 2026-12-04T21:02:02.788Z
     version: 1

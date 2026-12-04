@@ -17,6 +17,11 @@
       created_at: 2026-12-04T21:02:02.788Z
       updated_at: 2026-12-04T21:02:02.788Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/router.tsx
+          symbol: AppShellRoute
   timestamp: 2026-12-04T21:02:02.796Z
   sequenceNumber: 0
 - type: add
@@ -55,17 +60,6 @@
     category: structural
   timestamp: 2026-12-04T21:02:02.796Z
   sequenceNumber: 2
-- type: relationship-add
-  elementId: application.applicationservice.c4-link-resolution::depends-on::application.applicationservice.c4-model-transform
-  layerName: application
-  after:
-    source: application.applicationservice.c4-link-resolution
-    target: application.applicationservice.c4-model-transform
-    predicate: depends-on
-    layer: application
-    category: structural
-  timestamp: 2026-12-04T21:02:02.796Z
-  sequenceNumber: 3
 - type: relationship-add
   elementId: application.applicationservice.c4-link-resolution::serves::ux.view.architecture-view
   layerName: application
@@ -112,3 +106,26 @@
     category: structural
   timestamp: 2026-12-04T21:02:02.796Z
   sequenceNumber: 7
+- type: relationship-add
+  elementId: application.applicationservice.c4-link-resolution::depends-on::application.applicationservice.c4-view-scoping
+  layerName: application
+  after:
+    source: application.applicationservice.c4-link-resolution
+    target: application.applicationservice.c4-view-scoping
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T21:03:17.016Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: application.applicationservice.c4-link-resolution::accesses::data-model.objectschema.c4-model
+  layerName: application
+  after:
+    source: application.applicationservice.c4-link-resolution
+    target: data-model.objectschema.c4-model
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T21:03:17.016Z
+  sequenceNumber: 10

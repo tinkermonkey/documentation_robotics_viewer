@@ -16,10 +16,10 @@ Product features, capabilities, personas, and milestones.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 34    |
-| Intra-Layer Relationships | 68    |
-| Inter-Layer Relationships | 112   |
-| Inbound Relationships     | 81    |
+| Elements                  | 35    |
+| Intra-Layer Relationships | 70    |
+| Inter-Layer Relationships | 114   |
+| Inbound Relationships     | 83    |
 | Outbound Relationships    | 31    |
 
 **Cross-Layer References**:
@@ -44,6 +44,7 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.cross-layer-follow`              | `feature`            | 2             |
 | `product.feature.dr-bot-chat-drawer`              | `feature`            | 2             |
 | `product.feature.element-annotations`             | `feature`            | 2             |
+| `product.feature.links-by-element-id`             | `feature`            | 2             |
 | `product.feature.model-graph-view`                | `feature`            | 3             |
 | `product.feature.model-view-by-type`              | `feature`            | 3             |
 | `product.feature.nav-tree-changeset-groups`       | `feature`            | 3             |
@@ -55,12 +56,12 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.tier1-spend-panel`               | `feature`            | 4             |
 | `product.feature.tier1-warming-progress`          | `feature`            | 3             |
 | `product.feature.topbar-search`                   | `feature`            | 4             |
-| `product.persona.architecture-reviewer`           | `persona`            | 18            |
+| `product.persona.architecture-reviewer`           | `persona`            | 19            |
 | `product.persona.model-author`                    | `persona`            | 11            |
 | `product.softwarecapability.changeset-review`     | `softwarecapability` | 8             |
 | `product.softwarecapability.model-annotation`     | `softwarecapability` | 1             |
 | `product.softwarecapability.model-chat`           | `softwarecapability` | 1             |
-| `product.softwarecapability.model-visualization`  | `softwarecapability` | 11            |
+| `product.softwarecapability.model-visualization`  | `softwarecapability` | 12            |
 | `product.softwarecapability.schema-exploration`   | `softwarecapability` | 2             |
 | `product.userworkflow.review-a-staged-changeset`  | `userworkflow`       | 5             |
 | `product.workflowstep.apply-the-kept-changes`     | `workflowstep`       | 3             |
@@ -110,6 +111,7 @@ flowchart TB
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.c4-diagram-layout`                                                                                    | `product.feature.c4-architecture-diagrams`                         | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.c4-diagram-marks`                                                                                     | `product.feature.c4-changeset-overlay`                             | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.c4-diagram-marks`                                                                                     | `product.feature.c4-plan-vs-as-built`                              | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.c4-link-resolution`                                                                                   | `product.feature.links-by-element-id`                              | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.c4-model-transform`                                                                                   | `product.feature.c4-architecture-diagrams`                         | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.c4-plan-comparison`                                                                                   | `product.feature.c4-plan-vs-as-built`                              | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.c4-view-scoping`                                                                                      | `product.feature.c4-architecture-diagrams`                         | `product`    | `realizes`   | many-to-many | medium   |
@@ -200,6 +202,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                                   | `ux.view.architecture-view`                                                                                                           | `product.feature.c4-diagram-export`                                | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.architecture-view`                                                                                                           | `product.feature.c4-overlay-change-counts`                         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.architecture-view`                                                                                                           | `product.feature.c4-plan-vs-as-built`                              | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.architecture-view`                                                                                                           | `product.feature.links-by-element-id`                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.changesets-view`                                                                                                             | `product.feature.changeset-inbox`                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.changesets-view`                                                                                                             | `product.feature.per-change-review`                                | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.changesets-view`                                                                                                             | `product.feature.tier1-mode-and-routing`                           | `product`    | `realizes`   | many-to-many | medium   |
@@ -521,6 +524,31 @@ Comments and replies on model elements in the inspector, resolved or edited in p
 | inter-layer | `ux.view.inspector-drawer`                    | `realizes` | inbound   |
 | intra-layer | `product.softwarecapability.model-annotation` | `realizes` | outbound  |
 | intra-layer | `product.persona.architecture-reviewer`       | `serves`   | outbound  |
+
+### Links by Element Id {#links-by-element-id}
+
+**ID**: `product.feature.links-by-element-id`
+
+**Type**: `feature`
+
+A link names an element by the dotted id an agent knows (`api.operation.get-mcp`), not an internal UUID: `model/graph?node=` selects it on its layer, and `architecture/diagram?node=` / `?scope=` open the C4 diagram that shows its box (the box it is, or the one it is folded onto). Companion to the dr CLI's viewer_link (documentation_robotics#1430).
+
+#### Attributes
+
+| Name     | Value   |
+| -------- | ------- |
+| priority | high    |
+| size     | s       |
+| status   | planned |
+
+#### Relationships
+
+| Type        | Related Element                                     | Predicate  | Direction |
+| ----------- | --------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationservice.c4-link-resolution` | `realizes` | inbound   |
+| inter-layer | `ux.view.architecture-view`                         | `realizes` | inbound   |
+| intra-layer | `product.softwarecapability.model-visualization`    | `realizes` | outbound  |
+| intra-layer | `product.persona.architecture-reviewer`             | `serves`   | outbound  |
 
 ### Model Graph View {#model-graph-view}
 
@@ -857,6 +885,7 @@ Reads a DR model and the changesets proposed against it, decides each change, an
 | intra-layer | `product.feature.changeset-inbox`                | `serves`     | inbound   |
 | intra-layer | `product.feature.cross-layer-follow`             | `serves`     | inbound   |
 | intra-layer | `product.feature.element-annotations`            | `serves`     | inbound   |
+| intra-layer | `product.feature.links-by-element-id`            | `serves`     | inbound   |
 | intra-layer | `product.feature.model-graph-view`               | `serves`     | inbound   |
 | intra-layer | `product.feature.model-view-by-type`             | `serves`     | inbound   |
 | intra-layer | `product.feature.nav-tree-changeset-groups`      | `serves`     | inbound   |
@@ -999,6 +1028,7 @@ Render a DR model layer by layer as a navigable graph or as pages, with relation
 | intra-layer | `product.feature.c4-overlay-change-counts`                   | `realizes` | inbound   |
 | intra-layer | `product.feature.c4-plan-vs-as-built`                        | `realizes` | inbound   |
 | intra-layer | `product.feature.cross-layer-follow`                         | `realizes` | inbound   |
+| intra-layer | `product.feature.links-by-element-id`                        | `realizes` | inbound   |
 | intra-layer | `product.feature.model-graph-view`                           | `realizes` | inbound   |
 | intra-layer | `product.feature.model-view-by-type`                         | `realizes` | inbound   |
 | intra-layer | `product.feature.nav-tree-type-groups`                       | `realizes` | inbound   |
@@ -1149,4 +1179,4 @@ The reviewer sees which staged changesets wait on them and opens one.
 
 ---
 
-Generated: 2026-12-04T14:57:22.864Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:03:36.294Z | Model Version: 0.1.0

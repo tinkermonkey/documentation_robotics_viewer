@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T18:50:03.611Z
+# Last updated: 2026-12-04T21:03:36.255Z
 
 - source: motivation.stakeholder.architecture-team
   target: motivation.goal.visualize-multi-layer-architecture-models
@@ -14229,4 +14229,43 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: application.applicationservice.c4-link-resolution
+  target: product.feature.links-by-element-id
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.c4-link-resolution
+  target: ux.view.architecture-view
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
+- source: product.feature.links-by-element-id
+  target: product.softwarecapability.model-visualization
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.links-by-element-id
+  target: product.persona.architecture-reviewer
+  predicate: serves
+  layer: product
+  category: structural
+- source: ux.view.architecture-view
+  target: product.feature.links-by-element-id
+  predicate: realizes
+  layer: ux
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.c4-link-resolution
+  target: application.applicationservice.c4-view-scoping
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.c4-link-resolution
+  target: data-model.objectschema.c4-model
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
   category: structural

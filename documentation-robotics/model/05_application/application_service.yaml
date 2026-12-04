@@ -1248,3 +1248,22 @@ application.applicationservice.mapped-graph-client:
     created_at: 2026-12-04T14:46:31.335Z
     updated_at: 2026-12-04T14:46:31.335Z
     version: 1
+application.applicationservice.c4-link-resolution:
+  id: 0bb82494-e71f-4903-90ac-57cdc78e128e
+  path: application.applicationservice.c4-link-resolution
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: C4 Link Resolution
+  description: "data/c4/c4Link.ts: a pure function from a C4 model and a link's level, scope and node (model element ids: dotted id or UUID, or C4 ids) to the C4 ids and the diagram that shows the box: a person, system or external system on Context, a container on Container, a component on its parent's Component diagram. Reads the C4 model's elementOf / anchorsOf; holds no C4 rule."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/c4/c4Link.ts
+        symbol: resolveC4Link
+  metadata:
+    created_at: 2026-12-04T21:02:02.788Z
+    updated_at: 2026-12-04T21:02:02.788Z
+    version: 1

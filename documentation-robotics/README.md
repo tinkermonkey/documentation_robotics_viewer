@@ -4,10 +4,10 @@
 
 | Metric              | Value                    |
 | ------------------- | ------------------------ |
-| Total Elements      | 1571                     |
-| Total Relationships | 2368                     |
+| Total Elements      | 1573                     |
+| Total Relationships | 2375                     |
 | Populated Layers    | 13                       |
-| Last Updated        | 2026-12-04T18:50:03.704Z |
+| Last Updated        | 2026-12-04T21:03:36.291Z |
 | CLI Version         | 0.11.0                   |
 | Spec Version        | 0.16.0                   |
 
@@ -57,9 +57,9 @@ Each layer is independently managed but interconnected, allowing elements in hig
 | ----------- | -------- | -------------------------------------------------------------------------- |
 | Motivation  | 33       | [01-motivation-layer-report.md](./reports/01-motivation-layer-report.md)   |
 | Business    | 14       | [02-business-layer-report.md](./reports/02-business-layer-report.md)       |
-| Product     | 34       | [03-product-layer-report.md](./reports/03-product-layer-report.md)         |
+| Product     | 35       | [03-product-layer-report.md](./reports/03-product-layer-report.md)         |
 | Security    | 12       | [04-security-layer-report.md](./reports/04-security-layer-report.md)       |
-| Application | 77       | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
+| Application | 78       | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
 | Technology  | 26       | [06-technology-layer-report.md](./reports/06-technology-layer-report.md)   |
 | API         | 47       | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
 | Data Model  | 41       | [08-data-model-layer-report.md](./reports/08-data-model-layer-report.md)   |
@@ -71,4 +71,4 @@ Each layer is independently managed but interconnected, allowing elements in hig
 
 ---
 
-Generated: 2026-12-04T18:50:03.710Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:03:36.294Z | Model Version: 0.1.0
