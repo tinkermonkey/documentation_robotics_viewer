@@ -18,8 +18,8 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | ------------------------- | ----- |
 | Elements                  | 32    |
 | Intra-Layer Relationships | 37    |
-| Inter-Layer Relationships | 98    |
-| Inbound Relationships     | 98    |
+| Inter-Layer Relationships | 99    |
+| Inbound Relationships     | 99    |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -121,6 +121,7 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.commit-progress`                                                                                    | `motivation.requirement.apply-shows-commit-progress`                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.history-policy`                                                                                     | `motivation.requirement.back-and-forward-replay-graph-moves`        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.layer-domain-palette`                                                                               | `motivation.requirement.viewer-covers-every-spec-layer`             | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.mapped-graph-client`                                                                                | `motivation.requirement.architecture-reads-as-c4-diagrams`          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.plan-verification`                                                                                  | `motivation.requirement.plan-outcome-reads-as-architecture`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.search-index`                                                                                       | `motivation.requirement.find-anything-by-name`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`                     | `application.applicationservice.shell-params`                                                                                       | `motivation.requirement.back-and-forward-replay-graph-moves`        | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -530,6 +531,7 @@ A person can read the modelled system as the established C4 diagrams (Context, C
 | Type        | Related Element                                                                                        | Predicate   | Direction |
 | ----------- | ------------------------------------------------------------------------------------------------------ | ----------- | --------- |
 | inter-layer | `application.applicationservice.c4-model-transform`                                                    | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.mapped-graph-client`                                                   | `satisfies` | inbound   |
 | inter-layer | `product.feature.c4-architecture-diagrams`                                                             | `satisfies` | inbound   |
 | inter-layer | `product.feature.c4-changeset-overlay`                                                                 | `satisfies` | inbound   |
 | inter-layer | `product.feature.c4-plan-vs-as-built`                                                                  | `satisfies` | inbound   |
@@ -987,4 +989,4 @@ System dependency: DR CLI server that must be running to serve model data to the
 
 ---
 
-Generated: 2026-12-01T13:56:23.542Z | Model Version: 0.1.0
+Generated: 2026-12-04T14:57:22.864Z | Model Version: 0.1.0

@@ -16,10 +16,10 @@ Data entities, relationships, and data structure definitions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 40    |
+| Elements                  | 41    |
 | Intra-Layer Relationships | 14    |
-| Inter-Layer Relationships | 83    |
-| Inbound Relationships     | 67    |
+| Inter-Layer Relationships | 85    |
+| Inbound Relationships     | 69    |
 | Outbound Relationships    | 16    |
 
 **Cross-Layer References**:
@@ -54,6 +54,7 @@ Data entities, relationships, and data structure definitions.
 | `data-model.objectschema.graph-move`              | `objectschema`     | 0             |
 | `data-model.objectschema.json-rpc-request`        | `objectschema`     | 1             |
 | `data-model.objectschema.layer`                   | `objectschema`     | 1             |
+| `data-model.objectschema.mapped-graph`            | `objectschema`     | 0             |
 | `data-model.objectschema.meta-model`              | `objectschema`     | 1             |
 | `data-model.objectschema.model-element`           | `objectschema`     | 2             |
 | `data-model.objectschema.model-metadata`          | `objectschema`     | 0             |
@@ -126,6 +127,7 @@ flowchart TB
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.c4-diagram-marks`                                                                                     | `data-model.objectschema.c4-view`                 | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.c4-diagram-marks`                                                                                     | `data-model.objectschema.plan-verification`       | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.c4-model-transform`                                                                                   | `data-model.objectschema.c4-model`                | `data-model` | `accesses`   | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.c4-model-transform`                                                                                   | `data-model.objectschema.mapped-graph`            | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.c4-model-transform`                                                                                   | `data-model.objectschema.plan-verification`       | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.c4-plan-comparison`                                                                                   | `data-model.objectschema.c4-model`                | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.c4-plan-comparison`                                                                                   | `data-model.objectschema.c4-plan-comparison`      | `data-model` | `accesses`   | many-to-many | medium   |
@@ -149,6 +151,7 @@ flowchart TB
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.commit-progress`                                                                                      | `data-model.objectschema.commit-progress`         | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.history-policy`                                                                                       | `data-model.objectschema.graph-move`              | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.json-rpc-handler`                                                                                     | `data-model.objectschema.json-rpc-request`        | `data-model` | `accesses`   | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.mapped-graph-client`                                                                                  | `data-model.objectschema.mapped-graph`            | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.plan-verification`                                                                                    | `data-model.objectschema.plan-verification`       | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.type-bands`                                                                                           | `data-model.objectschema.plan-verification`       | `data-model` | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                      | `application.applicationservice.use-c4model`                                                                                          | `data-model.objectschema.c4-diff`                 | `data-model` | `accesses`   | many-to-many | medium   |
@@ -638,6 +641,27 @@ Individual architecture layer within the MetaModel; contains a flat list of elem
 | ----------- | ------------------------------------ | ------------- | --------- |
 | intra-layer | `data-model.objectschema.meta-model` | `specializes` | inbound   |
 
+### Mapped Graph {#mapped-graph}
+
+**ID**: `data-model.objectschema.mapped-graph`
+
+**Type**: `objectschema`
+
+The wire shape of a model read through a spec mapping: elements (id, kind, name, technology, parent, the ids of the model elements behind each, what was folded onto it), relationships (labels with counts, the links behind each, the rules that made it), the model-element to mapped-element indexes, what no rule placed, and the issues.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                      | Predicate  | Direction |
+| ----------- | ---------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationservice.c4-model-transform`  | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.mapped-graph-client` | `accesses` | inbound   |
+
 ### MetaModel {#metamodel}
 
 **ID**: `data-model.objectschema.meta-model`
@@ -1058,4 +1082,4 @@ Branded string type for architecture element IDs (dot-notation format: layer.typ
 
 ---
 
-Generated: 2026-12-01T21:58:54.810Z | Model Version: 0.1.0
+Generated: 2026-12-04T14:57:22.864Z | Model Version: 0.1.0

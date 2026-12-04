@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-01T13:56:23.484Z
+# Last updated: 2026-12-04T14:57:22.826Z
 
 - source: motivation.stakeholder.architecture-team
   target: motivation.goal.visualize-multi-layer-architecture-models
@@ -7052,12 +7052,6 @@
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcasesketch.c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out
-  target: application.applicationservice.c4-model-transform
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
 - source: testing.testcasesketch.c4-views-levels-container-the-containers-inside-the-system-boundary
   target: application.applicationservice.c4-view-scoping
   predicate: tests
@@ -7244,24 +7238,6 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.c4-model-of-the-real-fixture-places-every-element-in-exactly-one-parent-chain-that-ends-at-the-1523f51b
-  target: application.applicationservice.c4-model-transform
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded
-  target: application.applicationservice.c4-model-transform
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-19cafe14
-  target: application.applicationservice.c4-model-transform
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.c4-rules-against-the-spec-the-shipped-rules-name-only-what-the-current-spec-defines
   target: application.applicationservice.c4-model-transform
   predicate: tests
   layer: testing
@@ -14069,4 +14045,45 @@
   predicate: satisfies
   layer: api
   targetLayer: motivation
+  category: structural
+- source: application.applicationservice.mapped-graph-client
+  target: product.feature.c4-architecture-diagrams
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.mapped-graph-client
+  target: motivation.requirement.architecture-reads-as-c4-diagrams
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.mapped-graph-client
+  target: data-model.objectschema.mapped-graph
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.c4-model-transform
+  target: data-model.objectschema.mapped-graph
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: technology.technologyservice.dr-cli-rest-server
+  target: application.applicationservice.mapped-graph-client
+  predicate: serves
+  layer: technology
+  targetLayer: application
+  category: structural
+- source: application.applicationservice.mapped-graph-client
+  target: ux.view.architecture-view
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
+- source: application.applicationservice.use-c4model
+  target: application.applicationservice.mapped-graph-client
+  predicate: depends-on
+  layer: application
   category: structural

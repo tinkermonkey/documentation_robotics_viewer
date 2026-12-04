@@ -18,8 +18,8 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 34    |
 | Intra-Layer Relationships | 68    |
-| Inter-Layer Relationships | 111   |
-| Inbound Relationships     | 80    |
+| Inter-Layer Relationships | 112   |
+| Inbound Relationships     | 81    |
 | Outbound Relationships    | 31    |
 
 **Cross-Layer References**:
@@ -123,6 +123,7 @@ flowchart TB
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.history-policy`                                                                                       | `product.feature.changeset-impact-tab`                             | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.history-policy`                                                                                       | `product.feature.model-graph-view`                                 | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.layered-reach`                                                                                        | `product.feature.cross-layer-follow`                               | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.mapped-graph-client`                                                                                  | `product.feature.c4-architecture-diagrams`                         | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.model-graph-transform`                                                                                | `product.softwarecapability.model-visualization`                   | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.nav-tree-changeset-groups`                                                                            | `product.feature.nav-tree-changeset-groups`                        | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.nav-tree-groups`                                                                                      | `product.feature.nav-tree-type-groups`                             | `product`    | `realizes`   | many-to-many | medium   |
@@ -237,6 +238,7 @@ The model as a C4 diagram set in a top-level Architecture view: System Context, 
 | inter-layer | `application.applicationservice.c4-model-transform`                                                                                   | `realizes`   | inbound   |
 | inter-layer | `application.applicationservice.c4-view-scoping`                                                                                      | `realizes`   | inbound   |
 | inter-layer | `application.applicationservice.history-policy`                                                                                       | `realizes`   | inbound   |
+| inter-layer | `application.applicationservice.mapped-graph-client`                                                                                  | `realizes`   | inbound   |
 | inter-layer | `application.applicationservice.use-c4model`                                                                                          | `realizes`   | inbound   |
 | inter-layer | `motivation.requirement.architecture-reads-as-c4-diagrams`                                                                            | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.wcag-21-aa-compliance`                                                                                        | `satisfies`  | outbound  |
@@ -1147,4 +1149,4 @@ The reviewer sees which staged changesets wait on them and opens one.
 
 ---
 
-Generated: 2026-12-01T13:16:06.104Z | Model Version: 0.1.0
+Generated: 2026-12-04T14:57:22.864Z | Model Version: 0.1.0

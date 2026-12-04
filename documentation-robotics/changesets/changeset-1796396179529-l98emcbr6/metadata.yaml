@@ -1,0 +1,1034 @@
+id: changeset-1796396179529-l98emcbr6
+name: c4-reads-the-spec-mapping-as-built
+description: "Verification record for c4-reads-the-spec-mapping: the viewer reads the dr CLI's c4 mapping instead of holding C4 rules."
+created: 2026-12-04T14:56:19.540Z
+modified: 2026-12-04T14:57:22.944Z
+status: recorded
+baseSnapshot: v2:sha256:fd911c419529f4b48acc681b97b5c8327f56ee006dc74cde1b92518d816fbda5
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796395584939-w7jm96rtz
+scope:
+  since: main
+  codeCommit: 4770e8a92660cf76f96fc90e4acc513aa565c545
+stats:
+  additions: 14
+  modifications: 0
+  deletions: 4
+lastSequence: 143
+unstaged:
+  - sequence: 2
+    removedAt: 69
+    change:
+      type: delete
+      elementId: application.applicationservice.c4-model-transform
+      layerName: application
+      before:
+        id: 28041603-690b-4ffd-a8a4-409b578995e4
+        path: application.applicationservice.c4-model-transform
+        spec_node_id: application.applicationservice
+        type: applicationservice
+        layer_id: application
+        name: C4 Model Transform
+        description: "data/c4/c4Rules.ts + c4Model.ts: a pure transform from the model (nodes and resolved links) to a C4 model. Rules are data keyed on spec type ids: element rules (type plus an attribute guard to a C4 kind: person, external system, container, component; application components, services, functions and processes, and the ux layer's views, sub-views and library components, are components), identity merges (a persona and the business role it references are one person; same-named actors and stakeholders one external system), containment (composes between application components, a view composing its sub-views and a library component composing another, a service under the component that realizes it, unowned components in the app container), folds (tests, features, schemas and API operations attach to the C4 element they cover) and relationship rules (keep, flip serves, skip structure, plus path-derived ones such as person uses what realizes a feature that serves them). Every C4 element and relationship keeps the dotted ids of its sources. Rules that name a type or relationship the loaded spec doesn't define are reported, not applied."
+        attributes:
+          serviceType: synchronous
+        source_reference:
+          provenance: extracted
+          locations:
+            - file: src/apps/embedded/data/c4/c4Model.ts
+              symbol: buildC4Model
+        metadata:
+          created_at: 2026-11-20T15:40:02.898Z
+          updated_at: 2026-11-20T15:40:02.898Z
+          version: 1
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 3
+    removedAt: 70
+    change:
+      type: relationship-delete
+      elementId: application.applicationservice.c4-model-transform::realizes::product.feature.c4-architecture-diagrams
+      layerName: application
+      before:
+        source: application.applicationservice.c4-model-transform
+        target: product.feature.c4-architecture-diagrams
+        predicate: realizes
+        layer: application
+        targetLayer: product
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 4
+    removedAt: 71
+    change:
+      type: relationship-delete
+      elementId: application.applicationservice.c4-model-transform::realizes::business.businessservice.architecture-model-visualization
+      layerName: application
+      before:
+        source: application.applicationservice.c4-model-transform
+        target: business.businessservice.architecture-model-visualization
+        predicate: realizes
+        layer: application
+        targetLayer: business
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 5
+    removedAt: 72
+    change:
+      type: relationship-delete
+      elementId: application.applicationservice.c4-model-transform::satisfies::motivation.requirement.architecture-reads-as-c4-diagrams
+      layerName: application
+      before:
+        source: application.applicationservice.c4-model-transform
+        target: motivation.requirement.architecture-reads-as-c4-diagrams
+        predicate: satisfies
+        layer: application
+        targetLayer: motivation
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 6
+    removedAt: 73
+    change:
+      type: relationship-delete
+      elementId: application.applicationservice.c4-model-transform::depends-on::application.applicationservice.model-graph-transform
+      layerName: application
+      before:
+        source: application.applicationservice.c4-model-transform
+        target: application.applicationservice.model-graph-transform
+        predicate: depends-on
+        layer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 7
+    removedAt: 74
+    change:
+      type: relationship-delete
+      elementId: application.applicationservice.c4-model-transform::accesses::data-model.objectschema.c4-model
+      layerName: application
+      before:
+        source: application.applicationservice.c4-model-transform
+        target: data-model.objectschema.c4-model
+        predicate: accesses
+        layer: application
+        targetLayer: data-model
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 8
+    removedAt: 75
+    change:
+      type: relationship-delete
+      elementId: application.applicationservice.c4-view-scoping::depends-on::application.applicationservice.c4-model-transform
+      layerName: application
+      before:
+        source: application.applicationservice.c4-view-scoping
+        target: application.applicationservice.c4-model-transform
+        predicate: depends-on
+        layer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 9
+    removedAt: 76
+    change:
+      type: relationship-delete
+      elementId: testing.testcoveragetarget.service-and-store-unit-test-coverage::covers::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcoveragetarget.service-and-store-unit-test-coverage
+        target: application.applicationservice.c4-model-transform
+        predicate: covers
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 10
+    removedAt: 77
+    change:
+      type: relationship-delete
+      elementId: application.applicationservice.use-c4model::depends-on::application.applicationservice.c4-model-transform
+      layerName: application
+      before:
+        source: application.applicationservice.use-c4model
+        target: application.applicationservice.c4-model-transform
+        predicate: depends-on
+        layer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 11
+    removedAt: 78
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-model-containment-leaves-unowned-components-unassigned-when-the-model-has-several-application-d0eced5c::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-model-containment-leaves-unowned-components-unassigned-when-the-model-has-several-application-d0eced5c
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 12
+    removedAt: 79
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-model-containment-nests-components-by-composes-and-puts-unowned-ones-in-the-app-container::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-model-containment-nests-components-by-composes-and-puts-unowned-ones-in-the-app-container
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 13
+    removedAt: 80
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-model-containment-never-closes-a-containment-cycle::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-model-containment-never-closes-a-containment-cycle
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 14
+    removedAt: 81
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-model-containment-puts-an-element-several-parents-claim-under-their-nearest-common-ancestor::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-model-containment-puts-an-element-several-parents-claim-under-their-nearest-common-ancestor
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 15
+    removedAt: 82
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-model-containment-stands-in-a-container-when-the-model-has-none-and-says-so::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-model-containment-stands-in-a-container-when-the-model-has-none-and-says-so
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 16
+    removedAt: 83
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-model-elements-and-identity-gives-a-container-its-technology-from-the-model-and-a-component-the-ef081318::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-model-elements-and-identity-gives-a-container-its-technology-from-the-model-and-a-component-the-ef081318
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 17
+    removedAt: 84
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-model-elements-and-identity-merges-a-persona-and-its-business-role-into-one-person::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-model-elements-and-identity-merges-a-persona-and-its-business-role-into-one-person
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 18
+    removedAt: 85
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-model-elements-and-identity-reads-an-actor-by-its-type-and-one-external-system-for-a-same-named-820f1737::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-model-elements-and-identity-reads-an-actor-by-its-type-and-one-external-system-for-a-same-named-820f1737
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 19
+    removedAt: 86
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-model-relationships-derives-the-arrows-the-model-holds-as-a-two-link-path::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-model-relationships-derives-the-arrows-the-model-holds-as-a-two-link-path
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 20
+    removedAt: 87
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-model-relationships-folds-what-is-not-a-c4-element-onto-the-one-it-tests-or-references-and-31f28e39::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-model-relationships-folds-what-is-not-a-c4-element-onto-the-one-it-tests-or-references-and-31f28e39
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 21
+    removedAt: 88
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-model-relationships-keeps-the-source-ids-of-every-element-and-relationship::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-model-relationships-keeps-the-source-ids-of-every-element-and-relationship
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 22
+    removedAt: 89
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-model-relationships-turns-serves-round-so-every-arrow-reads-as-a-use::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-model-relationships-turns-serves-round-so-every-arrow-reads-as-a-use
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 23
+    removedAt: 90
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 24
+    removedAt: 91
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-views-lifting-caps-the-outside-of-a-component-diagram-at-the-most-linked-and-says-how-many-it-f2c645dc::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-views-lifting-caps-the-outside-of-a-component-diagram-at-the-most-linked-and-says-how-many-it-f2c645dc
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 25
+    removedAt: 92
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-views-lifting-merges-several-links-between-one-pair-into-one-arrow-with-a-count-and-its-labels::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-views-lifting-merges-several-links-between-one-pair-into-one-arrow-with-a-count-and-its-labels
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 26
+    removedAt: 93
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-views-scope-falls-back-to-the-default-container-for-an-unknown-or-part-less-scope::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-views-scope-falls-back-to-the-default-container-for-an-unknown-or-part-less-scope
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 27
+    removedAt: 94
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-model-of-the-real-fixture-accounts-for-every-model-element-a-c4-element-folded-onto-one-a-7bd2b577::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-model-of-the-real-fixture-accounts-for-every-model-element-a-c4-element-folded-onto-one-a-7bd2b577
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 28
+    removedAt: 95
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-model-of-the-real-fixture-places-every-element-in-exactly-one-parent-chain-that-ends-at-the-1523f51b::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-model-of-the-real-fixture-places-every-element-in-exactly-one-parent-chain-that-ends-at-the-1523f51b
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 29
+    removedAt: 96
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 30
+    removedAt: 97
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-19cafe14::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-19cafe14
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 31
+    removedAt: 98
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-rules-against-the-spec-the-shipped-rules-name-only-what-the-current-spec-defines::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-rules-against-the-spec-the-shipped-rules-name-only-what-the-current-spec-defines
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 32
+    removedAt: 99
+    change:
+      type: relationship-delete
+      elementId: application.applicationservice.c4-changeset-diff::depends-on::application.applicationservice.c4-model-transform
+      layerName: application
+      before:
+        source: application.applicationservice.c4-changeset-diff
+        target: application.applicationservice.c4-model-transform
+        predicate: depends-on
+        layer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 33
+    removedAt: 100
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-changes-no-diagram-shows-counts-a-change-to-an-element-no-rule-places::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-changes-no-diagram-shows-counts-a-change-to-an-element-no-rule-places
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 34
+    removedAt: 101
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-changes-no-diagram-shows-passes-on-what-the-overlay-could-not-place-or-netted-out::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-changes-no-diagram-shows-passes-on-what-the-overlay-could-not-place-or-netted-out
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 35
+    removedAt: 102
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-element-statuses-added-with-the-parent-whose-parts-changed::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-element-statuses-added-with-the-parent-whose-parts-changed
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 36
+    removedAt: 103
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-element-statuses-changed-its-own-element-or-one-folded-onto-it::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-element-statuses-changed-its-own-element-or-one-folded-onto-it
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 37
+    removedAt: 104
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-element-statuses-matches-a-renamed-element-by-its-uuid-changed-not-removed-and-added::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-element-statuses-matches-a-renamed-element-by-its-uuid-changed-not-removed-and-added
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 38
+    removedAt: 105
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-element-statuses-moved-its-parent-changed-and-both-parents-parts-changed::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-element-statuses-moved-its-parent-changed-and-both-parents-parts-changed
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 39
+    removedAt: 106
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-element-statuses-removed-and-the-arrows-at-it::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-element-statuses-removed-and-the-arrows-at-it
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 40
+    removedAt: 107
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-nothing-changed-is-empty-between-two-builds-of-one-model-matched-by-sources-not-identity::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-nothing-changed-is-empty-between-two-builds-of-one-model-matched-by-sources-not-identity
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 41
+    removedAt: 108
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-nothing-changed-is-empty-for-an-empty-changeset::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-nothing-changed-is-empty-for-an-empty-changeset
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 42
+    removedAt: 109
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-relationship-statuses-added-with-the-change-behind-it::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-relationship-statuses-added-with-the-change-behind-it
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 43
+    removedAt: 110
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-relationship-statuses-relabelled-a-new-label-on-an-existing-arrow::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-relationship-statuses-relabelled-a-new-label-on-an-existing-arrow
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 44
+    removedAt: 111
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-relationship-statuses-relinked-same-label-another-model-link-behind-it::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-relationship-statuses-relinked-same-label-another-model-link-behind-it
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 45
+    removedAt: 112
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-roll-up-to-the-box-a-diagram-shows-counts-a-change-on-every-ancestor-so-each-level-shows-it::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-roll-up-to-the-box-a-diagram-shows-counts-a-change-on-every-ancestor-so-each-level-shows-it
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 46
+    removedAt: 113
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-roll-up-to-the-box-a-diagram-shows-counts-an-arrow-on-the-elements-that-hold-both-its-ends::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-roll-up-to-the-box-a-diagram-shows-counts-an-arrow-on-the-elements-that-hold-both-its-ends
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 47
+    removedAt: 114
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-staged-and-applied-read-the-same-cannot-bring-back-links-an-applied-delete-took-without-a-815f0d56::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-staged-and-applied-read-the-same-cannot-bring-back-links-an-applied-delete-took-without-a-815f0d56
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 48
+    removedAt: 115
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.diff-c4-staged-and-applied-read-the-same-gives-one-diff-for-a-changeset-applied-forward-or-reverted-dfa2fb04::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.diff-c4-staged-and-applied-read-the-same-gives-one-diff-for-a-changeset-applied-forward-or-reverted-dfa2fb04
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 49
+    removedAt: 116
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.union-c4-and-union-c4-view-draws-a-removed-element-back-in-under-its-base-parent-with-its-arrows::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.union-c4-and-union-c4-view-draws-a-removed-element-back-in-under-its-base-parent-with-its-arrows
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 50
+    removedAt: 117
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.union-c4-and-union-c4-view-is-the-after-model-itself-when-nothing-was-removed::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.union-c4-and-union-c4-view-is-the-after-model-itself-when-nothing-was-removed
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 51
+    removedAt: 118
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.union-c4-and-union-c4-view-marks-a-lifted-arrow-relinked-when-only-the-links-behind-it-change::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.union-c4-and-union-c4-view-marks-a-lifted-arrow-relinked-when-only-the-links-behind-it-change
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 52
+    removedAt: 119
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.union-c4-and-union-c4-view-opens-a-removed-container-as-a-ghost-scope::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.union-c4-and-union-c4-view-opens-a-removed-container-as-a-ghost-scope
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 53
+    removedAt: 120
+    change:
+      type: relationship-delete
+      elementId: application.applicationservice.c4-plan-comparison::depends-on::application.applicationservice.c4-model-transform
+      layerName: application
+      before:
+        source: application.applicationservice.c4-plan-comparison
+        target: application.applicationservice.c4-model-transform
+        predicate: depends-on
+        layer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 54
+    removedAt: 121
+    change:
+      type: relationship-delete
+      elementId: application.applicationservice.c4-diagram-export::depends-on::application.applicationservice.c4-model-transform
+      layerName: application
+      before:
+        source: application.applicationservice.c4-diagram-export
+        target: application.applicationservice.c4-model-transform
+        predicate: depends-on
+        layer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 55
+    removedAt: 122
+    change:
+      type: relationship-delete
+      elementId: application.applicationservice.c4-model-transform::accesses::data-model.objectschema.plan-verification
+      layerName: application
+      before:
+        source: application.applicationservice.c4-model-transform
+        target: data-model.objectschema.plan-verification
+        predicate: accesses
+        layer: application
+        targetLayer: data-model
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 56
+    removedAt: 123
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-export-c4-plant-uml-keeps-identifiers-valid-and-unique-and-quotes-safe::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-export-c4-plant-uml-keeps-identifiers-valid-and-unique-and-quotes-safe
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 57
+    removedAt: 124
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-export-svg-escapes-the-text-it-draws::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-export-svg-escapes-the-text-it-draws
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 58
+    removedAt: 125
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.compare-c4-plan-verdicts-per-box-finds-an-element-by-the-shortened-id-the-cli-gives-a-long-name-and-4a4e4acc::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.compare-c4-plan-verdicts-per-box-finds-an-element-by-the-shortened-id-the-cli-gives-a-long-name-and-4a4e4acc
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 59
+    removedAt: 126
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.comparison-model-the-model-a-comparison-is-drawn-on-applies-a-staged-plan-then-lays-a-staged-as-c4277a89::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.comparison-model-the-model-a-comparison-is-drawn-on-applies-a-staged-plan-then-lays-a-staged-as-c4277a89
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 60
+    removedAt: 127
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.union-c4-view-a-component-diagram-past-the-outside-cap-leaves-the-same-outsiders-off-both-sides-so-17362412::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.union-c4-view-a-component-diagram-past-the-outside-cap-leaves-the-same-outsiders-off-both-sides-so-17362412
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 61
+    removedAt: 128
+    change:
+      type: relationship-delete
+      elementId: application.applicationservice.c4-model-transform::serves::ux.view.architecture-view
+      layerName: application
+      before:
+        source: application.applicationservice.c4-model-transform
+        target: ux.view.architecture-view
+        predicate: serves
+        layer: application
+        targetLayer: ux
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 62
+    removedAt: 129
+    change:
+      type: relationship-delete
+      elementId: testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc::tests::application.applicationservice.c4-model-transform
+      layerName: testing
+      before:
+        source: testing.testcasesketch.c4-model-containment-reads-ux-views-sub-views-and-library-components-as-components-nested-by-421176fc
+        target: application.applicationservice.c4-model-transform
+        predicate: tests
+        layer: testing
+        targetLayer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 63
+    removedAt: 130
+    change:
+      type: relationship-delete
+      elementId: application.applicationservice.c4-model-transform::depends-on::application.applicationservice.mapped-graph-client
+      layerName: application
+      before:
+        source: application.applicationservice.c4-model-transform
+        target: application.applicationservice.mapped-graph-client
+        predicate: depends-on
+        layer: application
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing
+  - sequence: 64
+    removedAt: 131
+    change:
+      type: relationship-delete
+      elementId: application.applicationservice.c4-model-transform::accesses::data-model.objectschema.mapped-graph
+      layerName: application
+      before:
+        source: application.applicationservice.c4-model-transform
+        target: data-model.objectschema.mapped-graph
+        predicate: accesses
+        layer: application
+        targetLayer: data-model
+      timestamp: 2026-12-04T14:56:19.544Z
+      origin:
+        by: agent
+        suggestedBy: candidate-delete:symbol-missing

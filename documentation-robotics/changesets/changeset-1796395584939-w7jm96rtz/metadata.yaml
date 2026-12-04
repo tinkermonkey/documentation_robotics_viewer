@@ -7,14 +7,28 @@ description: |-
 
   **Done when:** no C4 rules remain in the viewer; the C4 views, overlay, plan comparison and export draw what they drew; the model says the viewer reads the mapped graph from the CLI.
 created: 2026-12-04T14:46:24.949Z
-modified: 2026-12-04T14:46:38.909Z
-status: staged
+modified: 2026-12-04T14:57:22.860Z
+status: committed
 baseSnapshot: v2:sha256:fd911c419529f4b48acc681b97b5c8327f56ee006dc74cde1b92518d816fbda5
 origin:
   kind: plan
 purpose: plan
 stats:
-  additions: 10
-  modifications: 1
-  deletions: 0
-lastSequence: 10
+  additions: 9
+  modifications: 2
+  deletions: 8
+lastSequence: 20
+unstaged:
+  - sequence: 5
+    removedAt: 11
+    change:
+      type: relationship-add
+      elementId: application.applicationservice.c4-model-transform::depends-on::application.applicationservice.mapped-graph-client
+      layerName: application
+      after:
+        source: application.applicationservice.c4-model-transform
+        target: application.applicationservice.mapped-graph-client
+        predicate: depends-on
+        layer: application
+        category: structural
+      timestamp: 2026-12-04T14:46:31.347Z

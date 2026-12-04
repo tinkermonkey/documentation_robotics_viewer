@@ -1,9 +1,9 @@
 version: 0.1.0
 schema: documentation-robotics-v1
-cli_version: 0.9.0
+cli_version: 0.11.0
 spec_version: 0.16.0
 created: 2026-03-19T22:01:43.778Z
-updated: 2026-12-01T21:58:54.806Z
+updated: 2026-12-04T14:57:22.862Z
 project:
   name: Documentation Robotics Viewer
   description: ""
@@ -68,7 +68,7 @@ layers:
       applicationevent: 4
       applicationfunction: 8
       applicationinterface: 2
-      applicationservice: 61
+      applicationservice: 62
       message: 1
   technology:
     order: 6
@@ -100,7 +100,7 @@ layers:
     path: documentation-robotics/model/08_data-model/
     enabled: true
     elements:
-      objectschema: 37
+      objectschema: 38
       schemadefinition: 3
   data-store:
     order: 9
@@ -156,7 +156,7 @@ layers:
       contextvariation: 1
       coveragerequirement: 1
       coveragesummary: 1
-      testcasesketch: 1190
+      testcasesketch: 1186
       testcoveragemodel: 1
       testcoveragetarget: 2
 changeset_history:
@@ -279,6 +279,9 @@ changeset_history:
     action: committed
   - name: plan-comparison-evidence
     committed_at: 2026-12-01T21:58:54.804Z
+    action: committed
+  - name: c4-reads-the-spec-mapping
+    committed_at: 2026-12-04T14:57:22.860Z
     action: committed
 reconciled:
   changeset: reconcile-0.15-0.17

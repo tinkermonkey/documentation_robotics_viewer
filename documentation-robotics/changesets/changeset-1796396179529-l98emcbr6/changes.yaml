@@ -1,0 +1,346 @@
+- type: add
+  elementId: application.applicationservice.fetch-mapped-graph
+  layerName: application
+  after:
+    id: 3fd34855-eacf-47f8-aade-42cfb03781f0
+    path: application.applicationservice.fetch-mapped-graph
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: fetchMappedGraph
+    description: The checkout's model read through `mappingId`.
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/mapping/mappedGraph.ts
+          symbol: fetchMappedGraph
+    metadata:
+      created_at: 2026-12-04T14:56:18.825Z
+      updated_at: 2026-12-04T14:56:18.825Z
+      version: 1
+  timestamp: 2026-12-04T14:56:19.544Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
+- type: add
+  elementId: data-model.objectschema.mapped-graph
+  layerName: data-model
+  after:
+    id: 28c4f3eb-a8be-43ac-8512-ad0e05da7900
+    path: data-model.objectschema.mapped-graph
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: MappedGraph
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/mapping/mappedGraph.ts
+          symbol: MappedGraph
+    metadata:
+      created_at: 2026-12-04T14:56:18.825Z
+      updated_at: 2026-12-04T14:56:18.825Z
+      version: 1
+  timestamp: 2026-12-04T14:56:19.544Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-1
+- type: delete
+  elementId: testing.testcasesketch.c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded
+  layerName: testing
+  before:
+    id: a47b49b1-af5b-4444-a461-45b2132604c7
+    path: testing.testcasesketch.c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: c4 rules against the spec > applies every rule when no spec is loaded
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Model.spec.ts
+          symbol: c4 rules against the spec > applies every rule when no spec is loaded
+    metadata:
+      created_at: 2026-11-20T16:44:30.646Z
+      updated_at: 2026-11-20T16:44:30.646Z
+      version: 1
+  timestamp: 2026-12-04T14:56:19.544Z
+  sequenceNumber: 65
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:symbol-missing
+- type: delete
+  elementId: testing.testcasesketch.c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-19cafe14
+  layerName: testing
+  before:
+    id: 96506b86-74e6-42e2-a6d5-82022c874176
+    path: testing.testcasesketch.c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-19cafe14
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: c4 rules against the spec > reads a catalog from an /api/spec payload, and reports what an older spec lacks
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Model.spec.ts
+          symbol: c4 rules against the spec > reads a catalog from an /api/spec payload, and reports what an older spec lacks
+    metadata:
+      created_at: 2026-11-20T16:44:30.646Z
+      updated_at: 2026-11-20T16:44:30.646Z
+      version: 1
+  timestamp: 2026-12-04T14:56:19.544Z
+  sequenceNumber: 66
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:symbol-missing
+- type: delete
+  elementId: testing.testcasesketch.c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out
+  layerName: testing
+  before:
+    id: f544a555-ca87-4097-b4ff-9866d875718f
+    path: testing.testcasesketch.c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: c4 rules against the spec > reports rules that name types the spec does not define, and leaves them out
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Model.spec.ts
+          symbol: c4 rules against the spec > reports rules that name types the spec does not define, and leaves them out
+    metadata:
+      created_at: 2026-11-20T16:44:30.646Z
+      updated_at: 2026-11-20T16:44:30.646Z
+      version: 1
+  timestamp: 2026-12-04T14:56:19.544Z
+  sequenceNumber: 67
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:symbol-missing
+- type: delete
+  elementId: testing.testcasesketch.c4-rules-against-the-spec-the-shipped-rules-name-only-what-the-current-spec-defines
+  layerName: testing
+  before:
+    id: 5c2f688b-c28a-4717-be10-e7dd6879c5f8
+    path: testing.testcasesketch.c4-rules-against-the-spec-the-shipped-rules-name-only-what-the-current-spec-defines
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: c4 rules against the spec > the shipped rules name only what the current spec defines
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Model.spec.ts
+          symbol: c4 rules against the spec > the shipped rules name only what the current spec defines
+    metadata:
+      created_at: 2026-11-20T16:44:30.646Z
+      updated_at: 2026-11-20T16:44:30.646Z
+      version: 1
+  timestamp: 2026-12-04T14:56:19.544Z
+  sequenceNumber: 68
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:symbol-missing
+- type: add
+  elementId: application.applicationservice.c4-from-mapped
+  layerName: application
+  after:
+    id: e8405f16-b67c-4f4b-a213-8fa996414300
+    path: application.applicationservice.c4-from-mapped
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: c4FromMapped
+    description: The C4 model of a mapped graph. `model` is the one the graph was read from (it names each source); with none, sources are named by their ids.
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/c4/c4Model.ts
+          symbol: c4FromMapped
+    metadata:
+      created_at: 2026-12-04T14:56:52.141Z
+      updated_at: 2026-12-04T14:56:52.141Z
+      version: 1
+  timestamp: 2026-12-04T14:56:52.974Z
+  sequenceNumber: 132
+  origin:
+    by: agent
+    rule: project:applicationservice-symbol-c4frommapped
+- type: relationship-add
+  elementId: application.applicationservice.c4-from-mapped::accesses::data-model.objectschema.c4-model
+  layerName: application
+  after:
+    source: application.applicationservice.c4-from-mapped
+    target: data-model.objectschema.c4-model
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T14:56:52.974Z
+  sequenceNumber: 133
+  origin:
+    by: agent
+    suggestedBy: edge:USAGE
+- type: relationship-add
+  elementId: application.applicationservice.c4-from-mapped::accesses::data-model.objectschema.mapped-graph
+  layerName: application
+  after:
+    source: application.applicationservice.c4-from-mapped
+    target: data-model.objectschema.mapped-graph
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T14:56:52.974Z
+  sequenceNumber: 134
+  origin:
+    by: agent
+    suggestedBy: edge:USAGE
+- type: relationship-add
+  elementId: application.applicationservice.c4-from-mapped::accesses::data-model.objectschema.plan-verification
+  layerName: application
+  after:
+    source: application.applicationservice.c4-from-mapped
+    target: data-model.objectschema.plan-verification
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T14:56:52.974Z
+  sequenceNumber: 135
+  origin:
+    by: agent
+    suggestedBy: edge:WRITES
+- type: relationship-add
+  elementId: application.applicationservice.c4-from-mapped::depends-on::application.applicationservice.model-graph-transform
+  layerName: application
+  after:
+    source: application.applicationservice.c4-from-mapped
+    target: application.applicationservice.model-graph-transform
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T14:56:52.974Z
+  sequenceNumber: 136
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.fetch-mapped-graph::accesses::data-model.objectschema.mapped-graph
+  layerName: application
+  after:
+    source: application.applicationservice.fetch-mapped-graph
+    target: data-model.objectschema.mapped-graph
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T14:56:52.974Z
+  sequenceNumber: 137
+  origin:
+    by: agent
+    suggestedBy: edge:USAGE
+- type: relationship-add
+  elementId: application.applicationservice.fetch-mapped-graph::depends-on::application.applicationservice.model-graph-transform
+  layerName: application
+  after:
+    source: application.applicationservice.fetch-mapped-graph
+    target: application.applicationservice.model-graph-transform
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T14:56:52.974Z
+  sequenceNumber: 138
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.use-c4model::accesses::data-model.objectschema.mapped-graph
+  layerName: application
+  after:
+    source: application.applicationservice.use-c4model
+    target: data-model.objectschema.mapped-graph
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T14:56:52.974Z
+  sequenceNumber: 139
+  origin:
+    by: agent
+    suggestedBy: edge:USAGE
+- type: relationship-add
+  elementId: application.applicationservice.use-c4model::depends-on::application.applicationservice.c4-from-mapped
+  layerName: application
+  after:
+    source: application.applicationservice.use-c4model
+    target: application.applicationservice.c4-from-mapped
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T14:56:52.974Z
+  sequenceNumber: 140
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-model-containment-nests-components-by-composes-and-puts-unowned-ones-in-the-app-container::tests::data-model.objectschema.c4-model
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-model-containment-nests-components-by-composes-and-puts-unowned-ones-in-the-app-container
+    target: data-model.objectschema.c4-model
+    predicate: tests
+    layer: testing
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T14:56:52.974Z
+  sequenceNumber: 141
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_CALL_VIA_REJECTED
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-model-of-the-real-fixture-places-every-element-in-exactly-one-parent-chain-that-ends-at-the-1523f51b::tests::data-model.objectschema.c4-model
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-model-of-the-real-fixture-places-every-element-in-exactly-one-parent-chain-that-ends-at-the-1523f51b
+    target: data-model.objectschema.c4-model
+    predicate: tests
+    layer: testing
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T14:56:52.974Z
+  sequenceNumber: 142
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_CALL_VIA_REJECTED
+- type: relationship-add
+  elementId: testing.testcasesketch.diff-c4-roll-up-to-the-box-a-diagram-shows-counts-a-change-on-every-ancestor-so-each-level-shows-it::tests::data-model.objectschema.c4-model
+  layerName: testing
+  after:
+    source: testing.testcasesketch.diff-c4-roll-up-to-the-box-a-diagram-shows-counts-a-change-on-every-ancestor-so-each-level-shows-it
+    target: data-model.objectschema.c4-model
+    predicate: tests
+    layer: testing
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T14:56:52.974Z
+  sequenceNumber: 143
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_CALL_VIA_REJECTED

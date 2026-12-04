@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 1196  |
+| Elements                  | 1192  |
 | Intra-Layer Relationships | 5     |
-| Inter-Layer Relationships | 1532  |
+| Inter-Layer Relationships | 1528  |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 1532  |
+| Outbound Relationships    | 1528  |
 
 **Cross-Layer References**:
 
@@ -208,10 +208,6 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.c4-plan-comparison-the-changeset-bar-offers-the-comparison-for-a-plan-with-a-verification-record-a60e1aaa`                       | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-plan-comparison-the-drawer-lists-the-verdicts-behind-the-selected-box`                                                        | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-plan-comparison-with-a-dr-cli-that-has-no-verification-route-says-so-and-draws-the-plan-without-a13fb022`                     | `testcasesketch`      | 0             |
-| `testing.testcasesketch.c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded`                                                             | `testcasesketch`      | 0             |
-| `testing.testcasesketch.c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-19cafe14`                      | `testcasesketch`      | 0             |
-| `testing.testcasesketch.c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out`                            | `testcasesketch`      | 0             |
-| `testing.testcasesketch.c4-rules-against-the-spec-the-shipped-rules-name-only-what-the-current-spec-defines`                                             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-views-levels-container-the-containers-inside-the-system-boundary`                                                             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-views-levels-context-the-system-as-one-box-with-every-person-and-external-system`                                             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-views-levels-keeps-technology-elements-out-of-context-and-container-diagrams`                                                 | `testcasesketch`      | 0             |
@@ -1475,10 +1471,6 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-plan-comparison-the-changeset-bar-offers-the-comparison-for-a-plan-with-a-verification-record-a60e1aaa`                       | `application.applicationservice.c4-plan-comparison`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-plan-comparison-the-drawer-lists-the-verdicts-behind-the-selected-box`                                                        | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                                                | `testing.testcasesketch.c4-plan-comparison-with-a-dr-cli-that-has-no-verification-route-says-so-and-draws-the-plan-without-a13fb022`                     | `ux.view.architecture-view`                                        | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded`                                                             | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-19cafe14`                      | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out`                            | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-rules-against-the-spec-the-shipped-rules-name-only-what-the-current-spec-defines`                                             | `application.applicationservice.c4-model-transform`                | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-views-levels-container-the-containers-inside-the-system-boundary`                                                             | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-views-levels-context-the-system-as-one-box-with-every-person-and-external-system`                                             | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-views-levels-keeps-technology-elements-out-of-context-and-container-diagrams`                                                 | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
@@ -5981,78 +5973,6 @@ Planned component test, tests/components/C4PlanCompare.spec.tsx: never colour al
 | Type        | Related Element             | Predicate | Direction |
 | ----------- | --------------------------- | --------- | --------- |
 | inter-layer | `ux.view.architecture-view` | `tests`   | outbound  |
-
-### c4 rules against the spec &gt; applies every rule when no spec is loaded {#c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded}
-
-**ID**: `testing.testcasesketch.c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded`
-
-**Type**: `testcasesketch`
-
-#### Attributes
-
-| Name   | Value     |
-| ------ | --------- |
-| status | automated |
-
-#### Relationships
-
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationservice.c4-model-transform` | `tests`   | outbound  |
-
-### c4 rules against the spec &gt; reads a catalog from an /api/spec payload, and reports what an older spec lacks {#c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-lacks}
-
-**ID**: `testing.testcasesketch.c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-19cafe14`
-
-**Type**: `testcasesketch`
-
-#### Attributes
-
-| Name   | Value     |
-| ------ | --------- |
-| status | automated |
-
-#### Relationships
-
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationservice.c4-model-transform` | `tests`   | outbound  |
-
-### c4 rules against the spec &gt; reports rules that name types the spec does not define, and leaves them out {#c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out}
-
-**ID**: `testing.testcasesketch.c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out`
-
-**Type**: `testcasesketch`
-
-#### Attributes
-
-| Name   | Value     |
-| ------ | --------- |
-| status | automated |
-
-#### Relationships
-
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationservice.c4-model-transform` | `tests`   | outbound  |
-
-### c4 rules against the spec &gt; the shipped rules name only what the current spec defines {#c4-rules-against-the-spec-the-shipped-rules-name-only-what-the-current-spec-defines}
-
-**ID**: `testing.testcasesketch.c4-rules-against-the-spec-the-shipped-rules-name-only-what-the-current-spec-defines`
-
-**Type**: `testcasesketch`
-
-#### Attributes
-
-| Name   | Value     |
-| ------ | --------- |
-| status | automated |
-
-#### Relationships
-
-| Type        | Related Element                                     | Predicate | Direction |
-| ----------- | --------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationservice.c4-model-transform` | `tests`   | outbound  |
 
 ### c4 views: levels &gt; container: the containers inside the system boundary {#c4-views-levels-container-the-containers-inside-the-system-boundary}
 
@@ -24704,4 +24624,4 @@ Coverage target for unit testing of all core services (dataLoader, nodeTransform
 
 ---
 
-Generated: 2026-12-01T13:16:06.104Z | Model Version: 0.1.0
+Generated: 2026-12-04T14:57:22.864Z | Model Version: 0.1.0
