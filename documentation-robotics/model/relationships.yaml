@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T18:10:01.014Z
+# Last updated: 2026-12-04T18:32:47.078Z
 
 - source: motivation.stakeholder.architecture-team
   target: motivation.goal.visualize-multi-layer-architecture-models
@@ -14091,4 +14091,94 @@
   target: ux.subview.changeset-annotations
   predicate: composes
   layer: ux
+  category: structural
+- source: testing.testcasesketch.changeset-drift-folds-the-next-page-of-base-changes-into-what-is-shown
+  target: application.applicationservice.changeset-drift
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.changeset-drift-reads-the-drift-a-commit-landed-over-and-nothing-malformed
+  target: application.applicationservice.changeset-drift
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.changeset-drift-reads-when-a-changeset-was-re-baselined-and-drops-a-malformed-record
+  target: application.applicationservice.changeset-drift
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-reads-the-rest-of-the-base-84aea15c
+  target: business.businessservice.changeset-review
+  predicate: tests
+  layer: testing
+  targetLayer: business
+  category: structural
+- source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-reads-the-rest-of-the-base-84aea15c
+  target: ux.subview.changeset-inspector
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-a-changeset-was-re-c3e5e294
+  target: business.businessservice.changeset-review
+  predicate: tests
+  layer: testing
+  targetLayer: business
+  category: structural
+- source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-a-changeset-was-re-c3e5e294
+  target: ux.subview.changeset-inspector
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-it-for-content-free-77239ea4
+  target: business.businessservice.changeset-review
+  predicate: tests
+  layer: testing
+  targetLayer: business
+  category: structural
+- source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-it-for-content-free-77239ea4
+  target: ux.subview.changeset-inspector
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-so-when-the-next-page-6a4ccb45
+  target: business.businessservice.changeset-review
+  predicate: tests
+  layer: testing
+  targetLayer: business
+  category: structural
+- source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-says-so-when-the-next-page-6a4ccb45
+  target: ux.subview.changeset-inspector
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-nothing-about-drift-3434d880
+  target: business.businessservice.changeset-review
+  predicate: tests
+  layer: testing
+  targetLayer: business
+  category: structural
+- source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-nothing-about-drift-3434d880
+  target: ux.subview.changeset-inspector
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-what-landing-did-about-3bdd6f01
+  target: business.businessservice.changeset-review
+  predicate: tests
+  layer: testing
+  targetLayer: business
+  category: structural
+- source: testing.testcasesketch.review-drift-detail-re-baselined-paged-base-changes-landed-over-drift-shows-what-landing-did-about-3bdd6f01
+  target: ux.subview.changeset-inspector
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural

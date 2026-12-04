@@ -19,15 +19,21 @@
  *   layer (a cut list is said as cut). Content-free drift is a quiet note; a
  *   verification record shows the server's message as information.
  *
+ * A re-baselined changeset says so (`DriftRebaselinedNote`: how often and when,
+ * that its base changes count from there, that no overlap is cleared). The
+ * base-change lists are a page: when the server says there is more, "Show more"
+ * reads the next page and adds it, so the per-layer counts firm up.
+ *
  * An overlap's `resolve` is how the agent revises the plan, so it isn't shown
  * here: DrBot reads it from the server itself when asked to restage.
  *
  * Nothing renders for no drift, or for an older dr CLI that reports none.
  */
 
-import { Chip } from '@tinkermonkey/heimdall-ui';
+import { Button, Chip } from '@tinkermonkey/heimdall-ui';
 import { layerColor, layerLabel } from './domain';
 import { plural } from './reviewParts';
+import { useDriftBasePages } from '../data/useChangesets';
 import {
   DRIFT_BADGE_LABEL,
   DRIFT_WAY_FORWARD,
@@ -40,6 +46,8 @@ import {
   driftTone,
   type ChangesetDrift,
   type ChangesetDriftSummary,
+  type DriftBaseChanges,
+  type DriftRebaselined,
 } from '../data/changesetDrift';
 
 /** The badge for a drifted plan; nothing otherwise. The message is its tooltip. */
@@ -109,11 +117,14 @@ function Consequence({ text }: { text: string | undefined }) {
   );
 }
 
+/** What the overlap list reads: the detail's drift, or the drift a commit landed over. */
+type OverlapSource = Pick<ChangesetDrift, 'overlapping' | 'notChecked'>;
+
 /**
  * The changeset's elements and links the base now overlaps, each with what
  * landing does about it. In the inspector and in Apply's confirm dialog.
  */
-export function DriftOverlapList({ drift }: { drift: ChangesetDrift | undefined }) {
+export function DriftOverlapList({ drift }: { drift: OverlapSource | undefined }) {
   const o = drift?.overlapping;
   if (!drift || !o || !hasOverlaps(drift)) return null;
   return (
@@ -168,7 +179,7 @@ export function DriftNotChecked({ drift }: { drift: ChangesetDrift }) {
 }
 
 /** The truncation note: from the page's totals when a newer dr CLI sends them. */
-function truncatedNote(changes: NonNullable<ChangesetDrift['baseChanges']>): string {
+function truncatedNote(changes: DriftBaseChanges): string {
   const page = changes.page;
   if (!page) return 'The lists were cut at 50, so the per-layer counts are a floor; the totals above are exact.';
   const sum = (c: typeof page.totals) =>
@@ -176,9 +187,31 @@ function truncatedNote(changes: NonNullable<ChangesetDrift['baseChanges']>): str
   return `The lists hold ${sum(page.returned)} of ${sum(page.totals)} entries (up to ${page.limit} each), so the per-layer counts are a floor; the totals above are exact.`;
 }
 
-/** What changed in the base, per layer (elements counted from the lists, cut at 50). */
-function BaseChanges({ drift }: { drift: ChangesetDrift }) {
-  const changes = drift.baseChanges;
+/** When the changeset was re-baselined, in the reader's locale; the timestamp as sent if it doesn't parse. */
+function whenLabel(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+/**
+ * A re-baselined changeset: its base changes count from the base it was
+ * re-baselined to, and a re-baseline clears no overlap (the overlaps are read
+ * from the base as it is now). Shown for content-free and drifted plans, the
+ * only states the server sends it in.
+ */
+export function DriftRebaselinedNote({ rebaselined }: { rebaselined: DriftRebaselined | undefined }) {
+  if (!rebaselined) return null;
+  return (
+    <p className="drv-muted" style={{ margin: 0, fontSize: 11.5, lineHeight: 1.45 }} data-testid="drift-rebaselined">
+      Re-baselined {rebaselined.times === 1 ? 'once' : `${rebaselined.times} times`}, last on {whenLabel(rebaselined.at)}.
+      What changed in the base counts from there, not from when this was staged. Re-baselining clears no overlap.
+    </p>
+  );
+}
+
+/** What changed in the base, per layer; the lists are a page, and the rest can be read on request. */
+function BaseChanges({ drift, changesetId }: { drift: ChangesetDrift; changesetId: string }) {
+  const { changes, hasMore, loadMore, loading, error } = useDriftBasePages(changesetId, drift.baseChanges);
   if (!changes) return null;
   const byLayer = baseChangesByLayer(changes);
   return (
@@ -206,12 +239,32 @@ function BaseChanges({ drift }: { drift: ChangesetDrift }) {
           {truncatedNote(changes)}
         </span>
       )}
+      {hasMore && (
+        <div>
+          <Button variant="link" size="sm" onClick={() => void loadMore()} disabled={loading} data-testid="drift-show-more">
+            {loading ? 'Loading…' : 'Show more'}
+          </Button>
+        </div>
+      )}
+      {error && (
+        <span role="alert" className="drv-muted" style={{ fontSize: 11.5 }} data-testid="drift-show-more-error">
+          Couldn&apos;t read the next page: {error}
+        </span>
+      )}
     </div>
   );
 }
 
 /** The inspector overview's drift section. */
-export function DriftSection({ drift, isRecord }: { drift: ChangesetDrift | undefined; isRecord: boolean }) {
+export function DriftSection({
+  drift,
+  isRecord,
+  changesetId,
+}: {
+  drift: ChangesetDrift | undefined;
+  isRecord: boolean;
+  changesetId: string;
+}) {
   const tone = driftTone(drift);
   if (!tone || !drift) return null;
   if (tone === 'settled') {
@@ -226,9 +279,12 @@ export function DriftSection({ drift, isRecord }: { drift: ChangesetDrift | unde
   }
   if (tone === 'quiet') {
     return (
-      <p className="drv-muted" style={{ margin: 0, fontSize: 12, lineHeight: 1.5 }} data-testid="drift-section">
-        {drift.message}
-      </p>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }} data-testid="drift-section">
+        <p className="drv-muted" style={{ margin: 0, fontSize: 12, lineHeight: 1.5 }}>
+          {drift.message}
+        </p>
+        <DriftRebaselinedNote rebaselined={drift.rebaselined} />
+      </div>
     );
   }
   if (tone === 'unchecked') {
@@ -252,7 +308,8 @@ export function DriftSection({ drift, isRecord }: { drift: ChangesetDrift | unde
       </p>
       <DriftOverlapList drift={drift} />
       <DriftNotChecked drift={drift} />
-      <BaseChanges drift={drift} />
+      <DriftRebaselinedNote rebaselined={drift.rebaselined} />
+      <BaseChanges drift={drift} changesetId={changesetId} />
       {/* The server also puts the overlaps in a warning line; they're listed above already. */}
       {drift.warnings?.filter((w) => !(hasOverlaps(drift) && /overlaps/i.test(w))).map((w) => (
         <p key={w} className="drv-muted" style={{ margin: 0, fontSize: 11.5, lineHeight: 1.45 }}>

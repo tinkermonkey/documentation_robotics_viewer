@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.16.0
 created: 2026-03-19T22:01:43.778Z
-updated: 2026-12-04T18:10:01.059Z
+updated: 2026-12-04T18:32:47.144Z
 project:
   name: Documentation Robotics Viewer
   description: ""
@@ -156,7 +156,7 @@ layers:
       contextvariation: 1
       coveragerequirement: 1
       coveragesummary: 1
-      testcasesketch: 1186
+      testcasesketch: 1195
       testcoveragemodel: 1
       testcoveragetarget: 2
 changeset_history:
@@ -285,6 +285,9 @@ changeset_history:
     action: committed
   - name: staged-annotations
     committed_at: 2026-12-04T18:10:01.058Z
+    action: committed
+  - name: show-the-rest-of-drift
+    committed_at: 2026-12-04T18:32:47.139Z
     action: committed
 reconciled:
   changeset: reconcile-0.15-0.17

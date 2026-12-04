@@ -327,6 +327,7 @@ export function ChangesetInspector() {
             </div>
 
             <DriftSection
+              changesetId={detail.id}
               drift={detail.drift}
               isRecord={detail.purpose === 'verification' || detail.purpose === 'upgrade-record'}
             />

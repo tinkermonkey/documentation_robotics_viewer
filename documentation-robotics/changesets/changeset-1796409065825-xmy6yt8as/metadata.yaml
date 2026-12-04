@@ -1,0 +1,20 @@
+id: changeset-1796409065825-xmy6yt8as
+name: show-the-rest-of-drift
+description: |-
+  Show the drift the viewer validated but never rendered (#650, #651, #652).
+
+  **In scope:** `application.applicationservice.changeset-drift` (validates `rebaselined`, the commit result's `drift`, folds pages of base changes), `application.applicationservice.use-changesets` (pages base changes on request; reads the commit result's drift), `ux.librarycomponent.drift-notice` (re-baselined note, Show more, drift on the applied card).
+
+  **Done when:** a re-baselined changeset says so, a paged base-change list can be read to its end, and the applied card shows what landing did about drift.
+created: 2026-12-04T18:31:05.846Z
+modified: 2026-12-04T18:32:47.140Z
+status: committed
+baseSnapshot: v2:sha256:885f8f21538491dca81872c7a894bc6e9dfd170c35325c9af0ac0ada752ddffb
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 24
+  modifications: 3
+  deletions: 0
+lastSequence: 26

@@ -308,7 +308,7 @@ ux.librarycomponent.drift-notice:
   type: librarycomponent
   layer_id: ux
   name: Drift Notice
-  description: "How a changeset's base drift reads in the Changesets view: the 'Base changed since this was staged' badge (inbox card, canvas header, inspector) for a plan whose drift blocks a commit, the summary card's note before Apply (the server will likely refuse the commit; ask DrBot to restage; the viewer can't land it anyway, the commit route takes no force; Apply stays enabled), and the inspector overview's drift section (message, the staged changes the base now overlaps, per-layer base change counts, a cut list said as cut). Content-free drift is a quiet note, unknown says it couldn't be checked, a verification record or settled changeset only shows the server's message."
+  description: "How a changeset's base drift reads in the Changesets view: the 'Base changed since this was staged' badge (inbox card, canvas header, inspector) for a plan whose drift blocks a commit, the summary card's note before Apply (the server will likely refuse the commit; ask DrBot to restage; the viewer can't land it anyway, the commit route takes no force; Apply stays enabled), and the inspector overview's drift section (message, the staged changes the base now overlaps, a note when the changeset was re-baselined, per-layer base change counts, a cut list said as cut with Show more to read the next page). Content-free drift is a quiet note, unknown says it couldn't be checked, a verification record or settled changeset only shows the server's message. The overlap list also serves the applied card, which shows what landing did about drift."
   attributes:
     type: feedback
   source_reference:

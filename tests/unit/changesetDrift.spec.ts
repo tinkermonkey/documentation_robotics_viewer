@@ -4,7 +4,9 @@ import {
   baseChangesByLayer,
   driftBlocksCommit,
   driftTone,
+  mergeBaseChanges,
   overlapReasonLabel,
+  toCommitDrift,
   toDrift,
   toDriftSummary,
 } from '@/apps/embedded/data/changesetDrift';
@@ -173,5 +175,94 @@ describe('changesetDrift', () => {
     // Drifted that doesn't block (blocksCommit is always false now): it lands over its overlaps.
     expect(driftTone(toDriftSummary(NEWER))).toBe('overlaps');
     expect(driftBlocksCommit(toDriftSummary(NEWER))).toBe(false);
+  });
+
+  it('reads when a changeset was re-baselined, and drops a malformed record', () => {
+    const base = { state: 'content-free', blocksCommit: false, message: 'm' };
+    expect(toDrift({ ...base, rebaselined: { at: '2026-11-20T10:00:00Z', from: 'a', to: 'b', times: 2.9 } })?.rebaselined).toEqual({
+      at: '2026-11-20T10:00:00Z',
+      from: 'a',
+      to: 'b',
+      times: 2,
+    });
+    expect(toDrift({ ...base, rebaselined: { at: 'x', from: 'a', times: 1 } })?.rebaselined).toEqual({ at: 'x', from: 'a', times: 1 });
+    for (const bad of [{ from: 'a', times: 1 }, { at: 'x', times: 1 }, { at: 'x', from: 'a', times: 0 }, 'yes', null]) {
+      expect(toDrift({ ...base, rebaselined: bad })?.rebaselined).toBeUndefined();
+    }
+  });
+
+  it('reads the drift a commit landed over, and nothing malformed', () => {
+    expect(toCommitDrift({ message: 'It landed.' })).toEqual({ message: 'It landed.' });
+    // An empty overlap list is no overlap.
+    expect(toCommitDrift({ message: 'm', overlapping: { elements: [], relationships: [] } })).toEqual({ message: 'm' });
+    expect(
+      toCommitDrift({ message: 'm', overlapping: { elements: [{ id: 'a.b.c', reason: 'changed-in-base', consequence: 'Overwrote it.' }, 'x'], relationships: [] } }),
+    ).toEqual({ message: 'm', overlapping: { elements: [{ id: 'a.b.c', reason: 'changed-in-base', consequence: 'Overwrote it.' }], relationships: [] } });
+    expect(toCommitDrift({ overlapping: {} })).toBeUndefined();
+    expect(toCommitDrift('drift')).toBeUndefined();
+    expect(toCommitDrift(undefined)).toBeUndefined();
+  });
+
+  it('folds the next page of base changes into what is shown', () => {
+    const zero = { elementsAdded: 0, elementsRemoved: 0, elementsChanged: 0, relationshipsAdded: 0, relationshipsRemoved: 0 };
+    const rel = { source: 'a.b.c', predicate: 'serves', target: 'd.e.f' };
+    const first = toDrift({
+      state: 'drifted',
+      blocksCommit: false,
+      message: 'm',
+      baseChanges: {
+        counts: { ...zero, elementsAdded: 3, relationshipsAdded: 2 },
+        elementsAdded: ['api.operation.one', 'api.operation.two'],
+        elementsRemoved: [],
+        elementsChanged: [],
+        relationshipsAdded: [rel],
+        relationshipsRemoved: [],
+        layers: ['api'],
+        truncated: true,
+        page: {
+          offset: 0,
+          limit: 2,
+          totals: { ...zero, elementsAdded: 3, relationshipsAdded: 2 },
+          returned: { ...zero, elementsAdded: 2, relationshipsAdded: 1 },
+          nextOffset: 2,
+        },
+      },
+    })!.baseChanges!;
+    const next = toDrift({
+      state: 'drifted',
+      blocksCommit: false,
+      message: 'm',
+      baseChanges: {
+        counts: { ...zero, elementsAdded: 3, relationshipsAdded: 2 },
+        elementsAdded: ['api.operation.two', 'data-model.objectschema.three'],
+        elementsRemoved: [],
+        elementsChanged: [],
+        relationshipsAdded: [rel, { ...rel, target: 'g.h.i' }],
+        relationshipsRemoved: [],
+        layers: ['api', 'data-model'],
+        truncated: false,
+        page: {
+          offset: 2,
+          limit: 2,
+          totals: { ...zero, elementsAdded: 3, relationshipsAdded: 2 },
+          returned: { ...zero, elementsAdded: 1, relationshipsAdded: 1 },
+        },
+      },
+    })!.baseChanges!;
+    const merged = mergeBaseChanges(first, next);
+    // Appended, each once.
+    expect(merged.elementsAdded).toEqual(['api.operation.one', 'api.operation.two', 'data-model.objectschema.three']);
+    expect(merged.relationshipsAdded).toEqual([rel, { ...rel, target: 'g.h.i' }]);
+    expect(merged.layers).toEqual(['api', 'data-model']);
+    // The last page has no nextOffset: nothing is cut any more, and the page spans what was read.
+    expect(merged.truncated).toBe(false);
+    expect(merged.page?.nextOffset).toBeUndefined();
+    expect(merged.page?.offset).toBe(0);
+    expect(merged.page?.returned).toMatchObject({ elementsAdded: 3, relationshipsAdded: 2 });
+    expect(merged.counts).toEqual(first.counts);
+    // A page that is not the last stays cut.
+    const mid = mergeBaseChanges(first, { ...next, page: { ...next.page!, nextOffset: 4 }, truncated: true });
+    expect(mid.truncated).toBe(true);
+    expect(mid.page?.nextOffset).toBe(4);
   });
 });

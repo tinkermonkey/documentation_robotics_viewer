@@ -20,7 +20,9 @@
  *   person) and a `resolve` (how to revise the plan, for the agent).
  * `driftTone` tells them apart (`blocks` vs `overlaps`).
  *
- * The detail adds, when the base's hash changed (content-free, drifted), the
+ * The detail adds, when the base's hash changed (content-free, drifted), when
+ * the changeset was re-baselined (`rebaselined`: its base changes then count
+ * from that base, and no overlap is cleared), the
  * staged changes the base now overlaps, what couldn't be checked for overlaps
  * (`notChecked`) and what changed in the base (`baseChanges`: exact counts and
  * layers; the lists are a page, cut at 50 by default with `truncated`, and a
@@ -68,6 +70,13 @@ export type ChangesetDrift = Omit<WireDrift, 'overlapping' | 'baseChanges'> & {
   baseChanges?: DriftBaseChanges;
 };
 export type DriftState = ChangesetDriftSummary['state'];
+/** Set when the changeset was re-baselined (`changeset_update` with `rebaseline`). */
+export type DriftRebaselined = NonNullable<WireDrift['rebaselined']>;
+/**
+ * The drift a commit's result reports when it landed over drift: what happened
+ * and the overlaps it landed over, each with what landing did about it.
+ */
+export type CommitDrift = { message: string; overlapping?: DriftOverlaps };
 type BaseIndex = NonNullable<ChangesetDrift['baseIndex']>;
 type BaseRelationship = DriftBaseChanges['relationshipsAdded'][number];
 type ListCounts = DriftPage['totals'];
@@ -193,6 +202,17 @@ function toNotChecked(v: unknown): NotChecked | undefined {
   return { elements: strings(v.elements), relationships: count(v.relationships), sentence };
 }
 
+/** When and how often the changeset was re-baselined, when well formed; else undefined. */
+function toRebaselined(v: unknown): DriftRebaselined | undefined {
+  if (!isObject(v)) return undefined;
+  const at = str(v.at);
+  const from = str(v.from);
+  const to = str(v.to);
+  const times = count(v.times);
+  if (!at || !from || times < 1) return undefined;
+  return { at, from, times, ...(to ? { to } : {}) };
+}
+
 function toBaseChanges(v: unknown): DriftBaseChanges | undefined {
   if (!isObject(v) || !isObject(v.counts)) return undefined;
   const page = toPage(v.page);
@@ -222,13 +242,68 @@ export function toDrift(v: unknown): ChangesetDrift | undefined {
   const overlapping = toOverlaps(v.overlapping);
   const notChecked = toNotChecked(v.notChecked);
   const baseChanges = toBaseChanges(v.baseChanges);
+  const rebaselined = toRebaselined(v.rebaselined);
   return {
     ...summary,
     ...(warnings.length ? { warnings } : {}),
     ...(baseIndex ? { baseIndex } : {}),
+    ...(rebaselined ? { rebaselined } : {}),
     ...(overlapping ? { overlapping } : {}),
     ...(notChecked ? { notChecked } : {}),
     ...(baseChanges ? { baseChanges } : {}),
+  };
+}
+
+/**
+ * The drift a commit's result carries (a newer dr CLI, when it landed over
+ * drift): a message and, when there were overlaps, each with its consequence.
+ * Undefined when absent or without a message.
+ */
+export function toCommitDrift(v: unknown): CommitDrift | undefined {
+  if (!isObject(v)) return undefined;
+  const message = str(v.message);
+  if (!message) return undefined;
+  const overlapping = toOverlaps(v.overlapping);
+  return { message, ...(overlapping && overlapping.elements.length + overlapping.relationships.length > 0 ? { overlapping } : {}) };
+}
+
+/**
+ * The next page of the base-change lists folded into what is already shown.
+ * The lists append; the page becomes the one just read, with `returned` the
+ * running total, so `nextOffset` (absent on the last page) says whether more
+ * remains. `layers` and `counts` are exact in every page, so they are kept.
+ */
+export function mergeBaseChanges(shown: DriftBaseChanges, next: DriftBaseChanges): DriftBaseChanges {
+  const add = (a: ListCounts, b: ListCounts): ListCounts => ({
+    elementsAdded: a.elementsAdded + b.elementsAdded,
+    elementsRemoved: a.elementsRemoved + b.elementsRemoved,
+    elementsChanged: a.elementsChanged + b.elementsChanged,
+    relationshipsAdded: a.relationshipsAdded + b.relationshipsAdded,
+    relationshipsRemoved: a.relationshipsRemoved + b.relationshipsRemoved,
+  });
+  const key = (r: BaseRelationship) => `${r.source}\u0000${r.predicate}\u0000${r.target}`;
+  const unique = (a: string[], b: string[]) => [...new Set([...a, ...b])];
+  const rels = (a: BaseRelationship[], b: BaseRelationship[]) => {
+    const seen = new Set<string>();
+    return [...a, ...b].filter((r) => (seen.has(key(r)) ? false : (seen.add(key(r)), true)));
+  };
+  const page: DriftPage | undefined = next.page
+    ? {
+        ...next.page,
+        offset: shown.page?.offset ?? next.page.offset,
+        returned: shown.page ? add(shown.page.returned, next.page.returned) : next.page.returned,
+      }
+    : undefined;
+  return {
+    ...next,
+    elementsAdded: unique(shown.elementsAdded, next.elementsAdded),
+    elementsRemoved: unique(shown.elementsRemoved, next.elementsRemoved),
+    elementsChanged: unique(shown.elementsChanged, next.elementsChanged),
+    relationshipsAdded: rels(shown.relationshipsAdded, next.relationshipsAdded),
+    layers: unique(shown.layers, next.layers),
+    relationshipsRemoved: rels(shown.relationshipsRemoved, next.relationshipsRemoved),
+    truncated: page ? page.nextOffset !== undefined : next.truncated,
+    ...(page ? { page } : {}),
   };
 }
 
@@ -293,7 +368,7 @@ export const DRIFT_UNLISTED_APPLY =
   'DrBot to restage it against the current model.';
 
 /** Whether the drift lists any overlap (a drifted plan with no base index lists none). */
-export function hasOverlaps(drift: ChangesetDrift | undefined): boolean {
+export function hasOverlaps(drift: Pick<ChangesetDrift, 'overlapping'> | undefined): boolean {
   const o = drift?.overlapping;
   return !!o && o.elements.length + o.relationships.length > 0;
 }
