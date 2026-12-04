@@ -1,0 +1,114 @@
+- type: add
+  elementId: product.feature.links-by-element-id
+  layerName: product
+  after:
+    id: b8d0d0b2-aeb9-4fc5-88ce-b67113adb6c3
+    path: product.feature.links-by-element-id
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Links by Element Id
+    description: "A link names an element by the dotted id an agent knows (`api.operation.get-mcp`), not an internal UUID: `model/graph?node=` selects it on its layer, and `architecture/diagram?node=` / `?scope=` open the C4 diagram that shows its box (the box it is, or the one it is folded onto). Companion to the dr CLI's viewer_link (documentation_robotics#1430)."
+    attributes:
+      priority: high
+      status: planned
+      size: s
+    metadata:
+      created_at: 2026-12-04T21:02:02.788Z
+      updated_at: 2026-12-04T21:02:02.788Z
+      version: 1
+  timestamp: 2026-12-04T21:02:02.796Z
+  sequenceNumber: 0
+- type: add
+  elementId: application.applicationservice.c4-link-resolution
+  layerName: application
+  after:
+    id: 0bb82494-e71f-4903-90ac-57cdc78e128e
+    path: application.applicationservice.c4-link-resolution
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: C4 Link Resolution
+    description: "data/c4/c4Link.ts: a pure function from a C4 model and a link's level, scope and node (model element ids: dotted id or UUID, or C4 ids) to the C4 ids and the diagram that shows the box: a person, system or external system on Context, a container on Container, a component on its parent's Component diagram. Reads the C4 model's elementOf / anchorsOf; holds no C4 rule."
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/c4/c4Link.ts
+          symbol: resolveC4Link
+    metadata:
+      created_at: 2026-12-04T21:02:02.788Z
+      updated_at: 2026-12-04T21:02:02.788Z
+      version: 1
+  timestamp: 2026-12-04T21:02:02.796Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: application.applicationservice.c4-link-resolution::realizes::product.feature.links-by-element-id
+  layerName: application
+  after:
+    source: application.applicationservice.c4-link-resolution
+    target: product.feature.links-by-element-id
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T21:02:02.796Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: application.applicationservice.c4-link-resolution::depends-on::application.applicationservice.c4-model-transform
+  layerName: application
+  after:
+    source: application.applicationservice.c4-link-resolution
+    target: application.applicationservice.c4-model-transform
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T21:02:02.796Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationservice.c4-link-resolution::serves::ux.view.architecture-view
+  layerName: application
+  after:
+    source: application.applicationservice.c4-link-resolution
+    target: ux.view.architecture-view
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T21:02:02.796Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: product.feature.links-by-element-id::realizes::product.softwarecapability.model-visualization
+  layerName: product
+  after:
+    source: product.feature.links-by-element-id
+    target: product.softwarecapability.model-visualization
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-04T21:02:02.796Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: product.feature.links-by-element-id::serves::product.persona.architecture-reviewer
+  layerName: product
+  after:
+    source: product.feature.links-by-element-id
+    target: product.persona.architecture-reviewer
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-04T21:02:02.796Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: ux.view.architecture-view::realizes::product.feature.links-by-element-id
+  layerName: ux
+  after:
+    source: ux.view.architecture-view
+    target: product.feature.links-by-element-id
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T21:02:02.796Z
+  sequenceNumber: 7

@@ -169,7 +169,9 @@ the previous checkout's selection (`uiStore.clearCheckoutSelection`). Data hooks
 (annotations: `['annotations', project, checkout, elementId]`), so checkouts never share a cache entry. The CLI's
 link forms are read in `routes/checkoutLinks.ts`: `/#/p/<p>/c/<c>/` → Model view, `.../changesets/<id>[?element=<id>]`
 → that changeset (its change to the element selected, then `element` dropped), `.../elements/<id>` → Model view on
-that element (dotted id or UUID; a missing one says so). The token is in the fragment (`?token=` after the route);
+that element (dotted id or UUID; a missing one says so). `model/graph?node=` takes either too (#653): the router
+replaces a dotted id with `?layer=` + the UUID once the model is in (`?layer=` may be left out; `useDefaultSelection`
+waits for a selection), and `architecture/diagram?node=` / `?scope=` take a model element's id (#654, below). The token is in the fragment (`?token=` after the route);
 `main.tsx` stores and strips it at boot and on `popstate`/`hashchange` (a link pasted into an open tab). A bare `/`
 is the picker (`GET /api/projects`; one checkout in the farm opens directly); an old `/#/:section/:view` link opens
 the picker, which carries its page over (`?next=`-style `formatNext`/`parseNext`). The topbar's `CheckoutSwitcher`
@@ -335,7 +337,11 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   Model view through `navigateToElement`) and a footnote saying how much of the model the rules placed. State:
   `uiStore.c4Level` / `c4Scope` / `c4SelectedId` (not persisted), `showC4` (a navigation: bumps `navSeq`, so the
   router pushes) and `selectC4` (replaces). URL: `?level=` / `?scope=` / `?node=`; in this section `node` is a C4
-  element id, and the router returns early so it never reaches the Model selection. DrBot's context names the
+  element id, and the router returns early so it never reaches the Model selection. A link from the dr CLI's
+  `viewer_link` names them by MODEL element id (dotted id or UUID, `level` and `scope` optional): once the diagram is
+  settled, `ArchitectureCanvas` reads them through `data/c4/c4Link.ts` (`resolveC4Link`: `elementOf` / `anchorsOf`, then
+  the diagram that shows the box: person, system, external system on Context; container on Container; component on its
+  parent's Component diagram) and `restoreC4`s the result (no history push); an id it can't place is dropped as before. DrBot's context names the
   diagram and the selected box's model elements. Known model gaps it exposes: no ownership (which system an
   element belongs to) and no container membership in the spec. Not built yet: Deployment and Dynamic diagrams.
   **Changeset overlay** (slice 2): `?changeset=` ⇄ `uiStore.c4ChangesetId` (not persisted; separate from the

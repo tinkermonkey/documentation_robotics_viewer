@@ -10,6 +10,7 @@
  */
 
 import { test, expect } from './fixtures';
+import { dottedId } from '../../src/apps/embedded/data/modelGraph';
 import { gotoView, ROUTES, fetchModel, openLayer } from './helpers';
 
 /** The hash route's own search params (after the `?` inside the `#...` fragment —
@@ -61,6 +62,23 @@ test.describe('URL routing — left-panel selections', () => {
     await expect(page.getByTestId('inspector').getByTestId('inspector-id')).toHaveText(
       new RegExp(`^apm\\.${apmNode!.type}\\.[a-z0-9-]+$`),
     );
+  });
+
+  test('?node= takes an element\'s dotted id: it selects the element and the URL carries its layer and UUID (#653)', async ({
+    page,
+    request,
+  }) => {
+    const model = await fetchModel(request);
+    const apmNode = model.nodes.find((n) => n.layer_id === 'apm')!;
+    const dotted = dottedId(apmNode);
+
+    // No ?layer= either: an agent's link names the element alone.
+    await page.goto(`/${ROUTES.model}?node=${dotted}`);
+    await expect(page.getByTestId('app-shell')).toBeVisible();
+
+    await expect(page).toHaveURL(new RegExp(`[?&]node=${apmNode.id}(&|$)`));
+    await expect(page).toHaveURL(/[?&]layer=apm(&|$)/);
+    await expect(page.getByTestId('inspector').getByTestId('inspector-id')).toHaveText(dotted);
   });
 
   test('selecting a changeset updates the URL with ?changeset=', async ({ page }) => {

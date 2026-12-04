@@ -56,6 +56,17 @@ test.describe('Architecture view — C4 diagrams', () => {
     await expect(arrows.filter({ hasText: /Embedded Architecture Viewer depends on DR CLI Server/ })).toHaveCount(1);
   });
 
+  test('a link naming an element by its dotted id opens the diagram that shows it, with its box selected (#654)', async ({
+    page,
+  }) => {
+    // A sub-view, by the element id an agent knows: no level, no scope.
+    await gotoView(page, `${ROUTES.architecture}?node=ux.subview.changeset-inbox`);
+    await diagramAt(page, 'component');
+    await expect(card(page, 'Changeset Inbox')).toHaveClass(/c4-card--selected/);
+    await expect.poll(() => hashSearchParams(page.url()).get('scope')).toBe('ux.view.changesets-view');
+    expect(hashSearchParams(page.url()).get('level')).toBe('component');
+  });
+
   test('drills from a container into its UI components and down to Left Rail, and Back returns', async ({ page }) => {
     await gotoView(page, `${ROUTES.architecture}?level=container`);
     await diagramAt(page, 'container');

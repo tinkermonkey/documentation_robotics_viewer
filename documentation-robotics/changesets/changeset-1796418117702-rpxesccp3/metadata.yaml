@@ -1,0 +1,15 @@
+id: changeset-1796418117702-rpxesccp3
+name: links-by-element-id
+description: "Link forms by element id (#653, #654). `?node=` on the Model view accepts an element's dotted id as well as its UUID (the router reads it once the model is in and replaces it with layer + UUID); the Architecture view's `?node=` and `?scope=` accept a model element's dotted id or UUID and open the C4 diagram that shows its box (data/c4/c4Link.ts, through the C4 model's elementOf / anchorsOf). In scope: product.feature.links-by-element-id, application.applicationservice.c4-link-resolution. Done when: an agent's link `model/graph?node=api.operation.get-mcp` and `architecture/diagram?node=ux.subview.changeset-inbox` open the element and its box."
+created: 2026-12-04T21:01:57.711Z
+modified: 2026-12-04T21:02:02.797Z
+status: staged
+baseSnapshot: v2:sha256:ff917460af5534d9d6cdef47cd4aa3887876616051789d394107164ca9a1ef44
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 8
+  modifications: 0
+  deletions: 0
+lastSequence: 7
