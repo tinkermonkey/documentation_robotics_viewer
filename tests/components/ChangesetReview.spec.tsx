@@ -64,6 +64,10 @@ interface ServeOptions {
   deleteOnDiscard?: boolean;
   /** The detail's base drift (a dr CLI that reports it); omitted, an older dr CLI. */
   drift?: unknown;
+  /** A page after the first of the drift base changes: the detail read with `?driftOffset=` answers this drift. */
+  driftPage?: (offset: number, limit: number | null) => unknown;
+  /** More fields on the commit's result (a newer dr CLI: `drift`). */
+  commitExtra?: Record<string, unknown>;
   /** The commit answers only once this settles (a long commit in flight). */
   commitGate?: Promise<void>;
 }
@@ -90,8 +94,23 @@ function serve(opts: ServeOptions = {}): Server {
   const revision = opts.revision ?? 38;
   const server: Server = { puts: [], commits: [], discards: 0, review: () => review };
   mswServer.use(
-    http.get('*/api/projects/:project/checkouts/:checkout/changesets/:id', ({ params }) =>
-      opts.deleteOnDiscard && status === 'discarded'
+    http.get('*/api/projects/:project/checkouts/:checkout/changesets/:id', ({ params, request }) => {
+      const url = new URL(request.url);
+      const offset = url.searchParams.get('driftOffset');
+      const limit = url.searchParams.get('driftLimit');
+      if (opts.driftPage && offset !== null) {
+        return HttpResponse.json({
+          ...changesetDetail,
+          id: params.id,
+          status,
+          changes: opts.changes ?? FIXTURE,
+          revision,
+          unstaged: [],
+          review,
+          drift: opts.driftPage(Number(offset), limit === null ? null : Number(limit)),
+        });
+      }
+      return opts.deleteOnDiscard && status === 'discarded'
         ? HttpResponse.json({ error: 'Changeset not found' }, { status: 404 })
         : HttpResponse.json({
             ...changesetDetail,
@@ -109,8 +128,8 @@ function serve(opts: ServeOptions = {}): Server {
               : opts.actions
                 ? { drift: status === 'staged' && opts.purpose !== 'verification' ? NO_DRIFT : SETTLED_DRIFT }
                 : {}),
-          }),
-    ),
+          });
+    }),
     http.put('*/api/projects/:project/checkouts/:checkout/changesets/:id/review', async ({ request }) => {
       if (opts.legacy || opts.reviewMissing) return new HttpResponse('404 Not Found', { status: 404 });
       const body = (await request.json()) as { decisions: DecisionInput[] };
@@ -138,6 +157,7 @@ function serve(opts: ServeOptions = {}): Server {
         status,
         committed: 30 - dropped.length,
         ...(text ? { dropped, linksDeleted: 0 } : {}),
+        ...(opts.commitExtra ?? {}),
       });
     }),
     http.post('*/api/projects/:project/checkouts/:checkout/changesets/:id/discard', ({ params }) => {
@@ -1355,5 +1375,125 @@ describe('review — progress while Apply commits', () => {
     await user.click(screen.getByTestId('review-keep-rest'));
     await waitFor(() => expect(server.puts.length).toBeGreaterThan(0));
     await waitFor(() => expect(screen.queryByTestId('commit-progress')).not.toBeInTheDocument());
+  });
+});
+
+describe('review — drift detail (re-baselined, paged base changes, landed over drift)', () => {
+  const PLAN = { purpose: 'plan', actions: ['commit', 'discard'] };
+  const zero = { elementsAdded: 0, elementsRemoved: 0, elementsChanged: 0, relationshipsAdded: 0, relationshipsRemoved: 0 };
+  const LAND_MESSAGE = 'The base changed under 1 staged change; it landed over it.';
+  const OVERLAP = {
+    elements: [
+      { id: 'application.applicationservice.use-changesets', reason: 'changed-in-base', consequence: 'Landing overwrote the base edit.', resolve: 'Restage.' },
+    ],
+    relationships: [],
+  };
+  const baseChanges = (ids: string[], returned: number, nextOffset?: number) => ({
+    counts: { ...zero, elementsAdded: 3 },
+    elementsAdded: ids,
+    elementsRemoved: [],
+    elementsChanged: [],
+    relationshipsAdded: [],
+    relationshipsRemoved: [],
+    layers: ['api'],
+    truncated: nextOffset !== undefined,
+    page: {
+      offset: 0,
+      limit: 2,
+      totals: { ...zero, elementsAdded: 3 },
+      returned: { ...zero, elementsAdded: returned },
+      ...(nextOffset !== undefined ? { nextOffset, more: `Read on with driftOffset ${nextOffset}.` } : {}),
+    },
+  });
+  const drifted = (extra: Record<string, unknown>) => ({
+    state: 'drifted',
+    blocksCommit: false,
+    message: 'The base changed under 1 staged change.',
+    baseIndex: 'recorded',
+    overlapping: OVERLAP,
+    ...extra,
+  });
+
+  it('says a changeset was re-baselined, and that its overlaps remain (#650)', async () => {
+    serve({
+      ...PLAN,
+      drift: drifted({ rebaselined: { at: '2026-11-20T10:00:00Z', from: 'aaa', to: 'bbb', times: 2 }, baseChanges: baseChanges(['api.operation.one'], 1) }),
+    });
+    renderReview();
+    const note = await screen.findByTestId('drift-rebaselined');
+    expect(note).toHaveTextContent('Re-baselined 2 times');
+    expect(note).toHaveTextContent('counts from there');
+    expect(note).toHaveTextContent('clears no overlap');
+    // The overlap is still listed beside it.
+    expect(screen.getByTestId('drift-overlaps')).toHaveTextContent('application.applicationservice.use-changesets');
+  });
+
+  it('says it for content-free drift too, and drops a malformed one', async () => {
+    serve({
+      ...PLAN,
+      drift: { state: 'content-free', blocksCommit: false, message: 'Nothing staged against changed.', rebaselined: { at: '2026-11-20T10:00:00Z', from: 'aaa', times: 1 } },
+    });
+    renderReview();
+    expect(await screen.findByTestId('drift-rebaselined')).toHaveTextContent('Re-baselined once');
+  });
+
+  it('reads the rest of the base changes a page at a time until there are none (#651)', async () => {
+    const asked: [number, number | null][] = [];
+    serve({
+      ...PLAN,
+      drift: drifted({ baseChanges: baseChanges(['api.operation.one', 'api.operation.two'], 2, 2) }),
+      driftPage: (offset, limit) => {
+        asked.push([offset, limit]);
+        return drifted({ baseChanges: { ...baseChanges(['data-model.objectschema.three'], 1), page: { ...baseChanges([], 1).page, offset, limit: 2, returned: { ...zero, elementsAdded: 1 } }, layers: ['api', 'data-model'] } });
+      },
+    });
+    const user = userEvent.setup();
+    renderReview();
+    const section = await screen.findByTestId('drift-base-changes');
+    expect(section).toHaveTextContent('2 of 3');
+    await user.click(within(section).getByTestId('drift-show-more'));
+    await waitFor(() => expect(screen.queryByTestId('drift-show-more')).not.toBeInTheDocument());
+    // The next page was asked for where the first ended, at the same size.
+    expect(asked).toEqual([[2, 2]]);
+    // Its element is counted with the first page's, and nothing is cut any more.
+    const after = screen.getByTestId('drift-base-changes');
+    expect(after).toHaveTextContent('Data Model');
+    expect(within(after).queryByTestId('drift-truncated')).not.toBeInTheDocument();
+  });
+
+  it('says so when the next page cannot be read, and keeps what it has', async () => {
+    serve({ ...PLAN, drift: drifted({ baseChanges: baseChanges(['api.operation.one', 'api.operation.two'], 2, 2) }), driftPage: () => ({ nope: true }) });
+    const user = userEvent.setup();
+    renderReview();
+    await user.click(await screen.findByTestId('drift-show-more'));
+    expect(await screen.findByTestId('drift-show-more-error')).toHaveTextContent('Couldn');
+    expect(screen.getByTestId('drift-show-more')).toBeEnabled();
+    expect(screen.getByTestId('drift-truncated')).toBeInTheDocument();
+  });
+
+  it('shows what landing did about drift from the commit result (#652)', async () => {
+    serve({
+      ...PLAN,
+      review: keepAll(),
+      drift: drifted({}),
+      commitExtra: { drift: { message: LAND_MESSAGE, overlapping: OVERLAP } },
+    });
+    const user = userEvent.setup();
+    renderReview();
+    await user.click(await screen.findByTestId('changeset-apply-button'));
+    await user.click(await within(await screen.findByTestId('apply-confirm')).findByTestId('apply-confirm-button'));
+    const landed = await screen.findByTestId('applied-drift');
+    expect(landed).toHaveTextContent(LAND_MESSAGE);
+    expect(landed).toHaveTextContent('Landing overwrote the base edit.');
+  });
+
+  it('shows nothing about drift after an Apply that landed over none', async () => {
+    serve({ ...PLAN, review: keepAll() });
+    const user = userEvent.setup();
+    renderReview();
+    await user.click(await screen.findByTestId('changeset-apply-button'));
+    await user.click(await within(await screen.findByTestId('apply-confirm')).findByTestId('apply-confirm-button'));
+    expect(await screen.findByTestId('applied-result')).toBeInTheDocument();
+    expect(screen.queryByTestId('applied-drift')).not.toBeInTheDocument();
   });
 });

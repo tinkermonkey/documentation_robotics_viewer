@@ -10,7 +10,7 @@ import { layerLabel } from './domain';
 import { useUiStore } from './uiStore';
 import { LayerSwatch, plural } from './reviewParts';
 import { DriftNotChecked, DriftOverlapList } from './DriftNotice';
-import { driftTone, hasOverlaps, type ChangesetDrift } from '../data/changesetDrift';
+import { driftTone, hasOverlaps, type ChangesetDrift, type CommitDrift } from '../data/changesetDrift';
 import {
   countKinds,
   kindCountsLabel,
@@ -190,10 +190,19 @@ export interface AppliedResultProps {
   undecidedLanded?: number;
   /** Annotations staged in the changeset, which landed in the base annotations with it (#649). */
   annotationsLanded?: number;
+  /** What landing did about drift, from the commit's own result (a newer dr CLI; only this session's Apply has it). */
+  drift?: CommitDrift;
 }
 
 /** The changeset page once applied: what is in the model, by layer. */
-export function AppliedResult({ landed, leftOut, linksDeleted, undecidedLanded, annotationsLanded }: AppliedResultProps) {
+export function AppliedResult({
+  landed,
+  leftOut,
+  linksDeleted,
+  undecidedLanded,
+  annotationsLanded,
+  drift,
+}: AppliedResultProps) {
   const setView = useUiStore((s) => s.setView);
   const selectLayer = useUiStore((s) => s.selectLayer);
   const byLayer = landedByLayer(landed);
@@ -209,6 +218,14 @@ export function AppliedResult({ landed, leftOut, linksDeleted, undecidedLanded, 
           files in git.
           {linksDeleted ? ` ${plural(linksDeleted, 'link')} that still used deleted elements went with them.` : ''}
         </p>
+        {drift ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }} data-testid="applied-drift">
+            <span style={{ fontSize: 12.5, color: 'rgb(var(--canvas-fg-2))' }}>
+              <strong>Landed over drift.</strong> {drift.message}
+            </span>
+            <DriftOverlapList drift={{ overlapping: drift.overlapping }} />
+          </div>
+        ) : null}
         {annotationsLanded ? (
           <span className="drv-muted" style={{ fontSize: 12.5 }} data-testid="applied-annotations">
             {plural(annotationsLanded, 'annotation')} staged with it landed in{' '}

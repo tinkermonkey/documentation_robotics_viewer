@@ -64,6 +64,7 @@ import {
   isDriftError,
   isVerificationRecordRefusal,
   type ChangesetActionResult,
+  toActionResult,
   type ChangesetDetail,
 } from '../data/useChangesets';
 import { mutateWithBody, type ChangesetReviewState } from '../data/useChangesetReview';
@@ -500,7 +501,7 @@ function SummaryCard({
     setError(null);
     mutateWithBody(commit.mutate)(local ? undefined : model.apply.body, {
       onSuccess: (data) => {
-        const result = data as ChangesetActionResult;
+        const result = toActionResult(data);
         setSettled('apply');
         onResult(result, `Applied ${plural(result.committed ?? lands, 'change')} to the model`);
       },
@@ -545,7 +546,7 @@ function SummaryCard({
     mutateWithBody(discard.mutate)(undefined, {
       onSuccess: (data) => {
         setSettled('discard');
-        onResult(data as ChangesetActionResult, `Discarded ${detail.name}`);
+        onResult(toActionResult(data), `Discarded ${detail.name}`);
       },
       onError: (err) => setError(changesetActionErrorMessage(err)),
     });
@@ -783,6 +784,7 @@ export function ChangesetReviewPanel({
           // Verdicts kept in this browser are cleared on Apply, so only the server's record can say.
           undecidedLanded={review.mode === 'server' ? model.apply.undecided.length : undefined}
           annotationsLanded={landedAnnotations}
+          drift={result?.drift}
         />
       )}
       {detail.status === 'discarded' && (

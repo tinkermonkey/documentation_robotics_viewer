@@ -7,7 +7,7 @@
  * list of changeset summaries for the nav tree.
  */
 
-import { useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useQueries, useQueryClient } from '@tanstack/react-query';
 import {
   ApiError,
@@ -33,7 +33,16 @@ import {
   type ChangesetPurpose,
   type ChangesetScope,
 } from './changesetPurpose';
-import { toDrift, toDriftSummary, type ChangesetDrift, type ChangesetDriftSummary } from './changesetDrift';
+import {
+  mergeBaseChanges,
+  toCommitDrift,
+  toDrift,
+  toDriftSummary,
+  type ChangesetDrift,
+  type ChangesetDriftSummary,
+  type CommitDrift,
+  type DriftBaseChanges,
+} from './changesetDrift';
 
 /** Review progress the list reports per changeset (a dr CLI with changeset review). */
 export interface ChangesetReviewProgress {
@@ -267,6 +276,19 @@ export interface ChangesetActionResult {
   dropped?: number[];
   /** Blocking links deleted with their elements. */
   linksDeleted?: number;
+  /** Commit only: what landing did about drift, when it landed over some (a newer dr CLI; validated). */
+  drift?: CommitDrift;
+}
+
+/**
+ * The commit response as the viewer reads it: the shape above, with `drift`
+ * validated (a malformed one is dropped, never rendered).
+ */
+export function toActionResult(data: unknown): ChangesetActionResult {
+  const result = (data ?? {}) as ChangesetActionResult;
+  const { drift: wire, ...rest } = result as ChangesetActionResult & { drift?: unknown };
+  const drift = toCommitDrift(wire);
+  return { ...rest, ...(drift ? { drift } : {}) };
 }
 
 /**
@@ -406,4 +428,51 @@ export function useLocalReviewCounts(
     });
   });
   return out;
+}
+
+/**
+ * The drift base changes a detail shows, with the pages after the first on
+ * request (#651). The detail takes `?driftLimit=` and `?driftOffset=`: the
+ * first page arrives with the detail, and each `loadMore` reads the next one
+ * (`page.nextOffset`, at the same `limit`) and folds it in. What was read is
+ * dropped when the first page's counts change (a re-staged or re-baselined
+ * changeset), and a read that lands after that is ignored.
+ */
+export function useDriftBasePages(changesetId: string, first: DriftBaseChanges | undefined) {
+  const ref = useCheckoutRef();
+  const key = `${changesetId}:${JSON.stringify(first?.counts ?? null)}:${first?.page?.limit ?? ''}`;
+  const [more, setMore] = useState<{ key: string; changes: DriftBaseChanges } | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const shown = more && more.key === key ? more.changes : first;
+  const nextOffset = shown?.page?.nextOffset;
+  const limit = shown?.page?.limit;
+
+  const loadMore = useCallback(async () => {
+    if (!ref || !shown || nextOffset === undefined) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const raw = (await getApiClient().getapiprojectsprojectcheckoutscheckoutchangesetschangesetId(
+        ref.project,
+        ref.checkout,
+        changesetId,
+        { driftOffset: String(nextOffset), ...(limit !== undefined ? { driftLimit: String(limit) } : {}) },
+      )) as { drift?: unknown };
+      const next = toDrift(raw.drift)?.baseChanges;
+      if (!next) throw new Error('the server sent no further base changes');
+      setMore((current) => {
+        // Fold into what this key shows now: a read that finished after the base moved on is dropped.
+        const base = current && current.key === key ? current.changes : first;
+        return base ? { key, changes: mergeBaseChanges(base, next) } : current;
+      });
+    } catch (e) {
+      setError(changesetActionErrorMessage(e));
+    } finally {
+      setLoading(false);
+    }
+  }, [ref, shown, nextOffset, limit, changesetId, key, first]);
+
+  return { changes: shown, hasMore: nextOffset !== undefined, loadMore, loading, error };
 }

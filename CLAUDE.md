@@ -208,7 +208,10 @@ past slice 4B (not used).
   landing does, for the person) and `resolve` (how to revise the plan, for the agent), the drift adds
   `notChecked { elements, relationships, sentence }` and `rebaselined`, `baseChanges.page { offset, limit,
   totals, returned, nextOffset?, more? }` pages the lists (`?driftLimit=` / `?driftOffset=` on the detail), and
-  the commit result may carry `drift { message, overlapping? }`.
+  the commit result may carry `drift { message, overlapping? }`. The viewer shows all three: `rebaselined` (how
+  often and when; counts then run from the re-baselined base and no overlap is cleared) beside the overlaps, a
+  "Show more" that reads the next base-change page (`useDriftBasePages`, `?driftOffset=` = `page.nextOffset`, same
+  `limit`), and the commit result's `drift` on the applied card (`toActionResult` validates it).
 - `GET /api/changesets/:id/verification?against=<as-built id>` (dr CLI with documentation_robotics' verification
   route; older: a non-JSON 404) → `changeset_verify`'s report for the plan `:id` against an as-built changeset:
   per element / relationship `matched` (exact | probable), `divergent`, `missing`, `unverifiable`, `unplanned`,

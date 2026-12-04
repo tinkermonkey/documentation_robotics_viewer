@@ -18,6 +18,14 @@ Works with dr CLI 0.12.0.
   changeset; edits, resolves, deletes and replies of a staged annotation stay in its changeset. Needs dr CLI 0.12.0;
   an older CLI shows no staged annotations.
 
+- **A re-baselined changeset says so** (#650): the drift section notes how often and when the changeset was
+  re-baselined, that its base changes count from there, and that a re-baseline clears no overlap (the overlaps stay
+  listed).
+- **The rest of a drift's base changes can be read** (#651): when the server says the lists are a page, "Show more" reads
+  the next page (`?driftOffset=`) and adds it, so the per-layer counts firm up and the cut note goes away on the last page.
+- **The applied card shows what landing did about drift** (#652): when a commit lands over drift, its result's `drift`
+  (the message and each overlap with its consequence) is shown under the applied changes.
+
 ### Fixed
 - **The API client generator passes a body after the query** (found in #649): an operation with both a query and a body
   (the annotation writes now take `?changeset=`) had its generated React Query mutation hook send the body as the query.
