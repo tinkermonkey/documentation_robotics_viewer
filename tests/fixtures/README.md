@@ -8,7 +8,7 @@ time).
 |---|---|---|
 | `model.json` | `GET /api/model` | `{ nodes (285), links (445) }` |
 | `spec.json` | `GET /api/spec` | `schema-collection` (16 layer schemas) |
-| `spec-catalog.json` | derived from `GET /api/spec` (spec 0.16.0) | node type ids and `source\|predicate\|target` relationship triples only: what `data/c4/c4Rules.ts` is checked against. `spec.json` above is an older capture (0.8.4, no Product layer), so the C4 rule check needs this one |
+| `c4-mapping.json` | the dr CLI's `c4` mapping (`POST .../mappings/c4`) | recorded answers of the CLI's own engine, keyed by a hash of the model sent (ids made positional); see below |
 | `changesets.json` | `GET /api/changesets` | `{ version, changesets: { [id]: … } }` (3 changesets) |
 | `changeset-detail.json` | `GET /api/changesets/<first id>` | `{ id, name, stats, changes: [...] }` |
 
@@ -44,3 +44,18 @@ fixture drift or a transform regression is caught loudly).
 (taken from dr PR #1134 at dca7bf0f); `on` and `misconfigured` are written to
 the same schema. Credentials name where
 a key comes from (an environment variable or `tier1.json`), never its value.
+
+## The C4 mapping (`c4-mapping.json`)
+
+The viewer holds no C4 rule: the C4 reading of a model is the dr CLI's `c4` spec mapping, and the C4 tests
+replay recorded answers of the CLI's own engine (`tests/helpers/c4Mapped.ts`; msw serves them on the mapping
+routes). A test that builds a model with no recorded answer fails and says how to record it. Record against a
+`documentation_robotics` checkout whose `cli/` is built (`npm run build` there), in one worker so the writes
+don't race:
+
+```bash
+DR_CLI=~/path/to/documentation_robotics/cli RECORD_C4_MAPPING=1 npx vitest run --no-file-parallelism
+```
+
+Re-record every answer (delete `c4-mapping.json` first) when the CLI's mapping changes, and read the diff: it is
+what the new mapping does to the viewer's diagrams.

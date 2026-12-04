@@ -18,9 +18,9 @@ Infrastructure, platforms, systems, and technology components.
 | ------------------------- | ----- |
 | Elements                  | 26    |
 | Intra-Layer Relationships | 18    |
-| Inter-Layer Relationships | 6     |
+| Inter-Layer Relationships | 7     |
 | Inbound Relationships     | 3     |
-| Outbound Relationships    | 3     |
+| Outbound Relationships    | 4     |
 
 **Cross-Layer References**:
 
@@ -110,6 +110,7 @@ flowchart TB
 | -------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------- | ------------- | ------------ | ------------ | -------- |
 | `technology.systemsoftware.satisfies.motivation.constraint`          | `technology.systemsoftware.elk`                         | `motivation.constraint.browser-only-deployment`                     | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `technology.technologyservice.serves.api.openapidocument`            | `technology.technologyservice.dr-cli-rest-server`       | `api.openapidocument.dr-cli-visualization-server-open-api-document` | `api`         | `serves`     | many-to-many | medium   |
+| `technology.technologyservice.serves.application.applicationservice` | `technology.technologyservice.dr-cli-rest-server`       | `application.applicationservice.mapped-graph-client`                | `application` | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.application.applicationservice` | `technology.technologyservice.web-socket-model-service` | `application.applicationservice.commit-progress`                    | `application` | `serves`     | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`                       | `ux.view.architecture-view`                             | `technology.systemsoftware.elk`                                     | `technology`  | `depends-on` | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`                       | `ux.view.changesets-view`                               | `technology.systemsoftware.heimdall-ui`                             | `technology`  | `depends-on` | many-to-many | medium   |
@@ -593,6 +594,7 @@ HTTP compute service exposing the DR model management REST API; the embedded app
 | Type        | Related Element                                                     | Predicate     | Direction |
 | ----------- | ------------------------------------------------------------------- | ------------- | --------- |
 | inter-layer | `api.openapidocument.dr-cli-visualization-server-open-api-document` | `serves`      | outbound  |
+| inter-layer | `application.applicationservice.mapped-graph-client`                | `serves`      | outbound  |
 | intra-layer | `technology.technologyinterface.rest-https-interface`               | `assigned-to` | inbound   |
 | intra-layer | `technology.technologyprocess.vite-build-pipeline`                  | `realizes`    | inbound   |
 
@@ -619,4 +621,4 @@ Persistent WebSocket messaging service on the DR CLI server; delivers real-time 
 
 ---
 
-Generated: 2026-12-01T13:44:17.268Z | Model Version: 0.1.0
+Generated: 2026-12-04T14:57:22.864Z | Model Version: 0.1.0

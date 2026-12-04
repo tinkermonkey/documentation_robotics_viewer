@@ -1,0 +1,343 @@
+- type: add
+  elementId: application.applicationservice.mapped-graph-client
+  layerName: application
+  after:
+    id: 1a42e22f-3b4a-4266-b879-7a7e3494b82d
+    path: application.applicationservice.mapped-graph-client
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Mapped Graph Client
+    description: "`data/mapping/mappedGraph.ts` + `useMappedGraph`: reads a model through a spec mapping on the DR CLI, whatever the mapping (C4 is the first). `GET .../mappings/{id}` for the checkout's model (React Query, refetched when the model changes); `POST .../mappings/{id}` for a model the viewer builds itself, a changeset laid over the model or a plan beside what was built, cached per model payload. The wire types are declared here, from the CLI's `MappedGraph`. The rules and the engine are the CLI's: the viewer never applies a mapping."
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/data/mapping/mappedGraph.ts
+          symbol: fetchMappedGraph
+    metadata:
+      created_at: 2026-12-04T14:46:31.335Z
+      updated_at: 2026-12-04T14:46:31.335Z
+      version: 1
+  timestamp: 2026-12-04T14:46:31.347Z
+  sequenceNumber: 0
+- type: add
+  elementId: data-model.objectschema.mapped-graph
+  layerName: data-model
+  after:
+    id: e7f80cf2-8180-4b3a-8407-3b2c0e345c0f
+    path: data-model.objectschema.mapped-graph
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Mapped Graph
+    description: "The wire shape of a model read through a spec mapping: elements (id, kind, name, technology, parent, the ids of the model elements behind each, what was folded onto it), relationships (labels with counts, the links behind each, the rules that made it), the model-element to mapped-element indexes, what no rule placed, and the issues."
+    attributes:
+      type: object
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/data/mapping/mappedGraph.ts
+          symbol: MappedGraph
+    metadata:
+      created_at: 2026-12-04T14:46:31.335Z
+      updated_at: 2026-12-04T14:46:31.335Z
+      version: 1
+  timestamp: 2026-12-04T14:46:31.347Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: application.applicationservice.mapped-graph-client::realizes::product.feature.c4-architecture-diagrams
+  layerName: application
+  after:
+    source: application.applicationservice.mapped-graph-client
+    target: product.feature.c4-architecture-diagrams
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T14:46:31.347Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: application.applicationservice.mapped-graph-client::satisfies::motivation.requirement.architecture-reads-as-c4-diagrams
+  layerName: application
+  after:
+    source: application.applicationservice.mapped-graph-client
+    target: motivation.requirement.architecture-reads-as-c4-diagrams
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T14:46:31.347Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationservice.mapped-graph-client::accesses::data-model.objectschema.mapped-graph
+  layerName: application
+  after:
+    source: application.applicationservice.mapped-graph-client
+    target: data-model.objectschema.mapped-graph
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T14:46:31.347Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: application.applicationservice.c4-model-transform::accesses::data-model.objectschema.mapped-graph
+  layerName: application
+  after:
+    source: application.applicationservice.c4-model-transform
+    target: data-model.objectschema.mapped-graph
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T14:46:31.347Z
+  sequenceNumber: 6
+- type: update
+  elementId: application.applicationservice.c4-model-transform
+  layerName: application
+  before:
+    id: 28041603-690b-4ffd-a8a4-409b578995e4
+    path: application.applicationservice.c4-model-transform
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: C4 Model Transform
+    description: "data/c4/c4Rules.ts + c4Model.ts: a pure transform from the model (nodes and resolved links) to a C4 model. Rules are data keyed on spec type ids: element rules (type plus an attribute guard to a C4 kind: person, external system, container, component; application components, services, functions and processes, and the ux layer's views, sub-views and library components, are components), identity merges (a persona and the business role it references are one person; same-named actors and stakeholders one external system), containment (composes between application components, a view composing its sub-views and a library component composing another, a service under the component that realizes it, unowned components in the app container), folds (tests, features, schemas and API operations attach to the C4 element they cover) and relationship rules (keep, flip serves, skip structure, plus path-derived ones such as person uses what realizes a feature that serves them). Every C4 element and relationship keeps the dotted ids of its sources. Rules that name a type or relationship the loaded spec doesn't define are reported, not applied."
+    attributes: &a1
+      serviceType: synchronous
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/c4/c4Model.ts
+          symbol: buildC4Model
+    metadata: &a3
+      created_at: 2026-11-20T15:40:02.898Z
+      updated_at: 2026-11-20T15:40:02.898Z
+      version: 1
+  after:
+    id: 28041603-690b-4ffd-a8a4-409b578995e4
+    path: application.applicationservice.c4-model-transform
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: C4 Model Transform
+    description: "`data/c4/c4Model.ts`: the adapter from a mapped graph (the DR CLI's spec mapping `c4`, read by `Mapped Graph Client`) to the C4 model the diagrams draw. It makes the Maps the views need (element by id, children, model element to C4 element, what was folded where), names each source with the element it came from, and keeps the C4 kinds. The C4 rules (which model types are people, containers or components, what folds onto what, which arrows are derived) are the CLI's, in `spec/mappings/c4`, and maintained through Context Studio; the viewer has none. Every C4 element and relationship keeps the dotted ids of its sources."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-04T14:46:33.714Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: technology.technologyservice.dr-cli-rest-server::serves::application.applicationservice.mapped-graph-client
+  layerName: technology
+  after:
+    source: technology.technologyservice.dr-cli-rest-server
+    target: application.applicationservice.mapped-graph-client
+    predicate: serves
+    layer: technology
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T14:46:35.753Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: application.applicationservice.mapped-graph-client::serves::ux.view.architecture-view
+  layerName: application
+  after:
+    source: application.applicationservice.mapped-graph-client
+    target: ux.view.architecture-view
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T14:46:38.907Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: application.applicationservice.use-c4model::depends-on::application.applicationservice.mapped-graph-client
+  layerName: application
+  after:
+    source: application.applicationservice.use-c4model
+    target: application.applicationservice.mapped-graph-client
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T14:46:38.907Z
+  sequenceNumber: 10
+- type: delete
+  elementId: testing.testcasesketch.c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded
+  layerName: testing
+  before:
+    id: a47b49b1-af5b-4444-a461-45b2132604c7
+    path: testing.testcasesketch.c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: c4 rules against the spec > applies every rule when no spec is loaded
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Model.spec.ts
+          symbol: c4 rules against the spec > applies every rule when no spec is loaded
+    metadata:
+      created_at: 2026-11-20T16:44:30.646Z
+      updated_at: 2026-11-20T16:44:30.646Z
+      version: 1
+  timestamp: 2026-12-04T14:57:17.158Z
+  sequenceNumber: 12
+- type: relationship-delete
+  elementId: testing.testcasesketch.c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded::tests::application.applicationservice.c4-model-transform
+  layerName: testing
+  before:
+    source: testing.testcasesketch.c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded
+    target: application.applicationservice.c4-model-transform
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-12-04T14:57:17.166Z
+  sequenceNumber: 13
+- type: delete
+  elementId: testing.testcasesketch.c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-19cafe14
+  layerName: testing
+  before:
+    id: 96506b86-74e6-42e2-a6d5-82022c874176
+    path: testing.testcasesketch.c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-19cafe14
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: c4 rules against the spec > reads a catalog from an /api/spec payload, and reports what an older spec lacks
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Model.spec.ts
+          symbol: c4 rules against the spec > reads a catalog from an /api/spec payload, and reports what an older spec lacks
+    metadata:
+      created_at: 2026-11-20T16:44:30.646Z
+      updated_at: 2026-11-20T16:44:30.646Z
+      version: 1
+  timestamp: 2026-12-04T14:57:17.183Z
+  sequenceNumber: 14
+- type: relationship-delete
+  elementId: testing.testcasesketch.c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-19cafe14::tests::application.applicationservice.c4-model-transform
+  layerName: testing
+  before:
+    source: testing.testcasesketch.c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-19cafe14
+    target: application.applicationservice.c4-model-transform
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-12-04T14:57:17.191Z
+  sequenceNumber: 15
+- type: delete
+  elementId: testing.testcasesketch.c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out
+  layerName: testing
+  before:
+    id: f544a555-ca87-4097-b4ff-9866d875718f
+    path: testing.testcasesketch.c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: c4 rules against the spec > reports rules that name types the spec does not define, and leaves them out
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Model.spec.ts
+          symbol: c4 rules against the spec > reports rules that name types the spec does not define, and leaves them out
+    metadata:
+      created_at: 2026-11-20T16:44:30.646Z
+      updated_at: 2026-11-20T16:44:30.646Z
+      version: 1
+  timestamp: 2026-12-04T14:57:17.213Z
+  sequenceNumber: 16
+- type: relationship-delete
+  elementId: testing.testcasesketch.c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out::tests::application.applicationservice.c4-model-transform
+  layerName: testing
+  before:
+    source: testing.testcasesketch.c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out
+    target: application.applicationservice.c4-model-transform
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-12-04T14:57:17.222Z
+  sequenceNumber: 17
+- type: delete
+  elementId: testing.testcasesketch.c4-rules-against-the-spec-the-shipped-rules-name-only-what-the-current-spec-defines
+  layerName: testing
+  before:
+    id: 5c2f688b-c28a-4717-be10-e7dd6879c5f8
+    path: testing.testcasesketch.c4-rules-against-the-spec-the-shipped-rules-name-only-what-the-current-spec-defines
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: c4 rules against the spec > the shipped rules name only what the current spec defines
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4/c4Model.spec.ts
+          symbol: c4 rules against the spec > the shipped rules name only what the current spec defines
+    metadata:
+      created_at: 2026-11-20T16:44:30.646Z
+      updated_at: 2026-11-20T16:44:30.646Z
+      version: 1
+  timestamp: 2026-12-04T14:57:17.243Z
+  sequenceNumber: 18
+- type: relationship-delete
+  elementId: testing.testcasesketch.c4-rules-against-the-spec-the-shipped-rules-name-only-what-the-current-spec-defines::tests::application.applicationservice.c4-model-transform
+  layerName: testing
+  before:
+    source: testing.testcasesketch.c4-rules-against-the-spec-the-shipped-rules-name-only-what-the-current-spec-defines
+    target: application.applicationservice.c4-model-transform
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-12-04T14:57:17.253Z
+  sequenceNumber: 19
+- type: update
+  elementId: application.applicationservice.c4-model-transform
+  layerName: application
+  before:
+    id: 28041603-690b-4ffd-a8a4-409b578995e4
+    path: application.applicationservice.c4-model-transform
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: C4 Model Transform
+    description: "`data/c4/c4Model.ts`: the adapter from a mapped graph (the DR CLI's spec mapping `c4`, read by `Mapped Graph Client`) to the C4 model the diagrams draw. It makes the Maps the views need (element by id, children, model element to C4 element, what was folded where), names each source with the element it came from, and keeps the C4 kinds. The C4 rules (which model types are people, containers or components, what folds onto what, which arrows are derived) are the CLI's, in `spec/mappings/c4`, and maintained through Context Studio; the viewer has none. Every C4 element and relationship keeps the dotted ids of its sources."
+    attributes: &a4
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/c4/c4Model.ts
+          symbol: buildC4Model
+    metadata: &a5
+      created_at: 2026-11-20T15:40:02.898Z
+      updated_at: 2026-11-20T15:40:02.898Z
+      version: 1
+  after:
+    id: 28041603-690b-4ffd-a8a4-409b578995e4
+    path: application.applicationservice.c4-model-transform
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: C4 Model Transform
+    description: "`data/c4/c4Model.ts`: the adapter from a mapped graph (the DR CLI's spec mapping `c4`, read by `Mapped Graph Client`) to the C4 model the diagrams draw. It makes the Maps the views need (element by id, children, model element to C4 element, what was folded where), names each source with the element it came from, and keeps the C4 kinds. The C4 rules (which model types are people, containers or components, what folds onto what, which arrows are derived) are the CLI's, in `spec/mappings/c4`, and maintained through Context Studio; the viewer has none. Every C4 element and relationship keeps the dotted ids of its sources."
+    attributes: *a4
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/c4/c4Model.ts
+          symbol: buildC4Model
+        - file: src/apps/embedded/data/c4/c4Model.ts
+          symbol: c4FromMapped
+    metadata: *a5
+  timestamp: 2026-12-04T14:57:18.029Z
+  sequenceNumber: 20

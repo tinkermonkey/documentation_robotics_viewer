@@ -34,7 +34,8 @@ vi.mock('@/apps/embedded/data/c4/c4Layout', async (original) => {
 
 import { ArchitectureCanvas } from '@/apps/embedded/ui/ArchitectureCanvas';
 import { useUiStore } from '@/apps/embedded/ui/uiStore';
-import { buildC4Model, C4_SYSTEM_ID } from '@/apps/embedded/data/c4/c4Model';
+import { C4_SYSTEM_ID } from '@/apps/embedded/data/c4/c4Model';
+import { buildC4Model } from '../helpers/c4Mapped';
 import { buildC4View, defaultComponentScope } from '@/apps/embedded/data/c4/c4Views';
 import type { ModelPayload } from '@/apps/embedded/data/useModel';
 import { http, HttpResponse } from 'msw';

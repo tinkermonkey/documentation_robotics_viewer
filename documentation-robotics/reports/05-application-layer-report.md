@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 76    |
-| Intra-Layer Relationships | 131   |
-| Inter-Layer Relationships | 1106  |
-| Inbound Relationships     | 878   |
-| Outbound Relationships    | 228   |
+| Elements                  | 77    |
+| Intra-Layer Relationships | 132   |
+| Inter-Layer Relationships | 1108  |
+| Inbound Relationships     | 875   |
+| Outbound Relationships    | 233   |
 
 **Cross-Layer References**:
 
@@ -78,6 +78,7 @@ Application components, services, and interactions.
 | `application.applicationservice.layer-domain-palette`            | `applicationservice`   | 5             |
 | `application.applicationservice.layered-reach`                   | `applicationservice`   | 2             |
 | `application.applicationservice.load-state`                      | `applicationservice`   | 1             |
+| `application.applicationservice.mapped-graph-client`             | `applicationservice`   | 1             |
 | `application.applicationservice.markdown-excerpt`                | `applicationservice`   | 0             |
 | `application.applicationservice.model-graph-transform`           | `applicationservice`   | 9             |
 | `application.applicationservice.nav-tree-changeset-groups`       | `applicationservice`   | 1             |
@@ -94,7 +95,7 @@ Application components, services, and interactions.
 | `application.applicationservice.structural-predicate-classifier` | `applicationservice`   | 1             |
 | `application.applicationservice.type-bands`                      | `applicationservice`   | 2             |
 | `application.applicationservice.use-annotations`                 | `applicationservice`   | 1             |
-| `application.applicationservice.use-c4model`                     | `applicationservice`   | 9             |
+| `application.applicationservice.use-c4model`                     | `applicationservice`   | 10            |
 | `application.applicationservice.use-changeset-review`            | `applicationservice`   | 6             |
 | `application.applicationservice.use-changesets`                  | `applicationservice`   | 7             |
 | `application.applicationservice.use-cli-version`                 | `applicationservice`   | 3             |
@@ -209,6 +210,7 @@ flowchart TB
 | `application.applicationservice.realizes.product.feature`                            | `application.applicationservice.c4-diagram-marks`                                                                                                      | `product.feature.c4-changeset-overlay`                              | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`                            | `application.applicationservice.c4-diagram-marks`                                                                                                      | `product.feature.c4-plan-vs-as-built`                               | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                    | `application.applicationservice.c4-model-transform`                                                                                                    | `data-model.objectschema.c4-model`                                  | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`                    | `application.applicationservice.c4-model-transform`                                                                                                    | `data-model.objectschema.mapped-graph`                              | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                    | `application.applicationservice.c4-model-transform`                                                                                                    | `data-model.objectschema.plan-verification`                         | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`                   | `application.applicationservice.c4-model-transform`                                                                                                    | `business.businessservice.architecture-model-visualization`         | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`                            | `application.applicationservice.c4-model-transform`                                                                                                    | `product.feature.c4-architecture-diagrams`                          | `product`     | `realizes`   | many-to-many | medium   |
@@ -299,6 +301,10 @@ flowchart TB
 | `application.applicationservice.serves.ux.view`                                      | `application.applicationservice.layered-reach`                                                                                                         | `ux.view.inspector-drawer`                                          | `ux`          | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`                                      | `application.applicationservice.load-state`                                                                                                            | `ux.view.model-view`                                                | `ux`          | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`                                      | `application.applicationservice.load-state`                                                                                                            | `ux.view.schema-view`                                               | `ux`          | `serves`     | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`                    | `application.applicationservice.mapped-graph-client`                                                                                                   | `data-model.objectschema.mapped-graph`                              | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`                            | `application.applicationservice.mapped-graph-client`                                                                                                   | `product.feature.c4-architecture-diagrams`                          | `product`     | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`                    | `application.applicationservice.mapped-graph-client`                                                                                                   | `motivation.requirement.architecture-reads-as-c4-diagrams`          | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view`                                      | `application.applicationservice.mapped-graph-client`                                                                                                   | `ux.view.architecture-view`                                         | `ux`          | `serves`     | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`                   | `application.applicationservice.markdown-excerpt`                                                                                                      | `business.businessservice.changeset-review`                         | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`                   | `application.applicationservice.model-graph-transform`                                                                                                 | `business.businessservice.architecture-model-visualization`         | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`                 | `application.applicationservice.model-graph-transform`                                                                                                 | `product.softwarecapability.model-visualization`                    | `product`     | `realizes`   | many-to-many | medium   |
@@ -399,6 +405,7 @@ flowchart TB
 | `fbd68c51-36fa-48ef-b381-5599d2678a90-serves-83c81f34-4376-4ff9-8fb4-98f3ecbc6d68`   | `fbd68c51-36fa-48ef-b381-5599d2678a90`                                                                                                                 | `83c81f34-4376-4ff9-8fb4-98f3ecbc6d68`                              | `business`    | `serves`     | unknown      | unknown  |
 | `navigation.route.uses.application.applicationservice`                               | `navigation.route.checkout-shell-route`                                                                                                                | `application.applicationservice.checkout-scope`                     | `application` | `uses`       | many-to-many | medium   |
 | `navigation.route.uses.application.applicationservice`                               | `navigation.route.checkout-shell-route`                                                                                                                | `application.applicationservice.history-policy`                     | `application` | `uses`       | many-to-many | medium   |
+| `technology.technologyservice.serves.application.applicationservice`                 | `technology.technologyservice.dr-cli-rest-server`                                                                                                      | `application.applicationservice.mapped-graph-client`                | `application` | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.application.applicationservice`                 | `technology.technologyservice.web-socket-model-service`                                                                                                | `application.applicationservice.commit-progress`                    | `application` | `serves`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.annotations-mutations-invalidate-refetch-create-adds-an-annotation-and-the-element-list-refetches-2bad9889`                    | `application.applicationservice.use-annotations`                    | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.annotations-mutations-invalidate-refetch-delete-removes-an-annotation-and-the-list-refetches-cdc2828e`                         | `application.applicationservice.use-annotations`                    | `application` | `tests`      | many-to-many | medium   |
@@ -540,10 +547,6 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.c4-model-relationships-turns-serves-round-so-every-arrow-reads-as-a-use`                                                       | `application.applicationservice.c4-model-transform`                 | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.c4-plan-comparison-never-offers-to-compare-a-plan-with-an-as-built-changeset-that-isnt-its-own-69e914fd`                       | `application.applicationservice.c4-plan-comparison`                 | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.c4-plan-comparison-the-changeset-bar-offers-the-comparison-for-a-plan-with-a-verification-record-a60e1aaa`                     | `application.applicationservice.c4-plan-comparison`                 | `application` | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded`                                                           | `application.applicationservice.c4-model-transform`                 | `application` | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-19cafe14`                    | `application.applicationservice.c4-model-transform`                 | `application` | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out`                          | `application.applicationservice.c4-model-transform`                 | `application` | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.c4-rules-against-the-spec-the-shipped-rules-name-only-what-the-current-spec-defines`                                           | `application.applicationservice.c4-model-transform`                 | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.c4-views-levels-container-the-containers-inside-the-system-boundary`                                                           | `application.applicationservice.c4-view-scoping`                    | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.c4-views-levels-context-the-system-as-one-box-with-every-person-and-external-system`                                           | `application.applicationservice.c4-view-scoping`                    | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.c4-views-levels-keeps-technology-elements-out-of-context-and-container-diagrams`                                               | `application.applicationservice.c4-view-scoping`                    | `application` | `tests`      | many-to-many | medium   |
@@ -1780,7 +1783,7 @@ ui/c4DiagramMarks.ts: one mark resolution for a C4 box or arrow (cardMark / edge
 
 **Type**: `applicationservice`
 
-data/c4/c4Rules.ts + c4Model.ts: a pure transform from the model (nodes and resolved links) to a C4 model. Rules are data keyed on spec type ids: element rules (type plus an attribute guard to a C4 kind: person, external system, container, component; application components, services, functions and processes, and the ux layer's views, sub-views and library components, are components), identity merges (a persona and the business role it references are one person; same-named actors and stakeholders one external system), containment (composes between application components, a view composing its sub-views and a library component composing another, a service under the component that realizes it, unowned components in the app container), folds (tests, features, schemas and API operations attach to the C4 element they cover) and relationship rules (keep, flip serves, skip structure, plus path-derived ones such as person uses what realizes a feature that serves them). Every C4 element and relationship keeps the dotted ids of its sources. Rules that name a type or relationship the loaded spec doesn't define are reported, not applied.
+`data/c4/c4Model.ts`: the adapter from a mapped graph (the DR CLI's spec mapping `c4`, read by `Mapped Graph Client`) to the C4 model the diagrams draw. It makes the Maps the views need (element by id, children, model element to C4 element, what was folded where), names each source with the element it came from, and keeps the C4 kinds. The C4 rules (which model types are people, containers or components, what folds onto what, which arrows are derived) are the CLI's, in `spec/mappings/c4`, and maintained through Context Studio; the viewer has none. Every C4 element and relationship keeps the dotted ids of its sources.
 
 #### Attributes
 
@@ -1793,6 +1796,7 @@ data/c4/c4Rules.ts + c4Model.ts: a pure transform from the model (nodes and reso
 | Type        | Related Element                                                                                                                       | Predicate    | Direction |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `data-model.objectschema.c4-model`                                                                                                    | `accesses`   | outbound  |
+| inter-layer | `data-model.objectschema.mapped-graph`                                                                                                | `accesses`   | outbound  |
 | inter-layer | `data-model.objectschema.plan-verification`                                                                                           | `accesses`   | outbound  |
 | inter-layer | `business.businessservice.architecture-model-visualization`                                                                           | `realizes`   | outbound  |
 | inter-layer | `product.feature.c4-architecture-diagrams`                                                                                            | `realizes`   | outbound  |
@@ -1815,10 +1819,6 @@ data/c4/c4Rules.ts + c4Model.ts: a pure transform from the model (nodes and reso
 | inter-layer | `testing.testcasesketch.c4-model-relationships-folds-what-is-not-a-c4-element-onto-the-one-it-tests-or-references-and-31f28e39`       | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-model-relationships-keeps-the-source-ids-of-every-element-and-relationship`                                | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-model-relationships-turns-serves-round-so-every-arrow-reads-as-a-use`                                      | `tests`      | inbound   |
-| inter-layer | `testing.testcasesketch.c4-rules-against-the-spec-applies-every-rule-when-no-spec-is-loaded`                                          | `tests`      | inbound   |
-| inter-layer | `testing.testcasesketch.c4-rules-against-the-spec-reads-a-catalog-from-an-api-spec-payload-and-reports-what-an-older-spec-19cafe14`   | `tests`      | inbound   |
-| inter-layer | `testing.testcasesketch.c4-rules-against-the-spec-reports-rules-that-name-types-the-spec-does-not-define-and-leaves-them-out`         | `tests`      | inbound   |
-| inter-layer | `testing.testcasesketch.c4-rules-against-the-spec-the-shipped-rules-name-only-what-the-current-spec-defines`                          | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-views-lifting-caps-the-outside-of-a-component-diagram-at-the-most-linked-and-says-how-many-it-f2c645dc`    | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-views-lifting-merges-several-links-between-one-pair-into-one-arrow-with-a-count-and-its-labels`            | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-views-scope-falls-back-to-the-default-container-for-an-unknown-or-part-less-scope`                         | `tests`      | inbound   |
@@ -2904,6 +2904,31 @@ Whole-model heimdall-ui layered index and the inspector's followed-across-layers
 | inter-layer | `testing.testcasesketch.nav-tree-first-load-shows-no-architecture-or-containers-count-until-the-model-and-spec-answer`               | `tests`      | inbound   |
 | intra-layer | `application.applicationservice.use-cli-version`                                                                                     | `depends-on` | inbound   |
 
+### Mapped Graph Client {#mapped-graph-client}
+
+**ID**: `application.applicationservice.mapped-graph-client`
+
+**Type**: `applicationservice`
+
+`data/mapping/mappedGraph.ts` + `useMappedGraph`: reads a model through a spec mapping on the DR CLI, whatever the mapping (C4 is the first). `GET .../mappings/\{id\}` for the checkout's model (React Query, refetched when the model changes); `POST .../mappings/\{id\}` for a model the viewer builds itself, a changeset laid over the model or a plan beside what was built, cached per model payload. The wire types are declared here, from the CLI's `MappedGraph`. The rules and the engine are the CLI's: the viewer never applies a mapping.
+
+#### Attributes
+
+| Name        | Value       |
+| ----------- | ----------- |
+| serviceType | synchronous |
+
+#### Relationships
+
+| Type        | Related Element                                            | Predicate    | Direction |
+| ----------- | ---------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `data-model.objectschema.mapped-graph`                     | `accesses`   | outbound  |
+| inter-layer | `product.feature.c4-architecture-diagrams`                 | `realizes`   | outbound  |
+| inter-layer | `motivation.requirement.architecture-reads-as-c4-diagrams` | `satisfies`  | outbound  |
+| inter-layer | `ux.view.architecture-view`                                | `serves`     | outbound  |
+| inter-layer | `technology.technologyservice.dr-cli-rest-server`          | `serves`     | inbound   |
+| intra-layer | `application.applicationservice.use-c4model`               | `depends-on` | inbound   |
+
 ### Markdown Excerpt {#markdown-excerpt}
 
 **ID**: `application.applicationservice.markdown-excerpt`
@@ -3574,6 +3599,7 @@ data/c4/useC4Model.ts: the loaded model as a C4 model, built once per /api/model
 | intra-layer | `application.applicationservice.c4-plan-comparison`                                                                                  | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.c4-view-scoping`                                                                                     | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.changeset-model-overlay`                                                                             | `depends-on` | outbound  |
+| intra-layer | `application.applicationservice.mapped-graph-client`                                                                                 | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.plan-verification`                                                                                   | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.use-model`                                                                                           | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.use-spec`                                                                                            | `depends-on` | outbound  |
@@ -4015,4 +4041,4 @@ Manages the persistent WebSocket connection to the DR CLI's central process (/ws
 
 ---
 
-Generated: 2026-12-01T13:16:06.104Z | Model Version: 0.1.0
+Generated: 2026-12-04T14:57:22.864Z | Model Version: 0.1.0

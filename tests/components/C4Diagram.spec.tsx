@@ -11,7 +11,7 @@ import type { GraphViewportHandle } from '@tinkermonkey/heimdall-ui';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 
 import { C4Diagram, C4_DWELL_MS, nearestCard } from '@/apps/embedded/ui/C4Diagram';
-import { buildC4Model } from '@/apps/embedded/data/c4/c4Model';
+import { buildC4Model } from '../helpers/c4Mapped';
 import { buildC4View, type C4View } from '@/apps/embedded/data/c4/c4Views';
 import { C4_CARD, type C4Layout } from '@/apps/embedded/data/c4/c4Layout';
 import { ref, sampleModel } from '../unit/c4/fixture';

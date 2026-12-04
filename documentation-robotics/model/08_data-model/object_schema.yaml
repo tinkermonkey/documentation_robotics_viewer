@@ -701,3 +701,22 @@ data-model.objectschema.graph-move:
     created_at: 2026-11-24T15:09:51.899Z
     updated_at: 2026-11-24T15:09:51.899Z
     version: 1
+data-model.objectschema.mapped-graph:
+  id: e7f80cf2-8180-4b3a-8407-3b2c0e345c0f
+  path: data-model.objectschema.mapped-graph
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Mapped Graph
+  description: "The wire shape of a model read through a spec mapping: elements (id, kind, name, technology, parent, the ids of the model elements behind each, what was folded onto it), relationships (labels with counts, the links behind each, the rules that made it), the model-element to mapped-element indexes, what no rule placed, and the issues."
+  attributes:
+    type: object
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/mapping/mappedGraph.ts
+        symbol: MappedGraph
+  metadata:
+    created_at: 2026-12-04T14:46:31.335Z
+    updated_at: 2026-12-04T14:46:31.335Z
+    version: 1

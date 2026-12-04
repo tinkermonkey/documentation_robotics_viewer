@@ -6,7 +6,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { buildC4Model, C4_SYSTEM_ID } from '@/apps/embedded/data/c4/c4Model';
+import { C4_SYSTEM_ID } from '@/apps/embedded/data/c4/c4Model';
+import { buildC4Model } from '../../helpers/c4Mapped';
 import { buildC4View, type C4View } from '@/apps/embedded/data/c4/c4Views';
 import { C4_CARD, type C4Layout } from '@/apps/embedded/data/c4/c4Layout';
 import {

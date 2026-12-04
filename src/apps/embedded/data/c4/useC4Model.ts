@@ -1,64 +1,58 @@
 /**
  * useC4Model — the loaded model as a C4 model, and one view of it laid out.
  *
- * The C4 model is built once per `/api/model` payload and spec, and shared by
- * everything that reads it (the Architecture canvas, the nav tree, DrBot's
- * context). Each `useModel()` / `useSpec()` caller derives its own objects, so
- * the caches are keyed on what they all share: the payload's `nodes` array and
- * the raw spec React Query hands out. A refetch that changes the model
- * rebuilds it and nothing else does.
+ * The C4 reading is the dr CLI's (the `c4` spec mapping): the checkout's model
+ * is read with `GET .../mappings/c4` and adapted by `c4FromMapped`, once per
+ * answer and model payload and shared by everything that reads it (the
+ * Architecture canvas, the nav tree, DrBot's context). While the answer is on
+ * its way the model is the system alone (`isLoading`).
  *
  * `useC4Overlay` lays a changeset (the view's `?changeset=`) over it: the
- * model with the changeset applied (staged) or reverted (applied), rebuilt as a
- * C4 model and diffed against the other side (`c4Diff.ts`). Cached per model
- * payload, spec and changeset payload, so every caller shares one diff.
+ * model with the changeset applied (staged) or reverted (applied) is built here
+ * (`overlayModel`), read through the same mapping (`POST`), and diffed against
+ * the other side (`c4Diff.ts`). Cached per base model and changeset revision, so
+ * every caller shares one request and one diff.
  *
  * `useC4PlanComparison` compares a plan with an as-built changeset (the view's
  * `?changeset=` + `?built=`): the model as the plan leaves it with the as-built
- * laid over it, and the dr CLI's plan verification lifted onto it
- * (`c4PlanCompare.ts`).
+ * laid over it, read the same way, and the dr CLI's plan verification lifted onto
+ * it (`c4PlanCompare.ts`).
  */
 
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useModel, type ModelDerived } from '../useModel';
-import { useSpec } from '../useSpec';
 import { useChangeset, type ChangesetDetail } from '../useChangesets';
 import { overlayModel, type OverlayMode, type OverlayTrace } from '../modelOverlay';
-import { buildC4Model, type C4Model } from './c4Model';
+import { useMappedGraph, useMappedModel } from '../mapping/useMappedGraph';
+import type { MappedGraph } from '../mapping/mappedGraph';
+import { EMPTY_C4_MODEL, c4FromMapped, type C4Model } from './c4Model';
 import { diffC4, unionC4, type C4Diff } from './c4Diff';
-import { specCatalog, type SpecCatalog } from './c4Rules';
 import { c4ViewKey, type C4View } from './c4Views';
 import { layoutC4View, type C4Layout } from './c4Layout';
 import { compareC4Plan, type C4PlanComparison } from './c4PlanCompare';
 import { usePlanVerification, type PlanVerificationView } from '../usePlanVerification';
 
-/** Keyed on the payload's `nodes` array: shared by every `useModel()` caller, new on a refetch. */
-const built = new WeakMap<object, { catalog: SpecCatalog | null; model: C4Model }>();
-const catalogs = new WeakMap<object, SpecCatalog | null>();
+/** The mapping the Architecture view reads. */
+export const C4_MAPPING_ID = 'c4';
 
-/** The C4 model of `model` under `catalog`, built at most once per pair. */
-export function c4ModelFor(model: ModelDerived, catalog: SpecCatalog | null): C4Model {
-  const hit = built.get(model.nodes);
-  if (hit && hit.catalog === catalog) return hit.model;
-  const c4 = buildC4Model(model, { catalog });
-  built.set(model.nodes, { catalog, model: c4 });
+/** Keyed on the mapped graph: the C4 model of it, for one model payload. */
+const built = new WeakMap<MappedGraph, { nodes: object; model: C4Model }>();
+
+/** The C4 model of `graph` (read from `model`), built at most once per pair. */
+export function c4ModelFor(graph: MappedGraph, model: Pick<ModelDerived, 'nodes' | 'links'>): C4Model {
+  const hit = built.get(graph);
+  if (hit && hit.nodes === model.nodes) return hit.model;
+  const c4 = c4FromMapped(graph, model);
+  built.set(graph, { nodes: model.nodes, model: c4 });
   return c4;
 }
 
-/** The spec catalog of `spec`, built once per spec payload. */
-function catalogFor(spec: Parameters<typeof specCatalog>[0]): SpecCatalog | null {
-  if (!spec || typeof spec !== 'object') return specCatalog(spec);
-  if (!catalogs.has(spec)) catalogs.set(spec, specCatalog(spec));
-  return catalogs.get(spec) ?? null;
-}
-
 export function useC4Model() {
-  const { derived, isLoading, isError } = useModel();
-  const { raw: spec } = useSpec();
-  const catalog = useMemo(() => catalogFor(spec), [spec]);
-  const model = useMemo(() => c4ModelFor(derived, catalog), [derived, catalog]);
-  return { model, isLoading, isError };
+  const { derived, isLoading: modelLoading, isError: modelError } = useModel();
+  const { graph, isLoading, error } = useMappedGraph(C4_MAPPING_ID);
+  const model = useMemo(() => (graph ? c4ModelFor(graph, derived) : EMPTY_C4_MODEL), [graph, derived]);
+  return { model, isLoading: modelLoading || isLoading, isError: modelError || !!error };
 }
 
 /**
@@ -103,30 +97,25 @@ export function overlayModeOf(status: string | undefined): OverlayMode | null {
   return null;
 }
 
-/** Keyed on the model payload's `nodes`, then the changeset id; a hit needs the same spec and changes payload. */
-const overlays = new WeakMap<object, Map<string, { catalog: SpecCatalog | null; changes: object; overlay: C4Overlay }>>();
-
-/** The C4 overlay of `detail` over `model`, built once per model payload, spec and changeset payload. */
-export function c4OverlayFor(
-  model: ModelDerived,
-  catalog: SpecCatalog | null,
-  detail: Pick<ChangesetDetail, 'id' | 'status' | 'changes'>,
-): C4Overlay | null {
-  const mode = overlayModeOf(detail.status);
-  if (!mode) return null;
-  const byId = overlays.get(model.nodes) ?? overlays.set(model.nodes, new Map()).get(model.nodes)!;
-  const hit = byId.get(detail.id);
-  if (hit && hit.catalog === catalog && hit.changes === detail.changes) return hit.overlay;
-
-  const current = c4ModelFor(model, catalog);
-  const { model: other, trace } = overlayModel(model, detail.changes, mode);
-  const otherC4 = c4ModelFor(other, catalog);
-  const base = mode === 'apply' ? current : otherC4;
-  const after = mode === 'apply' ? otherC4 : current;
+/** The overlay of a changeset: `current` is the model as loaded, `other` the same model with the changeset applied or reverted. Pure. */
+export function c4OverlayOf(mode: OverlayMode, current: C4Model, other: C4Model, trace: OverlayTrace): C4Overlay {
+  const base = mode === 'apply' ? current : other;
+  const after = mode === 'apply' ? other : current;
   const diff = diffC4(base, after, trace);
-  const overlay: C4Overlay = { mode, base, after, diff, union: unionC4(base, after, diff), trace };
-  byId.set(detail.id, { catalog, changes: detail.changes, overlay });
-  return overlay;
+  return { mode, base, after, diff, union: unionC4(base, after, diff), trace };
+}
+
+/** Keyed on the model payload's `nodes`, then the changeset id; a hit needs the same changes payload. */
+const overlayModels = new WeakMap<object, Map<string, { changes: object; mode: OverlayMode; result: ReturnType<typeof overlayModel> }>>();
+
+/** `model` with `detail` laid over it (or reverted from it), built once per model payload and changeset payload. */
+export function overlayModelFor(model: ModelDerived, detail: Pick<ChangesetDetail, 'id' | 'changes'>, mode: OverlayMode) {
+  const byId = overlayModels.get(model.nodes) ?? overlayModels.set(model.nodes, new Map()).get(model.nodes)!;
+  const hit = byId.get(detail.id);
+  if (hit && hit.changes === detail.changes && hit.mode === mode) return hit.result;
+  const result = overlayModel(model, detail.changes, mode);
+  byId.set(detail.id, { changes: detail.changes, mode, result });
+  return result;
 }
 
 export interface C4OverlayState {
@@ -146,22 +135,29 @@ export interface C4OverlayState {
 /** The changeset `changesetId` (the view's `uiStore.c4ChangesetId`) laid over the loaded model's C4 model. */
 export function useC4Overlay(changesetId: string | null): C4OverlayState {
   const { derived, isLoading: modelLoading } = useModel();
-  const { raw: spec } = useSpec();
-  const catalog = useMemo(() => catalogFor(spec), [spec]);
+  const { model: current, isLoading: currentLoading, isError: currentError } = useC4Model();
   const { detail, isLoading, error } = useChangeset(changesetId);
   // The query is per id: a new id has no detail until its own payload arrives.
-  const current = changesetId ? detail : null;
+  const loaded = changesetId ? detail : null;
+  const mode = overlayModeOf(loaded?.status);
+  const key = changesetId ? `${changesetId}@${loaded?.revision ?? ''}:${loaded?.modified ?? ''}` : '';
+
+  const other = useMemo(
+    () => (loaded && mode && !modelLoading ? overlayModelFor(derived, loaded, mode) : null),
+    [loaded, mode, derived, modelLoading],
+  );
+  const mapped = useMappedModel(C4_MAPPING_ID, derived, other?.model ?? null, `overlay:${key}`);
   const overlay = useMemo(
-    () => (current && !modelLoading ? c4OverlayFor(derived, catalog, current) : null),
-    [current, derived, catalog, modelLoading],
+    () => (other && mode && mapped.graph && !currentLoading ? c4OverlayOf(mode, current, c4ModelFor(mapped.graph, other.model), other.trace) : null),
+    [other, mode, mapped.graph, current, currentLoading],
   );
   return {
     changesetId,
-    detail: current,
+    detail: loaded,
     overlay,
-    isLoading: !!changesetId && (isLoading || modelLoading),
-    error: changesetId ? error : null,
-    key: changesetId ? `${changesetId}@${current?.revision ?? ''}:${current?.modified ?? ''}` : '',
+    isLoading: !!changesetId && (isLoading || modelLoading || currentLoading || mapped.isLoading),
+    error: changesetId ? (error ?? mapped.error ?? (currentError ? new Error('The model could not be read through the C4 mapping.') : null)) : null,
+    key,
   };
 }
 
@@ -199,44 +195,45 @@ export function comparisonModel(
   return asBuilt.status === 'staged' ? overlayModel(planned, asBuilt.changes, 'apply').model : planned;
 }
 
-/** Keyed on the model payload's `nodes`; a hit needs the same spec and both changeset payloads. */
-const comparisonModels = new WeakMap<object, Map<string, { catalog: SpecCatalog | null; plan: object; built: object; model: ModelDerived; c4: C4Model }>>();
+/** Keyed on the model payload's `nodes`; a hit needs both changeset payloads. */
+const comparisonModels = new WeakMap<object, Map<string, { plan: object; built: object; model: ModelDerived }>>();
 
-function comparisonC4For(
+function comparisonModelFor(
   model: ModelDerived,
-  catalog: SpecCatalog | null,
   plan: Pick<ChangesetDetail, 'id' | 'status' | 'changes'>,
   asBuilt: Pick<ChangesetDetail, 'id' | 'status' | 'changes'>,
-): { model: ModelDerived; c4: C4Model } {
+): ModelDerived {
   const byPair = comparisonModels.get(model.nodes) ?? comparisonModels.set(model.nodes, new Map()).get(model.nodes)!;
   const key = `${plan.id}>${asBuilt.id}`;
   const hit = byPair.get(key);
-  if (hit && hit.catalog === catalog && hit.plan === plan.changes && hit.built === asBuilt.changes) return hit;
+  if (hit && hit.plan === plan.changes && hit.built === asBuilt.changes) return hit.model;
   const drawn = comparisonModel(model, plan, asBuilt);
-  const entry = { catalog, plan: plan.changes, built: asBuilt.changes, model: drawn, c4: c4ModelFor(drawn, catalog) };
-  byPair.set(key, entry);
-  return entry;
+  byPair.set(key, { plan: plan.changes, built: asBuilt.changes, model: drawn });
+  return drawn;
 }
 
 /** The plan `planId` compared with the as-built `asBuiltId` (the view's `?changeset=` + `?built=`). */
 export function useC4PlanComparison(planId: string | null, asBuiltId: string | null): C4PlanComparisonState {
   const { derived, isLoading: modelLoading } = useModel();
-  const { raw: spec } = useSpec();
-  const catalog = useMemo(() => catalogFor(spec), [spec]);
   const enabled = !!planId && !!asBuiltId;
   const planQuery = useChangeset(enabled ? planId : null);
   const builtQuery = useChangeset(enabled ? asBuiltId : null);
   const plan = enabled ? planQuery.detail : null;
   const asBuilt = enabled ? builtQuery.detail : null;
   const verification = usePlanVerification(enabled ? planId : null, enabled ? asBuiltId : null);
+  const key = enabled
+    ? `plan:${planId}@${plan?.revision ?? ''}:${plan?.modified ?? ''}>${asBuiltId}@${asBuilt?.revision ?? ''}:${asBuilt?.modified ?? ''}`
+    : '';
 
-  const drawn = useMemo(
-    () => (plan && asBuilt && !modelLoading ? comparisonC4For(derived, catalog, plan, asBuilt) : null),
-    [plan, asBuilt, derived, catalog, modelLoading],
+  const drawnModel = useMemo(
+    () => (plan && asBuilt && !modelLoading ? comparisonModelFor(derived, plan, asBuilt) : null),
+    [plan, asBuilt, derived, modelLoading],
   );
+  const mapped = useMappedModel(C4_MAPPING_ID, derived, drawnModel, `compare:${key}`);
+  const c4 = useMemo(() => (drawnModel && mapped.graph ? c4ModelFor(mapped.graph, drawnModel) : null), [drawnModel, mapped.graph]);
   const comparison = useMemo(
-    () => (drawn && verification.kind === 'ready' ? compareC4Plan(drawn.model, drawn.c4, verification.verification) : null),
-    [drawn, verification],
+    () => (drawnModel && c4 && verification.kind === 'ready' ? compareC4Plan(drawnModel, c4, verification.verification) : null),
+    [drawnModel, c4, verification],
   );
   return {
     planId: enabled ? planId : null,
@@ -244,12 +241,10 @@ export function useC4PlanComparison(planId: string | null, asBuiltId: string | n
     plan,
     asBuilt,
     verification,
-    c4: drawn?.c4 ?? null,
+    c4,
     comparison,
-    isLoading: enabled && (planQuery.isLoading || builtQuery.isLoading || modelLoading || verification.kind === 'loading'),
-    error: enabled ? (planQuery.error ?? builtQuery.error ?? null) : null,
-    key: enabled
-      ? `plan:${planId}@${plan?.revision ?? ''}:${plan?.modified ?? ''}>${asBuiltId}@${asBuilt?.revision ?? ''}:${asBuilt?.modified ?? ''}`
-      : '',
+    isLoading: enabled && (planQuery.isLoading || builtQuery.isLoading || modelLoading || mapped.isLoading || verification.kind === 'loading'),
+    error: enabled ? (planQuery.error ?? builtQuery.error ?? mapped.error ?? null) : null,
+    key,
   };
 }

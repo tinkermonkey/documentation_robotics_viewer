@@ -51,6 +51,8 @@ describe('useLiveModelUpdates', () => {
       ['getapiprojectsprojectcheckoutscheckoutchangesetschangesetId', 'test-project', 'main'],
       // A plan compared with what was built reads the model too.
       ['changeset-verification', 'test-project', 'main'],
+      // The C4 (and any other) mapping of the model is the CLI's answer about it.
+      ['mapped-graph', 'test-project', 'main'],
     ]);
 
     // An event stamped for another checkout of the project is not this tab's.

@@ -20,6 +20,7 @@ import spec from '../fixtures/spec.json';
 import changesets from '../fixtures/changesets.json';
 import changesetDetail from '../fixtures/changeset-detail.json';
 import annotationsFixture from '../fixtures/annotations.json';
+import { mappingHandlers } from './c4Mapped';
 
 interface AnnotationRecord {
   id: string;
@@ -67,6 +68,8 @@ export function currentAnnotations(): AnnotationRecord[] {
 }
 
 export const handlers = [
+  // The dr CLI's spec mappings (C4): the checkout's model, and a model the viewer sends (recorded answers).
+  ...mappingHandlers(() => model as never),
   // As today's dr CLI answers: `version` is the API's own, and there is no cliVersion.
   http.get('*/health', () => HttpResponse.json({ status: 'ok', version: '0.1.0' })),
 

@@ -18,8 +18,8 @@ User interface components, screens, and user experience elements.
 | ------------------------- | ----- |
 | Elements                  | 50    |
 | Intra-Layer Relationships | 35    |
-| Inter-Layer Relationships | 621   |
-| Inbound Relationships     | 573   |
+| Inter-Layer Relationships | 622   |
+| Inbound Relationships     | 574   |
 | Outbound Relationships    | 48    |
 
 **Cross-Layer References**:
@@ -144,6 +144,7 @@ flowchart TB
 | `application.applicationservice.serves.ux.view`    | `application.applicationservice.layered-reach`                                                                                                           | `ux.view.inspector-drawer`                                      | `ux`         | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`    | `application.applicationservice.load-state`                                                                                                              | `ux.view.model-view`                                            | `ux`         | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`    | `application.applicationservice.load-state`                                                                                                              | `ux.view.schema-view`                                           | `ux`         | `serves`     | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view`    | `application.applicationservice.mapped-graph-client`                                                                                                     | `ux.view.architecture-view`                                     | `ux`         | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`    | `application.applicationservice.model-graph-transform`                                                                                                   | `ux.view.architecture-view`                                     | `ux`         | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`    | `application.applicationservice.model-graph-transform`                                                                                                   | `ux.view.inspector-drawer`                                      | `ux`         | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`    | `application.applicationservice.model-graph-transform`                                                                                                   | `ux.view.model-view`                                            | `ux`         | `serves`     | many-to-many | medium   |
@@ -1827,6 +1828,7 @@ The model as C4 diagrams (#/architecture): a level control (Context · Container
 | inter-layer | `application.applicationservice.chat-anchor`                                                                                          | `serves`     | inbound   |
 | inter-layer | `application.applicationservice.graph-viewport-key`                                                                                   | `serves`     | inbound   |
 | inter-layer | `application.applicationservice.layer-domain-palette`                                                                                 | `serves`     | inbound   |
+| inter-layer | `application.applicationservice.mapped-graph-client`                                                                                  | `serves`     | inbound   |
 | inter-layer | `application.applicationservice.model-graph-transform`                                                                                | `serves`     | inbound   |
 | inter-layer | `application.applicationservice.node-type-label`                                                                                      | `serves`     | inbound   |
 | inter-layer | `application.applicationservice.plan-verification`                                                                                    | `serves`     | inbound   |
@@ -2321,4 +2323,4 @@ The search box in the topbar and its results popup, an overlay below it listing 
 
 ---
 
-Generated: 2026-12-01T13:16:06.104Z | Model Version: 0.1.0
+Generated: 2026-12-04T14:57:22.864Z | Model Version: 0.1.0

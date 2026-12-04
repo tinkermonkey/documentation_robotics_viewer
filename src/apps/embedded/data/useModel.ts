@@ -14,6 +14,7 @@ import { useGetapiprojectsprojectcheckoutscheckoutmodel } from '../../../core/se
 import { SCOPED_QUERY, invalidateCheckout, isCheckoutNotFound, isForCheckout, useCheckoutRef } from './checkoutScope';
 import { websocketClient } from '../services/websocketClient';
 import { PLAN_VERIFICATION_KEY } from './planVerification';
+import { MAPPED_GRAPH_KEY } from './mapping/useMappedGraph';
 
 export interface ModelNode {
   id: string;
@@ -116,6 +117,7 @@ export function useLiveModelUpdates() {
         SCOPED_QUERY.changeset,
       ]);
       queryClient.invalidateQueries({ queryKey: [PLAN_VERIFICATION_KEY, ref.project, ref.checkout] });
+      queryClient.invalidateQueries({ queryKey: [MAPPED_GRAPH_KEY, ref.project, ref.checkout] });
     };
     websocketClient.on(MODEL_UPDATED_EVENT, refetch);
     return () => websocketClient.off(MODEL_UPDATED_EVENT, refetch);

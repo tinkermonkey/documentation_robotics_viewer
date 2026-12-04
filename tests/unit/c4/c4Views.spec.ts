@@ -5,7 +5,8 @@
 
 import { describe, it, expect } from 'vitest';
 
-import { C4_SYSTEM_ID, buildC4Model } from '@/apps/embedded/data/c4/c4Model';
+import { C4_SYSTEM_ID } from '@/apps/embedded/data/c4/c4Model';
+import { buildC4Model } from '../../helpers/c4Mapped';
 import {
   OUTSIDE_CAP,
   buildC4View,
