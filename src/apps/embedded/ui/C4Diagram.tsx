@@ -1,14 +1,14 @@
 /**
- * C4Diagram — draws one laid-out C4 view: the scope's boundary, a card per
- * person, system, container or component, and labelled right-angle arrows.
+ * C4Diagram — draws one C4 view on Heimdall's `GraphCanvas layout="compound"`:
+ * the scope's boundary is a group (a labelled rectangle around the boxes in
+ * scope), each person, system, container or component is a `GraphNodeCard`,
+ * and the arrows are the canvas's orthogonal routes with wrapped labels.
  *
- * A proof of concept for what Heimdall's GraphCanvas can't draw yet (a
- * rectangular boundary around some nodes, a C4 card): it uses Heimdall's
- * `usePanZoom` for the viewport and canvas tokens for every colour, and takes
- * its geometry from `C4Layout`, so the layout engine can change underneath it.
- *
- * Cards are HTML over an SVG layer of boundary and arrows, both inside one
- * transformed "world" box, so text wraps and the cards are real buttons.
+ * The canvas owns the geometry, pan, zoom, fit, toolbar (zoom, fit, lock,
+ * fullscreen) and background click; this file owns what is C4's: the cards'
+ * marks, the arrows' marks, selection, drill-in and the keyboard. `C4Layout`
+ * (`data/c4/c4Layout.ts`) is the same geometry computed without the canvas, for
+ * the keyboard's "nearest card" and the export.
  *
  * Keyboard: the cards are one Tab stop (roving focus). Arrow keys move to the
  * nearest card in that direction, Enter opens a card that has parts (and
@@ -27,19 +27,21 @@
  * and words per card and arrow, and a box with marked parts says what is
  * inside. The two never show at once.
  *
- * Viewport history (#619): it reports its viewport as GraphCanvas does, so
- * `useViewportHistory` drives it the same way. `onViewportDwell` fires once the
- * user's pan or zoom (drag and its inertia, wheel, pinch, keys, the zoom
- * buttons) has been still for `C4_DWELL_MS`; `onViewportNavigate` reports its
- * own fits (`mount`, `toolbar`). `initialViewport` replaces the mount fit, and
- * `viewportRef.setViewport(vp, { silent: true })` restores one without a
- * report. Coordinates are world (layout) coordinates, as GraphCanvas's are.
+ * Viewport history (#619): GraphCanvas's own `onViewportDwell`,
+ * `onViewportNavigate`, `initialViewport` and `viewportRef`, passed through
+ * (`useViewportHistory` drives them). Coordinates are world (layout) coordinates.
  */
 
-import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type Ref } from 'react';
 import {
+  GraphCanvas,
+  GraphEdgeShape,
+  GraphNodeCard,
   Icon,
-  usePanZoom,
+  useGraphCanvas,
+  type EdgeGeometry,
+  type GraphEdgeData,
+  type GraphNodeData,
   type GraphViewport,
   type GraphViewportCause,
   type GraphViewportHandle,
@@ -48,17 +50,24 @@ import {
 } from '@tinkermonkey/heimdall-ui';
 import type { C4Kind } from '../data/c4/c4Model';
 import type { C4View, C4ViewElement } from '../data/c4/c4Views';
-import { C4_CARD, c4EdgeLabel, c4EdgeLabelWidth, c4MarkedEdgeLabel, type C4Layout } from '../data/c4/c4Layout';
-import { OP_OUTLINE, OVERLAY_OPS } from './opStyles';
-import { VERDICT_STYLES } from './verdictStyles';
-import { PLAN_VERDICTS } from '../data/planVerification';
+import {
+  C4_CARD,
+  C4_EDGE_LABEL_MAX_WIDTH,
+  C4_KIND_LABELS,
+  c4EdgeLabel,
+  c4Graph,
+  c4MarkedEdgeLabel,
+  type C4Layout,
+} from '../data/c4/c4Layout';
 import { cardMark as resolveCardMark, edgeMark as resolveEdgeMark, isGhost as isGhostIn } from './c4DiagramMarks';
 import type { C4DiagramComparison, C4DiagramOverlay } from './c4DiagramMarks';
 
 export type { C4DiagramComparison, C4DiagramOverlay } from './c4DiagramMarks';
+export { C4_KIND_LABELS };
 
 export interface C4DiagramProps {
   view: C4View;
+  /** The view's geometry (`layoutC4View`), for the keyboard's nearest-card move. */
   layout: C4Layout;
   selectedId: string | null;
   onSelect: (id: string | null) => void;
@@ -83,29 +92,23 @@ export interface C4DiagramProps {
   onViewportDwell?: (viewport: GraphViewportSnapshot) => void;
   /** The diagram moved itself: its mount fit, the Fit button, or a non-silent `setViewport`. */
   onViewportNavigate?: (viewport: GraphViewportSnapshot, cause: GraphViewportCause) => void;
+  /** What the toolbar's Fullscreen puts fullscreen, so the drawer and chrome beside the diagram stay visible. */
+  fullscreenContainerRef?: React.RefObject<HTMLElement | null>;
 }
 
-/** Stillness after a user pan or zoom before `onViewportDwell` (GraphCanvas's default `dwellMs`). */
+/** Stillness after a user pan or zoom before `onViewportDwell`. */
 export const C4_DWELL_MS = 1500;
-
-export const C4_KIND_LABELS: Record<C4Kind, string> = {
-  person: 'Person',
-  system: 'Software System',
-  'external-system': 'External System',
-  container: 'Container',
-  component: 'Component',
-};
 
 const KIND_ICONS: Partial<Record<C4Kind, IconName>> = {
   person: 'user',
   'external-system': 'share',
 };
 
-const MIN_ZOOM = 0.1;
+const MIN_ZOOM = 0.02;
 const MAX_ZOOM = 2;
 const FIT_PADDING = 32;
 
-/** The line under a card's name: `[Container: web app]`. */
+/** The line under a card's name: `Container: web app`. */
 export function c4KindLine(item: C4ViewElement): string {
   const { kind, technology } = item.element;
   return technology ? `${C4_KIND_LABELS[kind]}: ${technology}` : C4_KIND_LABELS[kind];
@@ -143,6 +146,155 @@ export function nearestCard(layout: C4Layout, fromId: string, direction: Directi
   return best;
 }
 
+/** True inside a `GraphCanvas`. The canvas also renders every card once, off screen, to measure it. */
+function useInCanvas(): boolean {
+  try {
+    useGraphCanvas();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+interface CardProps {
+  item: C4ViewElement;
+  selected: boolean;
+  ghost: boolean;
+  drillable: boolean;
+  tabStop: boolean;
+  mark: ReturnType<typeof resolveCardMark>;
+  comparing: boolean;
+  setRef: (el: HTMLDivElement | null) => void;
+  onSelectToggle: () => void;
+  onDrill: () => void;
+  onFocus: () => void;
+  onKeyDown: (e: React.KeyboardEvent<HTMLDivElement>) => void;
+}
+
+/**
+ * One box: a Heimdall `GraphNodeCard` (name, kind line, description) at the
+ * layout's fixed size, with the marks, the part count and the icon laid over it.
+ * Rendered once in the canvas and once off screen to measure: that copy is an
+ * empty box of the same size, so the diagram holds each card (and test id) once.
+ */
+function C4Card({ item, selected, ghost, drillable, tabStop, mark: resolved, comparing, setRef, onSelectToggle, onDrill, onFocus, onKeyDown }: CardProps) {
+  const inCanvas = useInCanvas();
+  const { element } = item;
+  if (!inCanvas) return <div style={{ width: C4_CARD.width, height: C4_CARD.height }} />;
+
+  const icon = element.shape === 'datastore' ? 'data' : KIND_ICONS[element.kind];
+  const parts = drillable ? `, ${item.childCount} ${item.childCount === 1 ? 'part' : 'parts'}, Enter opens it` : '';
+  const { mark, words, inside, insideMark } = resolved;
+  const status = words.length > 0 ? `, ${words.join(', ')}` : '';
+  const classes = [
+    'c4-card',
+    `c4-card--${element.kind}`,
+    element.shape === 'datastore' ? 'c4-card--datastore' : '',
+    item.inScope ? '' : 'c4-card--outside',
+    selected ? 'c4-card--selected' : '',
+    ghost ? 'c4-card--ghost' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+  return (
+    <div
+      className={classes}
+      style={{ width: C4_CARD.width, height: C4_CARD.height }}
+      data-no-drag
+      data-testid="c4-card"
+      data-c4-id={item.id}
+      data-kind={element.kind}
+      data-status={mark?.status}
+    >
+      {mark?.outline && (
+        <span className="c4-card__mark" style={{ border: mark.outline }} aria-hidden="true" data-testid="c4-card-mark" />
+      )}
+      <GraphNodeCard
+        ref={setRef}
+        className="c4-card__main"
+        title={element.name}
+        subtitle={c4KindLine(item)}
+        body={element.description || undefined}
+        width={C4_CARD.width}
+        style={{ height: C4_CARD.height }}
+        selected={selected}
+        role="button"
+        tabIndex={tabStop ? 0 : -1}
+        aria-pressed={selected}
+        aria-label={`${element.name}, ${c4KindLine(item)}${status}${parts}`}
+        onClick={(e) => {
+          // A double-click's second click would undo its first: the
+          // double-click is one step (it opens the box, see onDoubleClick).
+          if (e.detail > 1) return;
+          onSelectToggle();
+        }}
+        onDoubleClick={() => drillable && onDrill()}
+        onFocus={onFocus}
+        onKeyDown={onKeyDown}
+      />
+      {icon && (
+        <span className="c4-card__icon" aria-hidden="true">
+          <Icon name={icon} size={13} aria-hidden="true" />
+        </span>
+      )}
+      {mark && (mark.outline || comparing) && (
+        <span
+          className="c4-card__status"
+          style={mark.token ? { borderColor: `rgb(var(${mark.token}))` } : undefined}
+          title={words[0]}
+          aria-hidden="true"
+          data-testid="c4-card-status"
+        >
+          <span className="c4-card__status-words">
+            <span className="c4-card__glyph">{mark.glyph}</span> {mark.chip}
+          </span>
+          {mark.count && (
+            <>
+              {' '}
+              <span className="c4-card__status-count">· {mark.count}</span>
+            </>
+          )}
+        </span>
+      )}
+      {inside && (
+        <span
+          className="c4-card__rollup"
+          style={
+            insideMark?.token
+              ? { borderColor: `rgb(var(${insideMark.token}))`, borderStyle: insideMark.style ?? 'solid' }
+              : undefined
+          }
+          aria-hidden="true"
+          data-testid="c4-card-rollup"
+        >
+          {insideMark?.ops.map((o) => (
+            <span key={o.glyph} className="c4-card__rollup-op" data-testid="c4-card-rollup-op">
+              <span className="c4-card__rollup-swatch" style={{ background: `rgb(var(${o.token}))` }} />
+              {o.glyph}
+            </span>
+          ))}
+          {insideMark?.ops.length ? <span className="c4-card__rollup-sep">·</span> : null}
+          {inside}
+        </span>
+      )}
+      {drillable && (
+        <button
+          type="button"
+          className="c4-card__drill"
+          tabIndex={-1}
+          aria-label={`Open ${element.name}: ${item.childCount} ${item.childCount === 1 ? 'part' : 'parts'}`}
+          title={`Open: ${item.childCount} ${item.childCount === 1 ? 'part' : 'parts'}`}
+          onClick={onDrill}
+          data-testid="c4-card-drill"
+        >
+          <span aria-hidden="true">{item.childCount}</span>
+          <Icon name="chevronRight" size={12} aria-hidden="true" />
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function C4Diagram({
   view,
   layout,
@@ -157,133 +309,11 @@ export function C4Diagram({
   viewportRef,
   onViewportDwell,
   onViewportNavigate,
+  fullscreenContainerRef,
 }: C4DiagramProps) {
   const overlay = comparison ? null : overlayProp;
   const containerRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef(new Map<string, HTMLButtonElement>());
-
-  // Read through refs, so inline callbacks never re-run the effects below.
-  const onDwellRef = useRef(onViewportDwell);
-  onDwellRef.current = onViewportDwell;
-  const onNavigateRef = useRef(onViewportNavigate);
-  onNavigateRef.current = onViewportNavigate;
-  const dwellTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const cancelDwell = () => {
-    if (dwellTimer.current !== null) clearTimeout(dwellTimer.current);
-    dwellTimer.current = null;
-  };
-
-  const { transform, bind, zoomTo, panTo, getViewport } = usePanZoom({
-    containerRef: containerRef as React.RefObject<HTMLElement>,
-    minZoom: MIN_ZOOM,
-    maxZoom: MAX_ZOOM,
-    onUserGesture: (phase) => (phase === 'end' ? scheduleDwell() : cancelDwell()),
-  });
-
-  /** The visible world rectangle, as GraphCanvas reports it; null before the container is measured. */
-  const snapshot = useCallback((): GraphViewportSnapshot | null => {
-    const el = containerRef.current;
-    if (!el || el.clientWidth === 0 || el.clientHeight === 0) return null;
-    const { x, y, zoom } = getViewport();
-    const bounds = { minX: -x / zoom, minY: -y / zoom, maxX: (el.clientWidth - x) / zoom, maxY: (el.clientHeight - y) / zoom };
-    return { center: { x: (bounds.minX + bounds.maxX) / 2, y: (bounds.minY + bounds.maxY) / 2 }, zoom, bounds };
-  }, [getViewport]);
-
-  function scheduleDwell() {
-    cancelDwell();
-    dwellTimer.current = setTimeout(() => {
-      dwellTimer.current = null;
-      const vp = snapshot();
-      if (vp) onDwellRef.current?.(vp);
-    }, C4_DWELL_MS);
-  }
-  useEffect(() => cancelDwell, []);
-
-  /** Reports a move once it has rendered, as GraphCanvas does. */
-  const reportNavigate = useCallback(
-    (cause: GraphViewportCause) => {
-      requestAnimationFrame(() => {
-        const vp = snapshot();
-        if (vp) onNavigateRef.current?.(vp, cause);
-      });
-    },
-    [snapshot],
-  );
-
-  /** Puts the world point `center` in the middle of the container at `zoom`. */
-  const apply = useCallback(
-    (vp: GraphViewport) => {
-      const el = containerRef.current;
-      if (!el) return;
-      const zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, vp.zoom));
-      zoomTo(zoom);
-      panTo(el.clientWidth / 2 - vp.center.x * zoom, el.clientHeight / 2 - vp.center.y * zoom);
-    },
-    [zoomTo, panTo],
-  );
-
-  const fitTo = useCallback(() => {
-    const el = containerRef.current;
-    if (!el || layout.width === 0 || layout.height === 0) return false;
-    const { clientWidth: cw, clientHeight: ch } = el;
-    if (cw === 0 || ch === 0) return false;
-    const zoom = Math.max(
-      MIN_ZOOM,
-      Math.min(1, (cw - FIT_PADDING * 2) / layout.width, (ch - FIT_PADDING * 2) / layout.height),
-    );
-    zoomTo(zoom);
-    panTo((cw - layout.width * zoom) / 2, Math.max(FIT_PADDING / 2, (ch - layout.height * zoom) / 2));
-    return true;
-  }, [layout, zoomTo, panTo]);
-
-  const fit = () => {
-    cancelDwell();
-    if (fitTo()) reportNavigate({ kind: 'fit', reason: 'toolbar' });
-  };
-
-  // A new diagram is framed whole, or put where `initialViewport` says (a
-  // reload or back/forward onto it). Not on resize: the user's own pan and
-  // zoom hold. A frame later, not in the layout effect: usePanZoom drops a
-  // zoomTo / panTo made before its own mount effects have run. `fitTo`
-  // changes with the layout, which is the only thing this follows.
-  const initialRef = useRef(initialViewport);
-  const framedRef = useRef(false);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      framedRef.current = true;
-      const initial = initialRef.current;
-      if (initial) {
-        initialRef.current = undefined;
-        apply(initial);
-      } else if (fitTo()) {
-        reportNavigate({ kind: 'fit', reason: 'mount' });
-      }
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [fitTo, apply, reportNavigate]);
-
-  useImperativeHandle(
-    viewportRef,
-    () => ({
-      setViewport: (vp, options) => {
-        cancelDwell();
-        // A restore before the first frame wins over the mount fit.
-        if (!framedRef.current) initialRef.current = vp;
-        apply(vp);
-        if (!options?.silent) reportNavigate({ kind: 'imperative' });
-      },
-      getViewport: snapshot,
-    }),
-    [apply, reportNavigate, snapshot],
-  );
-
-  // The zoom buttons are the user's own zoom, as GraphCanvas's toolbar zoom is: a dwell.
-  const zoomBy = (factor: number) => {
-    const el = containerRef.current;
-    const { zoom } = getViewport();
-    zoomTo(zoom * factor, el ? el.clientWidth / 2 : undefined, el ? el.clientHeight / 2 : undefined);
-    scheduleDwell();
-  };
+  const cardRefs = useRef(new Map<string, HTMLDivElement>());
 
   // Roving focus: the selected card, else the last focused, else the first.
   const [focusId, setFocusId] = useState<string | null>(null);
@@ -297,30 +327,15 @@ export function C4Diagram({
   useEffect(() => {
     if (!takeFocus) return;
     const card = tabStop ? cardRefs.current.get(tabStop) : undefined;
-    (card ?? containerRef.current)?.focus({ preventScroll: true });
+    (card ?? containerRef.current?.querySelector<HTMLElement>('.graph-canvas'))?.focus({ preventScroll: true });
     onFocused?.();
   }, [takeFocus, tabStop, layout, onFocused]);
 
-  // A pan drag ends in a click on the background too: only a press that didn't move clears.
-  const press = useRef<{ x: number; y: number } | null>(null);
-  const onPointerDown = (e: React.PointerEvent<HTMLElement>) => {
-    if ((e.target as HTMLElement).closest('[data-no-drag]')) return;
-    press.current = { x: e.clientX, y: e.clientY };
-    bind.onPointerDown(e);
-  };
-  const onBackgroundClick = (e: React.MouseEvent<HTMLElement>) => {
-    if ((e.target as HTMLElement).closest('[data-no-drag]')) return;
-    const start = press.current;
-    press.current = null;
-    if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 4) return;
-    if (selectedId) onSelect(null);
-  };
-
-  const marks = { overlay, comparison };
+  const marks = useMemo(() => ({ overlay, comparison }), [overlay, comparison]);
   const isGhost = (id: string) => isGhostIn(marks, id);
   const canDrill = (item: C4ViewElement) => item.drillable && !isGhost(item.id);
 
-  const onCardKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, item: C4ViewElement) => {
+  const onCardKeyDown = (e: React.KeyboardEvent<HTMLElement>, item: C4ViewElement) => {
     const direction = ARROW_KEYS[e.key];
     if (direction) {
       e.preventDefault();
@@ -338,6 +353,12 @@ export function C4Diagram({
       onDrill(item.id);
       return;
     }
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      e.stopPropagation();
+      onSelect(item.id === selectedId ? null : item.id);
+      return;
+    }
     if (e.key === 'Escape' && selectedId) {
       e.stopPropagation();
       onSelect(null);
@@ -346,254 +367,124 @@ export function C4Diagram({
 
   const nameOf = useMemo(() => new Map(view.elements.map((e) => [e.id, e.element.name])), [view.elements]);
   const relationshipOf = useMemo(() => new Map(view.relationships.map((r) => [r.id, r])), [view.relationships]);
+  const itemOf = useMemo(() => new Map(view.elements.map((e) => [e.id, e])), [view.elements]);
 
-  const edgeMark = (relId: string) => resolveEdgeMark(marks, relId);
-  const cardMark = (id: string) => resolveCardMark(marks, id);
-  const touchesSelection = (sourceId: string, targetId: string) =>
-    !!selectedId && (sourceId === selectedId || targetId === selectedId);
+  const edgeMark = useCallback((relId: string) => resolveEdgeMark(marks, relId), [marks]);
 
-  const scopeTitle = view.scope ? `${view.scope.name} [${C4_KIND_LABELS[view.scope.kind]}]` : '';
+  // The graph the canvas lays out. It depends on the view and the marks only,
+  // never on the selection: a selection re-draws, it never re-runs the layout.
+  const nodes = useMemo<GraphNodeData[]>(() => c4Graph(view).nodes, [view]);
+  const edges = useMemo<GraphEdgeData[]>(
+    () =>
+      c4Graph(view).edges.map((edge) => {
+        const rel = relationshipOf.get(edge.id);
+        const mark = edgeMark(edge.id);
+        const text = rel ? c4MarkedEdgeLabel(c4EdgeLabel(rel.labels, rel.count), mark?.glyph, mark?.count) : '';
+        return { ...edge, label: text || undefined };
+      }),
+    [view, relationshipOf, edgeMark],
+  );
+
+  const touchesSelection = useCallback(
+    (sourceId: string, targetId: string) => !!selectedId && (sourceId === selectedId || targetId === selectedId),
+    [selectedId],
+  );
+
+  const renderEdge = useCallback(
+    (edge: GraphEdgeData, geometry: EdgeGeometry) => {
+      const rel = relationshipOf.get(edge.id);
+      if (!rel) return null;
+      const hot = touchesSelection(rel.sourceId, rel.targetId);
+      const mark = edgeMark(rel.id);
+      const classes = [
+        'c4-diagram__edge',
+        hot ? 'c4-diagram__edge--hot' : '',
+        mark ? `c4-diagram__edge--${mark.status}` : '',
+      ]
+        .filter(Boolean)
+        .join(' ');
+      // The line and its arrowhead read these (Heimdall's `--graph-edge`, `--graph-edge-strong`).
+      const color = hot ? 'rgb(var(--accent-primary))' : mark?.token ? `rgb(var(${mark.token}))` : undefined;
+      const style = {
+        ...(color ? { '--graph-edge': color, '--graph-edge-strong': color } : {}),
+        ...(mark?.dash ? { '--c4-edge-dash': mark.dash } : {}),
+      } as React.CSSProperties;
+      return (
+        <g className={classes} style={style} data-testid="c4-edge" data-status={mark?.status}>
+          {mark && <title>{`${c4EdgeLabel(rel.labels, rel.count)}: ${mark.words[0]}`}</title>}
+          <GraphEdgeShape
+            id={edge.id}
+            d={geometry.path}
+            mid={geometry.labelPos}
+            label={edge.label}
+            labelMaxWidth={C4_EDGE_LABEL_MAX_WIDTH}
+            labelHidden={geometry.labelHidden ? 'no-room' : undefined}
+            variant="default"
+          />
+        </g>
+      );
+    },
+    [relationshipOf, touchesSelection, edgeMark],
+  );
+
+  const renderNode = useCallback(
+    (node: GraphNodeData, selected: boolean) => {
+      const item = itemOf.get(node.id);
+      if (!item) return null;
+      return (
+        <C4Card
+          item={item}
+          selected={selected}
+          ghost={isGhostIn(marks, item.id)}
+          drillable={canDrill(item)}
+          tabStop={item.id === tabStop}
+          mark={resolveCardMark(marks, item.id)}
+          comparing={!!comparison}
+          setRef={(el) => {
+            if (el) cardRefs.current.set(item.id, el);
+            else cardRefs.current.delete(item.id);
+          }}
+          onSelectToggle={() => onSelect(item.id === selectedId ? null : item.id)}
+          onDrill={() => onDrill(item.id)}
+          onFocus={() => setFocusId(item.id)}
+          onKeyDown={(e) => onCardKeyDown(e, item)}
+        />
+      );
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [itemOf, marks, comparison, tabStop, selectedId, onSelect, onDrill, layout],
+  );
+
   const diagramName =
     view.level === 'context'
       ? 'System context diagram'
       : `${view.level === 'container' ? 'Container' : 'Component'} diagram of ${view.scope?.name ?? 'the system'}`;
 
   return (
-    <div
-      ref={containerRef}
-      className="c4-diagram"
-      {...bind}
-      onPointerDown={onPointerDown}
-      onClick={onBackgroundClick}
-      aria-label={`${diagramName}. Drag to pan, scroll to zoom.`}
-      data-testid="c4-diagram"
-      data-level={view.level}
-    >
-      <div
-        className="c4-diagram__world"
-        style={{ width: layout.width, height: layout.height, transform, transformOrigin: '0 0' }}
-      >
-        <svg
-          className="c4-diagram__lines"
-          width={layout.width}
-          height={layout.height}
-          viewBox={`0 0 ${layout.width} ${layout.height}`}
-          aria-hidden="true"
-          focusable="false"
-        >
-          <defs>
-            <marker id="c4-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
-              <path d="M0,0 L9,4.5 L0,9 z" className="c4-diagram__arrowhead" />
-            </marker>
-            <marker id="c4-arrow-hot" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
-              <path d="M0,0 L9,4.5 L0,9 z" className="c4-diagram__arrowhead c4-diagram__arrowhead--hot" />
-            </marker>
-            {comparison &&
-              PLAN_VERDICTS.filter((v) => VERDICT_STYLES[v].token).map((v) => (
-                <marker key={v} id={`c4-arrow-v-${v}`} markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
-                  <path d="M0,0 L9,4.5 L0,9 z" style={{ fill: `rgb(var(${VERDICT_STYLES[v].token}))` }} />
-                </marker>
-              ))}
-            {overlay &&
-              OVERLAY_OPS.map((op) => (
-                <marker key={op} id={`c4-arrow-${op}`} markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
-                  <path d="M0,0 L9,4.5 L0,9 z" style={{ fill: `rgb(var(${OP_OUTLINE[op].token}))` }} />
-                </marker>
-              ))}
-          </defs>
-          {layout.boundary && (
-            <g data-testid="c4-boundary">
-              <rect
-                className="c4-diagram__boundary"
-                x={layout.boundary.x}
-                y={layout.boundary.y}
-                width={layout.boundary.width}
-                height={layout.boundary.height}
-                rx={10}
-              />
-              <text className="c4-diagram__boundary-title" x={layout.boundary.x + 16} y={layout.boundary.y + 26}>
-                {scopeTitle}
-              </text>
-            </g>
-          )}
-          {layout.edges.map((edge) => {
-            const rel = relationshipOf.get(edge.id);
-            if (!rel) return null;
-            const hot = touchesSelection(rel.sourceId, rel.targetId);
-            const mark = edgeMark(rel.id);
-            const base = c4EdgeLabel(rel.labels, rel.count);
-            const text = c4MarkedEdgeLabel(base, mark?.glyph, mark?.count);
-            const classes = [
-              'c4-diagram__edge',
-              hot ? 'c4-diagram__edge--hot' : '',
-              mark ? `c4-diagram__edge--${mark.status}` : '',
-            ]
-              .filter(Boolean)
-              .join(' ');
-            const marker = hot ? 'url(#c4-arrow-hot)' : mark?.marker ? `url(#${mark.marker})` : 'url(#c4-arrow)';
-            const stroke: React.CSSProperties = {
-              ...(mark?.token && !hot ? { stroke: `rgb(var(${mark.token}))` } : {}),
-              ...(mark?.dash ? { strokeDasharray: mark.dash } : {}),
-            };
-            return (
-              <g key={edge.id} className={classes} data-testid="c4-edge" data-status={mark?.status}>
-                {mark && <title>{`${base}: ${mark.words[0]}`}</title>}
-                <polyline
-                  points={edge.points.map((p) => `${p.x},${p.y}`).join(' ')}
-                  markerEnd={marker}
-                  style={Object.keys(stroke).length > 0 ? stroke : undefined}
-                />
-                {edge.label && text && (
-                  <g>
-                    <rect
-                      className="c4-diagram__edge-label-bg"
-                      x={edge.label.x + (edge.label.width - c4EdgeLabelWidth(edge.label.width, text)) / 2}
-                      y={edge.label.y}
-                      width={c4EdgeLabelWidth(edge.label.width, text)}
-                      height={edge.label.height}
-                      rx={4}
-                    />
-                    <text
-                      className="c4-diagram__edge-label"
-                      x={edge.label.x + edge.label.width / 2}
-                      y={edge.label.y + edge.label.height / 2}
-                      textAnchor="middle"
-                      dominantBaseline="central"
-                    >
-                      {text}
-                    </text>
-                  </g>
-                )}
-              </g>
-            );
-          })}
-        </svg>
-
-        {view.elements.map((item) => {
-          const box = layout.boxes.get(item.id);
-          if (!box) return null;
-          const { element } = item;
-          const selected = item.id === selectedId;
-          const icon = element.shape === 'datastore' ? 'data' : KIND_ICONS[element.kind];
-          const drillable = canDrill(item);
-          const parts = drillable ? `, ${item.childCount} ${item.childCount === 1 ? 'part' : 'parts'}, Enter opens it` : '';
-          const { mark, words, inside, insideMark } = cardMark(item.id);
-          const status = words.length > 0 ? `, ${words.join(', ')}` : '';
-          const ghost = isGhost(item.id);
-          const classes = [
-            'c4-card',
-            `c4-card--${element.kind}`,
-            element.shape === 'datastore' ? 'c4-card--datastore' : '',
-            item.inScope ? '' : 'c4-card--outside',
-            selected ? 'c4-card--selected' : '',
-            ghost ? 'c4-card--ghost' : '',
-          ]
-            .filter(Boolean)
-            .join(' ');
-          return (
-            <div
-              key={item.id}
-              className={classes}
-              style={{ left: box.x, top: box.y, width: C4_CARD.width, height: C4_CARD.height }}
-              data-no-drag
-              data-testid="c4-card"
-              data-c4-id={item.id}
-              data-kind={element.kind}
-              data-status={mark?.status}
-            >
-              {mark?.outline && (
-                <span
-                  className="c4-card__mark"
-                  style={{ border: mark.outline }}
-                  aria-hidden="true"
-                  data-testid="c4-card-mark"
-                />
-              )}
-              <button
-                type="button"
-                ref={(el) => {
-                  if (el) cardRefs.current.set(item.id, el);
-                  else cardRefs.current.delete(item.id);
-                }}
-                className="c4-card__main"
-                tabIndex={item.id === tabStop ? 0 : -1}
-                aria-pressed={selected}
-                aria-label={`${element.name}, ${c4KindLine(item)}${status}${parts}`}
-                onClick={(e) => {
-                  // A double-click's second click would undo its first: the
-                  // double-click is one step (it opens the box, see onDoubleClick).
-                  if (e.detail > 1) return;
-                  onSelect(selected ? null : item.id);
-                }}
-                onDoubleClick={() => drillable && onDrill(item.id)}
-                onFocus={() => setFocusId(item.id)}
-                onKeyDown={(e) => onCardKeyDown(e, item)}
-              >
-                <span className="c4-card__name">
-                  {icon && <Icon name={icon} size={13} aria-hidden="true" />}
-                  <span>{element.name}</span>
-                </span>
-                <span className="c4-card__kind">[{c4KindLine(item)}]</span>
-                {element.description && <span className="c4-card__description">{element.description}</span>}
-              </button>
-              {mark && (mark.outline || comparison) && (
-                <span
-                  className="c4-card__status"
-                  style={mark.token ? { borderColor: `rgb(var(${mark.token}))` } : undefined}
-                  title={words[0]}
-                  aria-hidden="true"
-                  data-testid="c4-card-status"
-                >
-                  <span className="c4-card__status-words">
-                    <span className="c4-card__glyph">{mark.glyph}</span> {mark.chip}
-                  </span>
-                  {mark.count && (
-                    <>
-                      {' '}
-                      <span className="c4-card__status-count">· {mark.count}</span>
-                    </>
-                  )}
-                </span>
-              )}
-              {inside && (
-                <span
-                  className="c4-card__rollup"
-                  style={
-                    insideMark?.token
-                      ? { borderColor: `rgb(var(${insideMark.token}))`, borderStyle: insideMark.style ?? 'solid' }
-                      : undefined
-                  }
-                  aria-hidden="true"
-                  data-testid="c4-card-rollup"
-                >
-                  {insideMark?.ops.map((o) => (
-                    <span key={o.glyph} className="c4-card__rollup-op" data-testid="c4-card-rollup-op">
-                      <span className="c4-card__rollup-swatch" style={{ background: `rgb(var(${o.token}))` }} />
-                      {o.glyph}
-                    </span>
-                  ))}
-                  {insideMark?.ops.length ? <span className="c4-card__rollup-sep">·</span> : null}
-                  {inside}
-                </span>
-              )}
-              {drillable && (
-                <button
-                  type="button"
-                  className="c4-card__drill"
-                  tabIndex={-1}
-                  aria-label={`Open ${element.name}: ${item.childCount} ${item.childCount === 1 ? 'part' : 'parts'}`}
-                  title={`Open: ${item.childCount} ${item.childCount === 1 ? 'part' : 'parts'}`}
-                  onClick={() => onDrill(item.id)}
-                  data-testid="c4-card-drill"
-                >
-                  <span aria-hidden="true">{item.childCount}</span>
-                  <Icon name="chevronRight" size={12} aria-hidden="true" />
-                </button>
-              )}
-            </div>
-          );
-        })}
-      </div>
+    <div ref={containerRef} className="c4-diagram" data-testid="c4-diagram" data-level={view.level}>
+      <GraphCanvas
+        className="c4-diagram__canvas"
+        aria-label={`${diagramName}. Drag to pan, scroll to zoom.`}
+        layout="compound"
+        nodes={nodes}
+        edges={edges}
+        selectedNodeId={selectedId ?? undefined}
+        renderNode={renderNode}
+        renderEdge={renderEdge}
+        edgeLabelMaxWidth={C4_EDGE_LABEL_MAX_WIDTH}
+        fitView
+        fitPadding={FIT_PADDING}
+        minZoom={MIN_ZOOM}
+        maxZoom={MAX_ZOOM}
+        onBackgroundClick={() => selectedId && onSelect(null)}
+        toolbarPosition="bottom-left"
+        fullscreenContainerRef={fullscreenContainerRef}
+        dwellMs={C4_DWELL_MS}
+        initialViewport={initialViewport}
+        viewportRef={viewportRef}
+        onViewportDwell={onViewportDwell}
+        onViewportNavigate={onViewportNavigate}
+      />
 
       {/* The arrows, as text: the SVG above is decorative. */}
       <ul className="heimdall-visually-hidden" aria-label="Relationships on this diagram" data-testid="c4-relationship-list">
@@ -608,18 +499,6 @@ export function C4Diagram({
           );
         })}
       </ul>
-
-      <div className="graph-toolbar c4-diagram__toolbar" data-no-drag role="toolbar" aria-label="Diagram zoom">
-        <button type="button" className="graph-toolbar__btn" onClick={() => zoomBy(1.3)} aria-label="Zoom in" title="Zoom in">
-          <Icon name="zoomIn" size={15} aria-hidden="true" />
-        </button>
-        <button type="button" className="graph-toolbar__btn" onClick={() => zoomBy(1 / 1.3)} aria-label="Zoom out" title="Zoom out">
-          <Icon name="zoomOut" size={15} aria-hidden="true" />
-        </button>
-        <button type="button" className="graph-toolbar__btn" onClick={fit} aria-label="Fit the diagram" title="Fit the diagram" data-testid="c4-fit">
-          <Icon name="maximize" size={15} aria-hidden="true" />
-        </button>
-      </div>
     </div>
   );
 }

@@ -20,7 +20,6 @@
  */
 
 import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { useModel, type ModelDerived } from '../useModel';
 import { useChangeset, type ChangesetDetail } from '../useChangesets';
 import { overlayModel, type OverlayMode, type OverlayTrace } from '../modelOverlay';
@@ -28,7 +27,7 @@ import { useMappedGraph, useMappedModel } from '../mapping/useMappedGraph';
 import type { MappedGraph } from '../mapping/mappedGraph';
 import { EMPTY_C4_MODEL, c4FromMapped, type C4Model } from './c4Model';
 import { diffC4, unionC4, type C4Diff } from './c4Diff';
-import { c4ViewKey, type C4View } from './c4Views';
+import type { C4View } from './c4Views';
 import { layoutC4View, type C4Layout } from './c4Layout';
 import { compareC4Plan, type C4PlanComparison } from './c4PlanCompare';
 import { usePlanVerification, type PlanVerificationView } from '../usePlanVerification';
@@ -55,23 +54,9 @@ export function useC4Model() {
   return { model, isLoading: modelLoading || isLoading, isError: modelError || !!error };
 }
 
-/**
- * `view` laid out. Keyed on the view's content (and `overlayKey`: the overlaid
- * changeset and its revision), so the same diagram is laid out once.
- */
-export function useC4Layout(
-  view: C4View,
-  overlayKey = '',
-): { layout: C4Layout | undefined; isLoading: boolean; error: unknown } {
-  const key = useMemo(() => c4ViewKey(view), [view]);
-  const query = useQuery({
-    queryKey: ['c4-layout', overlayKey, key],
-    queryFn: () => layoutC4View(view),
-    staleTime: Infinity,
-    gcTime: 5 * 60 * 1000,
-    retry: 1,
-  });
-  return { layout: query.data, isLoading: query.isLoading, error: query.error };
+/** `view` laid out (`layoutC4View`: pure, so one pass per drawn view). */
+export function useC4Layout(view: C4View): C4Layout {
+  return useMemo(() => layoutC4View(view), [view]);
 }
 
 // ─── The changeset overlay ──────────────────────────────────────────────────

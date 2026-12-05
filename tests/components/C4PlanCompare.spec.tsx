@@ -8,39 +8,13 @@
  * built" section, the switch from the plain overlay, and an older dr CLI.
  *
  * Both changesets are staged over the MSW model fixture; the verification is
- * the CLI's report shape, served by MSW. The layout is a stand-in grid.
+ * the CLI's report shape, served by MSW. The layout is the real one.
  */
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 
-import type { C4View } from '@/apps/embedded/data/c4/c4Views';
-import type { C4Layout } from '@/apps/embedded/data/c4/c4Layout';
-
-vi.mock('@/apps/embedded/data/c4/c4Layout', async (original) => {
-  const actual = await original<typeof import('@/apps/embedded/data/c4/c4Layout')>();
-  return {
-    ...actual,
-    layoutC4View: async (view: C4View): Promise<C4Layout> => {
-      const boxes = new Map<string, { x: number; y: number; width: number; height: number }>();
-      view.elements.forEach((e, i) =>
-        boxes.set(e.id, { x: 40 + (i % 6) * 280, y: 60 + Math.floor(i / 6) * 160, ...actual.C4_CARD }),
-      );
-      const centre = (id: string) => {
-        const b = boxes.get(id)!;
-        return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
-      };
-      return {
-        width: 1800,
-        height: 200 + Math.ceil(view.elements.length / 6) * 160,
-        boxes,
-        boundary: view.scope ? { x: 20, y: 20, width: 1760, height: 120 } : null,
-        edges: view.relationships.map((r) => ({ id: r.id, points: [centre(r.sourceId), centre(r.targetId)] })),
-      };
-    },
-  };
-});
 
 import { ArchitectureCanvas } from '@/apps/embedded/ui/ArchitectureCanvas';
 import { useUiStore } from '@/apps/embedded/ui/uiStore';

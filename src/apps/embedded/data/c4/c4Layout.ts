@@ -1,17 +1,29 @@
 /**
  * c4Layout — where the boxes and arrows of one C4 view go.
  *
- * A proof of concept for a nested layout Heimdall doesn't have yet: the boxes
- * in scope sit inside one boundary rectangle, the outside elements around it,
- * and arrows run at right angles, crossing the boundary where they must. ELK
- * (elkjs) does the work for now. Nothing outside this module sees ELK's
- * types, so a native Heimdall engine can replace it behind `layoutC4View`.
+ * The diagram is a Heimdall `GraphCanvas layout="compound"`: the boxes in scope
+ * are children of one group (the scope's boundary), the outside elements sit
+ * beside it, and arrows are orthogonal routes that cross the boundary where
+ * they must. `c4Graph` is that graph (the canvas's nodes and edges), and
+ * `layoutC4View` runs the very engine the canvas runs, Heimdall's exported
+ * `compoundLayout`, over it with the same card size, so the geometry (boxes,
+ * boundary, routes) is known without the canvas being on screen. The export and
+ * the keyboard's "nearest card" read it; the canvas draws the diagram.
  *
- * elkjs is imported lazily (it is about 1.6 MB), so it loads only when the
- * Architecture view first draws a diagram.
+ * The two agree because every card is drawn at exactly `C4_CARD` and the
+ * options are the canvas's own (`direction: 'down'`, the engine's defaults), and
+ * the boundary's minimum width is the canvas's own estimate of its title strip.
+ * An e2e spec holds them to it.
  */
 
-import type { ElkExtendedEdge, ElkNode } from 'elkjs/lib/elk-api';
+import {
+  compoundLayout,
+  edgeLabelSize,
+  findClearLabelPosition,
+  type GraphEdgeData,
+  type GraphNodeData,
+} from '@tinkermonkey/heimdall-ui';
+import type { C4Kind } from './c4Model';
 import type { C4View } from './c4Views';
 
 export interface C4Point {
@@ -45,16 +57,30 @@ export interface C4Layout {
 }
 
 /** The size every card is laid out at. `C4Diagram` draws them at exactly this size. */
-export const C4_CARD = { width: 232, height: 116 } as const;
+export const C4_CARD = { width: 232, height: 124 } as const;
 
-/** Room at the top of the boundary for its title. */
-const BOUNDARY_TITLE = 44;
-const BOUNDARY_PAD = 28;
-const BOUNDARY_ID = '__c4_boundary__';
+/** The id of the boundary group in the canvas's graph (the scope is not a view element). */
+export const C4_BOUNDARY_ID = '__c4_boundary__';
 
-const LABEL_CHAR = 6.4;
-const LABEL_HEIGHT = 18;
-const LABEL_MAX = 200;
+/** An arrow label wraps to this outer width (`GraphCanvas` `edgeLabelMaxWidth`). */
+export const C4_EDGE_LABEL_MAX_WIDTH = 168;
+
+/** Room kept around the laid-out diagram. */
+const LAYOUT_PAD = 24;
+
+/** The kind written beside the scope's name in the boundary's title. */
+export const C4_KIND_LABELS: Record<C4Kind, string> = {
+  person: 'Person',
+  system: 'Software System',
+  'external-system': 'External System',
+  container: 'Container',
+  component: 'Component',
+};
+
+/** The boundary's title: `Web App [Container]`. */
+export function c4BoundaryTitle(scope: NonNullable<C4View['scope']>): string {
+  return `${scope.name} [${C4_KIND_LABELS[scope.kind]}]`;
+}
 
 /** The text an arrow is labelled with: its labels, and a count past one link. */
 export function c4EdgeLabel(labels: readonly string[], count: number): string {
@@ -62,139 +88,91 @@ export function c4EdgeLabel(labels: readonly string[], count: number): string {
   return count > 1 ? `${text} · ${count}` : text;
 }
 
-function labelSize(text: string): { width: number; height: number } {
-  return { width: Math.min(LABEL_MAX, Math.ceil(text.length * LABEL_CHAR) + 12), height: LABEL_HEIGHT };
-}
-
-/** Characters of a marked arrow's glyph and labels drawn before they are cut. */
-export const C4_EDGE_LABEL_CHARS = 28;
-
 /**
- * A marked arrow's label as drawn: its glyph and labels, cut to
- * `C4_EDGE_LABEL_CHARS`, then its change count, never cut ("+ uses · 4
- * changes"). The layout sized the label without the mark: `c4EdgeLabelWidth`
- * gives the width the drawn text needs.
+ * A marked arrow's label as drawn: its glyph, its labels, then its change
+ * count ("+ uses · 4 changes"). Whole: the label wraps to
+ * `C4_EDGE_LABEL_MAX_WIDTH`, so nothing is cut.
  */
 export function c4MarkedEdgeLabel(base: string, glyph = '', count = ''): string {
-  const full = glyph ? `${glyph} ${base}` : base;
-  const text = full.length > C4_EDGE_LABEL_CHARS ? `${full.slice(0, C4_EDGE_LABEL_CHARS - 1)}…` : full;
+  const text = glyph ? `${glyph} ${base}` : base;
   return count ? `${text} · ${count}` : text;
 }
 
-/** The width of a drawn arrow label: the layout's, widened (about its centre) to fit `text`. */
-export function c4EdgeLabelWidth(laidOut: number, text: string): number {
-  return Math.max(laidOut, Math.ceil(text.length * LABEL_CHAR) + 12);
-}
+/** The estimate `GraphCanvas` makes of an open group's title strip (it never clips: a group grows past it). */
+const boundaryMinWidth = (title: string): number => Math.ceil(title.length * 8.5) + 24;
 
-type ElkLike = { layout: (graph: ElkNode) => Promise<ElkNode> };
-let elkPromise: Promise<ElkLike> | null = null;
-
-function loadElk(): Promise<ElkLike> {
-  if (!elkPromise) {
-    elkPromise = import('elkjs/lib/elk.bundled.js').then((mod) => {
-      const Elk = (mod as unknown as { default: new () => ElkLike }).default;
-      return new Elk();
-    });
-    // A failed load (offline, a chunk that 404s) must not be remembered.
-    elkPromise.catch(() => {
-      elkPromise = null;
+/** The graph `GraphCanvas layout="compound"` draws for `view`: the boundary group, and a node per element. */
+export function c4Graph(view: C4View): { nodes: GraphNodeData[]; edges: GraphEdgeData[] } {
+  const bounded = view.scope !== null && view.elements.some((e) => e.inScope);
+  const nodes: GraphNodeData[] = [];
+  if (bounded && view.scope) nodes.push({ id: C4_BOUNDARY_ID, label: c4BoundaryTitle(view.scope) });
+  for (const item of view.elements) {
+    nodes.push({
+      id: item.id,
+      label: item.element.name,
+      kind: item.element.kind,
+      parentId: bounded && item.inScope ? C4_BOUNDARY_ID : undefined,
     });
   }
-  return elkPromise;
+  const edges: GraphEdgeData[] = view.relationships.map((rel) => ({
+    id: rel.id,
+    sourceId: rel.sourceId,
+    targetId: rel.targetId,
+    label: c4EdgeLabel(rel.labels, rel.count) || undefined,
+  }));
+  return { nodes, edges };
 }
 
-export async function layoutC4View(view: C4View): Promise<C4Layout> {
+/** `view` laid out by the engine `GraphCanvas layout="compound"` runs. Pure and synchronous. */
+export function layoutC4View(view: C4View): C4Layout {
   if (view.elements.length === 0) {
     return { width: 0, height: 0, boxes: new Map(), boundary: null, edges: [] };
   }
-  const card = (id: string): ElkNode => ({ id, width: C4_CARD.width, height: C4_CARD.height });
-  const inside = view.elements.filter((e) => e.inScope).map((e) => card(e.id));
-  const outside = view.elements.filter((e) => !e.inScope).map((e) => card(e.id));
-  const bounded = view.scope !== null && inside.length > 0;
+  const { nodes, edges } = c4Graph(view);
+  const out = compoundLayout(
+    nodes.map((n) => ({
+      id: n.id,
+      parentId: n.parentId,
+      width: n.id === C4_BOUNDARY_ID ? boundaryMinWidth(n.label) : C4_CARD.width,
+      height: n.id === C4_BOUNDARY_ID ? 0 : C4_CARD.height,
+    })),
+    edges.map((e) => ({ source: e.sourceId, target: e.targetId })),
+    { direction: 'down' },
+  );
 
-  const children: ElkNode[] = bounded
-    ? [
-        {
-          id: BOUNDARY_ID,
-          children: inside,
-          layoutOptions: {
-            'elk.padding': `[top=${BOUNDARY_TITLE + BOUNDARY_PAD},left=${BOUNDARY_PAD},bottom=${BOUNDARY_PAD},right=${BOUNDARY_PAD}]`,
-          },
-        },
-        ...outside,
-      ]
-    : [...inside, ...outside];
-
-  const edges: ElkExtendedEdge[] = view.relationships.map((rel) => {
-    const text = c4EdgeLabel(rel.labels, rel.count);
-    return {
-      id: rel.id,
-      sources: [rel.sourceId],
-      targets: [rel.targetId],
-      labels: text ? [{ text, ...labelSize(text) }] : [],
-    };
-  });
-
-  const graph: ElkNode = {
-    id: 'root',
-    layoutOptions: {
-      'elk.algorithm': 'layered',
-      'elk.direction': 'DOWN',
-      'elk.hierarchyHandling': 'INCLUDE_CHILDREN',
-      'elk.edgeRouting': 'ORTHOGONAL',
-      'elk.spacing.nodeNode': '44',
-      'elk.layered.spacing.nodeNodeBetweenLayers': '72',
-      'elk.layered.spacing.edgeNodeBetweenLayers': '28',
-      'elk.spacing.edgeNode': '24',
-      'elk.spacing.edgeEdge': '14',
-      'elk.spacing.edgeLabel': '6',
-      'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
-      'elk.separateConnectedComponents': 'true',
-      'elk.spacing.componentComponent': '56',
-      'elk.padding': '[top=24,left=24,bottom=24,right=24]',
-    },
-    children,
-    edges,
-  };
-
-  const elk = await loadElk();
-  const out = await elk.layout(graph);
+  // Heimdall's rectangles are centred; the layout's are top-left, shifted to leave LAYOUT_PAD around.
+  const rects = [...out.positions.values()].map((p) => ({ x: p.x - C4_CARD.width / 2, y: p.y - C4_CARD.height / 2, width: C4_CARD.width, height: C4_CARD.height }));
+  const groups = [...out.groups.values()].map((g) => ({ id: g.id, x: g.x - g.width / 2, y: g.y - g.height / 2, width: g.width, height: g.height }));
+  const points = out.routes.flat();
+  const xs = [...rects.map((r) => r.x), ...groups.map((g) => g.x), ...points.map((p) => p.x)];
+  const ys = [...rects.map((r) => r.y), ...groups.map((g) => g.y), ...points.map((p) => p.y)];
+  const dx = LAYOUT_PAD - Math.min(...xs);
+  const dy = LAYOUT_PAD - Math.min(...ys);
 
   const boxes = new Map<string, C4Box>();
-  let boundary: C4Box | null = null;
-  /** Absolute origin of every node that can own edges (edge coordinates are relative to their container). */
-  const origins = new Map<string, C4Point>([['root', { x: 0, y: 0 }]]);
-  const walk = (node: ElkNode, ox: number, oy: number) => {
-    for (const child of node.children ?? []) {
-      const box = { x: ox + (child.x ?? 0), y: oy + (child.y ?? 0), width: child.width ?? 0, height: child.height ?? 0 };
-      origins.set(child.id, { x: box.x, y: box.y });
-      if (child.id === BOUNDARY_ID) boundary = box;
-      else boxes.set(child.id, box);
-      walk(child, box.x, box.y);
-    }
-  };
-  walk(out, 0, 0);
+  for (const [id, p] of out.positions) {
+    boxes.set(id, { x: p.x - C4_CARD.width / 2 + dx, y: p.y - C4_CARD.height / 2 + dy, width: C4_CARD.width, height: C4_CARD.height });
+  }
+  const g = groups.find((r) => r.id === C4_BOUNDARY_ID);
+  const boundary = g ? { x: g.x + dx, y: g.y + dy, width: g.width, height: g.height } : null;
 
+  // Labels sit where the canvas's own single-edge rule puts them: clear of the cards.
+  const obstacles = [...boxes.values()].map((b) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2, width: b.width, height: b.height }));
   const routes: C4EdgeRoute[] = [];
-  const collect = (node: ElkNode) => {
-    for (const edge of (node.edges ?? []) as Array<ElkExtendedEdge & { container?: string }>) {
-      const origin = origins.get(edge.container ?? node.id) ?? { x: 0, y: 0 };
-      const points: C4Point[] = [];
-      for (const section of edge.sections ?? []) {
-        for (const p of [section.startPoint, ...(section.bendPoints ?? []), section.endPoint]) {
-          points.push({ x: origin.x + p.x, y: origin.y + p.y });
-        }
-      }
-      const l = edge.labels?.[0];
-      const label =
-        l && l.x !== undefined && l.y !== undefined
-          ? { x: origin.x + l.x, y: origin.y + l.y, width: l.width ?? 0, height: l.height ?? 0 }
-          : undefined;
-      if (points.length >= 2) routes.push({ id: edge.id, points, label });
+  edges.forEach((edge, i) => {
+    const route = (out.routes[i] ?? []).map((p) => ({ x: p.x + dx, y: p.y + dy }));
+    if (route.length < 2) return;
+    let label: C4Box | undefined;
+    if (edge.label) {
+      const size = edgeLabelSize(edge.label, C4_EDGE_LABEL_MAX_WIDTH);
+      const at = findClearLabelPosition(route, size, obstacles, 6, true);
+      label = { x: at.x - size.width / 2, y: at.y - size.height / 2, ...size };
     }
-    for (const child of node.children ?? []) collect(child);
-  };
-  collect(out);
+    routes.push({ id: edge.id, points: route, label });
+  });
 
-  return { width: out.width ?? 0, height: out.height ?? 0, boxes, boundary, edges: routes };
+  const right = [...boxes.values(), ...(boundary ? [boundary] : []), ...routes.flatMap((r) => (r.label ? [r.label] : []))];
+  const farX = Math.max(...right.map((b) => b.x + b.width), ...routes.flatMap((r) => r.points.map((p) => p.x)));
+  const farY = Math.max(...right.map((b) => b.y + b.height), ...routes.flatMap((r) => r.points.map((p) => p.y)));
+  return { width: farX + LAYOUT_PAD, height: farY + LAYOUT_PAD, boxes, boundary, edges: routes };
 }

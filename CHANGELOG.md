@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **The C4 diagram is drawn by Heimdall's nested layout, not ELK** (#660, #655, #656): `C4Diagram` is now a `GraphCanvas
+  layout="compound"` of `GraphNodeCard`s, the scope's boundary a compound group, so the canvas, its toolbar (zoom, fit,
+  lock, fullscreen) and its viewport history are Heimdall's and the POC renderer is gone. `c4Layout.ts` builds the graph
+  and runs Heimdall's headless `compoundLayout` synchronously (no lazy chunk, no cache), and the SVG / PNG export draws the
+  same boxes and routes. `elkjs` and its licence copy in the bundle are dropped (the bundle is about 1.4 MB smaller).
+  Selection, drill-in, `?node=` links, level switching, changeset and comparison marks, keyboard and the accessible names
+  are unchanged. What differs on screen: cards are 232x124 (were 116 high), a card's kind is its subtitle without brackets,
+  the boundary title is uppercase ("NAME [KIND]"), arrow labels wrap instead of being cut, routes follow Heimdall's
+  layout (a large Component diagram is far more readable), and a diagram with a changeset or comparison is drawn once it
+  has loaded rather than laid out after.
 - **The nav tree is built on Heimdall's `Sidebar`** (#675): `NavTree` hands the Sidebar one item tree (heimdall-ui 0.19:
   nesting to any depth, `selectable` parents, `attributes`, `ariaLabel`, status rows) and drops its `NavItem` + `drv-nav-l2`
   / `drv-nav-l3` / `drv-chev` helper CSS. Every row keeps its `data-testid`, accessible name and tooltip; changeset rows keep

@@ -6,7 +6,7 @@ model's chat agent. The `dr` CLI both **serves** the viewer and **feeds it data*
 repository builds the bundle it serves.
 
 Built on the **Heimdall design system** (`@tinkermonkey/heimdall-ui`): React 19 + TypeScript, Vite 6,
-TanStack Router + TanStack Query, Zustand 5, and `elkjs` for the C4 diagram layout.
+TanStack Router + TanStack Query, and Zustand 5.
 
 ## Features
 
@@ -89,7 +89,7 @@ dr serve --foreground --viewer-path dist/embedded/dr-viewer-bundle
 ```
 
 The build regenerates the API client from `docs/api-spec.yaml`, builds with `vite.config.embedded.ts` and packages
-the bundle (with the licences of the fonts and `elkjs` it redistributes).
+the bundle (with the licences of the fonts it redistributes).
 
 ## Tests
 

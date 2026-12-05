@@ -7,8 +7,7 @@ system**. The app is both **served from** and **fed data by** the Documentation 
 thin, Heimdall-native front end over the CLI's REST + WebSocket API.
 
 **Tech Stack:** React 19 + TypeScript, `@tinkermonkey/heimdall-ui` (Heimdall design system, pinned via npm),
-Vite 6, TanStack Router + TanStack Query, Zustand 5, `elkjs` (pinned exact; the C4 diagram
-layout only, loaded lazily). No CSS framework: Heimdall's precompiled CSS plus the viewer's own CSS files.
+Vite 6, TanStack Router + TanStack Query, Zustand 5. No CSS framework: Heimdall's precompiled CSS plus the viewer's own CSS files.
 
 **13 Architecture Layers** (spec 0.12+): Motivation, Business, Product, Security, Application, Technology,
 API, Data Model, Data Store, UX, Navigation, APM, Testing.
@@ -80,8 +79,8 @@ src/
 │   │   ├── changesetReview.ts useChangesetReview.ts  # pure review model + verdict hook (server or localStorage)
 │   │   ├── c4/                # the model as a C4 model: c4Model.ts (the dr CLI's `c4` mapping adapted: no C4 rule lives here),
 │   │   │                      # mapping/ (mappedGraph.ts, useMappedGraph.ts: a model read through any spec mapping), c4Views.ts (one diagram per level + scope),
-│   │   │                      # c4Layout.ts (ELK adapter, lazy), c4Level.ts, useC4Model.ts (shared hook, useC4Overlay,
-│   │   │                      # layout query), c4Diff.ts (a changeset's C4 diff + union view),
+│   │   │                      # c4Layout.ts (a C4 view as Heimdall graph data + its compoundLayout, sync), c4Level.ts, useC4Model.ts (shared hook, useC4Overlay,
+│   │   │                      # useC4Layout), c4Diff.ts (a changeset's C4 diff + union view),
 │   │   │                      # c4PlanCompare.ts (a plan verification's verdicts lifted onto C4 boxes/arrows),
 │   │   │                      # c4Export.ts (SVG / PNG / Structurizr DSL / C4-PlantUML of the drawn view)
 │   │   ├── planVerification.ts usePlanVerification.ts  # the dr CLI's plan-vs-as-built report (validated) + pairing
@@ -325,16 +324,22 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
     every person and external system, linked or not; a Component diagram shows linked outsiders, capped at
     `OUTSIDE_CAP` (12, most linked first, the rest counted). `resolveScope` falls back to the container with the
     most components. `c4NavRows` feeds the nav tree.
-  - `c4Layout.ts`: the ONLY module that knows ELK (`elkjs`, EPL-2.0, `import()`ed on first use; the packaging
-    script copies its licence into the bundle). Returns boxes, the boundary rectangle and polyline routes
-    (edge coordinates are relative to `edge.container`: convert through `origins`). A stand-in until Heimdall
-    has a native nested layout. `useC4Layout` wraps it in a React Query keyed on `c4ViewKey`.
-  `ui/C4Diagram.tsx` is the POC renderer Heimdall's `GraphCanvas` can't provide yet (a rectangular boundary, a
-  C4 card): HTML cards over one SVG of boundary + arrows inside a `usePanZoom` world, a toolbar reusing
-  `.graph-toolbar` classes (`GraphToolbar` itself only works inside a `GraphCanvas`), roving focus over the cards
-  (arrows move to the nearest card, Enter opens a card with parts, Space selects, Escape clears), and a
-  visually hidden list of the arrows (the SVG is `aria-hidden`). It fits a new diagram one frame after mount:
-  `usePanZoom` drops a `zoomTo` / `panTo` made in a layout effect. `ui/ArchitectureCanvas.tsx` adds the header
+  - `c4Layout.ts`: `c4Graph(view)` turns a view into Heimdall `GraphNodeData` / `GraphEdgeData` (the scope's
+    boundary is a node, `C4_BOUNDARY_ID`, and the parent of its in-scope boxes; every card a fixed
+    `C4_CARD` 232x124) and `layoutC4View` runs Heimdall's headless `compoundLayout` on it, synchronously: boxes,
+    the boundary rectangle, routes and label positions (`findClearLabelPosition`). `GraphCanvas` lays out the
+    same graph with the same engine, so the SVG / PNG export (`c4Export.ts`) draws what the canvas draws; an
+    e2e test compares the two. `useC4Layout` is a `useMemo` of it. No cache, no loader, no layout library.
+  `ui/C4Diagram.tsx` draws that graph with Heimdall's `GraphCanvas layout="compound"`: `renderNode` makes a
+  card of `GraphNodeCard` (the kind's icon, status chip, roll-up chip and drill button laid over it; the
+  off-screen measuring pass gets an empty box of the same size, found through `useGraphCanvas()` throwing),
+  `renderEdge` draws `GraphEdgeShape` in a `<g>` that sets `--graph-edge` / `--graph-edge-strong` for a mark or the
+  selection, the boundary is the compound group (dashed, titled "Name [Kind]"), roving focus over the cards
+  (arrows move to the nearest card, Enter opens a card with parts, Space selects, Escape clears), the toolbar
+  and fullscreen are the canvas's own, and a visually hidden list repeats the arrows. The `nodes` / `edges`
+  props are memoised on the view and marks only, so a selection never re-runs the layout. Heimdall fits a
+  diagram once, to the canvas as it is at mount, so `ArchitectureCanvas` draws a diagram only after its changeset
+  (and the bar above it) has loaded. `ui/ArchitectureCanvas.tsx` adds the header
   (level control), the scope breadcrumb, a `DetailDrawer` for the selected box (its model elements link into the
   Model view through `navigateToElement`) and a footnote saying how much of the model the rules placed. State:
   `uiStore.c4Level` / `c4Scope` / `c4SelectedId` (not persisted), `showC4` (a navigation: bumps `navSeq`, so the
@@ -357,15 +362,15 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   (added / removed / relabelled / relinked), a roll-up per ancestor, and the changes no diagram shows (`unshown`,
   `unresolved`, `netted`, counted, never dropped); `unionC4View` is the diagram drawn (after + ghosts).
   `useC4Overlay(changesetId)` (in `useC4Model.ts`, takes the id so `data/` never reads the store) caches it per
-  model payload, spec and changeset payload; the layout query key adds the changeset id + revision. `C4Diagram`'s
+  model payload, spec and changeset payload. `C4Diagram`'s
   `overlay` prop: a ring in the op's `ui/opStyles.ts` outline (colour AND line style) clear of the selection
   outline, a text chip with a glyph (`ui/c4Marks.ts`: + added, − removed, → moved from X, ~ changed) and, past
   one, the changes behind it (#629: `changeCountLabel` of `sequences.length`, "~ changed · 12 changes", in the
   accessible name as "changed, 12 changes"), a "N changes inside" chip (`rollUpLabel`: the changeset's changes
   below the box, each once), ghosts (`c4-card--ghost`: faded, dotted, never drillable), arrows stroked in the op
   colour with their own dash pattern, a glyph on the label and, past one, its count at the end
-  (`c4Layout.ts`'s `c4MarkedEdgeLabel` cuts the labels, never the count, and `c4EdgeLabelWidth` widens the
-  label's background; the export uses both); the status (with its count) is in every card's accessible name and
+  (`c4Layout.ts`'s `c4MarkedEdgeLabel` joins them; the canvas and the export wrap the label to
+  `C4_EDGE_LABEL_MAX_WIDTH`, so none is cut); the status (with its count) is in every card's accessible name and
   in the hidden arrow list. A link change can count on its arrow and on both end boxes, so children's counts
   don't sum to the parent's chip: `ui/C4ChangesetBar.tsx` (`scope` prop) states the drawn scope's total instead
   ("81 changes inside Web App, each counted once", `scopeChangesLabel`, the same number as the chip followed),
@@ -804,8 +809,7 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   preferences, not the URL, so a `?vp=` from an older history entry or someone else's link only applies when
   its tag matches the live canvas (a tagless three-number link always applies); otherwise the router drops
   it, replacing the entry in place rather than pushing. Kept on page-mode URLs so toggling back to graph
-  returns to the same view. `C4Diagram` (Heimdall's `usePanZoom`, no GraphCanvas) reports the same events
-  itself: a dwell `C4_DWELL_MS` (1500) after `onUserGesture`'s `end` or a zoom button, `fit` (`mount` /
+  returns to the same view. `C4Diagram` is a `GraphCanvas`, so it reports the same events: a dwell `C4_DWELL_MS` (1500) after `onUserGesture`'s `end` or a zoom button, `fit` (`mount` /
   `toolbar`) and `imperative` navigates, world coordinates, and its `viewportRef` / `initialViewport`. After
   a drag-pan flick the dwell lands ~4–5s later (heimdall's inertia tail + 1.5s `dwellMs`); in a hidden Browser
   pane rAF is throttled and it lands later still, so check dwell timing in a visible or headless browser.
@@ -854,7 +858,6 @@ transforms after edits — if a change doesn't appear, restart the dev server an
 | GraphCanvas overflows its box onto content below | Heimdall's `.graph-canvas` has `min-height: 360px`; a smaller fixed-height box with an absolutely positioned canvas can't contain it | Keep the canvas in normal flow (`flex: 1`) inside a box whose min-height is ≥ 360px (see `NeighborhoodGraphView`) |
 | A RichTooltip swallows the click on its own trigger | No side had room, so clamping put the card over the trigger and the mouseup landed on it | `computeTooltipPosition` tries all four sides, then sets `overlapsAnchor` → the card gets `pointer-events: none` |
 | `?vp=` stripped on load in dev only | StrictMode re-runs the router's store → URL effect with a stale closure where `graphViewport` isn't seeded yet | Read `useUiStore.getState()` inside that effect for the viewport (router.tsx does) |
-| `usePanZoom` ignores a `zoomTo` / `panTo` on mount | Called from a layout effect, before the hook's own mount effects | Call it a frame later (`requestAnimationFrame` in an effect), as `C4Diagram`'s fit does |
 | A component test's seeded store state is gone after render | `renderWithProviders` resets `uiStore` first | Render, then drive the store inside `act()` (see `ArchitectureCanvas.spec.tsx`'s `renderAt`) |
 | Fonts fall back to system | woff2 404 (served as HTML) | Since heimdall-ui 0.11 `@tinkermonkey/heimdall-ui/fonts` uses relative URLs, so Vite emits the woff2 files into `assets/` — keep that import in `main.tsx`; there is no `public/fonts` copy any more. `scripts/package-embedded.cjs` copies the fonts' OFL licence texts into the bundle's `licenses/fonts/` (required when redistributing them) and fails if heimdall-ui stops shipping them |
 | Stale UI after an edit | Vite transform cache | Restart dev server + `rm -rf node_modules/.vite`. Before debugging a code change that "isn't taking effect," `fetch()` the source path from the live page and grep the response for a string unique to your edit — cheaper than assuming the logic is wrong |

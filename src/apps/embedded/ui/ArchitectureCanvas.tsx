@@ -527,10 +527,7 @@ export function ArchitectureCanvas() {
   const baseView = useMemo(() => buildC4View(model, c4Level, c4Scope), [model, c4Level, c4Scope]);
   const view: C4View = compareView ?? diffView ?? baseView;
   const drawn = compareState.c4 ?? overlay?.union ?? model;
-  const { layout, error: layoutError } = useC4Layout(
-    view,
-    compareView ? compareState.key : overlay ? overlayState.key : '',
-  );
+  const layout = useC4Layout(view);
   const diagramComparison = useMemo<C4DiagramComparison | null>(
     () =>
       comparison && compareView
@@ -636,7 +633,7 @@ export function ArchitectureCanvas() {
             <C4ChangesetPicker />
             <C4ExportMenu
               view={view}
-              layout={!isLoading && !isError && !empty && !layoutError ? (layout ?? null) : null}
+              layout={!isLoading && !isError && !empty ? layout : null}
               model={drawn}
               marks={exportMarks}
             />
@@ -656,10 +653,10 @@ export function ArchitectureCanvas() {
             Nothing in this model reads as a C4 element yet. The diagrams are built from personas and roles, application
             components and services, UX applications and databases.
           </Message>
-        ) : layoutError ? (
-          <Message testId="c4-error">The diagram could not be laid out.</Message>
-        ) : !layout ? (
-          <Message>Laying out…</Message>
+        ) : overlayState.isLoading || compareState.isLoading ? (
+          // Heimdall fits a diagram once, to the canvas as it is at mount, and the bar above grows
+          // when its changeset arrives: draw once the changeset has.
+          <Message>Loading the changeset…</Message>
         ) : (
           <C4Diagram
             key={diagramKey}
@@ -673,6 +670,7 @@ export function ArchitectureCanvas() {
             onFocused={diagramFocused}
             overlay={diagramOverlay}
             comparison={diagramComparison}
+            fullscreenContainerRef={bodyRef}
           />
         )}
         <DetailDrawer open={!!selected} width={DRAWER_WIDTH}>

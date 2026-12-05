@@ -34,7 +34,8 @@ test.describe('Architecture view — C4 diagrams', () => {
     await gotoView(page, `${ROUTES.architecture}?level=container`);
     await diagramAt(page, 'container');
 
-    await expect(page.getByTestId('c4-boundary')).toBeVisible();
+    // The scope's boundary is a Heimdall compound group, titled with the scope's name and kind.
+    await expect(page.getByRole('group', { name: /\[Software System\]$/ })).toBeVisible();
     for (const name of ['Architecture Reviewer', 'Model Author', 'Embedded Architecture Viewer', 'Browser localStorage', 'DR CLI Server']) {
       await expect(card(page, name)).toBeVisible();
     }
@@ -326,6 +327,58 @@ test.describe('Architecture view — C4 diagrams', () => {
         expect(serious.map((v) => `${v.id} × ${v.nodes.length}: ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
       });
     }
+  });
+
+  test('the canvas draws the layout the export is built from: every card at the same offset on screen and in the SVG', async ({ page }) => {
+    await gotoView(page, `${ROUTES.architecture}?level=container`);
+    await diagramAt(page, 'container');
+    await expect(page.locator('.graph-canvas[data-layout-state="idle"]')).toBeVisible();
+    await expect(page.getByTestId('c4-card').first()).toBeVisible();
+    // Fit the diagram so every card is in view (a zoom of the screen's, never past 1:1).
+    await page.getByRole('button', { name: 'Zoom to fit' }).click();
+    await page.waitForTimeout(400);
+
+    const screen = await page.getByTestId('c4-card').evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { id: el.getAttribute('data-c4-id')!, x: r.x, y: r.y, w: r.width };
+      }),
+    );
+    const boundary = await page.locator('.graph-group__box').first().boundingBox();
+
+    await page.getByTestId('c4-export-menu').getByTestId('row-menu-trigger').click();
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId('row-menu-action-svg').click()]);
+    const svg = readFileSync((await download.path())!, 'utf8');
+    const cards = [...svg.matchAll(/<g data-c4="card" data-c4-id="([^"]+)"[\s\S]*?<clipPath id="[^"]+"><rect x="([\d.-]+)" y="([\d.-]+)" width="([\d.-]+)"/g)].map(
+      (m) => ({ id: m[1], x: Number(m[2]), y: Number(m[3]), w: Number(m[4]) }),
+    );
+    expect(cards).toHaveLength(screen.length);
+
+    // Screen pixels per layout unit, from the card width; offsets from the first card must agree to a pixel.
+    const k = screen[0].w / cards.find((c) => c.id === screen[0].id)!.w;
+    for (const on of screen) {
+      const out = cards.find((c) => c.id === on.id)!;
+      const first = cards.find((c) => c.id === screen[0].id)!;
+      expect(Math.abs((on.x - screen[0].x) / k - (out.x - first.x)), `${on.id} x`).toBeLessThan(1.5);
+      expect(Math.abs((on.y - screen[0].y) / k - (out.y - first.y)), `${on.id} y`).toBeLessThan(1.5);
+    }
+    // The boundary too: its left edge sits the same distance from the first card.
+    const b = svg.match(/<g data-c4="boundary"><rect x="([\d.-]+)" y="([\d.-]+)"/)!;
+    const first = cards.find((c) => c.id === screen[0].id)!;
+    expect(Math.abs((boundary!.x - screen[0].x) / k - (Number(b[1]) - first.x))).toBeLessThan(1.5);
+    expect(Math.abs((boundary!.y - screen[0].y) / k - (Number(b[2]) - first.y))).toBeLessThan(1.5);
+  });
+
+  test('the toolbar zooms, fits, locks and goes fullscreen (the canvas\'s own)', async ({ page }) => {
+    await gotoView(page, `${ROUTES.architecture}?level=container`);
+    await diagramAt(page, 'container');
+    const toolbar = page.getByRole('region', { name: /diagram of .*Drag to pan/ });
+    for (const name of ['Zoom in', 'Zoom out', 'Zoom to fit', 'Lock pan and zoom', 'Fullscreen']) {
+      await expect(toolbar.getByRole('button', { name })).toBeVisible();
+    }
+    await toolbar.getByRole('button', { name: 'Lock pan and zoom' }).click();
+    await expect(toolbar.getByRole('button', { name: 'Unlock pan and zoom' })).toBeVisible();
+    await toolbar.getByRole('button', { name: 'Unlock pan and zoom' }).click();
   });
 
   test.describe('export', () => {

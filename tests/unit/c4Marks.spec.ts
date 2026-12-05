@@ -12,7 +12,7 @@ import {
   rollUpLabel,
   scopeChangesLabel,
 } from '@/apps/embedded/ui/c4Marks';
-import { c4EdgeLabelWidth, c4MarkedEdgeLabel } from '@/apps/embedded/data/c4/c4Layout';
+import { c4MarkedEdgeLabel } from '@/apps/embedded/data/c4/c4Layout';
 
 const seqs = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 const box = (status: C4ElementDiff['status'], n: number, extra: Partial<C4ElementDiff> = {}): C4ElementDiff => ({
@@ -63,17 +63,11 @@ describe('c4Marks: change counts', () => {
 });
 
 describe('c4Layout: a marked arrow label', () => {
-  it('cuts the glyph and labels, never the count', () => {
+  it('joins the glyph, the labels and the count, none of them cut (the canvas wraps the label)', () => {
     expect(c4MarkedEdgeLabel('uses', '+', '4 changes')).toBe('+ uses · 4 changes');
     expect(c4MarkedEdgeLabel('uses', '+', '')).toBe('+ uses');
     expect(c4MarkedEdgeLabel('uses')).toBe('uses');
     const long = c4MarkedEdgeLabel('reads, writes, serves, realizes, composes', '~', '12 changes');
-    expect(long).toMatch(/… · 12 changes$/);
-    expect(long.indexOf(' · 12 changes')).toBe(28);
-  });
-
-  it('widens the label background to fit the drawn text, never narrower than laid out', () => {
-    expect(c4EdgeLabelWidth(120, 'uses')).toBe(120);
-    expect(c4EdgeLabelWidth(40, '+ uses · 4 changes')).toBeGreaterThan(40);
+    expect(long).toBe('~ reads, writes, serves, realizes, composes · 12 changes');
   });
 });
