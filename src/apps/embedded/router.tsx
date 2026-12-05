@@ -36,7 +36,7 @@ import { useAuthStore } from './stores/authStore';
 import { useConnectionStore } from './stores/connectionStore';
 import { websocketClient } from './services/websocketClient';
 import { useModel } from './data/useModel';
-import { parseC4Level, type C4Level } from './data/c4/c4Level';
+import { levelHasScope, parseArchitectureLevel, type ArchitectureLevel } from './data/c4/c4Level';
 
 /**
  * Root component — runs the WebSocket bootstrap effect (ported from the old
@@ -170,9 +170,10 @@ interface AppShellSearch {
   node?: string;
   edge?: string;
   changeset?: string;
-  /** Architecture view: the C4 level (`context` | `container` | `component`). */
+  /** Architecture view: the level (`context` | `container` | `component` | `deployment`). */
   level?: string;
-  /** Architecture view, Component level: the C4 element whose parts are shown.
+  /** Architecture view, Component level: the C4 element whose parts are shown;
+   *  Deployment level: the environment (`environment:<value>`).
    *  There, `node` is the selected box (a C4 element id), not a model element. */
   scope?: string;
   /** Architecture view: the as-built changeset the `changeset` plan is compared
@@ -216,7 +217,7 @@ function selectionKey(
 
 /** The Architecture view's part of the selection key: level, scope, selected box, overlaid changeset. */
 function c4Key(
-  level: C4Level,
+  level: ArchitectureLevel,
   scope: string | null,
   selectedId: string | null,
   changesetId: string | null,
@@ -362,8 +363,8 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
       const urlKey = JSON.stringify([search.level, search.scope, search.node, search.changeset, search.built]);
       if (appliedArchUrlRef.current === urlKey) return;
       appliedArchUrlRef.current = urlKey;
-      const level = parseC4Level(search.level) ?? 'context';
-      const scope = level === 'component' ? (search.scope ?? null) : null;
+      const level = parseArchitectureLevel(search.level) ?? 'context';
+      const scope = levelHasScope(level) ? (search.scope ?? null) : null;
       const selected = search.node ?? null;
       const overlay = search.changeset ?? null;
       const built = overlay ? (search.built ?? null) : null;
@@ -520,7 +521,7 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
       view === 'architecture'
         ? {
             level: c4Level,
-            scope: c4Level === 'component' ? (c4Scope ?? undefined) : undefined,
+            scope: levelHasScope(c4Level) ? (c4Scope ?? undefined) : undefined,
             node: c4SelectedId ?? undefined,
             changeset: c4ChangesetId ?? undefined,
             built: c4ChangesetId ? (c4BuiltId ?? undefined) : undefined,
@@ -588,8 +589,8 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
     const sameDiagramNormalized =
       view === 'architecture' &&
       section === targetSection &&
-      (parseC4Level(search.level) ?? 'context') === targetSearch.level &&
-      (targetSearch.level !== 'component' || (search.scope ?? undefined) === targetSearch.scope) &&
+      (parseArchitectureLevel(search.level) ?? 'context') === targetSearch.level &&
+      (!levelHasScope(targetSearch.level as ArchitectureLevel) || (search.scope ?? undefined) === targetSearch.scope) &&
       (search.node ?? undefined) === targetSearch.node &&
       (search.changeset ?? undefined) === targetSearch.changeset &&
       (search.built ?? undefined) === targetSearch.built;

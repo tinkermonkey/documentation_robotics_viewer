@@ -85,6 +85,7 @@ const changesetRowId = (id: string) => `cs:${id}`;
 const c4RowId = (id: string) => `c4row:${id}`;
 const C4_CONTEXT_ROW = 'c4:context';
 const C4_CONTAINERS_ROW = 'c4:containers';
+const C4_DEPLOYMENT_ROW = 'c4:deployment';
 
 /** A status row (Loading…, a failed read) for a read that has not answered; null once it has. */
 function loadStatusItem(id: string, state: LoadState, error: string, testId: string): SidebarItem | null {
@@ -275,9 +276,15 @@ export function NavTree() {
         attributes: { 'data-testid': 'nav-c4-containers' },
       },
       ...c4Items,
+      {
+        id: C4_DEPLOYMENT_ROW,
+        label: 'Deployment',
+        attributes: { 'data-testid': 'nav-c4-deployment' },
+      },
     ];
     select.set(C4_CONTEXT_ROW, () => showC4('context'));
     select.set(C4_CONTAINERS_ROW, () => showC4('container'));
+    select.set(C4_DEPLOYMENT_ROW, () => showC4('deployment'));
     const architectureStatus = loadStatusItem(
       'status:architecture',
       architectureState,
@@ -489,6 +496,7 @@ export function NavTree() {
     } else if (view === 'architecture') {
       if (c4Level === 'context') candidates.push(C4_CONTEXT_ROW);
       else if (c4Level === 'container') candidates.push(C4_CONTAINERS_ROW);
+      else if (c4Level === 'deployment') candidates.push(C4_DEPLOYMENT_ROW);
       else if (drawn) candidates.push(c4RowId(drawn));
     }
     candidates.push(sectionRowId(view));

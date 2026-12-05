@@ -207,7 +207,7 @@ export function wrap(text: string, chars: number, lines: number): string[] {
 /** Characters of a chip drawn before it is cut. */
 const CHIP_CHARS = 32;
 
-function cut(text: string, chars: number): string {
+export function cut(text: string, chars: number): string {
   return text.length > chars ? `${text.slice(0, Math.max(0, chars - 1))}…` : text;
 }
 
@@ -225,10 +225,10 @@ function outlineStroke(style: C4LineStyle, width: number): { dash: string | null
   }
 }
 
-const SANS = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
-const MONO = "'JetBrains Mono', ui-monospace, Menlo, monospace";
+export const SANS = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
+export const MONO = "'JetBrains Mono', ui-monospace, Menlo, monospace";
 /** Room around the layout for the marks and chips that sit outside a card. */
-const MARGIN = 24;
+export const MARGIN = 24;
 
 /**
  * The laid-out view as a standalone SVG document: what `C4Diagram` draws,
@@ -446,7 +446,7 @@ export function svgSize(layout: Pick<C4Layout, 'width' | 'height'>): { width: nu
 /* ---- identifiers and text, for the text formats ----------------------------- */
 
 /** Valid, unique identifiers (`[A-Za-z_][A-Za-z0-9_]*`) for view element ids. */
-function identifiers(ids: Iterable<string>, reserved: Iterable<string> = []): Map<string, string> {
+export function identifiers(ids: Iterable<string>, reserved: Iterable<string> = []): Map<string, string> {
   const used = new Set(reserved);
   const out = new Map<string, string>();
   for (const id of ids) {
@@ -463,7 +463,7 @@ function identifiers(ids: Iterable<string>, reserved: Iterable<string> = []): Ma
 }
 
 /** Text inside a double-quoted string, on one line: a quote becomes a single quote. */
-function quoted(text: string | undefined): string {
+export function quoted(text: string | undefined): string {
   return `"${(text ?? '').replace(/\s+/g, ' ').replace(/"/g, "'").replace(/\\/g, '/').trim()}"`;
 }
 

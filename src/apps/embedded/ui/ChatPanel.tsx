@@ -156,6 +156,22 @@ export function ChatPanel() {
     const cs = s.view === 'changesets' ? changesets.list.find((c) => c.id === s.changesetId) : undefined;
     let c4: ChatContextC4 | undefined;
     if (s.view === 'architecture') {
+      if (s.c4Level === 'deployment') {
+        // The Deployment diagram's boxes are named by the dotted id of the element behind them (an instance
+        // `<container>@<host>`): that is what DrBot can look up in the model.
+        return buildChatContext({
+          c4: {
+            level: 'deployment',
+            scopeName: s.c4Scope?.replace(/^environment:/, '') ?? undefined,
+            selected: s.c4SelectedId
+              ? { name: s.c4SelectedId, kind: 'deployment box', refs: s.c4SelectedId.split('@') }
+              : undefined,
+          },
+          view: s.view,
+          mode: s.mode,
+          layerId: s.layerId,
+        });
+      }
       const c4View = buildC4View(c4Drawn, s.c4Level, s.c4Scope);
       const selected = s.c4SelectedId ? c4Drawn.byId.get(s.c4SelectedId) : undefined;
       const { overlay, detail } = c4Overlay;

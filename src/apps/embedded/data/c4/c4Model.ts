@@ -85,7 +85,7 @@ export interface C4Model {
 }
 
 
-const sourceOf = (id: string, node: ModelNode | undefined): C4Source =>
+export const sourceOf = (id: string, node: ModelNode | undefined): C4Source =>
   node
     ? { id: node.id, ref: dottedId(node), name: node.name, layerId: node.layer_id, type: node.type }
     : // A source the model has no element for (a model that moved under the read): kept, named by its id.

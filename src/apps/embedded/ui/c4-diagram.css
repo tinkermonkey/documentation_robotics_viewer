@@ -128,6 +128,46 @@
   --c4-accent: var(--canvas-fg-4);
 }
 
+/* The Deployment diagram's cards: the kind is the band and the line under the name, never colour alone. */
+.c4-card--deployment-node {
+  --c4-accent: var(--status-cyan);
+}
+
+.c4-card--infrastructure-node {
+  --c4-accent: var(--status-amber);
+}
+
+.c4-card--container-instance {
+  --c4-accent: var(--status-emerald);
+}
+
+/* A path has no direction: node arrows are dashed and carry no head. Instance arrows keep both. */
+.deployment-edge--connects .graph-edge__line {
+  stroke-dasharray: 6 4;
+}
+
+.deployment-edge--connects path,
+.deployment-edge--connects line {
+  marker-end: none;
+}
+
+.c4-details__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 12px;
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.c4-details__facts > div {
+  display: contents;
+}
+
+.c4-details__facts dd {
+  margin: 0;
+  text-transform: capitalize;
+}
+
 /* A data store reads as a cylinder: a band at the bottom too. */
 .c4-card--datastore .c4-card__main {
   border-bottom: 4px solid rgb(var(--c4-accent));

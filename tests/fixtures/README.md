@@ -59,3 +59,10 @@ DR_CLI=~/path/to/documentation_robotics/cli RECORD_C4_MAPPING=1 npx vitest run -
 
 Re-record every answer (delete `c4-mapping.json` first) when the CLI's mapping changes, and read the diff: it is
 what the new mapping does to the viewer's diagrams.
+
+## The deployment mapping (`c4-deployment-mapping.json`)
+
+The Deployment level replays the same kind of recorded answer for the CLI's `c4-deployment` mapping
+(`tests/helpers/deploymentMapped.ts`). It is recorded by `tests/helpers/recordDeploymentMapping.mjs` from a scratch
+`dr serve` of documentation_robotics main (the mapping is unreleased until CLI 0.13.0): a farm with an isolated
+`XDG_CONFIG_HOME` and a high port, never your own server. Re-record when the mapping changes and read the diff.
