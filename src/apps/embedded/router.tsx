@@ -571,6 +571,15 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
     prevStateKeyRef.current = stateKey;
     if (graphMove) prevMoveSeqRef.current = graphMove.seq;
 
+    // Back / Forward in flight: the browser has already moved to another section's URL, but the router has not
+    // read it yet (its popstate handler runs a moment later), so `section` here is the one being left. A viewport
+    // report from that diagram (its mount fit or a dwell lands late) is then the only store change, and writing
+    // it would replace the entry Back just reached with the view we are leaving, undoing the Back. The
+    // viewport belongs to a canvas that is going away: drop it.
+    const browserPath = window.location.hash.split('?')[0].split('/');
+    const leavingSection = !!section && !browserPath.includes(section);
+    if (leavingSection && !viewChanged && !selectionChanged && !modeChanged && !navigated && !tabChanged && !stateChanged) return;
+
     // The store already matches the URL — this change came FROM the URL
     // (back/forward, a deep link). Navigating here would push a duplicate
     // entry and wipe the forward history.
