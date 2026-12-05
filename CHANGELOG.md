@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-05
+
+Works with dr CLI 0.12.0. Built on heimdall-ui 0.19. The C4 diagram and the nav tree now run on Heimdall (nested layout, cards, Sidebar), and ELK is gone. The links by element id and the shared error states (#653, #654, #669) shipped in 0.19.0.
+
 ### Changed
 - **The C4 diagram is drawn by Heimdall's nested layout, not ELK** (#660, #655, #656): `C4Diagram` is now a `GraphCanvas
   layout="compound"` of `GraphNodeCard`s, the scope's boundary a compound group, so the canvas, its toolbar (zoom, fit,
