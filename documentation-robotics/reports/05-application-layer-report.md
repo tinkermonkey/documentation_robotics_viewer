@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 78    |
+| Elements                  | 79    |
 | Intra-Layer Relationships | 133   |
-| Inter-Layer Relationships | 1118  |
+| Inter-Layer Relationships | 1120  |
 | Inbound Relationships     | 881   |
-| Outbound Relationships    | 237   |
+| Outbound Relationships    | 239   |
 
 **Cross-Layer References**:
 
@@ -70,6 +70,7 @@ Application components, services, and interactions.
 | `application.applicationservice.chat-validation`                 | `applicationservice`   | 1             |
 | `application.applicationservice.checkout-scope`                  | `applicationservice`   | 7             |
 | `application.applicationservice.commit-progress`                 | `applicationservice`   | 2             |
+| `application.applicationservice.deployment-view`                 | `applicationservice`   | 0             |
 | `application.applicationservice.error-tracker`                   | `applicationservice`   | 4             |
 | `application.applicationservice.exception-classifier`            | `applicationservice`   | 1             |
 | `application.applicationservice.generated-api-client`            | `applicationservice`   | 14            |
@@ -284,6 +285,8 @@ flowchart TB
 | `application.applicationservice.accesses.data-model.objectschema`                    | `application.applicationservice.commit-progress`                                                                                                       | `data-model.objectschema.commit-progress`                           | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`                            | `application.applicationservice.commit-progress`                                                                                                       | `product.feature.per-change-review`                                 | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`                    | `application.applicationservice.commit-progress`                                                                                                       | `motivation.requirement.apply-shows-commit-progress`                | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`                            | `application.applicationservice.deployment-view`                                                                                                       | `product.feature.c4-deployment-diagram`                             | `product`     | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view`                                      | `application.applicationservice.deployment-view`                                                                                                       | `ux.view.architecture-view`                                         | `ux`          | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.business.businessprocess`                     | `application.applicationservice.generated-api-client`                                                                                                  | `business.businessprocess.changeset-review-flow`                    | `business`    | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`                                      | `application.applicationservice.graph-viewport-key`                                                                                                    | `ux.view.architecture-view`                                         | `ux`          | `serves`     | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`                    | `application.applicationservice.history-policy`                                                                                                        | `data-model.objectschema.graph-move`                                | `data-model`  | `accesses`   | many-to-many | medium   |
@@ -2613,6 +2616,27 @@ data/commitProgress.ts: toCommitProgress validates a changeset.commit.progress f
 | intra-layer | `application.applicationservice.checkout-scope`                                                                                       | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.web-socket-client`                                                                                    | `depends-on` | outbound  |
 
+### Deployment View {#deployment-view}
+
+**ID**: `application.applicationservice.deployment-view`
+
+**Type**: `applicationservice`
+
+data/c4/deploymentModel.ts and deploymentViews.ts: adapt the c4-deployment mapped graph into environments, nodes, instances and arrows, and build one view per environment root (default the first, Unassigned last). Containers with no instance are listed as not deployed, never drawn.
+
+#### Attributes
+
+| Name        | Value       |
+| ----------- | ----------- |
+| serviceType | synchronous |
+
+#### Relationships
+
+| Type        | Related Element                         | Predicate  | Direction |
+| ----------- | --------------------------------------- | ---------- | --------- |
+| inter-layer | `product.feature.c4-deployment-diagram` | `realizes` | outbound  |
+| inter-layer | `ux.view.architecture-view`             | `serves`   | outbound  |
+
 ### Error Tracker {#error-tracker}
 
 **ID**: `application.applicationservice.error-tracker`
@@ -4083,4 +4107,4 @@ Manages the persistent WebSocket connection to the DR CLI's central process (/ws
 
 ---
 
-Generated: 2026-12-05T00:34:38.669Z | Model Version: 0.1.0
+Generated: 2026-12-05T13:39:02.122Z | Model Version: 0.1.0

@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 53    |
-| Intra-Layer Relationships | 36    |
-| Inter-Layer Relationships | 638   |
-| Inbound Relationships     | 587   |
-| Outbound Relationships    | 51    |
+| Elements                  | 54    |
+| Intra-Layer Relationships | 37    |
+| Inter-Layer Relationships | 640   |
+| Inbound Relationships     | 588   |
+| Outbound Relationships    | 52    |
 
 **Cross-Layer References**:
 
@@ -69,6 +69,7 @@ User interface components, screens, and user experience elements.
 | `ux.subview.changeset-inspector`                | `subview`          | 0             |
 | `ux.subview.changeset-review-list`              | `subview`          | 1             |
 | `ux.subview.checkout-switcher`                  | `subview`          | 4             |
+| `ux.subview.deployment-canvas`                  | `subview`          | 1             |
 | `ux.subview.edge-inspector`                     | `subview`          | 1             |
 | `ux.subview.hive-by-type`                       | `subview`          | 1             |
 | `ux.subview.lanes-by-type`                      | `subview`          | 1             |
@@ -78,7 +79,7 @@ User interface components, screens, and user experience elements.
 | `ux.uxapplication.embedded-architecture-viewer` | `uxapplication`    | 1             |
 | `ux.uxspec.architecture-exploration-spec`       | `uxspec`           | 9             |
 | `ux.view.apply-review`                          | `view`             | 0             |
-| `ux.view.architecture-view`                     | `view`             | 6             |
+| `ux.view.architecture-view`                     | `view`             | 7             |
 | `ux.view.changesets-view`                       | `view`             | 8             |
 | `ux.view.checkout-picker-view`                  | `view`             | 1             |
 | `ux.view.dr-bot-chat-drawer`                    | `view`             | 1             |
@@ -138,6 +139,7 @@ flowchart TB
 | `application.applicationservice.serves.ux.view`        | `application.applicationservice.chat-context-builder`                                                                                                    | `ux.view.dr-bot-chat-drawer`                                    | `ux`         | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`        | `application.applicationservice.chat-panel-layout`                                                                                                       | `ux.view.dr-bot-chat-drawer`                                    | `ux`         | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`        | `application.applicationservice.chat-service`                                                                                                            | `ux.view.dr-bot-chat-drawer`                                    | `ux`         | `serves`     | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view`        | `application.applicationservice.deployment-view`                                                                                                         | `ux.view.architecture-view`                                     | `ux`         | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`        | `application.applicationservice.graph-viewport-key`                                                                                                      | `ux.view.architecture-view`                                     | `ux`         | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`        | `application.applicationservice.layer-domain-palette`                                                                                                    | `ux.view.apply-review`                                          | `ux`         | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`        | `application.applicationservice.layer-domain-palette`                                                                                                    | `ux.view.architecture-view`                                     | `ux`         | `serves`     | many-to-many | medium   |
@@ -712,6 +714,7 @@ flowchart TB
 | `ux.uxspec.satisfies.motivation.requirement`           | `ux.uxspec.architecture-exploration-spec`                                                                                                                | `motivation.requirement.viewer-covers-every-spec-layer`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                     | `ux.view.architecture-view`                                                                                                                              | `product.feature.c4-architecture-diagrams`                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                     | `ux.view.architecture-view`                                                                                                                              | `product.feature.c4-changeset-overlay`                          | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                     | `ux.view.architecture-view`                                                                                                                              | `product.feature.c4-deployment-diagram`                         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                     | `ux.view.architecture-view`                                                                                                                              | `product.feature.c4-diagram-export`                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                     | `ux.view.architecture-view`                                                                                                                              | `product.feature.c4-overlay-change-counts`                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                     | `ux.view.architecture-view`                                                                                                                              | `product.feature.c4-plan-vs-as-built`                           | `product`    | `realizes`   | many-to-many | medium   |
@@ -1651,6 +1654,20 @@ In the topbar: the current project and checkout as two Heimdall Selects, listing
 | intra-layer | `ux.view.model-view`        | `composes` | inbound   |
 | intra-layer | `ux.view.schema-view`       | `composes` | inbound   |
 
+### Deployment Canvas {#deployment-canvas}
+
+**ID**: `ux.subview.deployment-canvas`
+
+**Type**: `subview`
+
+The Architecture view's Deployment level: an environment selector, the nested compound diagram on Heimdall's GraphCanvas, a details drawer, export, and the unavailable, error and empty states.
+
+#### Relationships
+
+| Type        | Related Element             | Predicate  | Direction |
+| ----------- | --------------------------- | ---------- | --------- |
+| intra-layer | `ux.view.architecture-view` | `composes` | inbound   |
+
 ### Edge Inspector {#edge-inspector}
 
 **ID**: `ux.subview.edge-inspector`
@@ -1913,6 +1930,7 @@ The model as C4 diagrams (#/architecture): a level control (Context · Container
 | inter-layer | `application.applicationservice.changeset-model-overlay`                                                                              | `serves`     | inbound   |
 | inter-layer | `application.applicationservice.changeset-op-rows`                                                                                    | `serves`     | inbound   |
 | inter-layer | `application.applicationservice.chat-anchor`                                                                                          | `serves`     | inbound   |
+| inter-layer | `application.applicationservice.deployment-view`                                                                                      | `serves`     | inbound   |
 | inter-layer | `application.applicationservice.graph-viewport-key`                                                                                   | `serves`     | inbound   |
 | inter-layer | `application.applicationservice.layer-domain-palette`                                                                                 | `serves`     | inbound   |
 | inter-layer | `application.applicationservice.mapped-graph-client`                                                                                  | `serves`     | inbound   |
@@ -1961,6 +1979,7 @@ The model as C4 diagrams (#/architecture): a level control (Context · Container
 | inter-layer | `testing.testcasesketch.c4diagram-keyboard-moves-between-cards-with-the-arrow-keys-and-drills-in-with-enter`                          | `tests`      | inbound   |
 | inter-layer | `product.feature.c4-architecture-diagrams`                                                                                            | `realizes`   | outbound  |
 | inter-layer | `product.feature.c4-changeset-overlay`                                                                                                | `realizes`   | outbound  |
+| inter-layer | `product.feature.c4-deployment-diagram`                                                                                               | `realizes`   | outbound  |
 | inter-layer | `product.feature.c4-diagram-export`                                                                                                   | `realizes`   | outbound  |
 | inter-layer | `product.feature.c4-overlay-change-counts`                                                                                            | `realizes`   | outbound  |
 | inter-layer | `product.feature.c4-plan-vs-as-built`                                                                                                 | `realizes`   | outbound  |
@@ -1980,6 +1999,7 @@ The model as C4 diagrams (#/architecture): a level control (Context · Container
 | intra-layer | `ux.subview.c4-export-menu`                                                                                                           | `composes`   | outbound  |
 | intra-layer | `ux.subview.c4-plan-comparison-bar`                                                                                                   | `composes`   | outbound  |
 | intra-layer | `ux.subview.checkout-switcher`                                                                                                        | `composes`   | outbound  |
+| intra-layer | `ux.subview.deployment-canvas`                                                                                                        | `composes`   | outbound  |
 
 ### Changesets View {#changesets-view}
 
@@ -2411,4 +2431,4 @@ The search box in the topbar and its results popup, an overlay below it listing 
 
 ---
 
-Generated: 2026-12-05T00:34:38.669Z | Model Version: 0.1.0
+Generated: 2026-12-05T13:39:02.122Z | Model Version: 0.1.0

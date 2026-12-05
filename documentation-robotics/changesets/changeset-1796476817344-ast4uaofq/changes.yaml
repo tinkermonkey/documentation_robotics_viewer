@@ -1,0 +1,113 @@
+- type: add
+  elementId: application.applicationservice.deployment-view
+  layerName: application
+  after:
+    id: 8729e2d3-92cf-4404-ad05-84959b5afa0d
+    path: application.applicationservice.deployment-view
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Deployment View
+    description: "data/c4/deploymentModel.ts and deploymentViews.ts: adapt the c4-deployment mapped graph into environments, nodes, instances and arrows, and build one view per environment root (default the first, Unassigned last). Containers with no instance are listed as not deployed, never drawn."
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/c4/deploymentViews.ts
+          symbol: buildDeploymentView
+    metadata:
+      created_at: 2026-12-05T13:38:49.689Z
+      updated_at: 2026-12-05T13:38:49.689Z
+      version: 1
+  timestamp: 2026-12-05T13:38:49.717Z
+  sequenceNumber: 0
+- type: add
+  elementId: ux.subview.deployment-canvas
+  layerName: ux
+  after:
+    id: c7b2d0a7-2696-4e74-bd4a-f5f626602d33
+    path: ux.subview.deployment-canvas
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Deployment Canvas
+    description: "The Architecture view's Deployment level: an environment selector, the nested compound diagram on Heimdall's GraphCanvas, a details drawer, export, and the unavailable, error and empty states."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/DeploymentCanvas.tsx
+          symbol: DeploymentCanvas
+    metadata:
+      created_at: 2026-12-05T13:38:49.690Z
+      updated_at: 2026-12-05T13:38:49.690Z
+      version: 1
+  timestamp: 2026-12-05T13:38:49.717Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: application.applicationservice.deployment-view::serves::ux.view.architecture-view
+  layerName: application
+  after:
+    source: application.applicationservice.deployment-view
+    target: ux.view.architecture-view
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-05T13:38:49.717Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: ux.view.architecture-view::composes::ux.subview.deployment-canvas
+  layerName: ux
+  after:
+    source: ux.view.architecture-view
+    target: ux.subview.deployment-canvas
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T13:38:49.717Z
+  sequenceNumber: 3
+- type: add
+  elementId: product.feature.c4-deployment-diagram
+  layerName: product
+  after:
+    id: 17c4b503-9458-4605-9048-d5904d70bbc5
+    path: product.feature.c4-deployment-diagram
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: C4 Deployment Diagram
+    description: "The Architecture view draws where the containers run: one diagram per environment (plus Unassigned), deployment and infrastructure nodes nested, container instances inside the node that runs them, a list of containers deployed nowhere. The reading is the dr CLI's c4-deployment spec mapping; a CLI without it shows a message, not an error."
+    attributes:
+      priority: medium
+      status: delivered
+    metadata:
+      created_at: 2026-12-05T13:38:53.474Z
+      updated_at: 2026-12-05T13:38:53.474Z
+      version: 1
+  timestamp: 2026-12-05T13:38:53.496Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: application.applicationservice.deployment-view::realizes::product.feature.c4-deployment-diagram
+  layerName: application
+  after:
+    source: application.applicationservice.deployment-view
+    target: product.feature.c4-deployment-diagram
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:38:53.496Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: ux.view.architecture-view::realizes::product.feature.c4-deployment-diagram
+  layerName: ux
+  after:
+    source: ux.view.architecture-view
+    target: product.feature.c4-deployment-diagram
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:38:53.496Z
+  sequenceNumber: 6

@@ -1,0 +1,20 @@
+id: changeset-1796476817344-ast4uaofq
+name: c4-deployment-diagram
+description: |-
+  Viewer #658: the C4 Deployment diagram. The rules live in the DR CLI's `c4-deployment` spec mapping (documentation_robotics #1758 #1765 #1767 #1773); the viewer only presents it. Architecture view gains a Deployment level: environment selector, nested deployment nodes with container instances, node and instance arrows, a "not deployed" list, export (SVG, PNG, Structurizr DSL, C4-PlantUML). Degrades to a message when the CLI has no c4-deployment mapping (404).
+
+  **In scope:** `data/c4/deployment*`, `useDeploymentModel`, `DeploymentCanvas`/`DeploymentDiagram`, nav row and level control, fixture + tests, docs.
+
+  **Done when:** a model with environments, nested nodes and a container on three hosts draws as one diagram per environment; an older CLI shows the unavailable message.
+created: 2026-12-05T13:20:17.356Z
+modified: 2026-12-05T13:39:02.105Z
+status: committed
+baseSnapshot: v2:sha256:f3a3e49ead05cec5023e3cc145701ac36b4e418ece0a465f204bac579e485d6d
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 7
+  modifications: 0
+  deletions: 0
+lastSequence: 6
