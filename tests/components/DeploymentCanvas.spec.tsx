@@ -147,3 +147,64 @@ describe('DeploymentCanvas', () => {
     expect(await screen.findByTestId('deployment-empty')).toHaveTextContent('technology nodes');
   });
 });
+
+describe('DeploymentCanvas — keyboard through groups', () => {
+  const strip = (id: string) => document.querySelector<SVGElement>(`[data-group-id="${id}"] .graph-group__header`);
+
+  it('keeps cards and groups to ONE Tab stop, and gives groups the button role', async () => {
+    serve();
+    await renderDeployment();
+    await screen.findAllByTestId('deployment-card');
+    await waitFor(() => expect(document.querySelectorAll('.graph-group__header').length).toBeGreaterThan(1));
+    const cardStops = [...document.querySelectorAll('[data-testid="deployment-card"] [role="button"]')].filter((el) => el.getAttribute('tabindex') === '0');
+    const groupStops = [...document.querySelectorAll('.graph-group__header')].filter((el) => el.getAttribute('tabindex') === '0');
+    expect(cardStops.length + groupStops.length).toBe(1);
+    for (const header of document.querySelectorAll('.graph-group__header')) expect(header).toHaveAttribute('role', 'button');
+  });
+
+  it('arrows reach a group from a card, make it the one Tab stop, and lead back to a card', async () => {
+    serve();
+    await renderDeployment();
+    await screen.findAllByTestId('deployment-card');
+    await waitFor(() => expect(strip('technology.node.vm-a')).not.toBeNull());
+    const card = document.querySelector<HTMLElement>('[data-deployment-id="application.applicationcomponent.auth@technology.node.vm-a"] [role="button"]')!;
+    card.focus();
+    // Up from the instance reaches the header strip of a group above it, within a few presses.
+    const isStrip = (el: Element | null) => !!el?.classList.contains('graph-group__header');
+    for (let i = 0; i < 6 && !isStrip(document.activeElement); i++) fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
+    const reached = document.activeElement as SVGElement;
+    expect(isStrip(reached)).toBe(true);
+    // The strip is now the one Tab stop; the card is not.
+    expect(reached).toHaveAttribute('tabindex', '0');
+    expect(document.querySelectorAll('[tabindex="0"].graph-group__header, [data-testid="deployment-card"] [tabindex="0"]')).toHaveLength(1);
+    // Down from a strip leads on: to a card, or to a group below it.
+    fireEvent.keyDown(reached, { key: 'ArrowDown' });
+    expect(document.activeElement).not.toBe(reached);
+    expect(document.activeElement?.closest('[data-testid="deployment-card"]') || isStrip(document.activeElement)).toBeTruthy();
+  });
+
+  it('selects a group with Enter or Space, and Escape clears it', async () => {
+    serve();
+    await renderDeployment();
+    await screen.findAllByTestId('deployment-card');
+    await waitFor(() => expect(strip('technology.node.vm-c')).not.toBeNull());
+    const header = strip('technology.node.vm-c')!;
+    (header as unknown as HTMLElement).focus();
+    fireEvent.keyDown(header, { key: 'Enter' });
+    expect(await screen.findByTestId('deployment-details')).toHaveTextContent('Deployment node');
+    expect(useUiStore.getState().c4SelectedId).toBe('technology.node.vm-c');
+    fireEvent.keyDown(header, { key: 'Escape' });
+    await waitFor(() => expect(useUiStore.getState().c4SelectedId).toBeNull());
+    fireEvent.keyDown(header, { key: ' ' });
+    await waitFor(() => expect(useUiStore.getState().c4SelectedId).toBe('technology.node.vm-c'));
+  });
+
+  it('selects the environment with the keyboard', async () => {
+    serve();
+    await renderDeployment();
+    await screen.findAllByTestId('deployment-card');
+    await waitFor(() => expect(strip('environment:production')).not.toBeNull());
+    fireEvent.keyDown(strip('environment:production')!, { key: 'Enter' });
+    await waitFor(() => expect(useUiStore.getState().c4SelectedId).toBe('environment:production'));
+  });
+});

@@ -9,10 +9,12 @@
  *
  * As `C4Diagram`, the canvas owns the geometry, pan, zoom, fit, toolbar (zoom,
  * fit, lock, fullscreen) and background click; this file owns what is
- * Deployment's: the cards, the selection and the keyboard. Cards are one Tab
- * stop (roving focus): arrow keys move to the nearest card, Enter or Space
- * selects, Escape clears. Selecting a group is a click on its header; the
- * arrows are listed as text for assistive technology (the SVG is decorative).
+ * Deployment's: the cards, the selection and the keyboard. Cards and groups
+ * are one Tab stop between them (roving focus): arrow keys move to the nearest
+ * card or group header, Enter or Space selects, Escape clears. A group is
+ * reached through Heimdall's group strip (`groupTabStopId`, `onGroupKeyDown`,
+ * `groupsRef`); the arrows are listed as text for assistive technology (the
+ * SVG is decorative).
  *
  * Viewport history (#619): GraphCanvas's own `onViewportDwell`,
  * `onViewportNavigate`, `initialViewport` and `viewportRef`, passed through.
@@ -27,13 +29,14 @@ import {
   useGraphCanvas,
   type EdgeGeometry,
   type GraphEdgeData,
+  type GraphGroupsHandle,
   type GraphNodeData,
   type GraphViewport,
   type GraphViewportCause,
   type GraphViewportHandle,
   type GraphViewportSnapshot,
 } from '@tinkermonkey/heimdall-ui';
-import { C4_EDGE_LABEL_MAX_WIDTH } from '../data/c4/c4Layout';
+import { C4_EDGE_LABEL_MAX_WIDTH, type C4Box } from '../data/c4/c4Layout';
 import { DEPLOYMENT_CARD, deploymentGraph, type DeploymentLayout } from '../data/c4/deploymentLayout';
 import { deploymentKindLine, type DeploymentView, type DeploymentViewItem } from '../data/c4/deploymentViews';
 import { nearestCard, C4_DWELL_MS } from './C4Diagram';
@@ -56,6 +59,8 @@ export interface DeploymentDiagramProps {
 const MIN_ZOOM = 0.02;
 const MAX_ZOOM = 2;
 const FIT_PADDING = 32;
+/** Height of a group's header strip, for arrow-key distances (the canvas draws it at about this). */
+const GROUP_STRIP = 32;
 
 type Direction = 'up' | 'down' | 'left' | 'right';
 const ARROW_KEYS: Record<string, Direction> = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
@@ -144,43 +149,78 @@ export function DeploymentDiagram({
   const nameOf = useMemo(() => new Map([[view.environment.id, view.environment.name], ...view.items.map((i) => [i.id, i.element.name] as [string, string])]), [view]);
   const arrowOf = useMemo(() => new Map(view.arrows.map((a) => [a.id, a])), [view.arrows]);
 
-  // Roving focus: the selected card, else the last focused, else the first.
+  const groupsRef = useRef<GraphGroupsHandle>(null);
+
+  // Roving focus over cards and groups (the environment, nodes holding boxes): the selected one, else the last focused, else the first card.
   const [focusId, setFocusId] = useState<string | null>(null);
-  const ids = useMemo(() => cards.map((c) => c.id), [cards]);
+  const groupIds = useMemo(() => [view.environment.id, ...view.items.filter((i) => i.isGroup).map((i) => i.id)], [view]);
+  const ids = useMemo(() => [...cards.map((c) => c.id), ...groupIds], [cards, groupIds]);
   const tabStop = (selectedId && ids.includes(selectedId) ? selectedId : null) ?? (focusId && ids.includes(focusId) ? focusId : null) ?? ids[0] ?? null;
+  const tabStopIsGroup = !!tabStop && groupIds.includes(tabStop);
   useEffect(() => {
     if (focusId && !ids.includes(focusId)) setFocusId(null);
   }, [focusId, ids]);
 
+  /** Where arrow keys look: a card's own box, a group's header strip (its centre sits among its children). */
+  const navLayout = useMemo(() => {
+    const boxes = new Map<string, C4Box>();
+    for (const c of cards) {
+      const box = layout.boxes.get(c.id);
+      if (box) boxes.set(c.id, box);
+    }
+    for (const id of groupIds) {
+      const g = layout.groups.get(id);
+      if (g) boxes.set(id, { x: g.x, y: g.y, width: g.width, height: GROUP_STRIP });
+    }
+    return { ...layout, boxes };
+  }, [layout, cards, groupIds]);
+
+  const focusItem = (id: string) => {
+    setFocusId(id);
+    if (groupIds.includes(id)) groupsRef.current?.focusGroup(id);
+    else cardRefs.current.get(id)?.focus();
+  };
+
   useEffect(() => {
     if (!takeFocus) return;
-    const card = tabStop ? cardRefs.current.get(tabStop) : undefined;
-    (card ?? containerRef.current?.querySelector<HTMLElement>('.graph-canvas'))?.focus({ preventScroll: true });
+    if (tabStop && tabStopIsGroup) groupsRef.current?.focusGroup(tabStop);
+    else {
+      const card = tabStop ? cardRefs.current.get(tabStop) : undefined;
+      (card ?? containerRef.current?.querySelector<HTMLElement>('.graph-canvas'))?.focus({ preventScroll: true });
+    }
     onFocused?.();
-  }, [takeFocus, tabStop, layout, onFocused]);
+  }, [takeFocus, tabStop, tabStopIsGroup, layout, onFocused]);
 
-  const onCardKeyDown = (e: React.KeyboardEvent<HTMLElement>, item: DeploymentViewItem) => {
+  /** The keys a card and a group strip share (arrows, Escape). True when the key was handled. */
+  const onItemKey = (e: { key: string; preventDefault: () => void; stopPropagation: () => void }, id: string): boolean => {
     const direction = ARROW_KEYS[e.key];
     if (direction) {
       e.preventDefault();
-      e.stopPropagation(); // the canvas pans on arrow keys; a focused card moves focus instead
-      const next = nearestCard({ ...layout, boxes: new Map([...layout.boxes].filter(([id]) => ids.includes(id))) }, item.id, direction);
-      if (next) {
-        setFocusId(next);
-        cardRefs.current.get(next)?.focus();
-      }
-      return;
-    }
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      e.stopPropagation();
-      onSelect(item.id === selectedId ? null : item.id);
-      return;
+      e.stopPropagation(); // the canvas pans on arrow keys; a focused item moves focus instead
+      const next = nearestCard(navLayout, id, direction);
+      if (next) focusItem(next);
+      return true;
     }
     if (e.key === 'Escape' && selectedId) {
       e.stopPropagation();
       onSelect(null);
+      return true;
     }
+    return false;
+  };
+
+  const onCardKeyDown = (e: React.KeyboardEvent<HTMLElement>, item: DeploymentViewItem) => {
+    if (onItemKey(e, item.id)) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      e.stopPropagation();
+      onSelect(item.id === selectedId ? null : item.id);
+    }
+  };
+
+  // Enter and Space on a strip are the canvas's own (`onNodeSelect`); arrows and Escape are ours.
+  const onGroupKeyDown = (id: string, e: React.KeyboardEvent<SVGElement>) => {
+    onItemKey(e, id);
   };
 
   // The graph the canvas lays out: the view only, never the selection (a selection re-draws, it never re-runs the layout).
@@ -242,13 +282,12 @@ export function DeploymentDiagram({
     [itemOf, tabStop, selectedId, onSelect, layout],
   );
 
-  // A click on a group's header selects it (the canvas calls this for a card too, which handles its own click).
+  // A click, Enter or Space on a group's header selects it (the canvas calls this for a card too, which handles its own click).
   const onNodeSelect = useCallback(
     (id: string) => {
-      const item = itemOf.get(id);
-      if (item?.isGroup) onSelect(id === selectedId ? null : id);
+      if (groupIds.includes(id)) onSelect(id === selectedId ? null : id);
     },
-    [itemOf, onSelect, selectedId],
+    [groupIds, onSelect, selectedId],
   );
 
   return (
@@ -263,6 +302,10 @@ export function DeploymentDiagram({
         renderNode={renderNode}
         renderEdge={renderEdge}
         onNodeSelect={onNodeSelect}
+        groupTabStopId={tabStopIsGroup ? tabStop : null}
+        onGroupFocus={(id) => id && setFocusId(id)}
+        onGroupKeyDown={onGroupKeyDown}
+        groupsRef={groupsRef}
         edgeLabelMaxWidth={C4_EDGE_LABEL_MAX_WIDTH}
         fitView
         fitPadding={FIT_PADDING}

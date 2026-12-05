@@ -1,0 +1,32 @@
+- type: update
+  elementId: ux.subview.deployment-canvas
+  layerName: ux
+  before:
+    id: c7b2d0a7-2696-4e74-bd4a-f5f626602d33
+    path: ux.subview.deployment-canvas
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Deployment Canvas
+    description: "The Architecture view's Deployment level: an environment selector, the nested compound diagram on Heimdall's GraphCanvas, a details drawer, export, and the unavailable, error and empty states."
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/DeploymentCanvas.tsx
+          symbol: DeploymentCanvas
+    metadata: &a2
+      created_at: 2026-12-05T13:38:49.690Z
+      updated_at: 2026-12-05T13:38:49.690Z
+      version: 1
+  after:
+    id: c7b2d0a7-2696-4e74-bd4a-f5f626602d33
+    path: ux.subview.deployment-canvas
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Deployment Canvas
+    description: "The Architecture view's Deployment level: an environment selector, the nested compound diagram on Heimdall's GraphCanvas (cards and group header strips share one Tab stop; arrow keys move to the nearest card or group, Enter or Space selects), a details drawer, export, and the unavailable, error and empty states."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-05T17:04:52.274Z
+  sequenceNumber: 0
