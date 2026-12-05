@@ -18,9 +18,9 @@ User interface components, screens, and user experience elements.
 | ------------------------- | ----- |
 | Elements                  | 53    |
 | Intra-Layer Relationships | 36    |
-| Inter-Layer Relationships | 639   |
+| Inter-Layer Relationships | 638   |
 | Inbound Relationships     | 587   |
-| Outbound Relationships    | 52    |
+| Outbound Relationships    | 51    |
 
 **Cross-Layer References**:
 
@@ -710,7 +710,6 @@ flowchart TB
 | `ux.librarycomponent.satisfies.motivation.requirement` | `ux.librarycomponent.error-state`                                                                                                                        | `motivation.requirement.wcag-21-aa-compliance`                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.requirement` | `ux.librarycomponent.still-writing`                                                                                                                      | `motivation.requirement.writing-in-progress-shows-before-apply` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.uxspec.satisfies.motivation.requirement`           | `ux.uxspec.architecture-exploration-spec`                                                                                                                | `motivation.requirement.viewer-covers-every-spec-layer`         | `motivation` | `satisfies`  | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`         | `ux.view.architecture-view`                                                                                                                              | `technology.systemsoftware.elk`                                 | `technology` | `depends-on` | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                     | `ux.view.architecture-view`                                                                                                                              | `product.feature.c4-architecture-diagrams`                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                     | `ux.view.architecture-view`                                                                                                                              | `product.feature.c4-changeset-overlay`                          | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                     | `ux.view.architecture-view`                                                                                                                              | `product.feature.c4-diagram-export`                             | `product`    | `realizes`   | many-to-many | medium   |
@@ -1960,7 +1959,6 @@ The model as C4 diagrams (#/architecture): a level control (Context · Container
 | inter-layer | `testing.testcasesketch.c4-plan-comparison-the-drawer-lists-the-verdicts-behind-the-selected-box`                                     | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-plan-comparison-with-a-dr-cli-that-has-no-verification-route-says-so-and-draws-the-plan-without-a13fb022`  | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4diagram-keyboard-moves-between-cards-with-the-arrow-keys-and-drills-in-with-enter`                          | `tests`      | inbound   |
-| inter-layer | `technology.systemsoftware.elk`                                                                                                       | `depends-on` | outbound  |
 | inter-layer | `product.feature.c4-architecture-diagrams`                                                                                            | `realizes`   | outbound  |
 | inter-layer | `product.feature.c4-changeset-overlay`                                                                                                | `realizes`   | outbound  |
 | inter-layer | `product.feature.c4-diagram-export`                                                                                                   | `realizes`   | outbound  |
@@ -2413,4 +2411,4 @@ The search box in the topbar and its results popup, an overlay below it listing 
 
 ---
 
-Generated: 2026-12-04T23:55:12.393Z | Model Version: 0.1.0
+Generated: 2026-12-05T00:34:38.669Z | Model Version: 0.1.0

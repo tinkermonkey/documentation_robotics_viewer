@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 1208  |
+| Elements                  | 1210  |
 | Intra-Layer Relationships | 5     |
-| Inter-Layer Relationships | 1549  |
+| Inter-Layer Relationships | 1551  |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 1549  |
+| Outbound Relationships    | 1551  |
 
 **Cross-Layer References**:
 
@@ -176,8 +176,10 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.c4-export-svg-has-no-boundary-on-a-context-diagram`                                                                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-export-svg-wraps-a-long-name-at-words-and-ends-what-is-left-over-with-an-ellipsis`                                            | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-layout-a-marked-arrow-label-cuts-the-glyph-and-labels-never-the-count`                                                        | `testcasesketch`      | 0             |
-| `testing.testcasesketch.c4-layout-a-marked-arrow-label-widens-the-label-background-to-fit-the-drawn-text-never-narrower-81a94b87`                        | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-layout-draws-a-context-diagram-without-a-boundary`                                                                            | `testcasesketch`      | 0             |
+| `testing.testcasesketch.c4-layout-is-pure-the-same-view-lays-out-the-same`                                                                               | `testcasesketch`      | 0             |
+| `testing.testcasesketch.c4-layout-is-the-canvass-graph-the-boundary-is-a-group-of-the-in-scope-cards-outside-cards-and-21a13a44`                         | `testcasesketch`      | 0             |
+| `testing.testcasesketch.c4-layout-keeps-every-label-inside-the-diagram`                                                                                  | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-layout-labels-an-arrow-with-its-predicates-and-past-one-link-a-count`                                                         | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-layout-lays-out-nothing-for-an-empty-view`                                                                                    | `testcasesketch`      | 0             |
 | `testing.testcasesketch.c4-layout-places-every-element-inside-its-boundary-and-everything-else-outside-it`                                               | `testcasesketch`      | 0             |
@@ -1449,9 +1451,11 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-svg-has-no-boundary-on-a-context-diagram`                                                                              | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-export-svg-wraps-a-long-name-at-words-and-ends-what-is-left-over-with-an-ellipsis`                                            | `application.applicationservice.c4-diagram-export`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-a-marked-arrow-label-cuts-the-glyph-and-labels-never-the-count`                                                        | `application.applicationservice.c4-diagram-layout`                 | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-a-marked-arrow-label-widens-the-label-background-to-fit-the-drawn-text-never-narrower-81a94b87`                        | `application.applicationservice.c4-diagram-layout`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-draws-a-context-diagram-without-a-boundary`                                                                            | `application.applicationservice.c4-diagram-layout`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-draws-a-context-diagram-without-a-boundary`                                                                            | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-is-pure-the-same-view-lays-out-the-same`                                                                               | `application.applicationservice.c4-diagram-layout`                 | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-is-the-canvass-graph-the-boundary-is-a-group-of-the-in-scope-cards-outside-cards-and-21a13a44`                         | `application.applicationservice.c4-diagram-layout`                 | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-keeps-every-label-inside-the-diagram`                                                                                  | `application.applicationservice.c4-diagram-layout`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-labels-an-arrow-with-its-predicates-and-past-one-link-a-count`                                                         | `application.applicationservice.c4-diagram-layout`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-lays-out-nothing-for-an-empty-view`                                                                                    | `application.applicationservice.c4-diagram-layout`                 | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                         | `testing.testcasesketch.c4-layout-lays-out-nothing-for-an-empty-view`                                                                                    | `application.applicationservice.c4-view-scoping`                   | `application` | `tests`     | many-to-many | medium   |
@@ -5409,27 +5413,9 @@ Planned component test, tests/components/C4ExportMenu.spec.tsx: menu items, file
 | ----------- | -------------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationservice.c4-diagram-export` | `tests`   | outbound  |
 
-### c4Layout: a marked arrow label &gt; cuts the glyph and labels, never the count {#c4layout-a-marked-arrow-label-cuts-the-glyph-and-labels-never-the-count}
+### c4Layout: a marked arrow label &gt; joins the glyph, the labels and the count, none of them cut (the canvas wraps the label) {#c4layout-a-marked-arrow-label-joins-the-glyph-the-labels-and-the-count-none-of-them-cut-the-canvas-wraps-the-label}
 
 **ID**: `testing.testcasesketch.c4-layout-a-marked-arrow-label-cuts-the-glyph-and-labels-never-the-count`
-
-**Type**: `testcasesketch`
-
-#### Attributes
-
-| Name   | Value     |
-| ------ | --------- |
-| status | automated |
-
-#### Relationships
-
-| Type        | Related Element                                    | Predicate | Direction |
-| ----------- | -------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationservice.c4-diagram-layout` | `tests`   | outbound  |
-
-### c4Layout: a marked arrow label &gt; widens the label background to fit the drawn text, never narrower than laid out {#c4layout-a-marked-arrow-label-widens-the-label-background-to-fit-the-drawn-text-never-narrower-than-laid-out}
-
-**ID**: `testing.testcasesketch.c4-layout-a-marked-arrow-label-widens-the-label-background-to-fit-the-drawn-text-never-narrower-81a94b87`
 
 **Type**: `testcasesketch`
 
@@ -5463,6 +5449,60 @@ Planned component test, tests/components/C4ExportMenu.spec.tsx: menu items, file
 | ----------- | -------------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationservice.c4-diagram-layout` | `tests`   | outbound  |
 | inter-layer | `application.applicationservice.c4-view-scoping`   | `tests`   | outbound  |
+
+### c4Layout &gt; is pure: the same view lays out the same {#c4layout-is-pure-the-same-view-lays-out-the-same}
+
+**ID**: `testing.testcasesketch.c4-layout-is-pure-the-same-view-lays-out-the-same`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                    | Predicate | Direction |
+| ----------- | -------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.c4-diagram-layout` | `tests`   | outbound  |
+
+### c4Layout &gt; is the canvas's graph: the boundary is a group of the in-scope cards, outside cards and arrows by id {#c4layout-is-the-canvas-s-graph-the-boundary-is-a-group-of-the-in-scope-cards-outside-cards-and-arrows-by-id}
+
+**ID**: `testing.testcasesketch.c4-layout-is-the-canvass-graph-the-boundary-is-a-group-of-the-in-scope-cards-outside-cards-and-21a13a44`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                    | Predicate | Direction |
+| ----------- | -------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.c4-diagram-layout` | `tests`   | outbound  |
+
+### c4Layout &gt; keeps every label inside the diagram {#c4layout-keeps-every-label-inside-the-diagram}
+
+**ID**: `testing.testcasesketch.c4-layout-keeps-every-label-inside-the-diagram`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                    | Predicate | Direction |
+| ----------- | -------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.c4-diagram-layout` | `tests`   | outbound  |
 
 ### c4 layout &gt; labels an arrow with its predicates and, past one link, a count {#c4-layout-labels-an-arrow-with-its-predicates-and-past-one-link-a-count}
 
@@ -24954,4 +24994,4 @@ Coverage target for unit testing of all core services (dataLoader, nodeTransform
 
 ---
 
-Generated: 2026-12-04T18:50:03.710Z | Model Version: 0.1.0
+Generated: 2026-12-05T00:34:38.669Z | Model Version: 0.1.0

@@ -20252,32 +20252,14 @@ testing.testcasesketch.c4-layout-a-marked-arrow-label-cuts-the-glyph-and-labels-
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: "c4Layout: a marked arrow label > cuts the glyph and labels, never the count"
+  name: "c4Layout: a marked arrow label > joins the glyph, the labels and the count, none of them cut (the canvas wraps the label)"
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: tests/unit/c4Marks.spec.ts
-        symbol: "c4Layout: a marked arrow label > cuts the glyph and labels, never the count"
-  metadata:
-    created_at: 2026-11-25T14:10:18.593Z
-    updated_at: 2026-11-25T14:10:18.593Z
-    version: 1
-testing.testcasesketch.c4-layout-a-marked-arrow-label-widens-the-label-background-to-fit-the-drawn-text-never-narrower-81a94b87:
-  id: 6f32f71e-a3e9-4976-ae47-24501cb28c4e
-  path: testing.testcasesketch.c4-layout-a-marked-arrow-label-widens-the-label-background-to-fit-the-drawn-text-never-narrower-81a94b87
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: "c4Layout: a marked arrow label > widens the label background to fit the drawn text, never narrower than laid out"
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: tests/unit/c4Marks.spec.ts
-        symbol: "c4Layout: a marked arrow label > widens the label background to fit the drawn text, never narrower than laid out"
+        symbol: "c4Layout: a marked arrow label > joins the glyph, the labels and the count, none of them cut (the canvas wraps the label)"
   metadata:
     created_at: 2026-11-25T14:10:18.593Z
     updated_at: 2026-11-25T14:10:18.593Z
@@ -21679,4 +21661,58 @@ testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-on
   metadata:
     created_at: 2026-12-04T18:48:54.320Z
     updated_at: 2026-12-04T18:48:54.320Z
+    version: 1
+testing.testcasesketch.c4-layout-is-the-canvass-graph-the-boundary-is-a-group-of-the-in-scope-cards-outside-cards-and-21a13a44:
+  id: 4e7fc83a-f9ee-4882-820d-96032a51f2c4
+  path: testing.testcasesketch.c4-layout-is-the-canvass-graph-the-boundary-is-a-group-of-the-in-scope-cards-outside-cards-and-21a13a44
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "c4Layout > is the canvas's graph: the boundary is a group of the in-scope cards, outside cards and arrows by id"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/unit/c4/c4Layout.spec.ts
+        symbol: "c4Layout > is the canvas's graph: the boundary is a group of the in-scope cards, outside cards and arrows by id"
+  metadata:
+    created_at: 2026-12-05T00:31:33.220Z
+    updated_at: 2026-12-05T00:31:33.220Z
+    version: 1
+testing.testcasesketch.c4-layout-keeps-every-label-inside-the-diagram:
+  id: 2ae37348-619d-4f84-ba85-49de99bd5b4f
+  path: testing.testcasesketch.c4-layout-keeps-every-label-inside-the-diagram
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: c4Layout > keeps every label inside the diagram
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/unit/c4/c4Layout.spec.ts
+        symbol: c4Layout > keeps every label inside the diagram
+  metadata:
+    created_at: 2026-12-05T00:31:33.221Z
+    updated_at: 2026-12-05T00:31:33.221Z
+    version: 1
+testing.testcasesketch.c4-layout-is-pure-the-same-view-lays-out-the-same:
+  id: 2a742d4c-4e1e-424d-a6f8-e22ff59da9e4
+  path: testing.testcasesketch.c4-layout-is-pure-the-same-view-lays-out-the-same
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "c4Layout > is pure: the same view lays out the same"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/unit/c4/c4Layout.spec.ts
+        symbol: "c4Layout > is pure: the same view lays out the same"
+  metadata:
+    created_at: 2026-12-05T00:31:33.221Z
+    updated_at: 2026-12-05T00:31:33.221Z
     version: 1

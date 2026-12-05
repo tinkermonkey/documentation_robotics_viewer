@@ -18,13 +18,13 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | ------------------------- | ----- |
 | Elements                  | 33    |
 | Intra-Layer Relationships | 37    |
-| Inter-Layer Relationships | 102   |
-| Inbound Relationships     | 102   |
+| Inter-Layer Relationships | 101   |
+| Inbound Relationships     | 101   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
 
-- **Upstream layers**: [API](./07-api-layer-report.md), [Application](./05-application-layer-report.md), [Business](./02-business-layer-report.md), [Data Model](./08-data-model-layer-report.md), [Navigation](./11-navigation-layer-report.md), [Product](./03-product-layer-report.md), [Technology](./06-technology-layer-report.md), [Testing](./13-testing-layer-report.md), [UX](./10-ux-layer-report.md)
+- **Upstream layers**: [API](./07-api-layer-report.md), [Application](./05-application-layer-report.md), [Business](./02-business-layer-report.md), [Data Model](./08-data-model-layer-report.md), [Navigation](./11-navigation-layer-report.md), [Product](./03-product-layer-report.md), [Testing](./13-testing-layer-report.md), [UX](./10-ux-layer-report.md)
 
 ## Intra-Layer Relationships
 
@@ -90,7 +90,6 @@ flowchart TB
   data_model --> motivation
   navigation --> motivation
   product --> motivation
-  technology --> motivation
   testing --> motivation
   ux --> motivation
   class motivation current
@@ -174,7 +173,6 @@ flowchart TB
 | `product.softwarecapability.supports.motivation.goal`                                 | `product.softwarecapability.model-chat`                                                                                             | `motivation.goal.accelerate-architecture-documentation`             | `motivation` | `supports`   | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`                                 | `product.softwarecapability.model-visualization`                                                                                    | `motivation.goal.visualize-multi-layer-architecture-models`         | `motivation` | `supports`   | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`                                 | `product.softwarecapability.schema-exploration`                                                                                     | `motivation.goal.visualize-multi-layer-architecture-models`         | `motivation` | `supports`   | many-to-many | medium   |
-| `technology.systemsoftware.satisfies.motivation.constraint`                           | `technology.systemsoftware.elk`                                                                                                     | `motivation.constraint.browser-only-deployment`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.accessibility-axe-wcag-2-1-aa-topbar-search-open-topbar-search-with-results-open-tone-canvas-zero-e9283739` | `motivation.requirement.wcag-21-aa-compliance`                      | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.back-steps-through-graph-moves-in-each-view`                                                                | `motivation.requirement.back-and-forward-replay-graph-moves`        | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`                             | `testing.testcasesketch.c4-model-relationships-keeps-the-source-ids-of-every-element-and-relationship`                              | `motivation.requirement.architecture-reads-as-c4-diagrams`          | `motivation` | `satisfies`  | many-to-many | high     |
@@ -223,7 +221,6 @@ Viewer is a pure browser SPA with no server-side rendering; all data fetched fro
 
 | Type        | Related Element                                   | Predicate    | Direction |
 | ----------- | ------------------------------------------------- | ------------ | --------- |
-| inter-layer | `technology.systemsoftware.elk`                   | `satisfies`  | inbound   |
 | intra-layer | `motivation.requirement.embedded-deployment-mode` | `constrains` | outbound  |
 
 ### DR CLI Server Dependency {#dr-cli-server-dependency}
@@ -1016,4 +1013,4 @@ System dependency: DR CLI server that must be running to serve model data to the
 
 ---
 
-Generated: 2026-12-04T21:15:46.370Z | Model Version: 0.1.0
+Generated: 2026-12-05T00:34:38.669Z | Model Version: 0.1.0
