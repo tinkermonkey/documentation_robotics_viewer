@@ -1034,7 +1034,7 @@ Card presentation of a model element on the graph canvas (the default Display), 
 
 **Type**: `librarycomponent`
 
-Sidebar navigation: an accordion of Architecture / Model / Schema / Changesets sections. Architecture lists the C4 levels (Context, Containers) and, under Containers, each container with its components nested as the C4 model nests them; a row opens that diagram scope. Model, Schema and Changesets each have the spec's layers (in the order the spec gives). A Model layer opens onto its node types (count, A–Z, collapsed), each holding its elements (A–Z); a Schema layer lists its node types; Changesets groups the changesets under Open (staged, expanded) and Closed (applied / discarded, collapsed), each with its count, an empty group hidden. Opening a type group or a changeset group is local tree state and pushes no history. Reveals the current selection, opening its type group or changeset group and scrolling it into view after any navigation, including a deep link whose element rows only appear once the model or changesets load.
+Sidebar navigation, built on Heimdall's Sidebar: an accordion of Architecture / Model / Schema / Changesets sections. Architecture lists the C4 levels (Context, Containers) and, under Containers, each container with its components nested as the C4 model nests them; a row opens that diagram scope. Model, Schema and Changesets each have the spec's layers (in the order the spec gives). A layer's label selects it and toggles it; its chevron only opens or closes it. A Model layer opens onto its node types (count, A–Z, collapsed), each holding its elements (A–Z); a Schema layer lists its node types; Changesets groups the changesets under Open (staged, expanded) and Closed (applied / discarded, collapsed), each with its count, an empty group hidden. The Sidebar highlights one row: the deepest visible one holding the selection. Opening a type group or a changeset group is local tree state and pushes no history. Reveals the current selection, opening its type group or changeset group and scrolling it into view after any navigation, including a deep link whose element rows only appear once the model or changesets load. First load and failed reads are status rows.
 
 #### Attributes
 
@@ -2413,4 +2413,4 @@ The search box in the topbar and its results popup, an overlay below it listing 
 
 ---
 
-Generated: 2026-12-04T21:15:46.370Z | Model Version: 0.1.0
+Generated: 2026-12-04T23:55:12.393Z | Model Version: 0.1.0

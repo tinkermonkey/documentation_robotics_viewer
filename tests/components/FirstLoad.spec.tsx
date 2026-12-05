@@ -81,7 +81,7 @@ async function refetchHeld(client: import('@tanstack/react-query').QueryClient) 
 
 /** The count badge of a nav row, or null when it shows none. */
 function countOf(row: Element): string | null {
-  return row.querySelector('.nav-item__count')?.textContent ?? null;
+  return row.querySelector('.sidebar__item-count')?.textContent ?? null;
 }
 
 afterEach(() => mswServer.resetHandlers());
@@ -133,8 +133,11 @@ describe('NavTree — first load', () => {
     await act(async () => g.open());
 
     await waitFor(() => expect(within(changesetsRow).getByText(String(changesetCount))).toBeInTheDocument());
+    // The layer row is rebuilt as a parent once its groups arrive: look it up again.
     await waitFor(() =>
-      expect(within(motivation).getByText(String(modelCount('motivation')))).toBeInTheDocument(),
+      expect(
+        within(screen.getByText('Motivation').closest('button')!).getByText(String(modelCount('motivation'))),
+      ).toBeInTheDocument(),
     );
     expect(screen.queryByTestId('nav-changesets-status')).not.toBeInTheDocument();
     // Model and Schema count the spec's layers once it answers.
@@ -202,11 +205,13 @@ describe('NavTree — first load', () => {
 
     const status = await screen.findByTestId('nav-changesets-status');
     await waitFor(() => expect(status).toHaveTextContent('could not load changesets'));
-    // Plain text: the inbox raises the alert, not the nav tree.
-    expect(status).not.toHaveAttribute('role');
+    // A polite status line, never an alert: the inbox raises the alert, not the nav tree.
+    expect(status).toHaveAttribute('role', 'status');
+    expect(status).toHaveAttribute('data-load-state', 'error');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(screen.queryByText('no changesets')).not.toBeInTheDocument();
     const changesetsRow = screen.getByText('Changesets').closest('button')!;
-    expect(changesetsRow.querySelector('.nav-item__count')).toBeNull();
+    expect(changesetsRow.querySelector('.sidebar__item-count')).toBeNull();
   });
 
   it('keeps its counts through a background refetch (no flash back to Loading…)', async () => {

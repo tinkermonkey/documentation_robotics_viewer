@@ -40,7 +40,7 @@ src/
 │   ├── routes/shellParams.ts   # pure: ?open= / ?seq= parsing, openGroups' normal form
 │   ├── ui/                    # NEW Heimdall-based UX layer (presentation only)
 │   │   ├── AppShell.tsx       # 4-pane flex frame (topbar / nav rail / canvas / chat drawer / statusbar)
-│   │   ├── Topbar.tsx LeftRail.tsx NavTree.tsx StatusBar.tsx   # NavTree: Layer › Node type › Element (Model); Open / Closed changesets
+│   │   ├── Topbar.tsx LeftRail.tsx NavTree.tsx StatusBar.tsx   # NavTree: a Heimdall Sidebar, Layer › Node type › Element (Model); Open / Closed changesets
 │   │   ├── CheckoutPicker.tsx # picker page (bare /), topbar CheckoutSwitcher, CheckoutUnavailablePage
 │   │   ├── TopbarSearch.tsx topbar-search.css     # type-ahead over elements + node types (data/search.ts)
 │   │   ├── Canvas.tsx Inspector.tsx               # Model + Schema views (branch on uiStore.view);
@@ -67,7 +67,7 @@ src/
 │   │   ├── AnnotationsSection.tsx                 # Inspector annotations (Model elements)
 │   │   ├── uiStore.ts         # Zustand UI state: view/layer/selection/changeset/canvasDark/chat*/inspectorWidth/expanded/c4*
 │   │   ├── domain.ts          # 13-layer slug→color/label map (Product lime #A3E635)
-│   │   └── domain-and-nav.css # 12-domain swatch CSS + nav-item helpers (Heimdall's bundle lacks DR domains)
+│   │   └── domain-and-nav.css # 12-domain swatch CSS + the NavTree's Sidebar fit (Heimdall's bundle lacks DR domains)
 │   ├── data/                  # Stateless hooks + transforms over the API (no UI)
 │   │   ├── useModel.ts useSpec.ts useChangesets.ts useAnnotations.ts   # React Query hooks (scoped to the route's checkout)
 │   │   ├── checkoutScope.ts useProjects.ts  # the current CheckoutRef, scoped query keys / event filter; GET /api/projects(+/checkouts)
@@ -131,16 +131,14 @@ Use them as `rgb(var(--canvas-bg))` etc. so the **dark-canvas toggle** (`uiStore
 `body.classList.toggle('dark-canvas')`) flips every canvas region automatically.
 
 **Key Heimdall components in use:** `GraphCanvas` / `GraphNode` / `GraphEdge` / `GraphInspector` /
-`GraphToolbar` / `DetailDrawer`, `PageHeader`, `NavItem`, `Statusbar`, `SegmentedControl`, `ChatContainer` /
+`GraphToolbar` / `DetailDrawer`, `PageHeader`, `Sidebar`, `Statusbar`, `SegmentedControl`, `ChatContainer` /
 `ChatMessage` (+ `ToolBlock` / `ThinkingBlock`) / `ChatComposer` / `ChatSuggestions` / `ChatMarkdownContent`,
 `DiffViewer` / `SideBySideDiff`, `StatTile` / `StatGrid`, `StatusBadge` / `Badge` / `Chip`, `Button`,
 `TextArea` / `TextInput`, `Select`, `Modal` / `ConfirmDialog` / `Toast`, `RowMenu`, `KVGrid`, `Icon`, and
 from 0.10's layered-graph framework the headless `buildLayeredIndex` / `computeReach` (+ `followOptionLabel`).
 heimdall-ui 0.11's `useLayeredGraph` + `GraphCanvas layout="layer-lanes"` drive the Changesets Impact
 tab; the other framework views (`LayerStack`, `AdjacencyMatrix`, `HivePlot`, `LayeredGraphExplorer`) are
-not used yet. (We
-hand-roll the `AppShell` and 3-level `NavTree` rather than using `ShellLayout`/`Sidebar`, which are
-single-canvas / 2-level only.)
+not used yet. (We hand-roll the `AppShell` rather than using `ShellLayout`; `NavTree` is a Heimdall `Sidebar`, #675.)
 
 **Domain colors (load-bearing):** the 13 DR layer colors are NOT in Heimdall's bundle. They live in
 `src/apps/embedded/ui/domain.ts` and are applied to graph node swatches via
@@ -705,7 +703,7 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   `data/loadState.ts`'s `loadStateOf(query)` reads a React Query result as `loading` (no data, no error) /
   `error` (no data, failed) / `ready` (data in hand, even mid-refetch or after a failed refetch, so a
   `model.updated` or focus refetch never flashes back); `combineLoadStates` merges several (error wins, then
-  loading). `ui/LoadStatus.tsx` is the one line that replaces an empty hint (`role="status"`, text set after
+  loading). `ui/LoadStatus.tsx` is the one line that replaces an empty hint (NavTree uses a Sidebar status row instead, built from `LOADING_TEXT`) (`role="status"`, text set after
   mount so it's announced; `role="alert"` on error, or plain text with `alertOnError={false}`: one failed read
   raises ONE alert, the canvas's). `busyProps(state)` puts `aria-busy` on a region, only one with no
   `LoadStatus` inside (a busy subtree may hold back its status line until it's gone): the rail footer and the
@@ -715,8 +713,18 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   header meta `…`), LeftRail (`SPEC …`, `…` for the counts, "—" for a failed read) and StatusBar (`loading
   model…`, `cli …` until `/health` answers: `useCliVersion` returns `{ version, state }`). "—" still means
   "the server sent none". A new region that shows counts or an empty hint should go through these.
+- **Nav tree on the Sidebar** (#675) — `ui/NavTree.tsx` builds one `SidebarItem` tree (row ids prefixed `section:` /
+  `layer:` / `group:` / `el:` / `type:` / `csgroup:` / `cs:` / `c4row:`) and two maps: `select` (a label click) and
+  `expand` (a chevron or whole-row toggle). Open state is controlled (`expandedIds`): `uiStore.expandedSections` +
+  `expandedLayers` plus local group / changeset-group / closed-C4 state; `onExpandedChange` diffs the next set and calls
+  the one `expand` action. Sections are plain parents (`toggleSection`); layers are `selectable` (label → `toggleLayer`,
+  chevron → `toggleLayerExpanded`, which selects nothing). The Sidebar highlights ONE row (`aria-current="page"`,
+  `.sidebar__item--active`): `activeItemId` is the first of leaf → layer → section that is currently visible. Tests find
+  rows by `data-testid`, role / name and `aria-current`, and a layer's label button only after its read answered (the row
+  is rebuilt as a parent when its children arrive). E2E `rowsAfter` / `layerLabel` / `openLayer`: a parent's children are
+  its following siblings.
 - **Nav tree type groups** (#592) — a Model layer opens onto its node types (`data/navTreeGroups.ts`: the
-  type label's short plural, its count in NavItem's badge like the layer rows, A–Z, a single-element type still grouped; the
+  type label's short plural, its count in the row's badge like the layer rows, A–Z, a single-element type still grouped; the
   accessible name says "Components, 37 elements"), each holding its elements (A–Z); Schema leaves are the full
   singular ("Application Component"). Groups start collapsed; their open state is LOCAL to `NavTree` (not `uiStore`, not the URL), so
   opening one pushes no history. The selected element's group opens on every selection change (nav, graph,

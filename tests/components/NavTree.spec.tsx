@@ -28,6 +28,24 @@ async function openGroup(user: ReturnType<typeof userEvent.setup>, key: string) 
   await user.click(await screen.findByTestId(`nav-type-group-${key}`));
 }
 
+/**
+ * A layer row's label button, once the read behind it has answered. Before that the layer has no
+ * children and no count, and the row is replaced by its parent form when they arrive: a button
+ * grabbed early is detached by then.
+ */
+async function layerButton(label: string, which: 'first' | 'last' = 'first') {
+  return waitFor(() => {
+    const all = screen.getAllByText(label);
+    const button = all[which === 'first' ? 0 : all.length - 1].closest('button')!;
+    expect(button.querySelector('.sidebar__item-count')).not.toBeNull();
+    return button;
+  });
+}
+
+/** The tree's element rows: nested rows that are not a group or a C4 / changeset header. */
+const leafRows = () =>
+  [...screen.getByTestId('nav-tree').querySelectorAll<HTMLElement>('.sidebar__item--nested:not([data-testid])')];
+
 /** Per-layer model element counts from the raw fixture, keyed by slug. */
 function modelCountsByLayer(): Record<string, number> {
   const counts: Record<string, number> = {};
@@ -76,14 +94,11 @@ describe('NavTree — Model layers', () => {
     // Model is expanded by default in the initial store state — wait for data.
     await screen.findByText('Model');
 
-    // All 12 layer rows render as depth-1 nav items. Leaf (element) rows ALSO
-    // carry `nav-item--depth-1` but add the `drv-nav-l2` marker class, so we
-    // exclude those to count layer rows specifically — robust even if a layer
-    // is expanded and renders leaves.
+    // Every layer is a depth-1 row of the Sidebar; what a layer holds is nested deeper.
     await waitFor(() => {
       const layerRows = document
         .querySelector('[data-testid="nav-tree"]')!
-        .querySelectorAll('.nav-item--depth-1:not(.drv-nav-l2):not(.drv-nav-l3)');
+        .querySelectorAll('.sidebar__item--child:not(.sidebar__item--nested)');
       expect(layerRows.length).toBe(LAYER_ORDER.length);
     });
   });
@@ -94,16 +109,14 @@ describe('NavTree — Model layers', () => {
     const counts = modelCountsByLayer();
 
     // Wait for the model query to resolve so counts populate (initially 0).
-    await waitFor(() => {
-      const motivationRow = screen.getAllByText('Motivation')[0].closest('button')!;
-      expect(within(motivationRow).getByText(String(counts.motivation))).toBeInTheDocument();
-    });
+    const motivationRow = await layerButton('Motivation');
+    expect(within(motivationRow).getByText(String(counts.motivation))).toBeInTheDocument();
 
     // Spot-check representative layers by their (label, count) pairing.
-    const applicationRow = screen.getAllByText('Application')[0].closest('button')!;
+    const applicationRow = await layerButton('Application');
     expect(within(applicationRow).getByText(String(counts.application))).toBeInTheDocument();
 
-    const apiRow = screen.getAllByText('API')[0].closest('button')!;
+    const apiRow = await layerButton('API');
     expect(within(apiRow).getByText(String(counts.api))).toBeInTheDocument();
   });
 
@@ -111,11 +124,8 @@ describe('NavTree — Model layers', () => {
     const user = userEvent.setup();
     renderWithProviders(<NavTree />);
 
-    await screen.findByText('Motivation');
-
     // Expand the motivation layer row.
-    const motivationRow = screen.getAllByText('Motivation')[0].closest('button')!;
-    await user.click(motivationRow);
+    await user.click(await layerButton('Motivation'));
     await openGroup(user, 'motivation.goal');
 
     // A known motivation element name appears as a leaf.
@@ -144,8 +154,7 @@ describe('NavTree — clicks drive the uiStore', () => {
     const user = userEvent.setup();
     renderWithProviders(<NavTree />);
 
-    const businessRow = (await screen.findAllByText('Business'))[0].closest('button')!;
-    await user.click(businessRow);
+    await user.click(await layerButton('Business'));
 
     expect(useUiStore.getState().view).toBe('model');
     expect(useUiStore.getState().layerId).toBe('business');
@@ -156,8 +165,7 @@ describe('NavTree — clicks drive the uiStore', () => {
     const user = userEvent.setup();
     renderWithProviders(<NavTree />);
 
-    await screen.findByText('Motivation');
-    await user.click(screen.getAllByText('Motivation')[0].closest('button')!);
+    await user.click(await layerButton('Motivation'));
     await openGroup(user, 'motivation.goal');
 
     const leaf = await screen.findByText('Visualize Multi-Layer Architecture Models');
@@ -170,9 +178,9 @@ describe('NavTree — clicks drive the uiStore', () => {
     expect(state.view).toBe('model');
     expect(state.focus).toBe('node');
     // The active row carries the active class.
-    await waitFor(() =>
-      expect(leaf.closest('button')).toHaveClass('nav-item--active'),
-    );
+    await waitFor(() => expect(leaf.closest('button')).toHaveAttribute('aria-current', 'page'));
+    // The Sidebar highlights one row: the leaf, not its layer or section.
+    expect(screen.getByTestId('nav-tree').querySelectorAll('[aria-current="page"]')).toHaveLength(1);
   });
 
   it('clicking a Schema leaf navigates to that node type with full context (layer + view)', async () => {
@@ -186,9 +194,7 @@ describe('NavTree — clicks drive the uiStore', () => {
 
     // Expand data-model layer in Schema view.
     // Wait for data model to appear and then expand its layer row.
-    const dataModelButtons = await screen.findAllByText('Data Model');
-    const dataModelRow = dataModelButtons[dataModelButtons.length - 1].closest('button')!;
-    await user.click(dataModelRow);
+    await user.click(await layerButton('Data Model', 'last'));
 
     // Expand should set layerId to data-model in spec view.
     expect(useUiStore.getState().layerId).toBe('data-model');
@@ -197,8 +203,7 @@ describe('NavTree — clicks drive the uiStore', () => {
     // Opening Schema collapsed Model (accordion, #560), so the only leaves in
     // the tree are the spec node types under data-model.
     // Now get the first spec node leaf under data-model.
-    const navTree = screen.getByTestId('nav-tree');
-    const targetLeaf = navTree.querySelector('.drv-nav-l2');
+    const targetLeaf = leafRows()[0];
 
     expect(targetLeaf).not.toBeNull();
 
@@ -216,13 +221,11 @@ describe('NavTree — clicks drive the uiStore', () => {
     renderWithProviders(<NavTree />);
 
     // Start with application layer active.
-    const applicationRow = (await screen.findAllByText('Application'))[0].closest('button')!;
-    await user.click(applicationRow);
+    await user.click(await layerButton('Application'));
     expect(useUiStore.getState().layerId).toBe('application');
 
     // Expand motivation layer and click one of its leaves.
-    const motivationRow = screen.getAllByText('Motivation')[0].closest('button')!;
-    await user.click(motivationRow);
+    await user.click(await layerButton('Motivation'));
     await openGroup(user, 'motivation.goal');
     const motivationLeaf = await screen.findByText('Visualize Multi-Layer Architecture Models');
     await user.click(motivationLeaf);
@@ -260,7 +263,7 @@ describe('NavTree — Schema counts differ from Model', () => {
     await user.click(await screen.findByText('Schema'));
 
     // data-model has node-types in the spec even though its model layer differs.
-    const dataModelRow = (await screen.findAllByText('Data Model'))[0].closest('button')!;
+    const dataModelRow = await layerButton('Data Model');
     const countText = within(dataModelRow)
       .getAllByText(/^\d+$/)[0]
       .textContent!.trim();
@@ -332,17 +335,17 @@ describe('NavTree type groups', () => {
     const user = userEvent.setup();
     renderWithProviders(<NavTree />);
 
-    await user.click((await screen.findAllByText('Motivation'))[0].closest('button')!);
+    await user.click(await layerButton('Motivation'));
     const goal = await screen.findByTestId('nav-type-group-motivation.goal');
 
     // One group per type, named with the type's short plural (#605), its count
     // in NavItem's badge as on the layer rows, A–Z; all collapsed.
     const groups = screen
       .getByTestId('nav-tree')
-      .querySelectorAll<HTMLButtonElement>('.drv-nav-group');
+      .querySelectorAll<HTMLButtonElement>('[data-testid^="nav-type-group-"]');
     const labels = [...groups].map(
       (g) =>
-        `${g.querySelector('.nav-item__label')!.textContent} · ${g.querySelector('.nav-item__count')!.textContent}`,
+        `${g.querySelector('.sidebar__item-label')!.textContent} · ${g.querySelector('.sidebar__item-count')!.textContent}`,
     );
     const count = (type: string) =>
       model.nodes.filter((n) => n.layer_id === 'motivation' && n.type === type).length;
@@ -366,9 +369,7 @@ describe('NavTree type groups', () => {
     const historyLength = window.history.length;
     await user.click(goal);
     expect(goal).toHaveAttribute('aria-expanded', 'true');
-    const leaves = [...screen.getByTestId('nav-tree').querySelectorAll('.drv-nav-l3')].map(
-      (l) => l.textContent,
-    );
+    const leaves = leafRows().map((l) => l.textContent);
     expect(leaves).toEqual(goals.map((n) => n.name).sort((a, b) => a.localeCompare(b)));
     const after = useUiStore.getState();
     expect(after.layerId).toBe(before.layerId);
@@ -385,7 +386,7 @@ describe('NavTree type groups', () => {
   it('a type with a single element still gets its own group', async () => {
     const user = userEvent.setup();
     renderWithProviders(<NavTree />);
-    await user.click((await screen.findAllByText('Security'))[0].closest('button')!);
+    await user.click(await layerButton('Security'));
     expect(await screen.findByTestId('nav-type-group-security.role')).toHaveAccessibleName(/, 1 element$/);
   });
 
@@ -398,7 +399,7 @@ describe('NavTree type groups', () => {
     try {
       const user = userEvent.setup();
       renderWithProviders(<NavTree />);
-      await screen.findByText('Motivation');
+      await layerButton('Motivation');
       const target = goals[0];
 
       // A cross-layer navigate (or graph click, deep link) — not a nav click.
@@ -406,7 +407,7 @@ describe('NavTree type groups', () => {
       const group = await screen.findByTestId('nav-type-group-motivation.goal');
       await waitFor(() => expect(group).toHaveAttribute('aria-expanded', 'true'));
       const row = screen.getByText(target.name).closest('button')!;
-      expect(row).toHaveClass('nav-item--active');
+      expect(row).toHaveAttribute('aria-current', 'page');
       await waitFor(() => expect(scrolled[scrolled.length - 1] ?? '').toContain(target.name));
 
       // Closing it sticks until the next selection, which opens it again.
@@ -420,6 +421,12 @@ describe('NavTree type groups', () => {
   });
 });
 
+/** The Architecture rows for an element with parts (not Context / Containers). */
+const c4Rows = () =>
+  [...document.querySelectorAll<HTMLElement>('[data-testid^="nav-c4-"]')].filter(
+    (r) => !['nav-c4-context', 'nav-c4-containers'].includes(r.getAttribute('data-testid')!),
+  );
+
 describe('NavTree — Architecture section', () => {
   it('lists the C4 diagrams and opens one from its row', async () => {
     const user = userEvent.setup();
@@ -429,14 +436,14 @@ describe('NavTree — Architecture section', () => {
     expect(useUiStore.getState().view).toBe('architecture');
 
     const context = await screen.findByTestId('nav-c4-context');
-    expect(context).toHaveClass('nav-item--active');
+    expect(context).toHaveAttribute('aria-current', 'page');
     await user.click(screen.getByTestId('nav-c4-containers'));
     expect(useUiStore.getState()).toMatchObject({ c4Level: 'container', c4Scope: null });
-    await waitFor(() => expect(screen.getByTestId('nav-c4-containers')).toHaveClass('nav-item--active'));
+    await waitFor(() => expect(screen.getByTestId('nav-c4-containers')).toHaveAttribute('aria-current', 'page'));
 
     // Every element with parts gets a row, named with its part count; it opens that scope.
     const rows = await waitFor(() => {
-      const found = [...document.querySelectorAll<HTMLElement>('.drv-nav-c4')];
+      const found = c4Rows();
       expect(found.length).toBeGreaterThan(0);
       return found;
     });
@@ -446,7 +453,7 @@ describe('NavTree — Architecture section', () => {
     const scope = rows[0].getAttribute('data-testid')!.replace('nav-c4-', '');
     expect(useUiStore.getState()).toMatchObject({ c4Level: 'component', c4Scope: scope, c4SelectedId: null });
     expect(useUiStore.getState().navSeq).toBe(before + 1);
-    await waitFor(() => expect(rows[0]).toHaveClass('nav-item--active'));
+    await waitFor(() => expect(rows[0]).toHaveAttribute('aria-current', 'page'));
   });
 
   it('counts the diagrams on the section row', async () => {
@@ -454,7 +461,7 @@ describe('NavTree — Architecture section', () => {
     const row = (await screen.findByText('Architecture')).closest('button')!;
     // Context and Containers, plus one per element with parts (the model loads async).
     await waitFor(() => {
-      const count = Number(row.querySelector('.nav-item__count, [class*="count"]')?.textContent);
+      const count = Number(row.querySelector('.sidebar__item-count')?.textContent);
       expect(count).toBeGreaterThan(2);
     });
   });
@@ -505,7 +512,9 @@ describe('NavTree changeset groups', () => {
     expect(within(closed).getByText('3')).toBeInTheDocument();
     // Open's rows show in the list's order; Closed's don't until opened.
     const rows = () =>
-      [...screen.getByTestId('nav-tree').querySelectorAll('.drv-nav-l2 .nav-item__label')].map((l) => l.textContent);
+      [...screen.getByTestId('nav-tree').querySelectorAll('.sidebar__item--nested .sidebar__item-label')].map(
+        (l) => l.textContent,
+      );
     expect(rows()).toEqual(['plan-a', 'plan-c']);
 
     // Toggling a group touches neither the navigation state nor the history.
@@ -560,7 +569,7 @@ describe('NavTree changeset groups', () => {
       const closed = await screen.findByTestId('nav-changeset-group-closed');
       await waitFor(() => expect(closed).toHaveAttribute('aria-expanded', 'true'));
       const row = screen.getByText('applied-b').closest('button')!;
-      expect(row).toHaveClass('nav-item--active');
+      expect(row).toHaveAttribute('aria-current', 'page');
       await waitFor(() => expect(scrolled[scrolled.length - 1] ?? '').toContain('applied-b'));
     } finally {
       HTMLElement.prototype.scrollIntoView = original;
@@ -585,5 +594,97 @@ describe('NavTree changeset groups', () => {
     expect(await screen.findByText('no changesets')).toBeInTheDocument();
     expect(screen.queryByTestId('nav-changeset-group-open')).not.toBeInTheDocument();
     expect(screen.queryByTestId('nav-changeset-group-closed')).not.toBeInTheDocument();
+  });
+});
+
+describe('NavTree — on the Sidebar', () => {
+  it("a layer's chevron opens it without selecting it; its label selects and toggles it", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<NavTree />);
+    await layerButton('Business');
+
+    const before = { ...useUiStore.getState() };
+    await user.click(screen.getByRole('button', { name: 'Expand Business' }));
+    expect(useUiStore.getState().expandedLayers.has('model:business')).toBe(true);
+    expect(useUiStore.getState().layerId).toBe(before.layerId);
+    expect(useUiStore.getState().navSeq).toBe(before.navSeq);
+    expect(screen.getByRole('button', { name: 'Collapse Business' })).toHaveAttribute('aria-expanded', 'true');
+
+    // The label selects the layer (and toggles it, as the whole row did).
+    await user.click(await layerButton('Business'));
+    expect(useUiStore.getState().layerId).toBe('business');
+    expect(useUiStore.getState().expandedLayers.has('model:business')).toBe(false);
+    expect(await layerButton('Business')).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('highlights the section while nothing deeper is showing, and the selected layer once one is', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<NavTree />);
+    await layerButton('Motivation');
+    const tree = screen.getByTestId('nav-tree');
+    const active = () => [...tree.querySelectorAll('[aria-current="page"]')].map((e) => e.textContent);
+    act(() => useUiStore.getState().setView('model'));
+    await waitFor(() => expect(active()).toHaveLength(1));
+    expect(active()[0]).toMatch(/^Model/);
+    await user.click(await layerButton('Motivation'));
+    await waitFor(() => expect(active()[0]).toMatch(/^Motivation/));
+    expect(active()).toHaveLength(1);
+  });
+
+  it('puts the purpose and the recorded state on a changeset row as data attributes', async () => {
+    mswServer.use(
+      http.get('*/api/projects/:project/checkouts/:checkout/changesets', () =>
+        HttpResponse.json({
+          version: '1.0.0',
+          changesets: {
+            'cs-p': { name: 'a-plan', status: 'staged', created: '2026-11-20T00:00:00.000Z', changes_count: 3, purpose: 'plan' },
+            'cs-r': { name: 'a-record', status: 'recorded', created: '2026-11-19T00:00:00.000Z', changes_count: 1, purpose: 'verification' },
+          },
+        }),
+      ),
+    );
+    const user = userEvent.setup();
+    renderWithProviders(<NavTree />);
+    await user.click(await screen.findByText('Changesets'));
+    const plan = (await screen.findByText('a-plan')).closest('button')!;
+    expect(plan).toHaveAttribute('data-purpose', 'plan');
+    expect(plan).not.toHaveAttribute('data-recorded');
+    await user.click(await screen.findByTestId('nav-changeset-group-closed'));
+    const record = screen.getByText('a-record').closest('button')!;
+    expect(record).toHaveAttribute('data-purpose', 'verification');
+    expect(record).toHaveAttribute('data-recorded', 'true');
+    expect(record).toHaveAccessibleName(/· recorded$/);
+  });
+
+  it('names a C4 row with its part count and keeps its title', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<NavTree />);
+    await user.click((await screen.findByText('Architecture')).closest('button')!);
+    await waitFor(() => expect(c4Rows().length).toBeGreaterThan(0));
+    const row = c4Rows()[0];
+    expect(row).toHaveAccessibleName(/, \d+ parts?$/);
+    expect(row).toHaveAttribute('title', row.getAttribute('aria-label'));
+  });
+});
+
+describe('NavTree — nested Architecture rows', () => {
+  it('collapses and re-opens a row with nested parts', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<NavTree />);
+    await user.click((await screen.findByText('Architecture')).closest('button')!);
+    await waitFor(() => expect(c4Rows().length).toBeGreaterThan(0));
+    const collapse = await screen.findAllByRole('button', { name: /^Collapse / });
+    const toggle = collapse.find((b) => b.closest('.sidebar__row')?.querySelector('[data-testid^="nav-c4-"]'))!;
+    expect(toggle).toBeDefined();
+    const ids = c4Rows().map((r) => r.getAttribute('data-testid')!);
+    const total = ids.length;
+    await user.click(toggle);
+    expect(c4Rows().length).toBeLessThan(total);
+    // A nested scope drawn from elsewhere (breadcrumb, link) opens its ancestors.
+    const hiddenId = ids.find((id) => !screen.queryByTestId(id))!.replace('nav-c4-', '');
+    act(() => useUiStore.getState().showC4('component', hiddenId));
+    await waitFor(() => expect(c4Rows().length).toBe(total));
+    await user.click(screen.getAllByRole('button', { name: /^Collapse / }).find((b) => b.closest('.sidebar__row')?.querySelector('[data-testid^="nav-c4-"]'))!);
+    expect(c4Rows().length).toBeLessThan(total);
   });
 });

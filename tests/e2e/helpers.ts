@@ -167,44 +167,62 @@ export async function chatSdkAvailable(page: Page): Promise<boolean> {
 }
 
 /**
+ * The element rows of the nav tree: the nested rows (a row with no `data-testid`: the groups and the
+ * Architecture / changeset rows carry one) that follow `start` in the document. The Sidebar renders a
+ * parent's children as its following siblings, so "under this row" is "after this row".
+ */
+export function rowsAfter(start: Locator): Locator {
+  return start.locator(
+    'xpath=following::button[contains(@class,"sidebar__item--nested") and not(@data-testid)]',
+  );
+}
+
+/** A nav-tree layer's label button: the row that selects it. `section` picks Model (first) or Schema (last). */
+export function layerLabel(page: Page, label: string, section: 'model' | 'spec' = 'model'): Locator {
+  const buttons = page.getByRole('button', { name: new RegExp(`^${label} \\d+$`, 'i') });
+  return section === 'model' ? buttons.first() : buttons.last();
+}
+
+/**
  * Leave a nav-tree layer expanded and selected, and return its first element
  * row: for Model, the first element of the layer's first (A–Z) node-type
  * group, opened here (#592: groups start collapsed); for Schema, the layer's
  * first node-type row.
  *
- * Clicking a layer row TOGGLES it (and selects the layer when expanding),
- * and the app's default selection may have already expanded it, so a blind
- * click could collapse it instead. `label` is the layer's display label
- * (e.g. 'Data Model', 'APM'). The same label appears under Model and Schema
- * when both sections are open; `section` picks which (Model rows come first).
+ * Clicking a layer's label TOGGLES it (and selects the layer when expanding;
+ * its chevron only toggles), and the app's default selection may have already
+ * expanded it, so a blind click could collapse it instead. `label` is the
+ * layer's display label (e.g. 'Data Model', 'APM'). The same label appears under
+ * Model and Schema when both sections are open; `section` picks which (Model
+ * rows come first).
  */
 export async function openLayer(
   page: Page,
   label: string,
   section: 'model' | 'spec' = 'model',
 ): Promise<Locator> {
-  const buttons = page.getByRole('button', { name: new RegExp(`^${label} \\d+$`, 'i') });
-  const button = section === 'model' ? buttons.first() : buttons.last();
-  const row = button.locator('xpath=..');
-  const open = row.locator('.drv-chev--open');
+  const button = layerLabel(page, label, section);
+  const toggles = page.getByRole('button', { name: new RegExp(`^(Expand|Collapse) ${label}$`, 'i') });
+  const toggle = section === 'model' ? toggles.first() : toggles.last();
   // The app's default selection expands a layer shortly after load; wait for it
   // to land (it writes ?layer=) so it can't toggle the row under us.
   await expect(page).toHaveURL(/[?&]layer=/);
-  if ((await open.count()) > 0) {
+  await expect(toggle).toBeVisible();
+  if ((await toggle.getAttribute('aria-expanded')) === 'true') {
     await button.click(); // collapse
-    await expect(open).toHaveCount(0);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   }
   await expect(async () => {
-    if ((await open.count()) === 0) await button.click(); // expand + select the layer
-    await expect(open).toHaveCount(1, { timeout: 1_000 });
+    if ((await toggle.getAttribute('aria-expanded')) !== 'true') await button.click(); // expand + select the layer
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true', { timeout: 1_000 });
   }).toPass({ timeout: 10_000 });
-  const first = row.locator('xpath=following-sibling::div[1]');
-  if (section === 'spec') return first.locator('.drv-nav-l2');
-  // The first type group's wrapper holds its header and, once open, its elements.
-  const group = first.locator('.drv-nav-group');
+  const row = button.locator('xpath=..');
+  if (section === 'spec') return rowsAfter(row).first();
+  // The layer's first type group (the next group row after the layer's own).
+  const group = row.locator('xpath=following::button[starts-with(@data-testid,"nav-type-group-")][1]');
   if ((await group.getAttribute('aria-expanded')) !== 'true') await group.click();
   await expect(group).toHaveAttribute('aria-expanded', 'true');
-  return first.locator('.drv-nav-l3').first();
+  return rowsAfter(group).first();
 }
 
 /**

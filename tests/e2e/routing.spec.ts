@@ -12,7 +12,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './fixtures';
 import { dottedId } from '../../src/apps/embedded/data/modelGraph';
-import { CHECKOUT, gotoView, ROUTES, fetchModel, openLayer } from './helpers';
+import { CHECKOUT, gotoView, ROUTES, fetchModel, openLayer, layerLabel, rowsAfter } from './helpers';
 
 /** The hash route's own search params (after the `?` inside the `#...` fragment —
  *  NOT `new URL(url).searchParams`, which only sees a REAL query string, not one
@@ -168,11 +168,7 @@ test.describe('URL routing — left-panel selections', () => {
 
     // APM is already expanded and selected (an edge is selected in it); its
     // first type group is open from openLayer.
-    const firstLeaf = page
-      .getByRole('button', { name: /^APM \d+$/ })
-      .first()
-      .locator('xpath=../following-sibling::div[1]')
-      .locator('.drv-nav-l3');
+    const firstLeaf = rowsAfter(layerLabel(page, 'APM').locator('xpath=..'));
     await firstLeaf.first().click();
 
     await expect(page).toHaveURL(/[?&]node=[^&]+/);

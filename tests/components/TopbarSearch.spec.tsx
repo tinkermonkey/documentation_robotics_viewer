@@ -80,7 +80,7 @@ describe('topbar search', () => {
     const group = await screen.findByTestId('nav-type-group-motivation.requirement');
     await waitFor(() => expect(group).toHaveAttribute('aria-expanded', 'true'));
     const row = within(screen.getByTestId('nav-tree')).getByText(WCAG.name).closest('button')!;
-    expect(row).toHaveClass('nav-item--active');
+    expect(row).toHaveAttribute('aria-current', 'page');
   });
 
   it('a node-type result opens it in the Schema view', async () => {
