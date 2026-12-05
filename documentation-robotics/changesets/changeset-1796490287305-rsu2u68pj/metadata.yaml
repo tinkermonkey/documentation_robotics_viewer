@@ -1,0 +1,15 @@
+id: changeset-1796490287305-rsu2u68pj
+name: deployment-group-keyboard
+description: "Deployment diagram: groups (the environment, nodes holding instances) join the arrow-key scheme (viewer #658 follow-up; Heimdall 0.19.1 group strips)."
+created: 2026-12-05T17:04:47.316Z
+modified: 2026-12-05T17:04:59.823Z
+status: committed
+baseSnapshot: v2:sha256:405c658b8c408f48939fc4373abb7a8ce2462bdfcbe3b44822cb90bad1cc6099
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 1
+  deletions: 0
+lastSequence: 0

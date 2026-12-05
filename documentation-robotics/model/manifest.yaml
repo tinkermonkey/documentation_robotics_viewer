@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.16.0
 created: 2026-03-19T22:01:43.778Z
-updated: 2026-12-05T13:39:02.109Z
+updated: 2026-12-05T17:04:59.824Z
 project:
   name: Documentation Robotics Viewer
   description: ""
@@ -312,6 +312,9 @@ changeset_history:
     action: committed
   - name: c4-deployment-diagram
     committed_at: 2026-12-05T13:39:02.101Z
+    action: committed
+  - name: deployment-group-keyboard
+    committed_at: 2026-12-05T17:04:59.823Z
     action: committed
 reconciled:
   changeset: reconcile-0.15-0.17

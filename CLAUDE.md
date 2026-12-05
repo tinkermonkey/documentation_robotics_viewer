@@ -114,7 +114,7 @@ src/
 
 ## Design System: Heimdall
 
-Package `@tinkermonkey/heimdall-ui`, published to npm and pinned to an exact version (0.19.0 today; no `^`/`~` range —
+Package `@tinkermonkey/heimdall-ui`, published to npm and pinned to an exact version (0.19.1 today; no `^`/`~` range —
 `npm view @tinkermonkey/heimdall-ui versions` before bumping, and confirm `package-lock.json` actually
 resolves it via `https://registry.npmjs.org/...` rather than reusing a stale git-resolved lockfile entry;
 `npm install` alone won't force that switch if the currently-locked version number already satisfies the
@@ -428,7 +428,9 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   layout and `ui/DeploymentDiagram.tsx` draws it on `GraphCanvas layout="compound"` with `GraphNodeCard`s, so the
   toolbar, lock, fullscreen and viewport history are the C4 diagram's. `connects` arrows (infrastructure links) are
   dashed and undirected; `uses` arrows between instances are solid. Containers with no instance are listed in a
-  "not deployed" footnote, not drawn. Export reuses `ExportMenu` (`deployment-<env>.svg|png|dsl|puml`).
+  "not deployed" footnote, not drawn. Keyboard: cards and groups (the environment, nodes holding boxes) are ONE roving
+  Tab stop (heimdall-ui 0.19.1 `groupTabStopId`, `onGroupFocus`, `onGroupKeyDown`, `groupsRef`); arrows go to the nearest
+  card or group header strip, Enter/Space select, Escape clears. Export reuses `ExportMenu` (`deployment-<env>.svg|png|dsl|puml`).
   **Graceful degradation**: a CLI without the mapping answers 404 (`isMappingMissing`); the level stays in the
   control and its page says the mapping is missing and which CLI carries it, never an error. Tests replay
   `tests/fixtures/c4-deployment-mapping.json` (`tests/helpers/deploymentMapped.ts`); E2E

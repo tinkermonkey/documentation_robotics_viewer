@@ -232,8 +232,10 @@ export interface paths {
                         "application/json": {
                             /** @description The mapping's id */
                             mapping: string;
-                            /** @description The root element's id, when the mapping has one */
+                            /** @description The root element's id, when the mapping has one (null when it groups by environment) */
                             rootId: string | null;
+                            /** @description Every synthetic root: the root, or one per environment */
+                            rootIds: string[];
                             /** @description Ordered by name, then id, in code-unit order */
                             elements: {
                                 /** @description The `key` (else the id) of its first source node, or the structure's id for a synthetic element */
@@ -258,12 +260,19 @@ export interface paths {
                                  * @enum {boolean}
                                  */
                                 synthetic?: true;
-                                /** @description The element rule that made it; unset for a synthetic element */
+                                /** @description The element rule (or placement rule) that made it; unset for a synthetic element */
                                 rule?: string;
+                                /** @description For an instance a placement rule made (one per host that holds an element): the element it is an instance of */
+                                instanceOf?: string;
+                                /** @description For an instance: the hosting links behind it */
+                                linkIds?: string[];
+                                /** @description How many instances placements made of this element; unset when none */
+                                instanceCount?: number;
                             }[];
                             relationships: {
                                 /** @description `sourceId>targetId` */
                                 id: string;
+                                /** @description An element's id; an instance's id (`<element>@<host>`) for an arrow an `instance_relationships` rule drew between container instances */
                                 sourceId: string;
                                 targetId: string;
                                 /** @description Label to how many model links carry it */
@@ -391,8 +400,10 @@ export interface paths {
                         "application/json": {
                             /** @description The mapping's id */
                             mapping: string;
-                            /** @description The root element's id, when the mapping has one */
+                            /** @description The root element's id, when the mapping has one (null when it groups by environment) */
                             rootId: string | null;
+                            /** @description Every synthetic root: the root, or one per environment */
+                            rootIds: string[];
                             /** @description Ordered by name, then id, in code-unit order */
                             elements: {
                                 /** @description The `key` (else the id) of its first source node, or the structure's id for a synthetic element */
@@ -417,12 +428,19 @@ export interface paths {
                                  * @enum {boolean}
                                  */
                                 synthetic?: true;
-                                /** @description The element rule that made it; unset for a synthetic element */
+                                /** @description The element rule (or placement rule) that made it; unset for a synthetic element */
                                 rule?: string;
+                                /** @description For an instance a placement rule made (one per host that holds an element): the element it is an instance of */
+                                instanceOf?: string;
+                                /** @description For an instance: the hosting links behind it */
+                                linkIds?: string[];
+                                /** @description How many instances placements made of this element; unset when none */
+                                instanceCount?: number;
                             }[];
                             relationships: {
                                 /** @description `sourceId>targetId` */
                                 id: string;
+                                /** @description An element's id; an instance's id (`<element>@<host>`) for an arrow an `instance_relationships` rule drew between container instances */
                                 sourceId: string;
                                 targetId: string;
                                 /** @description Label to how many model links carry it */

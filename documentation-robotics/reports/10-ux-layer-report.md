@@ -1660,7 +1660,7 @@ In the topbar: the current project and checkout as two Heimdall Selects, listing
 
 **Type**: `subview`
 
-The Architecture view's Deployment level: an environment selector, the nested compound diagram on Heimdall's GraphCanvas, a details drawer, export, and the unavailable, error and empty states.
+The Architecture view's Deployment level: an environment selector, the nested compound diagram on Heimdall's GraphCanvas (cards and group header strips share one Tab stop; arrow keys move to the nearest card or group, Enter or Space selects), a details drawer, export, and the unavailable, error and empty states.
 
 #### Relationships
 
@@ -2431,4 +2431,4 @@ The search box in the topbar and its results popup, an overlay below it listing 
 
 ---
 
-Generated: 2026-12-05T13:39:02.122Z | Model Version: 0.1.0
+Generated: 2026-12-05T17:04:59.828Z | Model Version: 0.1.0

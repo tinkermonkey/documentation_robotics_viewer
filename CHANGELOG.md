@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 - Deployment diagram (#658): the Architecture view gains a Deployment level that draws the dr CLI's `c4-deployment` mapping, one diagram per environment (plus Unassigned), with deployment and infrastructure nodes nested, container instances inside them, a "not deployed" list, and the same export, lock and fullscreen controls as the C4 diagrams. A CLI without the mapping shows a message instead of an error.
+- Deployment diagram keyboard (#695): the environment and the nodes that hold instances join the arrow-key navigation. Cards and groups are one Tab stop, arrow keys move to the nearest card or group header, Enter or Space selects, Escape clears. Needs heimdall-ui 0.19.1 (pinned).
 
 ## [0.20.0] - 2026-12-05
 

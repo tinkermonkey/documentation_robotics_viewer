@@ -96,6 +96,33 @@ test.describe('Architecture view — Deployment diagram (recorded answer)', () =
     expect(results.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')).toEqual([]);
   });
 
+  test('reaches groups with the arrow keys, selects them with Enter, and stays accessible', async ({ page }) => {
+    await serveMapping(page, 'recorded');
+    await gotoView(page, DEPLOYMENT);
+    const card = page.locator('[data-deployment-id="application.applicationcomponent.auth@technology.node.vm-a"] [role="button"]');
+    const strips = page.locator('.graph-group__header');
+    await expect(strips.first()).toBeVisible();
+    // Cards and groups share ONE Tab stop.
+    await expect(page.locator('[data-testid="deployment-card"] [tabindex="0"], .graph-group__header[tabindex="0"]')).toHaveCount(1);
+    await card.focus();
+    // Up from an instance reaches a group's header strip (a press or two), which is then the Tab stop.
+    for (let i = 0; i < 6 && !(await page.evaluate(() => document.activeElement?.classList.contains('graph-group__header'))); i++) {
+      await page.keyboard.press('ArrowUp');
+    }
+    const focused = page.locator('.graph-group__header:focus');
+    await expect(focused).toHaveCount(1);
+    await expect(focused).toHaveAttribute('tabindex', '0');
+    await expect(page.locator('[data-testid="deployment-card"] [tabindex="0"], .graph-group__header[tabindex="0"]')).toHaveCount(1);
+    // Enter selects the group: the drawer opens and the URL carries it.
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('deployment-details')).toContainText(/Deployment (node|environment)/);
+    await expect(page).toHaveURL(/node=/);
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('deployment-details')).toHaveCount(0);
+    const results = await new AxeBuilder({ page }).include('[data-testid="canvas"]').analyze();
+    expect(results.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')).toEqual([]);
+  });
+
   test('exports the environment as an SVG', async ({ page }) => {
     await serveMapping(page, 'recorded');
     await gotoView(page, DEPLOYMENT);
@@ -131,5 +158,13 @@ test.describe('Architecture view — Deployment diagram (real dr CLI)', () => {
     await expect(page.getByTestId('deployment-diagram').or(page.getByTestId('deployment-empty'))).toBeVisible();
     await expect(page.getByTestId('deployment-unavailable')).toHaveCount(0);
     await expect(page.getByTestId('deployment-error')).toHaveCount(0);
+  });
+
+  test('keeps cards and groups to one Tab stop when the model has a deployment', async ({ page }) => {
+    await gotoView(page, DEPLOYMENT);
+    await expect(page.getByTestId('deployment-diagram').or(page.getByTestId('deployment-empty'))).toBeVisible();
+    test.skip((await page.getByTestId('deployment-diagram').count()) === 0, 'the repo model holds no deployment to draw');
+    await expect(page.locator('.graph-group__header').first()).toBeVisible();
+    await expect(page.locator('[data-testid="deployment-card"] [tabindex="0"], .graph-group__header[tabindex="0"]')).toHaveCount(1);
   });
 });
