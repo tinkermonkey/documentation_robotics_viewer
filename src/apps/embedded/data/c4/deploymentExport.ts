@@ -193,7 +193,18 @@ export function toDeploymentStructurizr(view: DeploymentView, model: DeploymentM
   for (const container of containers.values()) {
     lines.push(`      ${ids.get(container.id)} = container ${quoted(container.name)} ${quoted(container.description)} ${quoted(container.technology)}`);
   }
-  lines.push('    }', '', `    deploymentEnvironment ${quoted(view.environment.name)} {`);
+  lines.push('    }');
+  const arrows = view.arrows.filter((a) => ids.has(a.sourceId) && ids.has(a.targetId));
+  // Instance arrows are relationships between their containers (Structurizr draws them between the instances).
+  const pairs = new Map<string, string>();
+  for (const a of arrows.filter((x) => x.relation === 'uses')) {
+    const from = view.items.find((i) => i.id === a.sourceId)?.element.instanceOf;
+    const to = view.items.find((i) => i.id === a.targetId)?.element.instanceOf;
+    if (from && to && ids.has(from) && ids.has(to)) pairs.set(`${from}>${to}`, `    ${ids.get(from)} -> ${ids.get(to)} ${quoted(a.labels.join(', '))}`);
+  }
+  // Container relationships come before the environment: Structurizr copies them onto the instances it creates.
+  if (pairs.size > 0) lines.push('', ...pairs.values());
+  lines.push('', `    deploymentEnvironment ${quoted(view.environment.name)} {`);
   const names = new Map<string, Set<string>>();
   const unique = (parent: string, name: string) => {
     let seen = names.get(parent);
@@ -227,20 +238,11 @@ export function toDeploymentStructurizr(view: DeploymentView, model: DeploymentM
     }
   };
   emit(view.environment.id, '      ');
-  const arrows = view.arrows.filter((a) => ids.has(a.sourceId) && ids.has(a.targetId));
   const nodeArrows = arrows.filter((a) => a.relation === 'connects');
   if (nodeArrows.length > 0) lines.push('');
   for (const a of nodeArrows) lines.push(`      ${ids.get(a.sourceId)} -> ${ids.get(a.targetId)} ${quoted(a.labels.join(', '))}`);
   lines.push('    }');
 
-  // Instance arrows are relationships between their containers (Structurizr draws them between the instances).
-  const pairs = new Map<string, string>();
-  for (const a of arrows.filter((x) => x.relation === 'uses')) {
-    const from = view.items.find((i) => i.id === a.sourceId)?.element.instanceOf;
-    const to = view.items.find((i) => i.id === a.targetId)?.element.instanceOf;
-    if (from && to && ids.has(from) && ids.has(to)) pairs.set(`${from}>${to}`, `    ${ids.get(from)} -> ${ids.get(to)} ${quoted(a.labels.join(', '))}`);
-  }
-  if (pairs.size > 0) lines.push('', ...pairs.values());
   lines.push('  }', '', '  views {');
   lines.push(
     `    deployment ${system} ${quoted(view.environment.name)} ${quoted(deploymentFileName(view, 'structurizr').replace(/\.dsl$/, ''))} ${quoted(deploymentExportTitle(view))} {`,

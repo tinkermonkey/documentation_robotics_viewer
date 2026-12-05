@@ -445,9 +445,10 @@ export function DeploymentCanvas() {
   useEffect(() => {
     if (state !== "ready" || !view || !c4SelectedId) return;
     if (c4SelectedId === view.environment.id || selectedItem) return;
-    const env = environmentOf(model, c4SelectedId);
+    // A link may name a model element by its UUID: read it as the mapped id it became.
+    const env = environmentOf(model, model.elementOf.get(c4SelectedId) ?? c4SelectedId);
     if (env && env !== view.environment.id)
-      restoreC4("deployment", env, c4SelectedId, null, null);
+      restoreC4("deployment", env, c4SelectedId, undefined, undefined);
     else clearC4Selection();
   }, [
     state,
@@ -462,7 +463,7 @@ export function DeploymentCanvas() {
   // A scope that names no environment (a stale link) reads as the first one: say so in the URL.
   useEffect(() => {
     if (ready && view && c4Scope !== view.environment.id)
-      restoreC4("deployment", view.environment.id, c4SelectedId, null, null);
+      restoreC4("deployment", view.environment.id, c4SelectedId, undefined, undefined);
   }, [ready, view, c4Scope, c4SelectedId, restoreC4]);
 
   const setLevel = (level: ArchitectureLevel) => {

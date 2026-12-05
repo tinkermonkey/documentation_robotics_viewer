@@ -16,7 +16,7 @@ TanStack Router + TanStack Query, and Zustand 5.
 - **Schema view**: the spec's node types and relationship types per layer.
 - **Changesets**: an inbox, a change-by-change review (keep / drop / ask DrBot), an Impact tab showing what a
   changeset reaches, drift before Apply, and Apply / Discard.
-- **Architecture**: the model drawn as C4 System Context, Container and Component diagrams, with a changeset
+- **Architecture**: the model drawn as C4 System Context, Container, Component and Deployment (one per environment) diagrams, with a changeset
   overlay, plan-vs-as-built verdicts and export (SVG, PNG, Structurizr DSL, C4-PlantUML).
 - **DrBot**: live chat with the model's agent, in a floating or docked panel.
 - Search across elements and node types, light and dark canvas, deep links for every selection.

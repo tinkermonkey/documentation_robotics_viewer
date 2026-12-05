@@ -164,7 +164,7 @@ export function ChatPanel() {
             level: 'deployment',
             scopeName: s.c4Scope?.replace(/^environment:/, '') ?? undefined,
             selected: s.c4SelectedId
-              ? { name: s.c4SelectedId, kind: 'deployment box', refs: s.c4SelectedId.split('@') }
+              ? { name: s.c4SelectedId, kind: 'deployment box', refs: s.c4SelectedId.startsWith('environment:') ? [] : s.c4SelectedId.split('@') }
               : undefined,
           },
           view: s.view,
