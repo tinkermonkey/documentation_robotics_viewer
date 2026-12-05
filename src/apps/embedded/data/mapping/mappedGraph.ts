@@ -34,8 +34,14 @@ export interface MappedElement {
   /** Model elements folded onto it, counted by spec node type id. */
   folded: Record<string, number>;
   synthetic?: true;
-  /** The element rule that made it. */
+  /** The element rule (or placement rule) that made it. */
   rule?: string;
+  /** For an instance a placement rule made (one per host): the element it is an instance of. */
+  instanceOf?: string;
+  /** For an instance: the hosting links behind it. */
+  linkIds?: string[];
+  /** How many instances placements made of this element; unset when none. */
+  instanceCount?: number;
 }
 
 export interface MappedRelationship {
@@ -57,6 +63,8 @@ export interface MappedGraph {
   /** The mapping's id. */
   mapping: string;
   rootId: string | null;
+  /** Every synthetic root: the root, or one per environment (a mapping that groups by environment has `rootId` null). Older answers lack it. */
+  rootIds?: string[];
   elements: MappedElement[];
   relationships: MappedRelationship[];
   /** Model element UUID → the mapped element it is. */
@@ -177,6 +185,14 @@ export async function postMappedGraph(
   });
   return readMappedGraph(response, mappingId);
 }
+
+/**
+ * A mapping the CLI does not have: the route is missing (an older CLI), or it
+ * answers 404 `No spec mapping '<id>'` (a CLI that has the route but not this
+ * mapping, as a release before `c4-deployment` does).
+ */
+export const isMappingMissing = (error: unknown): boolean =>
+  error instanceof MappingRequestError && (error.status === 0 || error.status === 404);
 
 /** A mapping read that failed because the CLI is older than the route. */
 export const isMappingUnavailable = (error: unknown): boolean => error instanceof MappingRequestError && error.status === 0;

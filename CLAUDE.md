@@ -53,6 +53,8 @@ src/
 │   │   ├── Tier1Panel.tsx     # Changesets inbox: Tier 1 state + month's spend (GET /api/tier1), read-only
 │   │   ├── ArchitectureCanvas.tsx C4Diagram.tsx c4-diagram.css  # Architecture view: C4 diagrams (level control, breadcrumb,
 │   │   │                                          # details drawer) + the POC renderer (boundary, C4 cards, right-angle arrows)
+│   │   ├── DeploymentCanvas.tsx DeploymentDiagram.tsx ArchitectureLevelControl.tsx  # Architecture view, Deployment level:
+│   │   │                      # environment selector, nested nodes + instances, "not deployed" footnote; the four-level control
 │   │   ├── C4ChangesetPicker.tsx C4ChangesetBar.tsx c4Marks.ts opStyles.ts  # changeset overlay: picker, bar, mark words,
 │   │   │                                          # op outlines shared with the Impact tab
 │   │   ├── C4PlanComparisonBar.tsx verdictStyles.ts  # plan vs as built: the pair's bar + verdict marks
@@ -82,7 +84,8 @@ src/
 │   │   │                      # c4Layout.ts (a C4 view as Heimdall graph data + its compoundLayout, sync), c4Level.ts, useC4Model.ts (shared hook, useC4Overlay,
 │   │   │                      # useC4Layout), c4Diff.ts (a changeset's C4 diff + union view),
 │   │   │                      # c4PlanCompare.ts (a plan verification's verdicts lifted onto C4 boxes/arrows),
-│   │   │                      # c4Export.ts (SVG / PNG / Structurizr DSL / C4-PlantUML of the drawn view)
+│   │   │                      # c4Export.ts (SVG / PNG / Structurizr DSL / C4-PlantUML of the drawn view),
+│   │   │                      # deploymentModel/Views/Layout/Export.ts + useDeploymentModel.ts (the `c4-deployment` mapping)
 │   │   ├── planVerification.ts usePlanVerification.ts  # the dr CLI's plan-vs-as-built report (validated) + pairing
 │   │   ├── tier1.ts useTier1.ts  # Tier 1 wire types (ChangeOrigin, Tier1Status) + origin/spend helpers + status hook
 │   │   ├── loadState.ts       # pure: a read's first-load state (loading / error / ready; data in hand = ready)
@@ -415,6 +418,22 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   to a colour): drawn as rings and chips in the SVG, `$tags` + `AddElementTag` / `AddRelTag` with a legend in
   PlantUML, tags + `styles` (and `//` legend lines at the top) in Structurizr. An overlay arrow's dash lives in
   `c4-diagram.css` on screen and in `OVERLAY_EDGE_DASH` for the export: change both together.
+- **Architecture view: Deployment diagram** (#658) — a fourth level of the Architecture view beside Context,
+  Container and Component (`level=deployment`; the environment is the scope: `?scope=environment:production`).
+  Like C4 it is the dr CLI's reading, not the viewer's: the `c4-deployment` spec mapping (documentation_robotics
+  PRs #1758, #1765, #1767, #1773) draws deployment nodes and infrastructure nodes nested by their `parentId`, and
+  container instances (`<container>@<host>`) inside the node that runs them. `data/c4/deploymentModel.ts`
+  adapts the mapped graph (`deploymentFromMapped`), `deploymentViews.ts` builds one view per environment root
+  (default the first; `environment:unassigned` last), `deploymentLayout.ts` lays it out with Heimdall's compound
+  layout and `ui/DeploymentDiagram.tsx` draws it on `GraphCanvas layout="compound"` with `GraphNodeCard`s, so the
+  toolbar, lock, fullscreen and viewport history are the C4 diagram's. `connects` arrows (infrastructure links) are
+  dashed and undirected; `uses` arrows between instances are solid. Containers with no instance are listed in a
+  "not deployed" footnote, not drawn. Export reuses `ExportMenu` (`deployment-<env>.svg|png|dsl|puml`).
+  **Graceful degradation**: a CLI without the mapping answers 404 (`isMappingMissing`); the level stays in the
+  control and its page says the mapping is missing and which CLI carries it, never an error. Tests replay
+  `tests/fixtures/c4-deployment-mapping.json` (`tests/helpers/deploymentMapped.ts`); E2E
+  (`tests/e2e/deployment.spec.ts`) replays it through `page.route`, and its real-CLI tests skip with a reason
+  when the server lacks the mapping (`deploymentMappingAvailable`).
 - **Node page descriptions** (#593) — `PageView` shows the record's own `description` in a "Description"
   section above the stats and facts, as markdown via `ui/MarkdownText.tsx` (Heimdall `ChatMarkdownContent`:
   react-markdown, no raw HTML, `javascript:` links stripped; `.drv-markdown` sets it as 14px `--canvas-fg-2` page

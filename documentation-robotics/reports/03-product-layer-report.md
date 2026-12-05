@@ -16,10 +16,10 @@ Product features, capabilities, personas, and milestones.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 36    |
+| Elements                  | 37    |
 | Intra-Layer Relationships | 72    |
-| Inter-Layer Relationships | 115   |
-| Inbound Relationships     | 84    |
+| Inter-Layer Relationships | 117   |
+| Inbound Relationships     | 86    |
 | Outbound Relationships    | 31    |
 
 **Cross-Layer References**:
@@ -35,6 +35,7 @@ Product features, capabilities, personas, and milestones.
 | ------------------------------------------------- | -------------------- | ------------- |
 | `product.feature.c4-architecture-diagrams`        | `feature`            | 4             |
 | `product.feature.c4-changeset-overlay`            | `feature`            | 4             |
+| `product.feature.c4-deployment-diagram`           | `feature`            | 0             |
 | `product.feature.c4-diagram-export`               | `feature`            | 3             |
 | `product.feature.c4-overlay-change-counts`        | `feature`            | 3             |
 | `product.feature.c4-plan-vs-as-built`             | `feature`            | 3             |
@@ -122,6 +123,7 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.changeset-review-model`                                                                               | `product.softwarecapability.changeset-review`                      | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.chat-service`                                                                                         | `product.softwarecapability.model-chat`                            | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.commit-progress`                                                                                      | `product.feature.per-change-review`                                | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.deployment-view`                                                                                      | `product.feature.c4-deployment-diagram`                            | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.history-policy`                                                                                       | `product.feature.c4-architecture-diagrams`                         | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.history-policy`                                                                                       | `product.feature.changeset-impact-tab`                             | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.history-policy`                                                                                       | `product.feature.model-graph-view`                                 | `product`    | `realizes`   | many-to-many | medium   |
@@ -201,6 +203,7 @@ flowchart TB
 | `ux.librarycomponent.realizes.product.feature`                       | `ux.librarycomponent.error-state`                                                                                                     | `product.feature.consistent-error-states`                          | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.architecture-view`                                                                                                           | `product.feature.c4-architecture-diagrams`                         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.architecture-view`                                                                                                           | `product.feature.c4-changeset-overlay`                             | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.architecture-view`                                                                                                           | `product.feature.c4-deployment-diagram`                            | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.architecture-view`                                                                                                           | `product.feature.c4-diagram-export`                                | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.architecture-view`                                                                                                           | `product.feature.c4-overlay-change-counts`                         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.architecture-view`                                                                                                           | `product.feature.c4-plan-vs-as-built`                              | `product`    | `realizes`   | many-to-many | medium   |
@@ -287,6 +290,28 @@ A changeset laid over the Architecture view's C4 diagrams: op marks on cards and
 | intra-layer | `product.persona.architecture-reviewer`                         | `serves`     | outbound  |
 | intra-layer | `product.feature.c4-overlay-change-counts`                      | `depends-on` | inbound   |
 | intra-layer | `product.feature.c4-plan-vs-as-built`                           | `depends-on` | inbound   |
+
+### C4 Deployment Diagram {#c4-deployment-diagram}
+
+**ID**: `product.feature.c4-deployment-diagram`
+
+**Type**: `feature`
+
+The Architecture view draws where the containers run: one diagram per environment (plus Unassigned), deployment and infrastructure nodes nested, container instances inside the node that runs them, a list of containers deployed nowhere. The reading is the dr CLI's c4-deployment spec mapping; a CLI without it shows a message, not an error.
+
+#### Attributes
+
+| Name     | Value     |
+| -------- | --------- |
+| priority | medium    |
+| status   | delivered |
+
+#### Relationships
+
+| Type        | Related Element                                  | Predicate  | Direction |
+| ----------- | ------------------------------------------------ | ---------- | --------- |
+| inter-layer | `application.applicationservice.deployment-view` | `realizes` | inbound   |
+| inter-layer | `ux.view.architecture-view`                      | `realizes` | inbound   |
 
 ### C4 Diagram Export {#c4-diagram-export}
 
@@ -1207,4 +1232,4 @@ The reviewer sees which staged changesets wait on them and opens one.
 
 ---
 
-Generated: 2026-12-04T21:15:46.370Z | Model Version: 0.1.0
+Generated: 2026-12-05T13:39:02.122Z | Model Version: 0.1.0

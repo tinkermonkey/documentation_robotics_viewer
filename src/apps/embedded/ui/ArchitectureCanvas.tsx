@@ -30,7 +30,10 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Button, DetailDrawer, PageHeader, SegmentedControl } from '@tinkermonkey/heimdall-ui';
+import { Button, DetailDrawer, PageHeader } from '@tinkermonkey/heimdall-ui';
+import { ArchitectureLevelControl } from './ArchitectureLevelControl';
+import { DeploymentCanvas } from './DeploymentCanvas';
+import type { ArchitectureLevel } from '../data/c4/c4Level';
 import { useUiStore } from './uiStore';
 import { layerLabel } from './domain';
 import { useChatAnchor } from './chatAnchor';
@@ -65,12 +68,6 @@ const LEVEL_TITLES: Record<C4Level, string> = {
   container: 'Containers',
   component: 'Components',
 };
-
-const LEVEL_OPTIONS: { value: C4Level; label: string }[] = [
-  { value: 'context', label: 'Context' },
-  { value: 'container', label: 'Containers' },
-  { value: 'component', label: 'Components' },
-];
 
 const DRAWER_WIDTH = 340;
 
@@ -493,8 +490,16 @@ function C4Details({
   );
 }
 
+/** The Architecture view: the C4 diagrams, or (its Deployment level) the Deployment diagram. */
 export function ArchitectureCanvas() {
-  const c4Level = useUiStore((s) => s.c4Level);
+  const level = useUiStore((s) => s.c4Level);
+  return level === 'deployment' ? <DeploymentCanvas /> : <C4Canvas />;
+}
+
+function C4Canvas() {
+  const storeLevel = useUiStore((s) => s.c4Level);
+  // The Deployment level is drawn by DeploymentCanvas; this one only ever holds a C4 level.
+  const c4Level: C4Level = storeLevel === 'deployment' ? 'context' : storeLevel;
   const c4Scope = useUiStore((s) => s.c4Scope);
   const c4SelectedId = useUiStore((s) => s.c4SelectedId);
   const c4ChangesetId = useUiStore((s) => s.c4ChangesetId);
@@ -590,7 +595,7 @@ export function ArchitectureCanvas() {
     if (id === C4_SYSTEM_ID) showC4('container');
     else showC4('component', id);
   };
-  const setLevel = (level: C4Level) => {
+  const setLevel = (level: ArchitectureLevel) => {
     if (level === view.level) return;
     showC4(level, level === 'component' ? c4Scope : null);
   };
@@ -623,13 +628,7 @@ export function ArchitectureCanvas() {
             <span className="c4-count" data-testid="c4-count">
               {view.level === 'context' ? `${view.elements.length - 1} around it` : `${inScope} in scope`}
             </span>
-            <SegmentedControl
-              value={view.level}
-              onChange={(v) => setLevel(v as C4Level)}
-              options={LEVEL_OPTIONS}
-              aria-label="C4 level"
-              data-testid="c4-level-control"
-            />
+            <ArchitectureLevelControl level={view.level} onChange={setLevel} />
             <C4ChangesetPicker />
             <C4ExportMenu
               view={view}

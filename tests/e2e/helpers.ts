@@ -115,6 +115,17 @@ export async function c4MappingAvailable(request: APIRequestContext): Promise<bo
 }
 
 /**
+ * Whether the dr CLI in use has the `c4-deployment` spec mapping (GET .../mappings/c4-deployment): the Deployment
+ * diagram reads it. A CLI released before it answers 404 (a missing route, or `No spec mapping`), so the specs
+ * that need the real answer skip with that reason; they run against a dr CLI built from documentation_robotics
+ * main (`DR_CLI="node <repo>/cli/dist/cli.js"`) or any later release.
+ */
+export async function deploymentMappingAvailable(request: APIRequestContext): Promise<boolean> {
+  const res = await request.get(scopedApi('/mappings/c4-deployment'));
+  return res.ok();
+}
+
+/**
  * Chat SDK availability gate, read over the WebSocket JSON-RPC `chat.status`
  * method (there is no REST equivalent). Returns `false` if the SDK is
  * unavailable or the probe times out, so the chat spec can skip cleanly.

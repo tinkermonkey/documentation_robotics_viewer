@@ -1,0 +1,696 @@
+{
+ "recordedWith": {
+  "cli": "0.12.0 main c5ab2d1e (c4-deployment, PR 1773)",
+  "specVersion": "0.18.0"
+ },
+ "model": {
+  "nodes": [
+   {
+    "id": "8942c2a8-1f06-4cd4-ad46-5f01bb7f3c0d",
+    "spec_node_id": "application.applicationcomponent",
+    "type": "applicationcomponent",
+    "layer_id": "application",
+    "name": "Orders",
+    "description": "Orders service",
+    "attributes": {
+     "type": "service-component"
+    },
+    "metadata": {
+     "created_at": "2026-12-05T13:19:07.493Z",
+     "updated_at": "2026-12-05T13:19:07.495Z",
+     "version": 1
+    }
+   },
+   {
+    "id": "3103026c-be45-44f1-bb21-f42803663f17",
+    "spec_node_id": "application.applicationcomponent",
+    "type": "applicationcomponent",
+    "layer_id": "application",
+    "name": "Auth",
+    "description": "Auth service",
+    "attributes": {
+     "type": "service-component"
+    },
+    "metadata": {
+     "created_at": "2026-12-05T13:19:07.806Z",
+     "updated_at": "2026-12-05T13:19:07.806Z",
+     "version": 1
+    }
+   },
+   {
+    "id": "ac70f720-28cc-4210-b3c9-48cc234c78a7",
+    "spec_node_id": "application.applicationcomponent",
+    "type": "applicationcomponent",
+    "layer_id": "application",
+    "name": "Reports",
+    "description": "Reports service",
+    "attributes": {
+     "type": "service-component"
+    },
+    "metadata": {
+     "created_at": "2026-12-05T13:19:08.110Z",
+     "updated_at": "2026-12-05T13:19:08.111Z",
+     "version": 1
+    }
+   },
+   {
+    "id": "413ef424-162a-420c-8aed-ae1fdbc6fab5",
+    "spec_node_id": "technology.device",
+    "type": "device",
+    "layer_id": "technology",
+    "name": "Edge Gateway",
+    "attributes": {
+     "deviceType": "server"
+    },
+    "metadata": {
+     "created_at": "2026-12-05T13:18:52.249Z",
+     "updated_at": "2026-12-05T13:18:52.250Z",
+     "version": 1
+    }
+   },
+   {
+    "id": "94b854fc-1bf1-461b-b36e-ac74f5dd9ff0",
+    "spec_node_id": "technology.node",
+    "type": "node",
+    "layer_id": "technology",
+    "name": "Prod Cluster",
+    "attributes": {
+     "nodeType": "cluster",
+     "environment": "production",
+     "zone": "eu-west-1"
+    },
+    "metadata": {
+     "created_at": "2026-12-05T13:18:49.062Z",
+     "updated_at": "2026-12-05T13:18:49.065Z",
+     "version": 1
+    }
+   },
+   {
+    "id": "bb9b325c-3eb0-4ee9-90f9-1c9744e1ca63",
+    "spec_node_id": "technology.node",
+    "type": "node",
+    "layer_id": "technology",
+    "name": "VM A",
+    "attributes": {
+     "nodeType": "virtual-machine"
+    },
+    "metadata": {
+     "created_at": "2026-12-05T13:18:49.590Z",
+     "updated_at": "2026-12-05T13:18:49.592Z",
+     "version": 1
+    }
+   },
+   {
+    "id": "2e1174f0-059a-4820-a8f8-effb03dbb76c",
+    "spec_node_id": "technology.node",
+    "type": "node",
+    "layer_id": "technology",
+    "name": "VM B",
+    "attributes": {
+     "nodeType": "virtual-machine",
+     "instanceCount": 2
+    },
+    "metadata": {
+     "created_at": "2026-12-05T13:18:50.045Z",
+     "updated_at": "2026-12-05T13:18:50.045Z",
+     "version": 1
+    }
+   },
+   {
+    "id": "aba14402-9c5c-4fa2-9a04-f124a8eda3c8",
+    "spec_node_id": "technology.node",
+    "type": "node",
+    "layer_id": "technology",
+    "name": "VM C",
+    "attributes": {
+     "nodeType": "virtual-machine"
+    },
+    "metadata": {
+     "created_at": "2026-12-05T13:18:50.515Z",
+     "updated_at": "2026-12-05T13:18:50.516Z",
+     "version": 1
+    }
+   },
+   {
+    "id": "32090af7-20b5-47ae-b67c-b3093e9505b2",
+    "spec_node_id": "technology.node",
+    "type": "node",
+    "layer_id": "technology",
+    "name": "Load Balancer",
+    "attributes": {
+     "nodeType": "network-infrastructure",
+     "environment": "production",
+     "zone": "eu-west-1"
+    },
+    "metadata": {
+     "created_at": "2026-12-05T13:18:51.019Z",
+     "updated_at": "2026-12-05T13:18:51.020Z",
+     "version": 1
+    }
+   },
+   {
+    "id": "21dcd8e1-9dd0-4199-8712-7a72b0772361",
+    "spec_node_id": "technology.node",
+    "type": "node",
+    "layer_id": "technology",
+    "name": "Staging Box",
+    "attributes": {
+     "nodeType": "virtual-machine",
+     "environment": "staging",
+     "zone": "eu-west-1"
+    },
+    "metadata": {
+     "created_at": "2026-12-05T13:18:51.395Z",
+     "updated_at": "2026-12-05T13:18:51.396Z",
+     "version": 1
+    }
+   },
+   {
+    "id": "204ba46d-8dfc-4739-ad12-01e351782af3",
+    "spec_node_id": "technology.node",
+    "type": "node",
+    "layer_id": "technology",
+    "name": "Lab Box",
+    "attributes": {
+     "nodeType": "bare-metal"
+    },
+    "metadata": {
+     "created_at": "2026-12-05T13:18:51.821Z",
+     "updated_at": "2026-12-05T13:18:51.823Z",
+     "version": 1
+    }
+   },
+   {
+    "id": "aa4dc086-2f10-49c6-b023-7b0b21002169",
+    "spec_node_id": "technology.path",
+    "type": "path",
+    "layer_id": "technology",
+    "name": "LB to VM A",
+    "attributes": {
+     "pathType": "point-to-point"
+    },
+    "metadata": {
+     "created_at": "2026-12-05T13:18:53.161Z",
+     "updated_at": "2026-12-05T13:18:53.162Z",
+     "version": 1
+    }
+   },
+   {
+    "id": "ad9528d1-c44f-4d09-b47b-451d2abd60dd",
+    "spec_node_id": "technology.systemsoftware",
+    "type": "systemsoftware",
+    "layer_id": "technology",
+    "name": "PostgreSQL",
+    "attributes": {
+     "softwareType": "dbms"
+    },
+    "metadata": {
+     "created_at": "2026-12-05T13:18:52.733Z",
+     "updated_at": "2026-12-05T13:18:52.735Z",
+     "version": 1
+    }
+   }
+  ],
+  "links": [
+   {
+    "id": "rel:technology.node.prod-cluster:technology.node.vm-a:composes",
+    "source": "technology.node.prod-cluster",
+    "target": "technology.node.vm-a",
+    "type": "composes",
+    "layer_id": "technology"
+   },
+   {
+    "id": "rel:technology.node.prod-cluster:technology.node.vm-b:composes",
+    "source": "technology.node.prod-cluster",
+    "target": "technology.node.vm-b",
+    "type": "composes",
+    "layer_id": "technology"
+   },
+   {
+    "id": "rel:technology.node.prod-cluster:technology.node.vm-c:composes",
+    "source": "technology.node.prod-cluster",
+    "target": "technology.node.vm-c",
+    "type": "composes",
+    "layer_id": "technology"
+   },
+   {
+    "id": "rel:technology.node.vm-c:technology.device.edge-gateway:composes",
+    "source": "technology.node.vm-c",
+    "target": "technology.device.edge-gateway",
+    "type": "composes",
+    "layer_id": "technology"
+   },
+   {
+    "id": "rel:technology.node.vm-b:technology.systemsoftware.postgre-sql:composes",
+    "source": "technology.node.vm-b",
+    "target": "technology.systemsoftware.postgre-sql",
+    "type": "composes",
+    "layer_id": "technology"
+   },
+   {
+    "id": "rel:technology.path.lb-to-vm-a:technology.node.load-balancer:connects",
+    "source": "technology.path.lb-to-vm-a",
+    "target": "technology.node.load-balancer",
+    "type": "connects",
+    "layer_id": "technology"
+   },
+   {
+    "id": "rel:technology.path.lb-to-vm-a:technology.node.vm-a:connects",
+    "source": "technology.path.lb-to-vm-a",
+    "target": "technology.node.vm-a",
+    "type": "connects",
+    "layer_id": "technology"
+   },
+   {
+    "id": "rel:technology.node.vm-a:application.applicationcomponent.orders:serves",
+    "source": "technology.node.vm-a",
+    "target": "application.applicationcomponent.orders",
+    "type": "serves",
+    "source_layer_id": "technology",
+    "target_layer_id": "application"
+   },
+   {
+    "id": "rel:technology.node.vm-b:application.applicationcomponent.orders:serves",
+    "source": "technology.node.vm-b",
+    "target": "application.applicationcomponent.orders",
+    "type": "serves",
+    "source_layer_id": "technology",
+    "target_layer_id": "application"
+   },
+   {
+    "id": "rel:technology.node.vm-c:application.applicationcomponent.orders:serves",
+    "source": "technology.node.vm-c",
+    "target": "application.applicationcomponent.orders",
+    "type": "serves",
+    "source_layer_id": "technology",
+    "target_layer_id": "application"
+   },
+   {
+    "id": "rel:technology.node.vm-a:application.applicationcomponent.auth:serves",
+    "source": "technology.node.vm-a",
+    "target": "application.applicationcomponent.auth",
+    "type": "serves",
+    "source_layer_id": "technology",
+    "target_layer_id": "application"
+   },
+   {
+    "id": "rel:technology.node.staging-box:application.applicationcomponent.auth:serves",
+    "source": "technology.node.staging-box",
+    "target": "application.applicationcomponent.auth",
+    "type": "serves",
+    "source_layer_id": "technology",
+    "target_layer_id": "application"
+   },
+   {
+    "id": "rel:application.applicationcomponent.orders:application.applicationcomponent.auth:uses",
+    "source": "application.applicationcomponent.orders",
+    "target": "application.applicationcomponent.auth",
+    "type": "uses",
+    "layer_id": "application"
+   }
+  ]
+ },
+ "answer": {
+  "mapping": "c4-deployment",
+  "rootId": null,
+  "rootIds": [
+   "environment:production",
+   "environment:staging",
+   "environment:unassigned"
+  ],
+  "elements": [
+   {
+    "id": "application.applicationcomponent.auth",
+    "kind": "container",
+    "name": "Auth",
+    "description": "Auth service",
+    "parentId": null,
+    "sources": [
+     "3103026c-be45-44f1-bb21-f42803663f17"
+    ],
+    "folded": {},
+    "rule": "element.application-applicationcomponent",
+    "instanceCount": 2
+   },
+   {
+    "id": "application.applicationcomponent.auth@technology.node.staging-box",
+    "kind": "container-instance",
+    "name": "Auth",
+    "description": "Auth service",
+    "parentId": "technology.node.staging-box",
+    "sources": [
+     "3103026c-be45-44f1-bb21-f42803663f17"
+    ],
+    "folded": {},
+    "rule": "placement.container-on-node",
+    "instanceOf": "application.applicationcomponent.auth",
+    "linkIds": [
+     "rel-11-f90383bc"
+    ]
+   },
+   {
+    "id": "application.applicationcomponent.auth@technology.node.vm-a",
+    "kind": "container-instance",
+    "name": "Auth",
+    "description": "Auth service",
+    "parentId": "technology.node.vm-a",
+    "sources": [
+     "3103026c-be45-44f1-bb21-f42803663f17"
+    ],
+    "folded": {},
+    "rule": "placement.container-on-node",
+    "instanceOf": "application.applicationcomponent.auth",
+    "linkIds": [
+     "rel-10-89201b59"
+    ]
+   },
+   {
+    "id": "technology.device.edge-gateway",
+    "kind": "deployment-node",
+    "name": "Edge Gateway",
+    "parentId": "technology.node.vm-c",
+    "sources": [
+     "413ef424-162a-420c-8aed-ae1fdbc6fab5"
+    ],
+    "folded": {},
+    "rule": "element.device"
+   },
+   {
+    "id": "technology.node.lab-box",
+    "kind": "deployment-node",
+    "name": "Lab Box",
+    "parentId": "environment:unassigned",
+    "sources": [
+     "204ba46d-8dfc-4739-ad12-01e351782af3"
+    ],
+    "folded": {},
+    "rule": "element.node"
+   },
+   {
+    "id": "technology.node.load-balancer",
+    "kind": "infrastructure-node",
+    "name": "Load Balancer",
+    "technology": "eu-west-1",
+    "parentId": "environment:production",
+    "sources": [
+     "32090af7-20b5-47ae-b67c-b3093e9505b2"
+    ],
+    "folded": {},
+    "rule": "element.node-network-infrastructure"
+   },
+   {
+    "id": "application.applicationcomponent.orders",
+    "kind": "container",
+    "name": "Orders",
+    "description": "Orders service",
+    "parentId": null,
+    "sources": [
+     "8942c2a8-1f06-4cd4-ad46-5f01bb7f3c0d"
+    ],
+    "folded": {},
+    "rule": "element.application-applicationcomponent",
+    "instanceCount": 3
+   },
+   {
+    "id": "application.applicationcomponent.orders@technology.node.vm-a",
+    "kind": "container-instance",
+    "name": "Orders",
+    "description": "Orders service",
+    "parentId": "technology.node.vm-a",
+    "sources": [
+     "8942c2a8-1f06-4cd4-ad46-5f01bb7f3c0d"
+    ],
+    "folded": {},
+    "rule": "placement.container-on-node",
+    "instanceOf": "application.applicationcomponent.orders",
+    "linkIds": [
+     "rel-7-582db903"
+    ]
+   },
+   {
+    "id": "application.applicationcomponent.orders@technology.node.vm-b",
+    "kind": "container-instance",
+    "name": "Orders",
+    "description": "Orders service",
+    "parentId": "technology.node.vm-b",
+    "sources": [
+     "8942c2a8-1f06-4cd4-ad46-5f01bb7f3c0d"
+    ],
+    "folded": {},
+    "rule": "placement.container-on-node",
+    "instanceOf": "application.applicationcomponent.orders",
+    "linkIds": [
+     "rel-8-f1fed2a3"
+    ]
+   },
+   {
+    "id": "application.applicationcomponent.orders@technology.node.vm-c",
+    "kind": "container-instance",
+    "name": "Orders",
+    "description": "Orders service",
+    "parentId": "technology.node.vm-c",
+    "sources": [
+     "8942c2a8-1f06-4cd4-ad46-5f01bb7f3c0d"
+    ],
+    "folded": {},
+    "rule": "placement.container-on-node",
+    "instanceOf": "application.applicationcomponent.orders",
+    "linkIds": [
+     "rel-9-095ed6bb"
+    ]
+   },
+   {
+    "id": "technology.systemsoftware.postgre-sql",
+    "kind": "deployment-node",
+    "name": "PostgreSQL",
+    "parentId": "technology.node.vm-b",
+    "sources": [
+     "ad9528d1-c44f-4d09-b47b-451d2abd60dd"
+    ],
+    "folded": {},
+    "rule": "element.systemsoftware-host"
+   },
+   {
+    "id": "technology.node.prod-cluster",
+    "kind": "deployment-node",
+    "name": "Prod Cluster",
+    "technology": "eu-west-1",
+    "parentId": "environment:production",
+    "sources": [
+     "94b854fc-1bf1-461b-b36e-ac74f5dd9ff0"
+    ],
+    "folded": {},
+    "rule": "element.node"
+   },
+   {
+    "id": "application.applicationcomponent.reports",
+    "kind": "container",
+    "name": "Reports",
+    "description": "Reports service",
+    "parentId": null,
+    "sources": [
+     "ac70f720-28cc-4210-b3c9-48cc234c78a7"
+    ],
+    "folded": {},
+    "rule": "element.application-applicationcomponent"
+   },
+   {
+    "id": "technology.node.staging-box",
+    "kind": "deployment-node",
+    "name": "Staging Box",
+    "technology": "eu-west-1",
+    "parentId": "environment:staging",
+    "sources": [
+     "21dcd8e1-9dd0-4199-8712-7a72b0772361"
+    ],
+    "folded": {},
+    "rule": "element.node"
+   },
+   {
+    "id": "environment:unassigned",
+    "kind": "deployment-environment",
+    "name": "Unassigned",
+    "parentId": null,
+    "sources": [],
+    "folded": {},
+    "synthetic": true
+   },
+   {
+    "id": "technology.node.vm-a",
+    "kind": "deployment-node",
+    "name": "VM A",
+    "parentId": "technology.node.prod-cluster",
+    "sources": [
+     "bb9b325c-3eb0-4ee9-90f9-1c9744e1ca63"
+    ],
+    "folded": {},
+    "rule": "element.node"
+   },
+   {
+    "id": "technology.node.vm-b",
+    "kind": "deployment-node",
+    "name": "VM B",
+    "parentId": "technology.node.prod-cluster",
+    "sources": [
+     "2e1174f0-059a-4820-a8f8-effb03dbb76c"
+    ],
+    "folded": {},
+    "rule": "element.node"
+   },
+   {
+    "id": "technology.node.vm-c",
+    "kind": "deployment-node",
+    "name": "VM C",
+    "parentId": "technology.node.prod-cluster",
+    "sources": [
+     "aba14402-9c5c-4fa2-9a04-f124a8eda3c8"
+    ],
+    "folded": {},
+    "rule": "element.node"
+   },
+   {
+    "id": "environment:production",
+    "kind": "deployment-environment",
+    "name": "production",
+    "parentId": null,
+    "sources": [],
+    "folded": {},
+    "synthetic": true
+   },
+   {
+    "id": "environment:staging",
+    "kind": "deployment-environment",
+    "name": "staging",
+    "parentId": null,
+    "sources": [],
+    "folded": {},
+    "synthetic": true
+   }
+  ],
+  "relationships": [
+   {
+    "id": "technology.node.load-balancer>technology.node.vm-a",
+    "sourceId": "technology.node.load-balancer",
+    "targetId": "technology.node.vm-a",
+    "labels": {
+     "connects": 1
+    },
+    "relations": [
+     "connects"
+    ],
+    "linkIds": [
+     "rel-5-2df8409e",
+     "rel-6-3ed0c4a3"
+    ],
+    "derivedBy": [
+     "derived.nodes-joined-by-a-path"
+    ],
+    "rules": [
+     "derived.nodes-joined-by-a-path"
+    ]
+   },
+   {
+    "id": "application.applicationcomponent.orders@technology.node.vm-a>application.applicationcomponent.auth@technology.node.vm-a",
+    "sourceId": "application.applicationcomponent.orders@technology.node.vm-a",
+    "targetId": "application.applicationcomponent.auth@technology.node.vm-a",
+    "labels": {
+     "uses": 1
+    },
+    "relations": [
+     "uses"
+    ],
+    "linkIds": [
+     "rel-12-5d4dcc92"
+    ],
+    "derivedBy": [],
+    "rules": [
+     "instance-relationship.container-uses-container"
+    ]
+   },
+   {
+    "id": "application.applicationcomponent.orders@technology.node.vm-b>application.applicationcomponent.auth@technology.node.vm-a",
+    "sourceId": "application.applicationcomponent.orders@technology.node.vm-b",
+    "targetId": "application.applicationcomponent.auth@technology.node.vm-a",
+    "labels": {
+     "uses": 1
+    },
+    "relations": [
+     "uses"
+    ],
+    "linkIds": [
+     "rel-12-5d4dcc92"
+    ],
+    "derivedBy": [],
+    "rules": [
+     "instance-relationship.container-uses-container"
+    ]
+   },
+   {
+    "id": "application.applicationcomponent.orders@technology.node.vm-c>application.applicationcomponent.auth@technology.node.vm-a",
+    "sourceId": "application.applicationcomponent.orders@technology.node.vm-c",
+    "targetId": "application.applicationcomponent.auth@technology.node.vm-a",
+    "labels": {
+     "uses": 1
+    },
+    "relations": [
+     "uses"
+    ],
+    "linkIds": [
+     "rel-12-5d4dcc92"
+    ],
+    "derivedBy": [],
+    "rules": [
+     "instance-relationship.container-uses-container"
+    ]
+   }
+  ],
+  "elementOf": {
+   "3103026c-be45-44f1-bb21-f42803663f17": "application.applicationcomponent.auth",
+   "8942c2a8-1f06-4cd4-ad46-5f01bb7f3c0d": "application.applicationcomponent.orders",
+   "ac70f720-28cc-4210-b3c9-48cc234c78a7": "application.applicationcomponent.reports",
+   "413ef424-162a-420c-8aed-ae1fdbc6fab5": "technology.device.edge-gateway",
+   "204ba46d-8dfc-4739-ad12-01e351782af3": "technology.node.lab-box",
+   "32090af7-20b5-47ae-b67c-b3093e9505b2": "technology.node.load-balancer",
+   "94b854fc-1bf1-461b-b36e-ac74f5dd9ff0": "technology.node.prod-cluster",
+   "21dcd8e1-9dd0-4199-8712-7a72b0772361": "technology.node.staging-box",
+   "bb9b325c-3eb0-4ee9-90f9-1c9744e1ca63": "technology.node.vm-a",
+   "2e1174f0-059a-4820-a8f8-effb03dbb76c": "technology.node.vm-b",
+   "aba14402-9c5c-4fa2-9a04-f124a8eda3c8": "technology.node.vm-c",
+   "ad9528d1-c44f-4d09-b47b-451d2abd60dd": "technology.systemsoftware.postgre-sql"
+  },
+  "anchorsOf": {},
+  "unplaced": {
+   "total": 1,
+   "byType": {
+    "technology.path": 1
+   }
+  },
+  "unresolvedLinks": [],
+  "fired": {
+   "element.node-network-infrastructure": 1,
+   "element.node": 6,
+   "element.device-network-device": 0,
+   "element.device": 1,
+   "element.systemsoftware-host": 1,
+   "element.application-applicationcomponent": 3,
+   "containment.node-composes-node": 3,
+   "containment.node-composes-node-infrastructure": 0,
+   "containment.node-composes-device": 1,
+   "containment.node-composes-device-infrastructure": 0,
+   "containment.node-composes-systemsoftware": 1,
+   "containment.device-composes-systemsoftware": 0,
+   "containment.systemsoftware-composes-systemsoftware": 0,
+   "placement.container-on-node": 5,
+   "placement.container-on-device": 0,
+   "placement.container-on-systemsoftware": 0,
+   "fold.serves-source": 0,
+   "derived.nodes-joined-by-a-path": 1,
+   "instance-relationship.container-uses-container": 3
+  },
+  "issues": [
+   "1 deployment node(s) carry no environment, so they sit in the Unassigned deployment environment"
+  ],
+  "specVersion": "0.18.0",
+  "sourceIssues": []
+ }
+}

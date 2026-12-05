@@ -16,12 +16,12 @@
 import { useQuery } from '@tanstack/react-query';
 import type { ModelDerived } from '../useModel';
 import { useCheckoutRef } from '../checkoutScope';
-import { fetchMappedGraph, isMappingUnavailable, postMappedGraph, type MappedGraph } from './mappedGraph';
+import { fetchMappedGraph, isMappingMissing, isMappingUnavailable, postMappedGraph, type MappedGraph } from './mappedGraph';
 
 export const MAPPED_GRAPH_KEY = 'mapped-graph';
 
 const STALE_MS = 5 * 60 * 1000;
-const retry = (failures: number, error: unknown) => !isMappingUnavailable(error) && failures < 1;
+const retry = (failures: number, error: unknown) => !isMappingUnavailable(error) && !isMappingMissing(error) && failures < 1;
 
 export function useMappedGraph(mappingId: string): { graph: MappedGraph | undefined; isLoading: boolean; error: unknown } {
   const ref = useCheckoutRef();

@@ -12,7 +12,7 @@
  */
 import type { ModelNode } from './useModel';
 import { dottedId } from './modelGraph';
-import type { C4Level } from './c4/c4Level';
+import type { ArchitectureLevel } from './c4/c4Level';
 
 export interface ChatContextElement {
   name: string;
@@ -22,7 +22,7 @@ export interface ChatContextElement {
 
 /** The Architecture view's part of the context: which C4 diagram, and the selected box. */
 export interface ChatContextC4 {
-  level: C4Level;
+  level: ArchitectureLevel;
   /** The element whose parts are shown (Container and Component diagrams). */
   scopeName?: string;
   selected?: {
@@ -61,10 +61,11 @@ export interface ChatContextInput {
   c4?: ChatContextC4;
 }
 
-const C4_LEVEL_NAMES: Record<C4Level, string> = {
+const C4_LEVEL_NAMES: Record<ArchitectureLevel, string> = {
   context: 'System Context',
   container: 'Containers',
   component: 'Components',
+  deployment: 'Deployment',
 };
 
 const VIEW_NAMES: Record<ChatContextInput['view'], string> = {

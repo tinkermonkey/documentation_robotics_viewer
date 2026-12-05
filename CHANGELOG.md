@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Deployment diagram (#658): the Architecture view gains a Deployment level that draws the dr CLI's `c4-deployment` mapping, one diagram per environment (plus Unassigned), with deployment and infrastructure nodes nested, container instances inside them, a "not deployed" list, and the same export, lock and fullscreen controls as the C4 diagrams. A CLI without the mapping shows a message instead of an error.
+
 ## [0.20.0] - 2026-12-05
 
 Works with dr CLI 0.12.0. Built on heimdall-ui 0.19. The C4 diagram and the nav tree now run on Heimdall (nested layout, cards, Sidebar), and ELK is gone. The links by element id and the shared error states (#653, #654, #669) shipped in 0.19.0.

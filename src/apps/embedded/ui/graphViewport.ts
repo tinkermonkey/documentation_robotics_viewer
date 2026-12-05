@@ -19,7 +19,7 @@
  */
 import type { GraphViewport } from '@tinkermonkey/heimdall-ui';
 import type { GraphLayout, ImpactLabels, ModelView, NodeDisplay, NodeMarginPreset, ViewKind } from './uiStore';
-import type { C4Level } from '../data/c4/c4Level';
+import { levelHasScope, type ArchitectureLevel } from '../data/c4/c4Level';
 
 export interface ScopedViewport extends GraphViewport {
   scope: string;
@@ -66,12 +66,12 @@ export function impactLanesKey(canvasKey: string, labels: ImpactLabels): string 
 
 /** Identity of the Architecture view's C4 diagram: level, scope and what is laid over it. */
 export function c4CanvasKey(s: {
-  c4Level: C4Level;
+  c4Level: ArchitectureLevel;
   c4Scope: string | null;
   c4ChangesetId: string | null;
   c4BuiltId: string | null;
 }): string {
-  return `c4:${s.c4Level}:${s.c4Level === 'component' ? (s.c4Scope ?? '') : ''}:${s.c4ChangesetId ?? ''}:${s.c4BuiltId ?? ''}`;
+  return `c4:${s.c4Level}:${levelHasScope(s.c4Level) ? (s.c4Scope ?? '') : ''}:${s.c4ChangesetId ?? ''}:${s.c4BuiltId ?? ''}`;
 }
 
 export interface LiveCanvasKeyInput extends GraphCanvasKeyInput {
@@ -79,7 +79,7 @@ export interface LiveCanvasKeyInput extends GraphCanvasKeyInput {
   changesetTab: 'changes' | 'impact';
   impactFocus: string | null;
   inspectorFollow: number;
-  c4Level: C4Level;
+  c4Level: ArchitectureLevel;
   c4Scope: string | null;
   c4ChangesetId: string | null;
   c4BuiltId: string | null;

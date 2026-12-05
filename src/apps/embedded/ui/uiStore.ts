@@ -21,7 +21,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { ScopedViewport } from './graphViewport';
 import { FOLLOW_DEPTHS, type FollowDepth } from '../data/followDepth';
-import type { C4Level } from '../data/c4/c4Level';
+import { levelHasScope, type ArchitectureLevel } from '../data/c4/c4Level';
 import type { GraphMove, GraphMoveKind } from '../routes/historyPolicy';
 import { normalizeGroups } from '../routes/shellParams';
 import {
@@ -107,7 +107,7 @@ interface UiState {
    *  coalesce (routes/historyPolicy.ts). Restores write none. Not persisted. */
   graphMove: GraphMove | null;
   /** Architecture view: which C4 diagram is drawn. Not persisted (the URL's `?level=`). */
-  c4Level: C4Level;
+  c4Level: ArchitectureLevel;
   /** Architecture view, Component level: the C4 element whose parts are shown
    *  (null: the default container). A C4 element id, see data/c4/c4Model.ts.
    *  Not persisted (the URL's `?scope=`). */
@@ -283,7 +283,7 @@ interface UiState {
    *  changeset stays unless `options.changesetId` is given (null clears it):
    *  the Changesets view's "Open in Architecture" opens view, diagram and
    *  overlay in one step. */
-  showC4: (level: C4Level, scope?: string | null, options?: { changesetId?: string | null; builtId?: string | null }) => void;
+  showC4: (level: ArchitectureLevel, scope?: string | null, options?: { changesetId?: string | null; builtId?: string | null }) => void;
   /** Lay a changeset over the current C4 diagram (null: none). A deliberate
    *  navigation (pushes history); keeps the level, scope and selected box (a
    *  box that only the old overlay drew is for the canvas to let go of). The
@@ -297,7 +297,7 @@ interface UiState {
   /** Restore a C4 diagram from the URL: no history push. `changesetId` /
    *  `builtId` undefined leave the overlay / comparison as they are. */
   restoreC4: (
-    level: C4Level,
+    level: ArchitectureLevel,
     scope: string | null,
     selectedId: string | null,
     changesetId?: string | null,
@@ -617,7 +617,7 @@ export const useUiStore = create<UiState>()(
           navSeq: s.navSeq + 1,
           view: 'architecture',
           c4Level,
-          c4Scope: c4Level === 'component' ? scope : null,
+          c4Scope: levelHasScope(c4Level) ? scope : null,
           c4SelectedId: null,
           ...(options && options.changesetId !== undefined
             ? { c4ChangesetId: options.changesetId, c4BuiltId: options.changesetId ? (options.builtId ?? null) : null }
@@ -642,7 +642,7 @@ export const useUiStore = create<UiState>()(
       restoreC4: (c4Level, c4Scope, c4SelectedId, c4ChangesetId, c4BuiltId) =>
         set({
           c4Level,
-          c4Scope: c4Level === 'component' ? c4Scope : null,
+          c4Scope: levelHasScope(c4Level) ? c4Scope : null,
           c4SelectedId,
           ...(c4ChangesetId !== undefined ? { c4ChangesetId } : {}),
           ...(c4BuiltId !== undefined ? { c4BuiltId } : {}),
