@@ -16,16 +16,16 @@ Infrastructure, platforms, systems, and technology components.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 26    |
+| Elements                  | 25    |
 | Intra-Layer Relationships | 18    |
-| Inter-Layer Relationships | 7     |
-| Inbound Relationships     | 3     |
-| Outbound Relationships    | 4     |
+| Inter-Layer Relationships | 5     |
+| Inbound Relationships     | 2     |
+| Outbound Relationships    | 3     |
 
 **Cross-Layer References**:
 
 - **Upstream layers**: [UX](./10-ux-layer-report.md)
-- **Downstream layers**: [API](./07-api-layer-report.md), [Application](./05-application-layer-report.md), [Motivation](./01-motivation-layer-report.md)
+- **Downstream layers**: [API](./07-api-layer-report.md), [Application](./05-application-layer-report.md)
 
 ## Intra-Layer Relationships
 
@@ -38,7 +38,6 @@ flowchart LR
     technology_path_app_to_dr_cli_https_path["App to DR CLI HTTPS Path"]
     technology_path_app_to_dr_cli_web_socket_path["App to DR CLI WebSocket Path"]
     technology_systemsoftware_axe_core_playwright["Axe Core Playwright"]
-    technology_systemsoftware_elk["ELK"]
     technology_systemsoftware_happy_dom["Happy DOM"]
     technology_systemsoftware_heimdall_ui["Heimdall UI"]
     technology_systemsoftware_msw["MSW"]
@@ -99,7 +98,6 @@ flowchart TB
   testing["Testing"]
   technology --> api
   technology --> application
-  technology --> motivation
   ux --> technology
   class technology current
 ```
@@ -108,11 +106,9 @@ flowchart TB
 
 | Relationship ID                                                      | Source Node                                             | Dest Node                                                           | Dest Layer    | Predicate    | Cardinality  | Strength |
 | -------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------- | ------------- | ------------ | ------------ | -------- |
-| `technology.systemsoftware.satisfies.motivation.constraint`          | `technology.systemsoftware.elk`                         | `motivation.constraint.browser-only-deployment`                     | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `technology.technologyservice.serves.api.openapidocument`            | `technology.technologyservice.dr-cli-rest-server`       | `api.openapidocument.dr-cli-visualization-server-open-api-document` | `api`         | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.application.applicationservice` | `technology.technologyservice.dr-cli-rest-server`       | `application.applicationservice.mapped-graph-client`                | `application` | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.application.applicationservice` | `technology.technologyservice.web-socket-model-service` | `application.applicationservice.commit-progress`                    | `application` | `serves`     | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                       | `ux.view.architecture-view`                             | `technology.systemsoftware.elk`                                     | `technology`  | `depends-on` | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`                       | `ux.view.changesets-view`                               | `technology.systemsoftware.heimdall-ui`                             | `technology`  | `depends-on` | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`                       | `ux.view.model-view`                                    | `technology.systemsoftware.heimdall-ui`                             | `technology`  | `depends-on` | many-to-many | medium   |
 
@@ -222,27 +218,6 @@ axe-core accessibility checks (WCAG 2.1 AA) run by the Playwright E2E suite on e
 | Type        | Related Element                        | Predicate    | Direction |
 | ----------- | -------------------------------------- | ------------ | --------- |
 | intra-layer | `technology.systemsoftware.playwright` | `depends-on` | outbound  |
-
-### ELK {#elk}
-
-**ID**: `technology.systemsoftware.elk`
-
-**Type**: `systemsoftware`
-
-elkjs (Eclipse Layout Kernel compiled to JavaScript), pinned to an exact version, EPL-2.0. Lays out nested graphs with right-angle edge routes. Loaded as a lazy chunk by the C4 diagram layout only; a stand-in until Heimdall has a native nested layout.
-
-#### Attributes
-
-| Name         | Value      |
-| ------------ | ---------- |
-| softwareType | middleware |
-
-#### Relationships
-
-| Type        | Related Element                                 | Predicate    | Direction |
-| ----------- | ----------------------------------------------- | ------------ | --------- |
-| inter-layer | `motivation.constraint.browser-only-deployment` | `satisfies`  | outbound  |
-| inter-layer | `ux.view.architecture-view`                     | `depends-on` | inbound   |
 
 ### Happy DOM {#happy-dom}
 
@@ -621,4 +596,4 @@ Persistent WebSocket messaging service on the DR CLI server; delivers real-time 
 
 ---
 
-Generated: 2026-12-04T19:04:12.304Z | Model Version: 0.1.0
+Generated: 2026-12-05T00:34:38.669Z | Model Version: 0.1.0

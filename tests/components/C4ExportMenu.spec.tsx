@@ -2,48 +2,14 @@
 /**
  * C4ExportMenu.spec.tsx — the Architecture view's Export menu over the MSW
  * model fixture: a keyboard menu of the four formats, disabled until the
- * diagram is laid out, each item a download named after the diagram holding
- * what is drawn, and a status line saying what happened. The layout is a
- * stand-in grid held back until the test lets it go; the PNG rasteriser
+ * model is in, each item a download named after the diagram holding
+ * what is drawn, and a status line saying what happened. The PNG rasteriser
  * (a browser canvas) is stubbed.
  */
 
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 
-import type { C4View } from '@/apps/embedded/data/c4/c4Views';
-import type { C4Layout } from '@/apps/embedded/data/c4/c4Layout';
-
-const gate = vi.hoisted(() => {
-  let open: () => void = () => {};
-  const state = { ready: Promise.resolve() as Promise<void> };
-  return {
-    state,
-    hold() {
-      state.ready = new Promise<void>((resolve) => (open = resolve));
-    },
-    release: () => open(),
-  };
-});
-
-vi.mock('@/apps/embedded/data/c4/c4Layout', async (original) => {
-  const actual = await original<typeof import('@/apps/embedded/data/c4/c4Layout')>();
-  return {
-    ...actual,
-    layoutC4View: async (view: C4View): Promise<C4Layout> => {
-      await gate.state.ready;
-      const boxes = new Map<string, { x: number; y: number; width: number; height: number }>();
-      view.elements.forEach((e, i) => boxes.set(e.id, { x: 40 + (i % 6) * 280, y: 60 + Math.floor(i / 6) * 160, ...actual.C4_CARD }));
-      return {
-        width: 1800,
-        height: 200 + Math.ceil(view.elements.length / 6) * 160,
-        boxes,
-        boundary: view.scope ? { x: 20, y: 20, width: 1760, height: 120 } : null,
-        edges: view.relationships.map((r) => ({ id: r.id, points: [{ x: 0, y: 0 }, { x: 10, y: 10 }] })),
-      };
-    },
-  };
-});
 
 const png = vi.hoisted(() => vi.fn(async () => new Blob(['png'], { type: 'image/png' })));
 vi.mock('@/apps/embedded/data/c4/c4Export', async (original) => ({
@@ -96,8 +62,7 @@ async function renderContainers() {
 }
 
 describe('C4 export menu', () => {
-  it('offers the four formats, all disabled until the diagram is laid out', async () => {
-    gate.hold();
+  it('offers the four formats, all disabled until the model is in', async () => {
     await renderContainers();
     fireEvent.click(trigger());
     expect(trigger()).toHaveAttribute('aria-haspopup', 'menu');
@@ -106,7 +71,6 @@ describe('C4 export menu', () => {
     expect(items.map((i) => i.textContent)).toEqual(['SVG image', 'PNG image (2x)', 'Structurizr DSL', 'C4-PlantUML']);
     for (const i of items) expect(i).toBeDisabled();
 
-    act(() => gate.release());
     await screen.findByTestId('c4-diagram');
     await waitFor(() => expect(item('svg')).not.toBeDisabled());
   });

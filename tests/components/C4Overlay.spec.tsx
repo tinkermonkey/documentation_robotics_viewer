@@ -8,46 +8,20 @@
  *
  * The changeset is built over the MSW model fixture with the unit fixture's
  * change builders; what each box should read as comes from the same pure
- * pipeline the view uses (overlayModel → buildC4Model → diffC4). The layout is
- * a stand-in grid with straight arrows (ELK is c4Layout.spec.ts's).
+ * pipeline the view uses (overlayModel → buildC4Model → diffC4). The diagram is
+ * the real Heimdall canvas (the geometry is c4Layout.spec.ts's).
  */
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 
-import type { C4View } from '@/apps/embedded/data/c4/c4Views';
-import type { C4Layout } from '@/apps/embedded/data/c4/c4Layout';
-
-vi.mock('@/apps/embedded/data/c4/c4Layout', async (original) => {
-  const actual = await original<typeof import('@/apps/embedded/data/c4/c4Layout')>();
-  return {
-    ...actual,
-    layoutC4View: async (view: C4View): Promise<C4Layout> => {
-      const boxes = new Map<string, { x: number; y: number; width: number; height: number }>();
-      view.elements.forEach((e, i) =>
-        boxes.set(e.id, { x: 40 + (i % 6) * 280, y: 60 + Math.floor(i / 6) * 160, ...actual.C4_CARD }),
-      );
-      const centre = (id: string) => {
-        const b = boxes.get(id)!;
-        return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
-      };
-      return {
-        width: 1800,
-        height: 200 + Math.ceil(view.elements.length / 6) * 160,
-        boxes,
-        boundary: view.scope ? { x: 20, y: 20, width: 1760, height: 120 } : null,
-        edges: view.relationships.map((r) => ({ id: r.id, points: [centre(r.sourceId), centre(r.targetId)] })),
-      };
-    },
-  };
-});
 
 import { ArchitectureCanvas } from '@/apps/embedded/ui/ArchitectureCanvas';
 import { useUiStore } from '@/apps/embedded/ui/uiStore';
 import { C4_SYSTEM_ID } from '@/apps/embedded/data/c4/c4Model';
 import { buildC4Model } from '../helpers/c4Mapped';
-import { buildC4View } from '@/apps/embedded/data/c4/c4Views';
+import { buildC4View, type C4View } from '@/apps/embedded/data/c4/c4Views';
 import { diffC4 } from '@/apps/embedded/data/c4/c4Diff';
 import { overlayModel } from '@/apps/embedded/data/modelOverlay';
 import type { ModelPayload } from '@/apps/embedded/data/useModel';
@@ -240,9 +214,10 @@ describe('C4 changeset overlay (staged changeset)', () => {
     await waitFor(() => expect(card(doomed.id)).toBeInTheDocument());
     const list = screen.getByTestId('c4-relationship-list');
     const removedArrows = [...list.querySelectorAll('li')].filter((li) => /— removed(, \d+ changes)?$/.test(li.textContent ?? ''));
-    const drawnRemoved = document.querySelectorAll('[data-testid="c4-edge"][data-status="removed"]').length;
-    expect(drawnRemoved).toBeGreaterThan(0);
-    expect(removedArrows).toHaveLength(drawnRemoved);
+    // The canvas draws its arrows once its layout lands.
+    const drawn = () => document.querySelectorAll('[data-testid="c4-edge"][data-status="removed"]').length;
+    await waitFor(() => expect(drawn()).toBeGreaterThan(0));
+    expect(removedArrows).toHaveLength(drawn());
   });
 });
 

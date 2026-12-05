@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T21:15:46.327Z
+# Last updated: 2026-12-05T00:34:38.621Z
 
 - source: motivation.stakeholder.architecture-team
   target: motivation.goal.visualize-multi-layer-architecture-models
@@ -6795,12 +6795,6 @@
   targetLayer: business
   category: structural
 - source: ux.view.architecture-view
-  target: technology.systemsoftware.elk
-  predicate: depends-on
-  layer: ux
-  targetLayer: technology
-  category: structural
-- source: ux.view.architecture-view
   target: ux.subview.c4-diagram
   predicate: composes
   layer: ux
@@ -6851,12 +6845,6 @@
   predicate: realizes
   layer: application
   targetLayer: product
-  category: structural
-- source: technology.systemsoftware.elk
-  target: motivation.constraint.browser-only-deployment
-  predicate: satisfies
-  layer: technology
-  targetLayer: motivation
   category: structural
 - source: ux.view.architecture-view
   target: motivation.goal.visualize-multi-layer-architecture-models
@@ -8939,12 +8927,6 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.c4-layout-a-marked-arrow-label-cuts-the-glyph-and-labels-never-the-count
-  target: application.applicationservice.c4-diagram-layout
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.c4-layout-a-marked-arrow-label-widens-the-label-background-to-fit-the-drawn-text-never-narrower-81a94b87
   target: application.applicationservice.c4-diagram-layout
   predicate: tests
   layer: testing
@@ -14290,4 +14272,22 @@
   target: product.persona.architecture-reviewer
   predicate: serves
   layer: product
+  category: structural
+- source: testing.testcasesketch.c4-layout-is-the-canvass-graph-the-boundary-is-a-group-of-the-in-scope-cards-outside-cards-and-21a13a44
+  target: application.applicationservice.c4-diagram-layout
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.c4-layout-keeps-every-label-inside-the-diagram
+  target: application.applicationservice.c4-diagram-layout
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.c4-layout-is-pure-the-same-view-lays-out-the-same
+  target: application.applicationservice.c4-diagram-layout
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural

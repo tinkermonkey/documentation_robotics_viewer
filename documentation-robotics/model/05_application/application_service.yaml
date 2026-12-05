@@ -878,9 +878,9 @@ application.applicationservice.c4-diagram-layout:
   type: applicationservice
   layer_id: application
   name: C4 Diagram Layout
-  description: "data/c4/c4Layout.ts: lays out one C4 view with ELK (layered, top to bottom, nested boundary, right-angle edge routes, edge label boxes) and returns absolute boxes for elements and the boundary plus a polyline and label position per relationship. elkjs is imported lazily, so it loads only when the Architecture view opens; the result is cached per view key. Proof of concept for a native nested layout in Heimdall: nothing outside this module knows ELK's types."
+  description: "data/c4/c4Layout.ts: turns one C4 view into Heimdall graph nodes and edges (c4Graph: the scope's boundary is the parent of its boxes, every box a fixed-size card) and lays it out synchronously with Heimdall's compoundLayout (top to bottom). Returns absolute boxes for elements and the boundary plus a route and label position per relationship, so the SVG export draws what GraphCanvas draws. Arrow labels are wrapped to Heimdall's edgeLabelMaxWidth and placed with findClearLabelPosition; none is cut. Pure, so no cache or loader."
   attributes:
-    serviceType: asynchronous
+    serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:

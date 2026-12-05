@@ -23,7 +23,8 @@
 
 import { C4_SYSTEM_ID, c4Ancestors, type C4Element, type C4Kind, type C4Model } from './c4Model';
 import type { C4View, C4ViewElement } from './c4Views';
-import { C4_CARD, C4_EDGE_LABEL_CHARS, c4EdgeLabel, c4EdgeLabelWidth, c4MarkedEdgeLabel, type C4Layout } from './c4Layout';
+import { edgeLabelLineOffset, edgeLabelSize, wrapEdgeLabel } from '@tinkermonkey/heimdall-ui';
+import { C4_CARD, C4_EDGE_LABEL_MAX_WIDTH, C4_KIND_LABELS as KIND_LABELS, c4EdgeLabel, c4MarkedEdgeLabel, type C4Layout } from './c4Layout';
 
 export type C4LineStyle = 'solid' | 'dashed' | 'dotted' | 'double' | 'groove';
 
@@ -112,13 +113,6 @@ export function tokenToHex(value: string): string | null {
   return `#${parts.map((n) => Math.round(n).toString(16).padStart(2, '0')).join('')}`;
 }
 
-const KIND_LABELS: Record<C4Kind, string> = {
-  person: 'Person',
-  system: 'Software System',
-  'external-system': 'External System',
-  container: 'Container',
-  component: 'Component',
-};
 
 /** The accent band per kind, as `c4-diagram.css` draws it. */
 const KIND_ACCENT: Record<C4Kind, string> = {
@@ -290,7 +284,7 @@ export function toSvg(
     if (!rel) continue;
     const mark = marks.relationships.get(rel.id);
     const base = c4EdgeLabel(rel.labels, rel.count);
-    const label = mark ? c4MarkedEdgeLabel(base, mark.glyph, mark.count) : cut(base, C4_EDGE_LABEL_CHARS);
+    const label = c4MarkedEdgeLabel(base, mark?.glyph, mark?.count);
     const stroke = mark?.color ?? c('--canvas-fg-3');
     const dash = mark?.dash ? ` stroke-dasharray="${mark.dash}"` : '';
     const strokeWidth = mark?.color ? 2 : 1.25;
@@ -299,11 +293,16 @@ export function toSvg(
       `<polyline points="${edge.points.map((p) => `${p.x},${p.y}`).join(' ')}" fill="none" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linejoin="round"${dash} marker-end="url(#${markerFor(mark?.color ?? null)})"/>`,
     );
     if (edge.label && label) {
-      const l = edge.label;
-      const width = c4EdgeLabelWidth(l.width, label);
+      // The layout placed the label's centre; a marked label is longer, so it is sized again and kept on that centre.
+      const lines = wrapEdgeLabel(label, C4_EDGE_LABEL_MAX_WIDTH);
+      const size = edgeLabelSize(label, C4_EDGE_LABEL_MAX_WIDTH);
+      const cx = edge.label.x + edge.label.width / 2;
+      const cy = edge.label.y + edge.label.height / 2;
       out.push(
-        `<rect x="${l.x + (l.width - width) / 2}" y="${l.y}" width="${width}" height="${l.height}" rx="4" fill="${c('--canvas-bg')}" fill-opacity="0.92"/>`,
-        `<text x="${l.x + l.width / 2}" y="${l.y + l.height / 2}" text-anchor="middle" dominant-baseline="central" font-family="${MONO}" font-size="10" fill="${c('--canvas-fg-2')}">${xmlEscape(label)}</text>`,
+        `<rect x="${cx - size.width / 2}" y="${cy - size.height / 2}" width="${size.width}" height="${size.height}" rx="4" fill="${c('--canvas-bg')}" fill-opacity="0.92"/>`,
+        `<text text-anchor="middle" font-family="${MONO}" font-size="10" fill="${c('--canvas-fg-2')}">${lines
+          .map((line, i) => `<tspan x="${cx}" y="${cy + edgeLabelLineOffset(i, lines.length)}">${xmlEscape(line)}</tspan>`)
+          .join('')}</text>`,
       );
     }
     out.push('</g>');

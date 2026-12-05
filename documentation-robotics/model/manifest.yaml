@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.16.0
 created: 2026-03-19T22:01:43.778Z
-updated: 2026-12-04T23:55:12.390Z
+updated: 2026-12-05T00:34:38.665Z
 project:
   name: Documentation Robotics Viewer
   description: ""
@@ -79,7 +79,7 @@ layers:
       artifact: 2
       node: 1
       path: 2
-      systemsoftware: 14
+      systemsoftware: 13
       technologyinterface: 2
       technologyprocess: 3
       technologyservice: 2
@@ -156,7 +156,7 @@ layers:
       contextvariation: 1
       coveragerequirement: 1
       coveragesummary: 1
-      testcasesketch: 1202
+      testcasesketch: 1204
       testcoveragemodel: 1
       testcoveragetarget: 2
 changeset_history:
@@ -306,6 +306,9 @@ changeset_history:
     action: committed
   - name: navtree-on-sidebar
     committed_at: 2026-12-04T23:55:12.389Z
+    action: committed
+  - name: heimdall-nested-layout
+    committed_at: 2026-12-05T00:34:38.663Z
     action: committed
 reconciled:
   changeset: reconcile-0.15-0.17

@@ -1,0 +1,20 @@
+id: changeset-1796430260618-9gvq103bi
+name: heimdall-nested-layout
+description: |-
+  Draw the C4 diagrams with Heimdall's `GraphCanvas layout="compound"` and drop ELK (#660).
+
+  **In scope:** `technology.systemsoftware.elk` (removed with `elkjs`), `application.applicationservice.c4-diagram-layout` (now runs Heimdall's `compoundLayout`, synchronously).
+
+  **Done when:** the model no longer names ELK and the layout service says what runs.
+created: 2026-12-05T00:24:20.645Z
+modified: 2026-12-05T00:34:38.663Z
+status: committed
+baseSnapshot: v2:sha256:73134468e73ad8125c26f63c48e9e17b17a0648c54b820aeae811cf93774bd09
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 6
+  modifications: 2
+  deletions: 5
+lastSequence: 12

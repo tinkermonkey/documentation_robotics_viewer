@@ -1,0 +1,258 @@
+- type: delete
+  elementId: technology.systemsoftware.elk
+  layerName: technology
+  before:
+    id: 76b6e459-9e27-483e-ad4b-dff8dda62807
+    path: technology.systemsoftware.elk
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: ELK
+    description: elkjs (Eclipse Layout Kernel compiled to JavaScript), pinned to an exact version, EPL-2.0. Lays out nested graphs with right-angle edge routes. Loaded as a lazy chunk by the C4 diagram layout only; a stand-in until Heimdall has a native nested layout.
+    attributes:
+      softwareType: middleware
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: package.json
+          symbol: elkjs
+    metadata:
+      created_at: 2026-11-20T15:40:02.900Z
+      updated_at: 2026-11-20T15:40:02.900Z
+      version: 1
+  timestamp: 2026-12-05T00:31:21.460Z
+  sequenceNumber: 0
+- type: relationship-delete
+  elementId: ux.view.architecture-view::depends-on::technology.systemsoftware.elk
+  layerName: ux
+  before:
+    source: ux.view.architecture-view
+    target: technology.systemsoftware.elk
+    predicate: depends-on
+    layer: ux
+    targetLayer: technology
+  timestamp: 2026-12-05T00:31:21.466Z
+  sequenceNumber: 1
+- type: relationship-delete
+  elementId: technology.systemsoftware.elk::satisfies::motivation.constraint.browser-only-deployment
+  layerName: technology
+  before:
+    source: technology.systemsoftware.elk
+    target: motivation.constraint.browser-only-deployment
+    predicate: satisfies
+    layer: technology
+    targetLayer: motivation
+  timestamp: 2026-12-05T00:31:21.493Z
+  sequenceNumber: 2
+- type: update
+  elementId: application.applicationservice.c4-diagram-layout
+  layerName: application
+  before:
+    id: 6b62a496-1289-4a79-b75a-94937c2fb87a
+    path: application.applicationservice.c4-diagram-layout
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: C4 Diagram Layout
+    description: "data/c4/c4Layout.ts: lays out one C4 view with ELK (layered, top to bottom, nested boundary, right-angle edge routes, edge label boxes) and returns absolute boxes for elements and the boundary plus a polyline and label position per relationship. elkjs is imported lazily, so it loads only when the Architecture view opens; the result is cached per view key. Proof of concept for a native nested layout in Heimdall: nothing outside this module knows ELK's types."
+    attributes:
+      serviceType: asynchronous
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/c4/c4Layout.ts
+          symbol: layoutC4View
+    metadata: &a2
+      created_at: 2026-11-20T15:40:02.899Z
+      updated_at: 2026-11-20T15:40:02.899Z
+      version: 1
+  after:
+    id: 6b62a496-1289-4a79-b75a-94937c2fb87a
+    path: application.applicationservice.c4-diagram-layout
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: C4 Diagram Layout
+    description: "data/c4/c4Layout.ts: turns one C4 view into Heimdall graph nodes and edges (c4Graph: the scope's boundary is the parent of its boxes, every box a fixed-size card) and lays it out synchronously with Heimdall's compoundLayout (top to bottom). Returns absolute boxes for elements and the boundary plus a route and label position per relationship, so the SVG export draws what GraphCanvas draws. Arrow labels are wrapped to Heimdall's edgeLabelMaxWidth and placed with findClearLabelPosition; none is cut. Pure, so no cache or loader."
+    attributes:
+      serviceType: synchronous
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-05T00:31:23.529Z
+  sequenceNumber: 3
+- type: update
+  elementId: testing.testcasesketch.c4-layout-a-marked-arrow-label-cuts-the-glyph-and-labels-never-the-count
+  layerName: testing
+  before:
+    id: 216b1d3b-9d0b-4fa5-b811-bc1340944f3a
+    path: testing.testcasesketch.c4-layout-a-marked-arrow-label-cuts-the-glyph-and-labels-never-the-count
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4Layout: a marked arrow label > cuts the glyph and labels, never the count"
+    attributes: &a3
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4Marks.spec.ts
+          symbol: "c4Layout: a marked arrow label > cuts the glyph and labels, never the count"
+    metadata: &a4
+      created_at: 2026-11-25T14:10:18.593Z
+      updated_at: 2026-11-25T14:10:18.593Z
+      version: 1
+  after:
+    id: 216b1d3b-9d0b-4fa5-b811-bc1340944f3a
+    path: testing.testcasesketch.c4-layout-a-marked-arrow-label-cuts-the-glyph-and-labels-never-the-count
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4Layout: a marked arrow label > joins the glyph, the labels and the count, none of them cut (the canvas wraps the label)"
+    attributes: *a3
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4Marks.spec.ts
+          symbol: "c4Layout: a marked arrow label > joins the glyph, the labels and the count, none of them cut (the canvas wraps the label)"
+    metadata: *a4
+  timestamp: 2026-12-05T00:31:30.308Z
+  sequenceNumber: 4
+- type: delete
+  elementId: testing.testcasesketch.c4-layout-a-marked-arrow-label-widens-the-label-background-to-fit-the-drawn-text-never-narrower-81a94b87
+  layerName: testing
+  before:
+    id: 6f32f71e-a3e9-4976-ae47-24501cb28c4e
+    path: testing.testcasesketch.c4-layout-a-marked-arrow-label-widens-the-label-background-to-fit-the-drawn-text-never-narrower-81a94b87
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4Layout: a marked arrow label > widens the label background to fit the drawn text, never narrower than laid out"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: tests/unit/c4Marks.spec.ts
+          symbol: "c4Layout: a marked arrow label > widens the label background to fit the drawn text, never narrower than laid out"
+    metadata:
+      created_at: 2026-11-25T14:10:18.593Z
+      updated_at: 2026-11-25T14:10:18.593Z
+      version: 1
+  timestamp: 2026-12-05T00:31:31.233Z
+  sequenceNumber: 5
+- type: relationship-delete
+  elementId: testing.testcasesketch.c4-layout-a-marked-arrow-label-widens-the-label-background-to-fit-the-drawn-text-never-narrower-81a94b87::tests::application.applicationservice.c4-diagram-layout
+  layerName: testing
+  before:
+    source: testing.testcasesketch.c4-layout-a-marked-arrow-label-widens-the-label-background-to-fit-the-drawn-text-never-narrower-81a94b87
+    target: application.applicationservice.c4-diagram-layout
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-12-05T00:31:31.245Z
+  sequenceNumber: 6
+- type: add
+  elementId: testing.testcasesketch.c4-layout-is-the-canvass-graph-the-boundary-is-a-group-of-the-in-scope-cards-outside-cards-and-21a13a44
+  layerName: testing
+  after:
+    id: 4e7fc83a-f9ee-4882-820d-96032a51f2c4
+    path: testing.testcasesketch.c4-layout-is-the-canvass-graph-the-boundary-is-a-group-of-the-in-scope-cards-outside-cards-and-21a13a44
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4Layout > is the canvas's graph: the boundary is a group of the in-scope cards, outside cards and arrows by id"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/unit/c4/c4Layout.spec.ts
+          symbol: "c4Layout > is the canvas's graph: the boundary is a group of the in-scope cards, outside cards and arrows by id"
+    metadata:
+      created_at: 2026-12-05T00:31:33.220Z
+      updated_at: 2026-12-05T00:31:33.220Z
+      version: 1
+  timestamp: 2026-12-05T00:31:33.230Z
+  sequenceNumber: 7
+- type: add
+  elementId: testing.testcasesketch.c4-layout-keeps-every-label-inside-the-diagram
+  layerName: testing
+  after:
+    id: 2ae37348-619d-4f84-ba85-49de99bd5b4f
+    path: testing.testcasesketch.c4-layout-keeps-every-label-inside-the-diagram
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: c4Layout > keeps every label inside the diagram
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/unit/c4/c4Layout.spec.ts
+          symbol: c4Layout > keeps every label inside the diagram
+    metadata:
+      created_at: 2026-12-05T00:31:33.221Z
+      updated_at: 2026-12-05T00:31:33.221Z
+      version: 1
+  timestamp: 2026-12-05T00:31:33.230Z
+  sequenceNumber: 8
+- type: add
+  elementId: testing.testcasesketch.c4-layout-is-pure-the-same-view-lays-out-the-same
+  layerName: testing
+  after:
+    id: 2a742d4c-4e1e-424d-a6f8-e22ff59da9e4
+    path: testing.testcasesketch.c4-layout-is-pure-the-same-view-lays-out-the-same
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: "c4Layout > is pure: the same view lays out the same"
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: tests/unit/c4/c4Layout.spec.ts
+          symbol: "c4Layout > is pure: the same view lays out the same"
+    metadata:
+      created_at: 2026-12-05T00:31:33.221Z
+      updated_at: 2026-12-05T00:31:33.221Z
+      version: 1
+  timestamp: 2026-12-05T00:31:33.230Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-layout-is-the-canvass-graph-the-boundary-is-a-group-of-the-in-scope-cards-outside-cards-and-21a13a44::tests::application.applicationservice.c4-diagram-layout
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-layout-is-the-canvass-graph-the-boundary-is-a-group-of-the-in-scope-cards-outside-cards-and-21a13a44
+    target: application.applicationservice.c4-diagram-layout
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-05T00:31:36.330Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-layout-keeps-every-label-inside-the-diagram::tests::application.applicationservice.c4-diagram-layout
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-layout-keeps-every-label-inside-the-diagram
+    target: application.applicationservice.c4-diagram-layout
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-05T00:31:36.330Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: testing.testcasesketch.c4-layout-is-pure-the-same-view-lays-out-the-same::tests::application.applicationservice.c4-diagram-layout
+  layerName: testing
+  after:
+    source: testing.testcasesketch.c4-layout-is-pure-the-same-view-lays-out-the-same
+    target: application.applicationservice.c4-diagram-layout
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-05T00:31:36.330Z
+  sequenceNumber: 12
