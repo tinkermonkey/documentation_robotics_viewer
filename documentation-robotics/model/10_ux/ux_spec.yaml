@@ -5,9 +5,7 @@ ux.uxspec.architecture-exploration-spec:
   type: uxspec
   layer_id: ux
   name: Architecture Exploration Spec
-  description: "The viewer's main experience: browse the model and the spec layer
-    by layer as graphs or pages, inspect elements, review changesets and their
-    impact, and ask DrBot."
+  description: "The viewer's main experience: browse the model and the spec layer by layer as graphs or pages, inspect elements, review changesets and their impact, and ask DrBot."
   source_reference:
     provenance: extracted
     locations:

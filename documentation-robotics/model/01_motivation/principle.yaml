@@ -5,8 +5,7 @@ motivation.principle.read-first-always:
   type: principle
   layer_id: motivation
   name: Read First, Always
-  description: Never modify code without reading it first; always understand
-    existing patterns before introducing changes
+  description: Never modify code without reading it first; always understand existing patterns before introducing changes
   attributes:
     category: operational
   source_reference:
@@ -24,8 +23,7 @@ motivation.principle.core-app-architectural-separation:
   type: principle
   layer_id: motivation
   name: Core-App Architectural Separation
-  description: "Strict boundary: Core layer has no route/store dependencies; only
-    App components may use embedded stores and route context"
+  description: "Strict boundary: Core layer has no route/store dependencies; only App components may use embedded stores and route context"
   attributes:
     category: architecture
   source_reference:
@@ -43,8 +41,7 @@ motivation.principle.zustand-only-state-management:
   type: principle
   layer_id: motivation
   name: Zustand-Only State Management
-  description: All global state managed via Zustand stores; no Redux, no React
-    Context for state — Context used only for providers
+  description: All global state managed via Zustand stores; no Redux, no React Context for state — Context used only for providers
   attributes:
     category: architecture
   source_reference:

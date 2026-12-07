@@ -5,8 +5,7 @@ security.threat.unauthenticated-model-access:
   type: threat
   layer_id: security
   name: Unauthenticated Model Access
-  description: Risk that an unauthenticated user accesses model data if bearer
-    token is absent or invalid
+  description: Risk that an unauthenticated user accesses model data if bearer token is absent or invalid
   attributes:
     threatens: model
     likelihood: high

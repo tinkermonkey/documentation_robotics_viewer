@@ -5,9 +5,7 @@ navigation.navigationtransition.tab-navigation-transition:
   type: navigationtransition
   layer_id: navigation
   name: Tab Navigation Transition
-  description: "Switching between the Architecture, Model, Schema and Changesets
-    sections in the sidebar nav tree (an accordion: opening a section collapses
-    the others). The section is the route's :section segment."
+  description: "Switching between the Architecture, Model, Schema and Changesets sections in the sidebar nav tree (an accordion: opening a section collapses the others). The section is the route's :section segment."
   attributes:
     from: any-route
     to: section-root
@@ -28,12 +26,7 @@ navigation.navigationtransition.layer-deep-link-transition:
   type: navigationtransition
   layer_id: navigation
   name: Layer Deep-Link Transition
-  description: "Deep links into a layer, element, changeset or C4 diagram: the
-    router two-way syncs ?layer= / ?node= / ?edge= / ?changeset= (and ?vp= for
-    the graph viewport), and ?level= / ?scope= in the Architecture view, with
-    the UI store, so a shared link, reload or back/forward restores the
-    selection. A drill-down in the Architecture view pushes a history entry;
-    selecting a box replaces it."
+  description: "Deep links into a layer, element, changeset or C4 diagram: the router two-way syncs ?layer= / ?node= / ?edge= / ?changeset= (and ?vp= for the graph viewport), and ?level= / ?scope= in the Architecture view, with the UI store, so a shared link, reload or back/forward restores the selection. A drill-down in the Architecture view pushes a history entry; selecting a box replaces it."
   attributes:
     from: model-graph-view
     to: model-graph-view
@@ -54,15 +47,9 @@ navigation.navigationtransition.cli-deep-link-transition:
   type: navigationtransition
   layer_id: navigation
   name: CLI Deep-Link Transition
-  description: "Reads a dr CLI viewer link: changesets/<id> opens the Changesets
-    view on that changeset (and with ?element=<id> selects its change to that
-    element); elements/<id> waits for the model, resolves the dotted id (or
-    UUID) and opens the Model view on that element's layer with it selected; an
-    id the model lacks shows the layer with a notice. Replaces the history
-    entry, so Back never returns to the raw link."
+  description: "Reads a dr CLI viewer link: changesets/<id> opens the Changesets view on that changeset (and with ?element=<id> selects its change to that element); elements/<id> waits for the model, resolves the dotted id (or UUID) and opens the Model view on that element's layer with it selected; an id the model lacks shows the layer with a notice. Replaces the history entry, so Back never returns to the raw link."
   attributes:
-    from: /p/:project/c/:checkout/changesets/:id |
-      /p/:project/c/:checkout/elements/:id
+    from: /p/:project/c/:checkout/changesets/:id | /p/:project/c/:checkout/elements/:id
     to: /p/:project/c/:checkout/:section/:view
     trigger: redirect
   source_reference:

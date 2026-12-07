@@ -5,9 +5,7 @@ technology.technologyprocess.vite-build-pipeline:
   type: technologyprocess
   layer_id: technology
   name: Vite Build Pipeline
-  description: "Automated build sequence: copy WASM assets → generate OpenAPI
-    client → check API version → Vite bundle → package embedded artifact;
-    produces the deployable app"
+  description: "Automated build sequence: copy WASM assets → generate OpenAPI client → check API version → Vite bundle → package embedded artifact; produces the deployable app"
   source_reference:
     provenance: extracted
     locations:
@@ -23,9 +21,7 @@ technology.technologyprocess.playwright-test-execution:
   type: technologyprocess
   layer_id: technology
   name: Playwright Test Execution
-  description: Automated test pipeline running 1170 Playwright tests across unit,
-    integration, and E2E configs (playwright.config.ts,
-    playwright.e2e.config.ts, playwright.auth.config.ts)
+  description: Automated test pipeline running 1170 Playwright tests across unit, integration, and E2E configs (playwright.config.ts, playwright.e2e.config.ts, playwright.auth.config.ts)
   source_reference:
     provenance: extracted
     locations:
@@ -41,9 +37,7 @@ technology.technologyprocess.open-api-type-generation:
   type: technologyprocess
   layer_id: technology
   name: OpenAPI Type Generation
-  description: Code-generation process using openapi-typescript to produce
-    src/core/types/api-client.ts from the OpenAPI spec; enforces client-server
-    type contract at build time
+  description: Code-generation process using openapi-typescript to produce src/core/types/api-client.ts from the OpenAPI spec; enforces client-server type contract at build time
   source_reference:
     provenance: extracted
     locations:

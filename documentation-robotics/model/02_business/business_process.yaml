@@ -5,8 +5,7 @@ business.businessprocess.real-time-model-synchronization:
   type: businessprocess
   layer_id: business
   name: Real-time Model Synchronization
-  description: Continuous synchronization of model state via WebSocket JSON-RPC
-    connection to DR CLI server
+  description: Continuous synchronization of model state via WebSocket JSON-RPC connection to DR CLI server
   source_reference:
     provenance: inferred
     locations:
@@ -22,8 +21,7 @@ business.businessprocess.changeset-review-flow:
   type: businessprocess
   layer_id: business
   name: Changeset Review Flow
-  description: Process of fetching proposed changesets, visualizing diffs, and
-    presenting them for review
+  description: Process of fetching proposed changesets, visualizing diffs, and presenting them for review
   source_reference:
     provenance: manual
     locations:
@@ -40,8 +38,7 @@ business.businessprocess.authentication-flow:
   type: businessprocess
   layer_id: business
   name: Authentication Flow
-  description: Magic-link token receipt, storage, and injection into all
-    subsequent API requests
+  description: Magic-link token receipt, storage, and injection into all subsequent API requests
   source_reference:
     provenance: extracted
     locations:

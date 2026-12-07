@@ -5,9 +5,7 @@ application.applicationevent.checkout-removed:
   type: applicationevent
   layer_id: application
   name: Checkout Removed
-  description: "checkout.removed {project, checkout}: the central process found
-    the checkout gone; its subscribers' DrBot turns end. The shell shows the
-    Checkout Unavailable error for it."
+  description: "checkout.removed {project, checkout}: the central process found the checkout gone; its subscribers' DrBot turns end. The shell shows the Checkout Unavailable error for it."
   attributes:
     eventType: integration
   source_reference:
@@ -26,9 +24,7 @@ application.applicationevent.server-stopping:
   type: applicationevent
   layer_id: application
   name: Server Stopping
-  description: "server.stopping {project, checkout}: the central process is
-    shutting down. The shell says so; the websocket client reconnects and
-    resubscribes when a process answers again."
+  description: "server.stopping {project, checkout}: the central process is shutting down. The shell says so; the websocket client reconnects and resubscribes when a process answers again."
   attributes:
     eventType: system
   source_reference:
@@ -47,9 +43,7 @@ application.applicationevent.chat-turn-queued:
   type: applicationevent
   layer_id: application
   name: Chat Turn Queued
-  description: "chat.turn.queued {conversation_id, project, checkout, position,
-    running, max_turns, message}: a DrBot send waits behind the process's
-    running-turn cap. The chat shows the queued state on the pending reply."
+  description: "chat.turn.queued {conversation_id, project, checkout, position, running, max_turns, message}: a DrBot send waits behind the process's running-turn cap. The chat shows the queued state on the pending reply."
   attributes:
     eventType: integration
   source_reference:
@@ -68,8 +62,7 @@ application.applicationevent.chat-turn-started:
   type: applicationevent
   layer_id: application
   name: Chat Turn Started
-  description: "chat.turn.started {conversation_id, project, checkout, waited_ms}:
-    a queued DrBot send starts. The chat clears the queued state."
+  description: "chat.turn.started {conversation_id, project, checkout, waited_ms}: a queued DrBot send starts. The chat clears the queued state."
   attributes:
     eventType: integration
   source_reference:

@@ -5,9 +5,7 @@ apm.resource.embedded-app-resource:
   type: resource
   layer_id: apm
   name: Embedded App Resource
-  description: "Aspirational: an OpenTelemetry-style resource identity for the
-    browser viewer (the App Shell). No OpenTelemetry SDK is installed, so no
-    telemetry carries it today."
+  description: "Aspirational: an OpenTelemetry-style resource identity for the browser viewer (the App Shell). No OpenTelemetry SDK is installed, so no telemetry carries it today."
   attributes:
     droppedAttributesCount: 0
   source_reference:

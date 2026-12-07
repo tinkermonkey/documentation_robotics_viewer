@@ -5,10 +5,7 @@ ux.errorconfig.checkout-unavailable-error:
   type: errorconfig
   layer_id: ux
   name: Checkout Unavailable Error
-  description: "What the shell shows instead of the views when the route's
-    checkout can't be served: 404 (an unknown project or checkout, or one whose
-    folder is gone), a checkout.removed event, or server.stopping. Names the
-    project and checkout, says why, and offers the checkout picker."
+  description: "What the shell shows instead of the views when the route's checkout can't be served: 404 (an unknown project or checkout, or one whose folder is gone), a checkout.removed event, or server.stopping. Names the project and checkout, says why, and offers the checkout picker."
   source_reference:
     provenance: manual
     locations:

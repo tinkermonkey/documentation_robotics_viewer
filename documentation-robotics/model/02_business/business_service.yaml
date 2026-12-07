@@ -5,8 +5,7 @@ business.businessservice.architecture-model-visualization:
   type: businessservice
   layer_id: business
   name: Architecture Model Visualization
-  description: Interactive multi-layer graph visualization of architecture models
-    loaded from DR CLI YAML
+  description: Interactive multi-layer graph visualization of architecture models loaded from DR CLI YAML
   source_reference:
     provenance: extracted
     locations:
@@ -22,11 +21,7 @@ business.businessservice.changeset-review:
   type: businessservice
   layer_id: business
   name: Changeset Review
-  description: "Review a changeset before it lands, change by change: each change
-    labelled with what it does and what you decided (Keep / Drop / Ask DrBot),
-    links shown source → predicate → target, its Impact (what it reaches outside
-    itself, with find, filters and focus), and Apply / Discard for a staged
-    changeset."
+  description: "Review a changeset before it lands, change by change: each change labelled with what it does and what you decided (Keep / Drop / Ask DrBot), links shown source → predicate → target, its Impact (what it reaches outside itself, with find, filters and focus), and Apply / Discard for a staged changeset."
   source_reference:
     provenance: extracted
     locations:
@@ -43,8 +38,7 @@ business.businessservice.schema-exploration:
   type: businessservice
   layer_id: business
   name: Schema Exploration
-  description: Browse and inspect layer specification schemas to understand the
-    architecture meta-model
+  description: Browse and inspect layer specification schemas to understand the architecture meta-model
   source_reference:
     provenance: extracted
     locations:
@@ -61,9 +55,7 @@ business.businessservice.ai-assisted-architecture-chat:
   type: businessservice
   layer_id: business
   name: AI-Assisted Architecture Chat
-  description: "DrBot: a chat drawer scoped to the current selection that answers
-    questions about the model and can stage changesets for review, streamed over
-    the DR CLI's JSON-RPC WebSocket."
+  description: "DrBot: a chat drawer scoped to the current selection that answers questions about the model and can stage changesets for review, streamed over the DR CLI's JSON-RPC WebSocket."
   source_reference:
     provenance: extracted
     locations:
@@ -80,8 +72,7 @@ business.businessservice.model-annotation:
   type: businessservice
   layer_id: business
   name: Model Annotation
-  description: Collaborative annotation of architecture model elements with
-    comments and markup
+  description: Collaborative annotation of architecture model elements with comments and markup
   source_reference:
     provenance: manual
     locations:

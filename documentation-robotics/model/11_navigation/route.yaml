@@ -5,11 +5,7 @@ navigation.route.index-route:
   type: route
   layer_id: navigation
   name: Index Route
-  description: "Landing route at /#/ (bare, no project): the dr CLI's central
-    process serves many projects and checkouts, so it renders the Checkout
-    Picker View. A token in the fragment (?token=) is stored and removed from
-    the address bar first. When the farm has exactly one checkout it opens that
-    checkout's Model view directly."
+  description: "Landing route at /#/ (bare, no project): the dr CLI's central process serves many projects and checkouts, so it renders the Checkout Picker View. A token in the fragment (?token=) is stored and removed from the address bar first. When the farm has exactly one checkout it opens that checkout's Model view directly."
   attributes:
     type: public
   source_reference:
@@ -28,12 +24,7 @@ navigation.route.app-shell-sectionview-route:
   type: route
   layer_id: navigation
   name: App Shell Section/View Route
-  description: "The old unscoped route /#/:section/:view (section = model | spec |
-    changesets | architecture). Since the viewer runs on the dr CLI's central
-    process (dr serve), whose project data is served only per checkout, it no
-    longer renders the shell: it opens the Checkout Picker View, which carries
-    the section, view and search over to the checkout chosen (or opens the
-    farm's only checkout directly)."
+  description: "The old unscoped route /#/:section/:view (section = model | spec | changesets | architecture). Since the viewer runs on the dr CLI's central process (dr serve), whose project data is served only per checkout, it no longer renders the shell: it opens the Checkout Picker View, which carries the section, view and search over to the checkout chosen (or opens the farm's only checkout directly)."
   attributes:
     type: redirect
   source_reference:
@@ -52,13 +43,7 @@ navigation.route.checkout-shell-route:
   type: route
   layer_id: navigation
   name: Checkout Shell Route
-  description: "/#/p/:project/c/:checkout/:section/:view: the app shell for one
-    checkout of the central process, with the same search params as the unscoped
-    shell route had (?layer, ?node, ?edge, ?changeset, ?level, ?scope, ?built,
-    ?vp). Its params set the current checkout (checkoutStore) that every API
-    call, query key, websocket subscription and DrBot send is scoped to. It also
-    takes the CLI's link forms: changesets/<id> (with ?element=) and
-    elements/<id> are read as links and replaced with the shell URL they open."
+  description: "/#/p/:project/c/:checkout/:section/:view: the app shell for one checkout of the central process, with the same search params as the unscoped shell route had (?layer, ?node, ?edge, ?changeset, ?level, ?scope, ?built, ?vp). Its params set the current checkout (checkoutStore) that every API call, query key, websocket subscription and DrBot send is scoped to. It also takes the CLI's link forms: changesets/<id> (with ?element=) and elements/<id> are read as links and replaced with the shell URL they open."
   attributes:
     type: protected
   source_reference:
@@ -77,8 +62,7 @@ navigation.route.checkout-index-route:
   type: route
   layer_id: navigation
   name: Checkout Index Route
-  description: "/#/p/:project/c/:checkout (with or without a trailing slash): the
-    CLI's checkout link; replaced with the checkout's Model view."
+  description: "/#/p/:project/c/:checkout (with or without a trailing slash): the CLI's checkout link; replaced with the checkout's Model view."
   attributes:
     type: redirect
   source_reference:

@@ -5,10 +5,7 @@ data-store.database.dr-model-yaml-store:
   type: database
   layer_id: data-store
   name: DR Model YAML Store
-  description: File-based document store holding the architecture model as YAML
-    files under documentation-robotics/model/; organized into per-layer
-    subdirectories with a root manifest.yaml. Read by dataLoader via DR CLI REST
-    API (GET /api/model).
+  description: File-based document store holding the architecture model as YAML files under documentation-robotics/model/; organized into per-layer subdirectories with a root manifest.yaml. Read by dataLoader via DR CLI REST API (GET /api/model).
   attributes:
     engine: yaml-files
     paradigm: DOCUMENT
@@ -28,9 +25,7 @@ data-store.database.browser-local-storage:
   type: database
   layer_id: data-store
   name: Browser localStorage
-  description: Browser Web Storage API used for client-side persistence of auth
-    tokens, layout preferences, view state, and floating chat position; survives
-    page reloads but not browser profile deletion.
+  description: Browser Web Storage API used for client-side persistence of auth tokens, layout preferences, view state, and floating chat position; survives page reloads but not browser profile deletion.
   attributes:
     engine: browser-localstorage
     paradigm: KEY_VALUE

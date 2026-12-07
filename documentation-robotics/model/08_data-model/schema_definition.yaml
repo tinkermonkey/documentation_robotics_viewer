@@ -5,9 +5,7 @@ data-model.schemadefinition.element-id:
   type: schemadefinition
   layer_id: data-model
   name: ElementId
-  description: "Branded string type for architecture element IDs (dot-notation
-    format: layer.type.name); prevents accidental mixing with AnnotationId or
-    ChangesetId at compile time."
+  description: "Branded string type for architecture element IDs (dot-notation format: layer.type.name); prevents accidental mixing with AnnotationId or ChangesetId at compile time."
   attributes:
     title: ElementId
     type: string
@@ -27,8 +25,7 @@ data-model.schemadefinition.annotation-id:
   type: schemadefinition
   layer_id: data-model
   name: AnnotationId
-  description: Branded string type for annotation IDs; cannot be assigned from
-    ElementId or ChangesetId at compile time.
+  description: Branded string type for annotation IDs; cannot be assigned from ElementId or ChangesetId at compile time.
   attributes:
     title: AnnotationId
     type: string
@@ -48,8 +45,7 @@ data-model.schemadefinition.changeset-id:
   type: schemadefinition
   layer_id: data-model
   name: ChangesetId
-  description: Branded string type for changeset IDs; cannot be assigned from
-    ElementId or AnnotationId at compile time.
+  description: Branded string type for changeset IDs; cannot be assigned from ElementId or AnnotationId at compile time.
   attributes:
     title: ChangesetId
     type: string

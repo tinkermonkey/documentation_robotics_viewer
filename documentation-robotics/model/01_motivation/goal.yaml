@@ -5,9 +5,7 @@ motivation.goal.visualize-multi-layer-architecture-models:
   type: goal
   layer_id: motivation
   name: Visualize Multi-Layer Architecture Models
-  description: Provide interactive, navigable visualization of the DR spec's
-    multi-layer architecture models (13 layers as of spec 0.12, Product
-    included), rendered with the Heimdall design system's graph canvas
+  description: Provide interactive, navigable visualization of the DR spec's multi-layer architecture models (13 layers as of spec 0.12, Product included), rendered with the Heimdall design system's graph canvas
   attributes:
     priority: critical
   source_reference:
@@ -25,8 +23,7 @@ motivation.goal.enable-real-time-collaboration:
   type: goal
   layer_id: motivation
   name: Enable Real-Time Collaboration
-  description: Support concurrent architecture review via real-time WebSocket
-    model sync and collaborative annotations
+  description: Support concurrent architecture review via real-time WebSocket model sync and collaborative annotations
   attributes:
     priority: high
   source_reference:
@@ -44,8 +41,7 @@ motivation.goal.accelerate-architecture-documentation:
   type: goal
   layer_id: motivation
   name: Accelerate Architecture Documentation
-  description: Reduce friction in creating and reviewing architecture
-    documentation by integrating directly with DR CLI model files
+  description: Reduce friction in creating and reviewing architecture documentation by integrating directly with DR CLI model files
   attributes:
     priority: high
   source_reference:
@@ -63,11 +59,7 @@ motivation.goal.ensure-accessible-architecture-views:
   type: goal
   layer_id: motivation
   name: Ensure Accessible Architecture Views
-  description: Meet WCAG 2.1 AA accessibility standards so all team members can
-    use the viewer regardless of assistive technology needs; standard now
-    documented directly in CLAUDE.md (documentation/ACCESSIBILITY.md was removed
-    in the Heimdall rebuild) and enforced by axe-core Playwright checks on every
-    view in light + dark
+  description: Meet WCAG 2.1 AA accessibility standards so all team members can use the viewer regardless of assistive technology needs; standard now documented directly in CLAUDE.md (documentation/ACCESSIBILITY.md was removed in the Heimdall rebuild) and enforced by axe-core Playwright checks on every view in light + dark
   attributes:
     priority: medium
   source_reference:

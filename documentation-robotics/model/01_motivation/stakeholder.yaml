@@ -5,8 +5,7 @@ motivation.stakeholder.development-team:
   type: stakeholder
   layer_id: motivation
   name: Development Team
-  description: Internal engineering team that builds and maintains the
-    documentation_robotics_viewer
+  description: Internal engineering team that builds and maintains the documentation_robotics_viewer
   attributes:
     type: internal
   source_reference:
@@ -24,8 +23,7 @@ motivation.stakeholder.architecture-team:
   type: stakeholder
   layer_id: motivation
   name: Architecture Team
-  description: Architects who create DR models and use the viewer to communicate
-    architecture decisions
+  description: Architects who create DR models and use the viewer to communicate architecture decisions
   attributes:
     type: internal
   source_reference:
@@ -43,8 +41,7 @@ motivation.stakeholder.dr-cli-server:
   type: stakeholder
   layer_id: motivation
   name: DR CLI Server
-  description: "System dependency: DR CLI server that must be running to serve
-    model data to the viewer"
+  description: "System dependency: DR CLI server that must be running to serve model data to the viewer"
   attributes:
     type: external
   source_reference:

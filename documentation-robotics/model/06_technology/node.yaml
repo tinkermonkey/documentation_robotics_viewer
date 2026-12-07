@@ -5,8 +5,7 @@ technology.node.vite-dev-server:
   type: node
   layer_id: technology
   name: Vite Dev Server
-  description: Development HTTP server node running on port 3001; spawned by Vite
-    with HMR, hosts the embedded app during local development and E2E testing
+  description: Development HTTP server node running on port 3001; spawned by Vite with HMR, hosts the embedded app during local development and E2E testing
   attributes:
     nodeType: container
   source_reference:

@@ -5,8 +5,7 @@ business.businessobject.architecture-model:
   type: businessobject
   layer_id: business
   name: Architecture Model
-  description: The multi-layer YAML architecture model managed by DR CLI and
-    visualized by the viewer
+  description: The multi-layer YAML architecture model managed by DR CLI and visualized by the viewer
   source_reference:
     provenance: extracted
     locations:
@@ -23,8 +22,7 @@ business.businessobject.changeset:
   type: businessobject
   layer_id: business
   name: Changeset
-  description: A proposed set of architecture model changes that can be reviewed,
-    staged, and committed
+  description: A proposed set of architecture model changes that can be reviewed, staged, and committed
   source_reference:
     provenance: manual
     locations:
@@ -41,8 +39,7 @@ business.businessobject.annotation:
   type: businessobject
   layer_id: business
   name: Annotation
-  description: User-created comment or markup attached to a specific model element
-    for collaborative review
+  description: User-created comment or markup attached to a specific model element for collaborative review
   source_reference:
     provenance: extracted
     locations:

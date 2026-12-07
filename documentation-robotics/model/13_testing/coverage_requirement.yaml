@@ -5,10 +5,7 @@ testing.coveragerequirement.all-partitions-unit-test-requirement:
   type: coveragerequirement
   layer_id: testing
   name: All-Partitions Unit Test Requirement
-  description: Requirement that all public service methods and store actions have
-    at least one test covering each logical partition; all-partitions criteria
-    applied to dataLoader, nodeTransformer, crossLayerProcessor, and all store
-    methods.
+  description: Requirement that all public service methods and store actions have at least one test covering each logical partition; all-partitions criteria applied to dataLoader, nodeTransformer, crossLayerProcessor, and all store methods.
   attributes:
     coverageCriteria: all-partitions
     priority: high

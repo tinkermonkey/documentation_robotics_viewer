@@ -5,10 +5,7 @@ navigation.navigationflow.authentication-to-model-flow:
   type: navigationflow
   layer_id: navigation
   name: Authentication to Model Flow
-  description: "From a dr CLI link to the checkout it names: the token is taken
-    from the fragment (main.tsx), then the checkout route opens the Model view,
-    the changeset or the element the link names; a bare /#/ opens the checkout
-    picker."
+  description: "From a dr CLI link to the checkout it names: the token is taken from the fragment (main.tsx), then the checkout route opens the Model view, the changeset or the element the link names; a bare /#/ opens the checkout picker."
   source_reference:
     provenance: manual
     locations:

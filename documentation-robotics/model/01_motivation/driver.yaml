@@ -5,9 +5,7 @@ motivation.driver.architecture-documentation-complexity:
   type: driver
   layer_id: motivation
   name: Architecture Documentation Complexity
-  description: A 13-layer architecture model spanning motivation through testing
-    is too complex to communicate via static diagrams; interactive tooling
-    needed
+  description: A 13-layer architecture model spanning motivation through testing is too complex to communicate via static diagrams; interactive tooling needed
   attributes:
     category: operational
   source_reference:
@@ -25,8 +23,7 @@ motivation.driver.team-distributed-review-needs:
   type: driver
   layer_id: motivation
   name: Team Distributed Review Needs
-  description: Architecture review must support asynchronous collaboration;
-    annotations and real-time sync reduce review cycle time
+  description: Architecture review must support asynchronous collaboration; annotations and real-time sync reduce review cycle time
   attributes:
     category: operational
   source_reference:

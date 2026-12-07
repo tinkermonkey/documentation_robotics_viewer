@@ -20,8 +20,7 @@ product.workflowstep.decide-each-change:
   type: workflowstep
   layer_id: product
   name: Decide Each Change
-  description: The reviewer keeps, drops or asks about each change, reading its
-    before and after and its links.
+  description: The reviewer keeps, drops or asks about each change, reading its before and after and its links.
   attributes:
     sequence: 2
     action: Give every change a verdict
@@ -51,8 +50,7 @@ product.workflowstep.apply-the-kept-changes:
   type: workflowstep
   layer_id: product
   name: Apply the Kept Changes
-  description: The reviewer confirms what lands and what is left out, and the kept
-    changes are written to the model.
+  description: The reviewer confirms what lands and what is left out, and the kept changes are written to the model.
   attributes:
     sequence: 4
     action: Apply the changeset

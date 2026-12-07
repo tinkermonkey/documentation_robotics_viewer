@@ -5,9 +5,7 @@ navigation.navigationguard.authentication-guard:
   type: navigationguard
   layer_id: navigation
   name: Authentication Guard
-  description: Auth guard that intercepts navigation to protected routes (model,
-    spec, changesets); checks authStore for a valid bearer token; redirects to
-    /#/ index route if token is absent.
+  description: Auth guard that intercepts navigation to protected routes (model, spec, changesets); checks authStore for a valid bearer token; redirects to /#/ index route if token is absent.
   attributes:
     type: auth
     order: 1
