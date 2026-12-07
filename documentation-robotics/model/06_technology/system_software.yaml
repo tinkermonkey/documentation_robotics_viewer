@@ -7,7 +7,7 @@ technology.systemsoftware.nodejs:
   name: Node.js
   description: JavaScript runtime environment powering the build toolchain, dev server, and test execution pipeline
   attributes:
-    softwareType: middleware
+    softwareType: language-runtime
   source_reference:
     provenance: manual
     locations:
@@ -26,7 +26,7 @@ technology.systemsoftware.vite-6:
   name: Vite 6
   description: Next-generation build toolchain and HMR dev server for the React application; handles TypeScript compilation, bundling, and WASM file copying
   attributes:
-    softwareType: middleware
+    softwareType: developer-tool
   source_reference:
     provenance: extracted
     locations:
@@ -45,7 +45,7 @@ technology.systemsoftware.type-script-59:
   name: TypeScript 5.9
   description: Statically-typed JavaScript superset providing compile-time type safety across all source files, strict mode enabled
   attributes:
-    softwareType: middleware
+    softwareType: developer-tool
   source_reference:
     provenance: extracted
     locations:
@@ -64,7 +64,7 @@ technology.systemsoftware.react-19:
   name: React 19
   description: Core UI rendering framework; component-based architecture with concurrent rendering, used via Vite plugin for JSX transformation
   attributes:
-    softwareType: middleware
+    softwareType: library
   source_reference:
     provenance: extracted
     locations:
@@ -83,7 +83,7 @@ technology.systemsoftware.zustand-5:
   name: Zustand 5
   description: Lightweight Zustand state management library; provides multiple isolated stores (modelStore, layerStore, elementStore, crossLayerStore, etc.) with no Redux/Context coupling
   attributes:
-    softwareType: middleware
+    softwareType: library
   source_reference:
     provenance: extracted
     locations:
@@ -102,7 +102,7 @@ technology.systemsoftware.tan-stack-router:
   name: TanStack Router
   description: "@tanstack/react-router 1.139 — fully type-safe file-based client-side router; powers the embedded app route hierarchy"
   attributes:
-    softwareType: middleware
+    softwareType: library
   source_reference:
     provenance: extracted
     locations:
@@ -121,7 +121,7 @@ technology.systemsoftware.playwright:
   name: Playwright
   description: "@playwright/test 1.60 — end-to-end browser automation framework; runs the tests/e2e suite (92 tests) against the built production bundle served by a `dr serve` of its own (scripts/e2e-server.sh: its test mode, with --state-dir, --token-file and --json, over a scratch farm holding a clone of the committed model), including @axe-core/playwright WCAG 2.1 AA checks on every view in light + dark. The Architecture specs skip against a dr CLI without the C4 mapping route (0.12.0). No longer used for unit/integration tests or Storybook (both removed in the Heimdall rebuild) — those run under Vitest."
   attributes:
-    softwareType: middleware
+    softwareType: developer-tool
   source_reference:
     provenance: extracted
     locations:
@@ -140,7 +140,7 @@ technology.systemsoftware.heimdall-ui:
   name: Heimdall UI
   description: "@tinkermonkey/heimdall-ui — the Heimdall design system, pinned to an exact npm version (0.16.0); provides the app shell components (PageHeader, GraphCanvas, GraphInspector, ChatContainer, SideBySideDiff, StatTile, etc.), the GraphCanvas layouts with their viewport events (onViewportDwell / onViewportNavigate, silent setViewport) and usePanZoom (onUserGesture), which replaced the old React Flow + custom layout-engine stack in the June 2026 UX rebuild"
   attributes:
-    softwareType: middleware
+    softwareType: library
   source_reference:
     provenance: extracted
     locations:
@@ -159,7 +159,7 @@ technology.systemsoftware.tan-stack-react-query:
   name: TanStack React Query
   description: "@tanstack/react-query 5.51 — data-fetching/caching layer over the DR CLI REST API; powers the data/ hooks (useModel, useSpec, useChangesets, useAnnotations) that replaced the old client-side YAML/JSON-Schema parsing services"
   attributes:
-    softwareType: middleware
+    softwareType: library
   source_reference:
     provenance: extracted
     locations:
@@ -178,7 +178,7 @@ technology.systemsoftware.vitest:
   name: Vitest
   description: Unit, integration and component test runner (npm test).
   attributes:
-    softwareType: middleware
+    softwareType: developer-tool
   source_reference:
     provenance: extracted
     locations:
@@ -197,7 +197,7 @@ technology.systemsoftware.happy-dom:
   name: Happy DOM
   description: DOM implementation for Vitest component tests.
   attributes:
-    softwareType: middleware
+    softwareType: developer-tool
   source_reference:
     provenance: extracted
     locations:
@@ -216,7 +216,7 @@ technology.systemsoftware.msw:
   name: MSW
   description: "Mock Service Worker: mocks the DR CLI REST API in integration and component tests."
   attributes:
-    softwareType: middleware
+    softwareType: developer-tool
   source_reference:
     provenance: extracted
     locations:
@@ -235,7 +235,7 @@ technology.systemsoftware.axe-core-playwright:
   name: Axe Core Playwright
   description: axe-core accessibility checks (WCAG 2.1 AA) run by the Playwright E2E suite on every view, light and dark.
   attributes:
-    softwareType: middleware
+    softwareType: developer-tool
   source_reference:
     provenance: extracted
     locations:

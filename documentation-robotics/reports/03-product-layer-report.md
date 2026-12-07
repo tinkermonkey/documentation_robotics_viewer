@@ -18,13 +18,13 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 37    |
 | Intra-Layer Relationships | 72    |
-| Inter-Layer Relationships | 117   |
-| Inbound Relationships     | 86    |
+| Inter-Layer Relationships | 122   |
+| Inbound Relationships     | 91    |
 | Outbound Relationships    | 31    |
 
 **Cross-Layer References**:
 
-- **Upstream layers**: [API](./07-api-layer-report.md), [Application](./05-application-layer-report.md), [Testing](./13-testing-layer-report.md), [UX](./10-ux-layer-report.md)
+- **Upstream layers**: [API](./07-api-layer-report.md), [Application](./05-application-layer-report.md), [Navigation](./11-navigation-layer-report.md), [Testing](./13-testing-layer-report.md), [UX](./10-ux-layer-report.md)
 - **Downstream layers**: [Business](./02-business-layer-report.md), [Motivation](./01-motivation-layer-report.md)
 
 ## Intra-Layer Relationships
@@ -91,6 +91,7 @@ flowchart TB
   testing["Testing"]
   api --> product
   application --> product
+  navigation --> product
   product --> business
   product --> motivation
   testing --> product
@@ -148,6 +149,11 @@ flowchart TB
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.use-tier1`                                                                                            | `product.feature.tier1-spend-panel`                                | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.use-tier1`                                                                                            | `product.feature.tier1-warming-progress`                           | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.verdict-styles`                                                                                       | `product.feature.c4-plan-vs-as-built`                              | `product`    | `realizes`   | many-to-many | medium   |
+| `navigation.flowstep.realizes.product.workflowstep`                  | `navigation.flowstep.change-review-step`                                                                                              | `product.workflowstep.decide-each-change`                          | `product`    | `realizes`   | many-to-many | medium   |
+| `navigation.flowstep.realizes.product.workflowstep`                  | `navigation.flowstep.changeset-apply-step`                                                                                            | `product.workflowstep.apply-the-kept-changes`                      | `product`    | `realizes`   | many-to-many | medium   |
+| `navigation.flowstep.realizes.product.workflowstep`                  | `navigation.flowstep.changeset-inbox-step`                                                                                            | `product.workflowstep.pick-a-changeset-to-review`                  | `product`    | `realizes`   | many-to-many | medium   |
+| `navigation.flowstep.realizes.product.workflowstep`                  | `navigation.flowstep.impact-check-step`                                                                                               | `product.workflowstep.check-the-reach`                             | `product`    | `realizes`   | many-to-many | medium   |
+| `navigation.navigationflow.realizes.product.userworkflow`            | `navigation.navigationflow.review-a-changeset-flow`                                                                                   | `product.userworkflow.review-a-staged-changeset`                   | `product`    | `realizes`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.c4-architecture-diagrams`                                                                                            | `motivation.requirement.architecture-reads-as-c4-diagrams`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.c4-architecture-diagrams`                                                                                            | `motivation.requirement.wcag-21-aa-compliance`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.c4-changeset-overlay`                                                                                                | `motivation.requirement.architecture-reads-as-c4-diagrams`         | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -1127,14 +1133,15 @@ From the inbox to an applied changeset: open it, decide each change, check its r
 
 #### Relationships
 
-| Type        | Related Element                                   | Predicate  | Direction |
-| ----------- | ------------------------------------------------- | ---------- | --------- |
-| inter-layer | `business.businessprocess.changeset-review-flow`  | `realizes` | outbound  |
-| intra-layer | `product.workflowstep.apply-the-kept-changes`     | `composes` | outbound  |
-| intra-layer | `product.workflowstep.check-the-reach`            | `composes` | outbound  |
-| intra-layer | `product.workflowstep.decide-each-change`         | `composes` | outbound  |
-| intra-layer | `product.workflowstep.pick-a-changeset-to-review` | `composes` | outbound  |
-| intra-layer | `product.persona.architecture-reviewer`           | `serves`   | outbound  |
+| Type        | Related Element                                     | Predicate  | Direction |
+| ----------- | --------------------------------------------------- | ---------- | --------- |
+| inter-layer | `navigation.navigationflow.review-a-changeset-flow` | `realizes` | inbound   |
+| inter-layer | `business.businessprocess.changeset-review-flow`    | `realizes` | outbound  |
+| intra-layer | `product.workflowstep.apply-the-kept-changes`       | `composes` | outbound  |
+| intra-layer | `product.workflowstep.check-the-reach`              | `composes` | outbound  |
+| intra-layer | `product.workflowstep.decide-each-change`           | `composes` | outbound  |
+| intra-layer | `product.workflowstep.pick-a-changeset-to-review`   | `composes` | outbound  |
+| intra-layer | `product.persona.architecture-reviewer`             | `serves`   | outbound  |
 
 ### Apply the Kept Changes {#apply-the-kept-changes}
 
@@ -1155,6 +1162,7 @@ The reviewer confirms what lands and what is left out, and the kept changes are 
 
 | Type        | Related Element                                  | Predicate  | Direction |
 | ----------- | ------------------------------------------------ | ---------- | --------- |
+| inter-layer | `navigation.flowstep.changeset-apply-step`       | `realizes` | inbound   |
 | intra-layer | `product.userworkflow.review-a-staged-changeset` | `composes` | inbound   |
 | intra-layer | `product.feature.per-change-review`              | `uses`     | outbound  |
 | intra-layer | `product.workflowstep.check-the-reach`           | `flows-to` | inbound   |
@@ -1178,6 +1186,7 @@ The reviewer sees which existing elements the change reaches in other layers.
 
 | Type        | Related Element                                  | Predicate  | Direction |
 | ----------- | ------------------------------------------------ | ---------- | --------- |
+| inter-layer | `navigation.flowstep.impact-check-step`          | `realizes` | inbound   |
 | intra-layer | `product.userworkflow.review-a-staged-changeset` | `composes` | inbound   |
 | intra-layer | `product.workflowstep.apply-the-kept-changes`    | `flows-to` | outbound  |
 | intra-layer | `product.feature.changeset-impact-tab`           | `uses`     | outbound  |
@@ -1202,6 +1211,7 @@ The reviewer keeps, drops or asks about each change, reading its before and afte
 
 | Type        | Related Element                                   | Predicate  | Direction |
 | ----------- | ------------------------------------------------- | ---------- | --------- |
+| inter-layer | `navigation.flowstep.change-review-step`          | `realizes` | inbound   |
 | intra-layer | `product.userworkflow.review-a-staged-changeset`  | `composes` | inbound   |
 | intra-layer | `product.workflowstep.check-the-reach`            | `flows-to` | outbound  |
 | intra-layer | `product.feature.per-change-review`               | `uses`     | outbound  |
@@ -1226,10 +1236,11 @@ The reviewer sees which staged changesets wait on them and opens one.
 
 | Type        | Related Element                                  | Predicate  | Direction |
 | ----------- | ------------------------------------------------ | ---------- | --------- |
+| inter-layer | `navigation.flowstep.changeset-inbox-step`       | `realizes` | inbound   |
 | intra-layer | `product.userworkflow.review-a-staged-changeset` | `composes` | inbound   |
 | intra-layer | `product.workflowstep.decide-each-change`        | `flows-to` | outbound  |
 | intra-layer | `product.feature.changeset-inbox`                | `uses`     | outbound  |
 
 ---
 
-Generated: 2026-12-05T13:39:02.122Z | Model Version: 0.1.0
+Generated: 2026-12-07T20:34:23.676Z | Model Version: 0.1.0

@@ -25,15 +25,433 @@ navigation.flowstep.post-auth-model-entry-step:
   type: flowstep
   layer_id: navigation
   name: Post-Auth Model Entry Step
-  description: Second step in the auth flow; the destination after successful token extraction; navigates to /model/graph with optional layer query param.
+  description: "Last step of the link flow: the checkout shell renders the section the link names (the Model view's graph for a plain checkout link, the Changesets view for changesets/<id>, the Model view on the element for elements/<id>); the checkout's model and the spec are read for the view."
   attributes:
-    sequence: 2
-    route: model-view-route
+    sequence: 4
+    route: checkout-shell-route
   source_reference:
     provenance: inferred
     locations:
       - file: src/apps/embedded/router.tsx
+        symbol: AppShellRoute
   metadata:
     created_at: 2026-03-20T13:26:10.561Z
     updated_at: 2026-03-20T13:26:10.561Z
+    version: 1
+navigation.flowstep.checkout-link-step:
+  id: cf2e9893-0b7c-41ea-bfe5-1eb5e626a1a0
+  path: navigation.flowstep.checkout-link-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Checkout Link Step
+  description: "Second step: a checkout link /#/p/<project>/c/<checkout> (the dr CLI's own, with or without a trailing slash) is replaced with the checkout's Model view; the route's params set the current checkout (checkoutStore) that every API call, query key, WebSocket subscription and DrBot send is scoped to."
+  attributes:
+    sequence: 2
+    route: checkout-index-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/router.tsx
+        symbol: checkoutIndexRoute
+  metadata:
+    created_at: 2026-12-07T20:31:56.563Z
+    updated_at: 2026-12-07T20:31:56.563Z
+    version: 1
+navigation.flowstep.cli-link-step:
+  id: 2cf9abe8-0628-4e29-a4ce-a3c64c408393
+  path: navigation.flowstep.cli-link-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: CLI Link Step
+  description: "Third step: the CLI's link forms on the shell route are read (routes/checkoutLinks.ts): changesets/<id> opens the Changesets view on that changeset, with ?element=<id> its change to that element selected; elements/<id> waits for the model, resolves the dotted id or UUID and opens the Model view on that element, or says the id is missing. The history entry is replaced, so Back never returns to the raw link."
+  attributes:
+    sequence: 3
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/routes/checkoutLinks.ts
+        symbol: readCliLink
+  metadata:
+    created_at: 2026-12-07T20:31:56.873Z
+    updated_at: 2026-12-07T20:31:56.873Z
+    version: 1
+navigation.flowstep.picker-entry-step:
+  id: 89189007-6d4d-4bc5-9b71-0fa6ddbc5e6c
+  path: navigation.flowstep.picker-entry-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Picker Entry Step
+  description: "First step: the index route (or an old unscoped link, which redirects to it) renders the Checkout Picker View, listing the projects and checkouts the central process serves (GET /api/projects). The old link's section, view and search are held to carry over."
+  attributes:
+    sequence: 1
+    route: index-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/CheckoutPicker.tsx
+        symbol: CheckoutPickerPage
+  metadata:
+    created_at: 2026-12-07T20:32:03.268Z
+    updated_at: 2026-12-07T20:32:03.268Z
+    version: 1
+navigation.flowstep.checkout-choice-step:
+  id: 83178473-8a56-4723-9697-aae3db38e563
+  path: navigation.flowstep.checkout-choice-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Checkout Choice Step
+  description: "Second step: choosing a checkout opens its shell at /p/<project>/c/<checkout>/<section>/<view>, with the carried section, view and search (the Model view when none), and sets the checkout every later call is scoped to. Choosing is skipped when the farm has one checkout."
+  attributes:
+    sequence: 2
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/CheckoutPicker.tsx
+        symbol: CheckoutPickerPage
+  metadata:
+    created_at: 2026-12-07T20:32:03.595Z
+    updated_at: 2026-12-07T20:32:03.595Z
+    version: 1
+navigation.flowstep.checkout-switch-step:
+  id: 8b501e7f-9d05-4b32-aefa-4a23094bc111
+  path: navigation.flowstep.checkout-switch-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Checkout Switch Step
+  description: "Third step, from inside the shell: the topbar's checkout switcher lists the project's checkouts (GET /api/projects/{project}/checkouts) and sets the hash to the one chosen, on the same section; a removed checkout or a stopping process shows the checkout-unavailable page with a way back to the picker."
+  attributes:
+    sequence: 3
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/CheckoutPicker.tsx
+        symbol: CheckoutSwitcher
+  metadata:
+    created_at: 2026-12-07T20:32:03.921Z
+    updated_at: 2026-12-07T20:32:03.921Z
+    version: 1
+navigation.flowstep.model-entry-step:
+  id: a60d728e-f76a-4755-8b12-bfbdec25cb59
+  path: navigation.flowstep.model-entry-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Model Entry Step
+  description: "First step: the checkout shell opens the Model view (model/graph), the whole model as a graph, with the model and the spec read for the checkout."
+  attributes:
+    sequence: 1
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/Canvas.tsx
+  metadata:
+    created_at: 2026-12-07T20:32:10.105Z
+    updated_at: 2026-12-07T20:32:10.105Z
+    version: 1
+navigation.flowstep.element-selection-step:
+  id: 54b118b6-bc49-490e-87cc-264650d37159
+  path: navigation.flowstep.element-selection-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Element Selection Step
+  description: "Second step: an element is chosen in the nav tree (layer, node type, element) or found with the topbar's type-ahead search over elements and node types; the choice writes ?layer and ?node and centres the graph on it."
+  attributes:
+    sequence: 2
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/NavTree.tsx
+        symbol: NavTree
+  metadata:
+    created_at: 2026-12-07T20:32:10.445Z
+    updated_at: 2026-12-07T20:32:10.445Z
+    version: 1
+navigation.flowstep.inspector-reading-step:
+  id: a4e3bd29-a331-4761-b5b7-6d6cdc0d9c7e
+  path: navigation.flowstep.inspector-reading-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Inspector Reading Step
+  description: "Third step: the Inspector opens beside the graph on the chosen element: its attributes and source reference, its relationships in, out and across layers, the layers its links reach (the followed-across-layers reach), and its annotations."
+  attributes:
+    sequence: 3
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/Inspector.tsx
+        symbol: Inspector
+  metadata:
+    created_at: 2026-12-07T20:32:10.787Z
+    updated_at: 2026-12-07T20:32:10.787Z
+    version: 1
+navigation.flowstep.element-page-step:
+  id: 8dc4adb8-e4e6-424c-a443-10ef77097091
+  path: navigation.flowstep.element-page-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Element Page Step
+  description: "Fourth step: the element's page (model/page) in place of the graph, with its neighbourhood; a neighbour clicked pushes a history entry, so Back steps back through the pages read."
+  attributes:
+    sequence: 4
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/pageData.ts
+  metadata:
+    created_at: 2026-12-07T20:32:11.130Z
+    updated_at: 2026-12-07T20:32:11.130Z
+    version: 1
+navigation.flowstep.schema-lookup-step:
+  id: 7101fe52-d0f6-4e53-82bd-c5e52c2c9ed9
+  path: navigation.flowstep.schema-lookup-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Schema Lookup Step
+  description: "Fifth step: the Schema section (spec/graph) shows the same node type in the spec: its attributes and the relationships the spec allows; the selection is kept in the same ?layer and ?node params."
+  attributes:
+    sequence: 5
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/specGraph.ts
+  metadata:
+    created_at: 2026-12-07T20:32:11.475Z
+    updated_at: 2026-12-07T20:32:11.475Z
+    version: 1
+navigation.flowstep.changeset-inbox-step:
+  id: aa54aa54-4fb8-463b-82ee-f7d31924177a
+  path: navigation.flowstep.changeset-inbox-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Changeset Inbox Step
+  description: "First step: the Changesets view (changesets/list) lists the open and closed changesets by purpose, with their origin, drift and the reviewer's local progress; one is opened (changesets/<id>, the same page a dr CLI link opens)."
+  attributes:
+    sequence: 1
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ChangesetInbox.tsx
+        symbol: ChangesetInbox
+  metadata:
+    created_at: 2026-12-07T20:32:24.828Z
+    updated_at: 2026-12-07T20:32:24.828Z
+    version: 1
+navigation.flowstep.change-review-step:
+  id: 97f44a0f-e810-4f11-be79-190ec34e970b
+  path: navigation.flowstep.change-review-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Change Review Step
+  description: "Second step: each change is read on its own (before and after, its links, who made it) and kept, dropped or asked about; decisions are stored by the server (PUT /api/changesets/{id}/review) or, without it, in the browser (localStorage)."
+  attributes:
+    sequence: 2
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ChangesetReviewPanel.tsx
+        symbol: ChangesetReviewPanel
+  metadata:
+    created_at: 2026-12-07T20:32:25.189Z
+    updated_at: 2026-12-07T20:32:25.189Z
+    version: 1
+navigation.flowstep.impact-check-step:
+  id: 640d8740-2ce5-458a-95d3-bd6c04403d11
+  path: navigation.flowstep.impact-check-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Impact Check Step
+  description: "Third step: the Impact tab (?tab=impact) draws the existing elements the changes reach, in lanes by layer, with the focused element (?focus) and the opened type groups (?open) in the URL."
+  attributes:
+    sequence: 3
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ChangesetImpactView.tsx
+        symbol: ChangesetImpactView
+  metadata:
+    created_at: 2026-12-07T20:32:25.545Z
+    updated_at: 2026-12-07T20:32:25.545Z
+    version: 1
+navigation.flowstep.changeset-apply-step:
+  id: 3ee60cf9-9d6b-4923-8fce-be24c02aefdc
+  path: navigation.flowstep.changeset-apply-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Changeset Apply Step
+  description: "Fourth step: the Apply review lists what lands and what is left out, with drift against the model and overlaps; confirming commits the kept changes (POST /api/changesets/{id}/commit) and shows the commit's progress."
+  attributes:
+    sequence: 4
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ApplyReview.tsx
+        symbol: ApplyConfirm
+  metadata:
+    created_at: 2026-12-07T20:32:25.903Z
+    updated_at: 2026-12-07T20:32:25.903Z
+    version: 1
+navigation.flowstep.architecture-entry-step:
+  id: 182ae219-812b-479d-afff-dfd38ec4e1cd
+  path: navigation.flowstep.architecture-entry-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Architecture Entry Step
+  description: "First step: the Architecture section (architecture/diagram) opens at the System Context level, the model read through the dr CLI's c4 mapping; a dr architecture link (?level, ?scope, ?node by model element id) is resolved to the box it names."
+  attributes:
+    sequence: 1
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ArchitectureCanvas.tsx
+        symbol: ArchitectureCanvas
+  metadata:
+    created_at: 2026-12-07T20:32:38.898Z
+    updated_at: 2026-12-07T20:32:38.898Z
+    version: 1
+navigation.flowstep.level-drill-down-step:
+  id: e3d90c8d-365e-4b7c-8457-4bc86dc7e9f2
+  path: navigation.flowstep.level-drill-down-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Level Drill-Down Step
+  description: "Second step: the level control and the breadcrumb move from Context to Container to Component, scoped to a container; a drill-down pushes a history entry, selecting a box replaces it."
+  attributes:
+    sequence: 2
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ArchitectureLevelControl.tsx
+        symbol: ArchitectureLevelControl
+  metadata:
+    created_at: 2026-12-07T20:32:39.278Z
+    updated_at: 2026-12-07T20:32:39.278Z
+    version: 1
+navigation.flowstep.deployment-reading-step:
+  id: 94804047-291c-481e-91d7-2dd09450d3d2
+  path: navigation.flowstep.deployment-reading-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Deployment Reading Step
+  description: "Third step: the Deployment level draws one environment at a time (chosen with the selector; ?scope=environment:<name>), its nodes nested, with the container instances each node serves and a footnote for containers no node serves."
+  attributes:
+    sequence: 3
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/DeploymentCanvas.tsx
+        symbol: DeploymentCanvas
+  metadata:
+    created_at: 2026-12-07T20:32:39.649Z
+    updated_at: 2026-12-07T20:32:39.649Z
+    version: 1
+navigation.flowstep.changeset-overlay-step:
+  id: 475255f7-2253-4e8e-adeb-141514f75e06
+  path: navigation.flowstep.changeset-overlay-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Changeset Overlay Step
+  description: "Fourth step: a changeset is laid over the diagrams (the picker, or Open in Architecture on a changeset), marking what it adds, changes and removes; with an as-built changeset it compares plan and as-built (?changeset, ?built)."
+  attributes:
+    sequence: 4
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/C4ChangesetPicker.tsx
+        symbol: C4ChangesetPicker
+  metadata:
+    created_at: 2026-12-07T20:32:40.029Z
+    updated_at: 2026-12-07T20:32:40.029Z
+    version: 1
+navigation.flowstep.diagram-export-step:
+  id: 8b039dd2-6a25-4359-854f-ddfd746eab31
+  path: navigation.flowstep.diagram-export-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Diagram Export Step
+  description: "Fifth step: the Export menu saves the drawn view as SVG, PNG, Structurizr DSL or C4-PlantUML."
+  attributes:
+    sequence: 5
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/C4ExportMenu.tsx
+        symbol: C4ExportMenu
+  metadata:
+    created_at: 2026-12-07T20:32:40.422Z
+    updated_at: 2026-12-07T20:32:40.422Z
+    version: 1
+navigation.flowstep.dr-bot-open-step:
+  id: bda1666b-c6a6-411a-a2c2-c2f2a9104286
+  path: navigation.flowstep.dr-bot-open-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: DrBot Open Step
+  description: "First step: the topbar's DrBot launcher opens the floating panel, anchored to the current view's area and placed clear of the Inspector (docked as a column on request); the composer takes focus, and Escape closes it and returns focus to the launcher."
+  attributes:
+    sequence: 1
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ChatDrawer.tsx
+        symbol: ChatDrawer
+  metadata:
+    created_at: 2026-12-07T20:32:53.434Z
+    updated_at: 2026-12-07T20:32:53.434Z
+    version: 1
+navigation.flowstep.dr-bot-question-step:
+  id: 3d658994-ae3c-4e88-8426-ba8020d389fa
+  path: navigation.flowstep.dr-bot-question-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: DrBot Question Step
+  description: "Second step: submitting the composer (or a suggestion) sends the question over the WebSocket, scoped to the current checkout, with the context of what the user is looking at; the answer streams into the thread, with its tool calls, and a second question waits its turn."
+  attributes:
+    sequence: 2
+    route: checkout-shell-route
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ChatPanel.tsx
+        symbol: ChatPanel
+  metadata:
+    created_at: 2026-12-07T20:32:53.828Z
+    updated_at: 2026-12-07T20:32:53.828Z
     version: 1

@@ -1,0 +1,10 @@
+id: changeset-1796675685402-sc3cd8ppa
+name: correct-systemsoftware-types
+description: "The 13 technology.systemsoftware elements were all typed middleware, which the c4-deployment mapping reads as deployment nodes (so the Deployment view put 13 boxes in an Unassigned environment) and c4-dynamic as external systems. Type each by what it is: Node.js a language-runtime, the libraries libraries, the build and test tools developer-tool (#701)."
+created: 2026-12-07T20:34:45.422Z
+modified: 2026-12-07T20:34:56.903Z
+status: committed
+baseSnapshot: v2:sha256:8dc5219b3fe0098ee7df6537bd00bbb1e291125e3496895b0dc1f407ee5e653c
+origin:
+  kind: cli
+purpose: plan

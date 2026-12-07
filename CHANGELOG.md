@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **The viewer's own DR model** (#701): its Deployment view now shows four environments (development, ci, release, production) with the Embedded Viewer SPA as a container instance on each host that serves it, and its navigation layer holds six flows (open from a dr link, pick a checkout, explore the model, review a changeset, read the architecture, ask DrBot) linked to their routes and services. The 13 technology software elements are typed as what they are, so the Deployment view no longer lists them in an Unassigned environment. No source code changed.
+
 ## [0.21.0] - 2026-12-05
 
 Works with dr CLI 0.13.0 for the Deployment level (an older CLI shows a message there; everything else is unchanged). Built on heimdall-ui 0.19.1.

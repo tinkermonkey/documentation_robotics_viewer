@@ -16,16 +16,16 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 79    |
+| Elements                  | 80    |
 | Intra-Layer Relationships | 133   |
-| Inter-Layer Relationships | 1120  |
-| Inbound Relationships     | 881   |
-| Outbound Relationships    | 239   |
+| Inter-Layer Relationships | 1166  |
+| Inbound Relationships     | 926   |
+| Outbound Relationships    | 240   |
 
 **Cross-Layer References**:
 
-- **Upstream layers**: [API](./07-api-layer-report.md), [APM](./12-apm-layer-report.md), [Navigation](./11-navigation-layer-report.md), [Technology](./06-technology-layer-report.md), [Testing](./13-testing-layer-report.md)
-- **Downstream layers**: [Business](./02-business-layer-report.md), [Data Model](./08-data-model-layer-report.md), [Data Store](./09-data-store-layer-report.md), [Motivation](./01-motivation-layer-report.md), [Product](./03-product-layer-report.md), [Security](./04-security-layer-report.md), [UX](./10-ux-layer-report.md)
+- **Upstream layers**: [API](./07-api-layer-report.md), [APM](./12-apm-layer-report.md), [Navigation](./11-navigation-layer-report.md), [Technology](./06-technology-layer-report.md), [Testing](./13-testing-layer-report.md), [UX](./10-ux-layer-report.md)
+- **Downstream layers**: [Business](./02-business-layer-report.md), [Data Model](./08-data-model-layer-report.md), [Data Store](./09-data-store-layer-report.md), [Motivation](./01-motivation-layer-report.md), [Product](./03-product-layer-report.md), [Security](./04-security-layer-report.md), [Technology](./06-technology-layer-report.md), [UX](./10-ux-layer-report.md)
 
 ## Intra-Layer Relationships
 
@@ -33,6 +33,7 @@ Application components, services, and interactions.
 
 | Element                                                          | Type                   | Relationships |
 | ---------------------------------------------------------------- | ---------------------- | ------------- |
+| `application.applicationcomponent.embedded-viewer-spa`           | `applicationcomponent` | 0             |
 | `application.applicationevent.chat-turn-queued`                  | `applicationevent`     | 1             |
 | `application.applicationevent.chat-turn-started`                 | `applicationevent`     | 1             |
 | `application.applicationevent.checkout-removed`                  | `applicationevent`     | 2             |
@@ -139,10 +140,12 @@ flowchart TB
   application --> motivation
   application --> product
   application --> security
+  application --> technology
   application --> ux
   navigation --> application
   technology --> application
   testing --> application
+  ux --> application
   class application current
 ```
 
@@ -177,6 +180,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`                            | `api.operation.put-api-projects-project-checkouts-checkout-annotations-annotation-id`                                                                  | `application.applicationservice.generated-api-client`               | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`                            | `api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review`                                                             | `application.applicationservice.use-changeset-review`               | `application` | `references` | many-to-many | medium   |
 | `apm.metricinstrument.monitors.application.applicationservice`                       | `apm.metricinstrument.web-socket-reconnection-attempt-counter`                                                                                         | `application.applicationservice.web-socket-client`                  | `application` | `monitors`   | many-to-many | medium   |
+| `application.applicationcomponent.depends-on.technology.artifact`                    | `application.applicationcomponent.embedded-viewer-spa`                                                                                                 | `technology.artifact.embedded-app-bundle`                           | `technology`  | `depends-on` | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`                   | `application.applicationfunction.chat-frame-routing`                                                                                                   | `data-model.objectschema.checkout-ref`                              | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`                   | `application.applicationfunction.chat-frame-routing`                                                                                                   | `motivation.requirement.keep-checkouts-apart-in-one-browser`        | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`                   | `application.applicationfunction.chat-store`                                                                                                           | `data-model.objectschema.chat-message`                              | `data-model`  | `accesses`   | many-to-many | medium   |
@@ -411,8 +415,52 @@ flowchart TB
 | `b7775f1a-2418-4c7a-84aa-997efd658a97-requires-a47870bf-898b-425f-9f73-92663193355a` | `b7775f1a-2418-4c7a-84aa-997efd658a97`                                                                                                                 | `a47870bf-898b-425f-9f73-92663193355a`                              | `security`    | `requires`   | unknown      | unknown  |
 | `b7775f1a-2418-4c7a-84aa-997efd658a97-serves-83c81f34-4376-4ff9-8fb4-98f3ecbc6d68`   | `b7775f1a-2418-4c7a-84aa-997efd658a97`                                                                                                                 | `83c81f34-4376-4ff9-8fb4-98f3ecbc6d68`                              | `business`    | `serves`     | unknown      | unknown  |
 | `fbd68c51-36fa-48ef-b381-5599d2678a90-serves-83c81f34-4376-4ff9-8fb4-98f3ecbc6d68`   | `fbd68c51-36fa-48ef-b381-5599d2678a90`                                                                                                                 | `83c81f34-4376-4ff9-8fb4-98f3ecbc6d68`                              | `business`    | `serves`     | unknown      | unknown  |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.architecture-entry-step`                                                                                                          | `application.applicationservice.c4-link-resolution`                 | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.architecture-entry-step`                                                                                                          | `application.applicationservice.c4-model-transform`                 | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.architecture-entry-step`                                                                                                          | `application.applicationservice.use-c4model`                        | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.change-review-step`                                                                                                               | `application.applicationservice.changeset-review-model`             | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.change-review-step`                                                                                                               | `application.applicationservice.use-changeset-review`               | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.changeset-apply-step`                                                                                                             | `application.applicationservice.changeset-drift`                    | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.changeset-apply-step`                                                                                                             | `application.applicationservice.commit-progress`                    | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.changeset-inbox-step`                                                                                                             | `application.applicationservice.changeset-purpose`                  | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.changeset-inbox-step`                                                                                                             | `application.applicationservice.use-changesets`                     | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.changeset-overlay-step`                                                                                                           | `application.applicationservice.c4-changeset-diff`                  | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.changeset-overlay-step`                                                                                                           | `application.applicationservice.c4-plan-comparison`                 | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.changeset-overlay-step`                                                                                                           | `application.applicationservice.changeset-model-overlay`            | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.checkout-choice-step`                                                                                                             | `application.applicationservice.checkout-scope`                     | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.checkout-link-step`                                                                                                               | `application.applicationservice.checkout-scope`                     | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.checkout-switch-step`                                                                                                             | `application.applicationservice.checkout-scope`                     | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.checkout-switch-step`                                                                                                             | `application.applicationservice.use-projects`                       | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.cli-link-step`                                                                                                                    | `application.applicationservice.use-changesets`                     | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.cli-link-step`                                                                                                                    | `application.applicationservice.use-model`                          | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.deployment-reading-step`                                                                                                          | `application.applicationservice.deployment-view`                    | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.diagram-export-step`                                                                                                              | `application.applicationservice.c4-diagram-export`                  | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.dr-bot-open-step`                                                                                                                 | `application.applicationservice.chat-anchor`                        | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.dr-bot-open-step`                                                                                                                 | `application.applicationservice.chat-panel-layout`                  | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.dr-bot-question-step`                                                                                                             | `application.applicationservice.chat-context-builder`               | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.dr-bot-question-step`                                                                                                             | `application.applicationservice.chat-service`                       | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.element-page-step`                                                                                                                | `application.applicationservice.neighborhood-graph`                 | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.element-page-step`                                                                                                                | `application.applicationservice.page-data-builder`                  | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.element-selection-step`                                                                                                           | `application.applicationservice.nav-tree-groups`                    | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.element-selection-step`                                                                                                           | `application.applicationservice.search-index`                       | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.impact-check-step`                                                                                                                | `application.applicationservice.changeset-impact-analysis`          | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.inspector-reading-step`                                                                                                           | `application.applicationservice.layered-reach`                      | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.inspector-reading-step`                                                                                                           | `application.applicationservice.relationship-derivation`            | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.inspector-reading-step`                                                                                                           | `application.applicationservice.use-annotations`                    | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.level-drill-down-step`                                                                                                            | `application.applicationservice.c4-view-scoping`                    | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.model-entry-step`                                                                                                                 | `application.applicationservice.model-graph-transform`              | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.model-entry-step`                                                                                                                 | `application.applicationservice.use-model`                          | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.model-entry-step`                                                                                                                 | `application.applicationservice.use-spec`                           | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.picker-entry-step`                                                                                                                | `application.applicationservice.use-projects`                       | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.post-auth-model-entry-step`                                                                                                       | `application.applicationservice.use-model`                          | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.post-auth-model-entry-step`                                                                                                       | `application.applicationservice.use-spec`                           | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.schema-lookup-step`                                                                                                               | `application.applicationservice.spec-graph-transform`               | `application` | `uses`       | many-to-many | medium   |
+| `navigation.flowstep.uses.application.applicationservice`                            | `navigation.flowstep.schema-lookup-step`                                                                                                               | `application.applicationservice.use-spec`                           | `application` | `uses`       | many-to-many | medium   |
 | `navigation.route.uses.application.applicationservice`                               | `navigation.route.checkout-shell-route`                                                                                                                | `application.applicationservice.checkout-scope`                     | `application` | `uses`       | many-to-many | medium   |
 | `navigation.route.uses.application.applicationservice`                               | `navigation.route.checkout-shell-route`                                                                                                                | `application.applicationservice.history-policy`                     | `application` | `uses`       | many-to-many | medium   |
+| `technology.node.serves.application.applicationcomponent`                            | `technology.node.dr-serve-e2e`                                                                                                                         | `application.applicationcomponent.embedded-viewer-spa`              | `application` | `serves`     | many-to-many | medium   |
+| `technology.node.serves.application.applicationcomponent`                            | `technology.node.dr-serve-installed-cli`                                                                                                               | `application.applicationcomponent.embedded-viewer-spa`              | `application` | `serves`     | many-to-many | medium   |
+| `technology.node.serves.application.applicationcomponent`                            | `technology.node.vite-dev-server`                                                                                                                      | `application.applicationcomponent.embedded-viewer-spa`              | `application` | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.application.applicationservice`                 | `technology.technologyservice.dr-cli-rest-server`                                                                                                      | `application.applicationservice.mapped-graph-client`                | `application` | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.application.applicationservice`                 | `technology.technologyservice.web-socket-model-service`                                                                                                | `application.applicationservice.commit-progress`                    | `application` | `serves`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`                        | `testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them`                                 | `application.applicationservice.use-changesets`                     | `application` | `tests`      | many-to-many | medium   |
@@ -1270,8 +1318,33 @@ flowchart TB
 | `testing.testcoveragetarget.covers.application.applicationservice`                   | `testing.testcoveragetarget.service-and-store-unit-test-coverage`                                                                                      | `application.applicationservice.predicate-definitions`              | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`                   | `testing.testcoveragetarget.service-and-store-unit-test-coverage`                                                                                      | `application.applicationservice.search-index`                       | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`                   | `testing.testcoveragetarget.service-and-store-unit-test-coverage`                                                                                      | `application.applicationservice.structural-predicate-classifier`    | `application` | `covers`     | many-to-many | medium   |
+| `ux.uxapplication.aggregates.application.applicationcomponent`                       | `ux.uxapplication.embedded-architecture-viewer`                                                                                                        | `application.applicationcomponent.embedded-viewer-spa`              | `application` | `aggregates` | many-to-many | medium   |
 
 ## Element Reference
+
+### Embedded Viewer SPA {#embedded-viewer-spa}
+
+**ID**: `application.applicationcomponent.embedded-viewer-spa`
+
+**Type**: `applicationcomponent`
+
+The viewer as deployed: the static bundle (index.html, hashed JS and CSS, fonts and licences, manifest.json) that dr serve or the Vite dev server serves and a browser runs. It reads its data from the dr serve that served it (REST and WebSocket, same origin; through the Vite proxy in development), so it is deployed wherever a dr serve is. Placed on each node that serves it.
+
+#### Attributes
+
+| Name | Value    |
+| ---- | -------- |
+| type | internal |
+
+#### Relationships
+
+| Type        | Related Element                                 | Predicate    | Direction |
+| ----------- | ----------------------------------------------- | ------------ | --------- |
+| inter-layer | `technology.artifact.embedded-app-bundle`       | `depends-on` | outbound  |
+| inter-layer | `technology.node.dr-serve-e2e`                  | `serves`     | inbound   |
+| inter-layer | `technology.node.dr-serve-installed-cli`        | `serves`     | inbound   |
+| inter-layer | `technology.node.vite-dev-server`               | `serves`     | inbound   |
+| inter-layer | `ux.uxapplication.embedded-architecture-viewer` | `aggregates` | inbound   |
 
 ### Chat Turn Queued {#chat-turn-queued}
 
@@ -1647,6 +1720,7 @@ The WebSocket interface for subscribing to real-time model/changeset/annotation 
 | inter-layer | `product.feature.c4-changeset-overlay`                                                                                                | `realizes`   | outbound  |
 | inter-layer | `motivation.requirement.changesets-read-as-architecture-change`                                                                       | `satisfies`  | outbound  |
 | inter-layer | `ux.view.architecture-view`                                                                                                           | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.changeset-overlay-step`                                                                                          | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.diff-c4-changes-no-diagram-shows-counts-a-change-to-an-element-no-rule-places`                                | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.diff-c4-changes-no-diagram-shows-passes-on-what-the-overlay-could-not-place-or-netted-out`                    | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.diff-c4-element-statuses-added-with-the-parent-whose-parts-changed`                                           | `tests`      | inbound   |
@@ -1699,6 +1773,7 @@ The WebSocket interface for subscribing to real-time model/changeset/annotation 
 | inter-layer | `product.feature.c4-overlay-change-counts`                                                                                            | `realizes`   | outbound  |
 | inter-layer | `motivation.requirement.diagrams-travel-outside-the-viewer`                                                                           | `satisfies`  | outbound  |
 | inter-layer | `ux.view.architecture-view`                                                                                                           | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.diagram-export-step`                                                                                             | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.architecture-view-c4-diagrams-export-downloads-each-format-named-after-the-diagram-overlaid-with-e3a85da6`    | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.architecture-view-c4-diagrams-export-the-open-export-menu-passes-axe-wcag-2-1-aa-on-the-tone-canvas`          | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-export-c4-plant-uml-keeps-identifiers-valid-and-unique-and-quotes-safe`                                    | `tests`      | inbound   |
@@ -1814,6 +1889,7 @@ data/c4/c4Link.ts: a pure function from a C4 model and a link's level, scope and
 | inter-layer | `data-model.objectschema.c4-model`               | `accesses`   | outbound  |
 | inter-layer | `product.feature.links-by-element-id`            | `realizes`   | outbound  |
 | inter-layer | `ux.view.architecture-view`                      | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.architecture-entry-step`    | `uses`       | inbound   |
 | intra-layer | `application.applicationservice.c4-view-scoping` | `depends-on` | outbound  |
 
 ### C4 Model Transform {#c4-model-transform}
@@ -1841,6 +1917,7 @@ data/c4/c4Link.ts: a pure function from a C4 model and a link's level, scope and
 | inter-layer | `product.feature.c4-architecture-diagrams`                                                                                            | `realizes`   | outbound  |
 | inter-layer | `motivation.requirement.architecture-reads-as-c4-diagrams`                                                                            | `satisfies`  | outbound  |
 | inter-layer | `ux.view.architecture-view`                                                                                                           | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.architecture-entry-step`                                                                                         | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.c4-export-c4-plant-uml-keeps-identifiers-valid-and-unique-and-quotes-safe`                                    | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-export-svg-escapes-the-text-it-draws`                                                                      | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-model-containment-leaves-unowned-components-unassigned-when-the-model-has-several-application-d0eced5c`    | `tests`      | inbound   |
@@ -1918,6 +1995,7 @@ data/c4/c4Link.ts: a pure function from a C4 model and a link's level, scope and
 | inter-layer | `product.feature.c4-plan-vs-as-built`                                                                                                 | `realizes`   | outbound  |
 | inter-layer | `motivation.requirement.plan-outcome-reads-as-architecture`                                                                           | `satisfies`  | outbound  |
 | inter-layer | `ux.view.architecture-view`                                                                                                           | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.changeset-overlay-step`                                                                                          | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.architecture-view-c4-diagrams-plan-vs-as-built-changeset-built-draws-the-plan-with-each-box-marked-2b95f6b0`  | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.architecture-view-c4-diagrams-plan-vs-as-built-changeset-built-the-compared-component-diagram-7d7d8a3a`       | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-plan-comparison-never-offers-to-compare-a-plan-with-an-as-built-changeset-that-isnt-its-own-69e914fd`      | `tests`      | inbound   |
@@ -1960,6 +2038,7 @@ data/c4/c4Views.ts: a pure function from the C4 model, a level (context, contain
 | inter-layer | `business.businessservice.architecture-model-visualization`                                                                           | `realizes`   | outbound  |
 | inter-layer | `product.feature.c4-architecture-diagrams`                                                                                            | `realizes`   | outbound  |
 | inter-layer | `ux.view.architecture-view`                                                                                                           | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.level-drill-down-step`                                                                                           | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.architecture-canvas-drills-from-a-container-into-its-components-and-back`                                     | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.architecture-canvas-opens-on-the-system-context-the-system-as-one-box-with-who-and-what-is-around-it`         | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.architecture-canvas-shows-the-default-container-when-the-components-level-has-no-scope`                       | `tests`      | inbound   |
@@ -2080,6 +2159,7 @@ Reads a changeset's base drift from the dr CLI's changeset endpoints (drift on G
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `business.businessservice.changeset-review`                                                                                     | `realizes`   | outbound  |
 | inter-layer | `motivation.requirement.drift-shows-before-apply`                                                                               | `satisfies`  | outbound  |
+| inter-layer | `navigation.flowstep.changeset-apply-step`                                                                                      | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-drift-folds-the-next-page-of-base-changes-into-what-is-shown`                                 | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-drift-keeps-the-details-overlaps-and-base-changes-dropping-malformed-entries`                 | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-drift-reads-a-missing-blocks-commit-deprecated-as-false-but-drops-a-non-boolean-one`          | `tests`      | inbound   |
@@ -2117,6 +2197,7 @@ Lays a changeset over the model (staged additions included), nets its ops in ord
 | inter-layer | `business.businessservice.changeset-review`                                                                                           | `realizes`   | outbound  |
 | inter-layer | `product.feature.changeset-impact-tab`                                                                                                | `realizes`   | outbound  |
 | inter-layer | `motivation.requirement.each-review-change-reads-on-its-own`                                                                          | `satisfies`  | outbound  |
+| inter-layer | `navigation.flowstep.impact-check-step`                                                                                               | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-impact-focus-finds-no-origin-for-an-element-the-model-and-the-changeset-lack`                       | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-impact-focus-reaches-from-the-focused-element-only-and-still-marks-every-change`                    | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-impact-focus-records-which-changes-touch-each-element`                                              | `tests`      | inbound   |
@@ -2166,6 +2247,7 @@ Lays a changeset over the model (staged additions included), nets its ops in ord
 | inter-layer | `business.businessservice.architecture-model-visualization`                                                                           | `realizes`   | outbound  |
 | inter-layer | `product.feature.c4-changeset-overlay`                                                                                                | `realizes`   | outbound  |
 | inter-layer | `ux.view.architecture-view`                                                                                                           | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.changeset-overlay-step`                                                                                          | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.diff-c4-changes-no-diagram-shows-counts-a-change-to-an-element-no-rule-places`                                | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.diff-c4-changes-no-diagram-shows-passes-on-what-the-overlay-could-not-place-or-netted-out`                    | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.diff-c4-element-statuses-added-with-the-parent-whose-parts-changed`                                           | `tests`      | inbound   |
@@ -2260,6 +2342,7 @@ Reads a changeset's purpose (plan, chat, bootstrap, reconcile, verification) and
 | inter-layer | `business.businessservice.changeset-review`                                                                                             | `realizes`   | outbound  |
 | inter-layer | `motivation.requirement.only-the-servers-allowed-moves-are-offered`                                                                     | `satisfies`  | outbound  |
 | inter-layer | `ux.view.changesets-view`                                                                                                               | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.changeset-inbox-step`                                                                                              | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-purpose-keeps-known-actions-drops-unknown-ones-and-reads-no-array-as-an-older-dr-cli`                 | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-purpose-offers-apply-and-discard-from-the-servers-actions-or-from-a-staged-status-on-an-older-dr-cli` | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-purpose-reads-a-known-purpose-and-ignores-an-unknown-one`                                             | `tests`      | inbound   |
@@ -2295,6 +2378,7 @@ Pure review model over a changeset: review items, groups, cancel-out pairs, effe
 | inter-layer | `motivation.requirement.each-review-change-reads-on-its-own`                                                                           | `satisfies`  | outbound  |
 | inter-layer | `business.businessprocess.changeset-review-flow`                                                                                       | `serves`     | outbound  |
 | inter-layer | `ux.view.apply-review`                                                                                                                 | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.change-review-step`                                                                                               | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.build-review-model-a-cascaded-change-needs-no-decision-of-its-own`                                             | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.build-review-model-cascades-a-dropped-add-to-its-links-and-updates-and-drops-only-the-explicit-seq-e16da9a7`   | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.build-review-model-counts-a-link-between-two-kept-deletes-once`                                                | `tests`      | inbound   |
@@ -2407,6 +2491,7 @@ ui/chatAnchor.ts: useChatAnchor(ref) lets a view register the area the DrBot pan
 | inter-layer | `ux.view.dr-bot-chat-drawer`                                                                                      | `serves`   | outbound  |
 | inter-layer | `ux.view.model-view`                                                                                              | `serves`   | outbound  |
 | inter-layer | `ux.view.schema-view`                                                                                             | `serves`   | outbound  |
+| inter-layer | `navigation.flowstep.dr-bot-open-step`                                                                            | `uses`     | inbound   |
 | inter-layer | `testing.testcasesketch.drbot-panel-steps-left-of-an-open-inspector-drawer-follows-the-drawer-when-it-is-resized` | `tests`    | inbound   |
 
 ### Chat Context Builder {#chat-context-builder}
@@ -2428,6 +2513,7 @@ Builds the &lt;viewer-context&gt; block (view, layer, selected element or change
 | Type        | Related Element                                                                                                                     | Predicate    | Direction |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `ux.view.dr-bot-chat-drawer`                                                                                                        | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.dr-bot-question-step`                                                                                          | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.build-chat-context-describes-a-schema-node-type-and-a-relationship`                                         | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.build-chat-context-describes-the-selected-changeset-in-the-changesets-view`                                 | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.build-chat-context-in-the-architecture-view-names-the-changeset-laid-over-the-diagram-how-it-is-0bfed332`   | `tests`      | inbound   |
@@ -2463,6 +2549,7 @@ ui/chatPanelLayout.ts: the pure placement rule for the floating DrBot panel. Giv
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------- |
 | inter-layer | `business.businessservice.ai-assisted-architecture-chat`                                                                              | `realizes` | outbound  |
 | inter-layer | `ux.view.dr-bot-chat-drawer`                                                                                                          | `serves`   | outbound  |
+| inter-layer | `navigation.flowstep.dr-bot-open-step`                                                                                                | `uses`     | inbound   |
 | inter-layer | `testing.testcasesketch.chat-panel-layout-597-fills-an-area-under-720px-and-hides-an-open-drawer`                                     | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.chat-panel-layout-597-leaves-240px-of-graph-and-fits-the-area-height`                                         | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.chat-panel-layout-597-sits-at-the-top-right-with-no-drawer`                                                   | `tests`    | inbound   |
@@ -2497,6 +2584,7 @@ DrBot chat over the central process's websocket: sends chat.send / chat.cancel /
 | inter-layer | `product.softwarecapability.model-chat`                                                                                               | `realizes`   | outbound  |
 | inter-layer | `motivation.requirement.keep-checkouts-apart-in-one-browser`                                                                          | `satisfies`  | outbound  |
 | inter-layer | `ux.view.dr-bot-chat-drawer`                                                                                                          | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.dr-bot-question-step`                                                                                            | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.chat-service-chat-error-sets-the-store-error-stops-streaming-and-appends-an-error-part`                       | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.chat-service-chat-response-chunk-appends-streamed-text-to-the-current-streaming-assistant-message`            | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.chat-service-chat-response-chunk-does-not-throw-when-no-streaming-message-exists-logs-a-warning-f9e38281`     | `tests`      | inbound   |
@@ -2573,6 +2661,9 @@ data/checkoutScope.ts: the current CheckoutRef (\{project, checkout\}) from chec
 | inter-layer | `data-model.objectschema.checkout-ref`                       | `accesses`   | outbound  |
 | inter-layer | `motivation.requirement.keep-checkouts-apart-in-one-browser` | `satisfies`  | outbound  |
 | inter-layer | `business.businessprocess.changeset-review-flow`             | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.checkout-choice-step`                   | `uses`       | inbound   |
+| inter-layer | `navigation.flowstep.checkout-link-step`                     | `uses`       | inbound   |
+| inter-layer | `navigation.flowstep.checkout-switch-step`                   | `uses`       | inbound   |
 | inter-layer | `navigation.route.checkout-shell-route`                      | `uses`       | inbound   |
 | intra-layer | `application.applicationfunction.checkout-store`             | `realizes`   | inbound   |
 | intra-layer | `application.applicationservice.commit-progress`             | `depends-on` | inbound   |
@@ -2603,6 +2694,7 @@ data/commitProgress.ts: toCommitProgress validates a changeset.commit.progress f
 | inter-layer | `data-model.objectschema.commit-progress`                                                                                             | `accesses`   | outbound  |
 | inter-layer | `product.feature.per-change-review`                                                                                                   | `realizes`   | outbound  |
 | inter-layer | `motivation.requirement.apply-shows-commit-progress`                                                                                  | `satisfies`  | outbound  |
+| inter-layer | `navigation.flowstep.changeset-apply-step`                                                                                            | `uses`       | inbound   |
 | inter-layer | `technology.technologyservice.web-socket-model-service`                                                                               | `serves`     | inbound   |
 | inter-layer | `testing.testcasesketch.merge-commit-progress-ignores-another-changeset-when-following-one`                                           | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.merge-commit-progress-never-moves-applied-backwards-within-a-phase-but-follows-a-new-phase-or-a-new-2f8c4e80` | `tests`      | inbound   |
@@ -2632,10 +2724,11 @@ data/c4/deploymentModel.ts and deploymentViews.ts: adapt the c4-deployment mappe
 
 #### Relationships
 
-| Type        | Related Element                         | Predicate  | Direction |
-| ----------- | --------------------------------------- | ---------- | --------- |
-| inter-layer | `product.feature.c4-deployment-diagram` | `realizes` | outbound  |
-| inter-layer | `ux.view.architecture-view`             | `serves`   | outbound  |
+| Type        | Related Element                               | Predicate  | Direction |
+| ----------- | --------------------------------------------- | ---------- | --------- |
+| inter-layer | `product.feature.c4-deployment-diagram`       | `realizes` | outbound  |
+| inter-layer | `ux.view.architecture-view`                   | `serves`   | outbound  |
+| inter-layer | `navigation.flowstep.deployment-reading-step` | `uses`     | inbound   |
 
 ### Error Tracker {#error-tracker}
 
@@ -2913,6 +3006,7 @@ Whole-model heimdall-ui layered index and the inspector's followed-across-layers
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `product.feature.cross-layer-follow`                                                                                                  | `realizes`   | outbound  |
 | inter-layer | `ux.view.inspector-drawer`                                                                                                            | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.inspector-reading-step`                                                                                          | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.build-model-layered-index-indexes-every-element-in-the-dr-layers-in-spec-order`                               | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.build-model-layered-index-resolves-every-link-endpoint-uuid-or-dotted-id-no-dangling-edges`                   | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.element-reach-by-layer-counts-every-reached-element-once-per-layer-in-layer-order`                            | `tests`      | inbound   |
@@ -3041,6 +3135,7 @@ Pure transforms of the /api/model payload into per-layer Heimdall GraphCanvas vi
 | inter-layer | `ux.view.inspector-drawer`                                                                                                           | `serves`     | outbound  |
 | inter-layer | `ux.view.model-view`                                                                                                                 | `serves`     | outbound  |
 | inter-layer | `ux.view.schema-view`                                                                                                                | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.model-entry-step`                                                                                               | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.build-model-index-445-link-resolution-regression-exercises-both-endpoint-forms-links-reference-a4b0d394`     | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.build-model-index-445-link-resolution-regression-has-zero-dotted-id-collisions-across-the-model`             | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.build-model-index-445-link-resolution-regression-indexes-every-node-under-both-its-uuid-and-its-cb640c5b`    | `tests`      | inbound   |
@@ -3158,6 +3253,7 @@ Pure transform for the nav tree: a layer's model elements grouped by node type, 
 | Type        | Related Element                                                                                                                    | Predicate    | Direction |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `product.feature.nav-tree-type-groups`                                                                                             | `realizes`   | outbound  |
+| inter-layer | `navigation.flowstep.element-selection-step`                                                                                       | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-groups-puts-staged-changesets-in-open-and-every-other-status-in-closed`                          | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.nav-tree-groups-groups-a-layers-elements-by-type-with-counts-sorted`                                       | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.nav-tree-groups-keys-a-group-by-the-spec-node-id-of-its-type`                                              | `tests`      | inbound   |
@@ -3184,6 +3280,7 @@ The one-hop neighborhood graph of a model element or spec node type shown on its
 
 | Type        | Related Element                                                                                                                   | Predicate    | Direction |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `navigation.flowstep.element-page-step`                                                                                           | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.model-element-neighborhood-graph-center-element-appears-exactly-once-even-with-self-referential-8e12388b` | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.model-element-neighborhood-graph-creates-edges-for-each-incoming-relationship`                            | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.model-element-neighborhood-graph-creates-edges-for-each-outgoing-relationship`                            | `tests`      | inbound   |
@@ -3284,6 +3381,7 @@ Builds the page view's records (header, breadcrumb, summary, markdown descriptio
 | Type        | Related Element                                                                                                                       | Predicate    | Direction |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `product.feature.page-view`                                                                                                           | `realizes`   | outbound  |
+| inter-layer | `navigation.flowstep.element-page-step`                                                                                               | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.layer-page-data-builds-the-header-crumbs-summary-description-from-real-spec-model-data`                       | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.layer-page-data-carries-the-4-stats-in-node-types-relationships-elements-layer-order`                         | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.layer-page-data-cross-layer-references-predicate-cells-carry-no-edge-info-every-row-here-is-cross-2930a453`   | `tests`      | inbound   |
@@ -3395,6 +3493,7 @@ Derives a selected element's inbound/outbound relationship links (including cros
 | Type        | Related Element                                                                                                               | Predicate    | Direction |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `ux.view.inspector-drawer`                                                                                                    | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.inspector-reading-step`                                                                                  | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.metadata-for-element-curates-a-fixed-properties-set-layer-type-provenance-source-no-attribute-spread` | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.metadata-for-element-defaults-provenance-to-authored-and-omits-source-when-no-reference`              | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.metadata-for-element-falls-back-to-the-file-path-when-a-location-has-only-a-file`                     | `tests`      | inbound   |
@@ -3431,6 +3530,7 @@ Pure, React-free search over the loaded /api/model elements and /api/spec node t
 | inter-layer | `product.feature.topbar-search`                                                                                                | `realizes`   | outbound  |
 | inter-layer | `motivation.requirement.find-anything-by-name`                                                                                 | `satisfies`  | outbound  |
 | inter-layer | `ux.view.topbar-search`                                                                                                        | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.element-selection-step`                                                                                   | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.search-index-groups-results-by-layer-in-spec-order-and-caps-them`                                      | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.search-index-ignores-case-and-extra-spaces-and-returns-nothing-for-a-blank-query`                      | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.search-index-offers-fuzzy-matches-only-when-few-names-match-better`                                    | `tests`      | inbound   |
@@ -3492,6 +3592,7 @@ Turns /api/spec into per-layer node-type graphs, attribute rows and relationship
 | inter-layer | `ux.view.inspector-drawer`                                                                                                            | `serves`     | outbound  |
 | inter-layer | `ux.view.model-view`                                                                                                                  | `serves`     | outbound  |
 | inter-layer | `ux.view.schema-view`                                                                                                                 | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.schema-lookup-step`                                                                                              | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.card-short-card-shortj-j`                                                                                     | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.edges-for-layer-edge-count-intra-rel-count-minus-self-loops`                                                  | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.edges-for-layer-includes-only-intra-layer-relationships-source-layer-dest-layer-slug`                         | `tests`      | inbound   |
@@ -3610,6 +3711,7 @@ React Query hooks for annotation CRUD and replies, scoped to the checkout and, f
 | inter-layer | `api.operation.post-api-projects-project-checkouts-checkout-annotations`                                                             | `references` | inbound   |
 | inter-layer | `business.businessservice.model-annotation`                                                                                          | `realizes`   | outbound  |
 | inter-layer | `product.softwarecapability.model-annotation`                                                                                        | `realizes`   | outbound  |
+| inter-layer | `navigation.flowstep.inspector-reading-step`                                                                                         | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.annotations-mutations-invalidate-refetch-create-adds-an-annotation-and-the-element-list-refetches-2bad9889`  | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.annotations-mutations-invalidate-refetch-delete-removes-an-annotation-and-the-list-refetches-cdc2828e`       | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.annotations-mutations-invalidate-refetch-patch-updates-content-resolved-and-the-list-reflects-it-accf90b4`   | `tests`      | inbound   |
@@ -3653,6 +3755,7 @@ data/c4/useC4Model.ts: the loaded model as a C4 model, built once per /api/model
 | inter-layer | `business.businessservice.architecture-model-visualization`                                                                          | `realizes`   | outbound  |
 | inter-layer | `product.feature.c4-architecture-diagrams`                                                                                           | `realizes`   | outbound  |
 | inter-layer | `ux.view.architecture-view`                                                                                                          | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.architecture-entry-step`                                                                                        | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.architecture-canvas-opens-on-the-system-context-the-system-as-one-box-with-who-and-what-is-around-it`        | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.c4-changeset-overlay-applied-changeset-shown-reverted-opens-no-model-view-link-from-a-box-whose-c399f26f`    | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.comparison-model-the-model-a-comparison-is-drawn-on-applies-a-staged-plan-then-lays-a-staged-as-c4277a89`    | `tests`      | inbound   |
@@ -3691,6 +3794,7 @@ Per-change verdicts (keep, drop, ask) through PUT /api/changesets/:id/review, op
 | inter-layer | `business.businessservice.changeset-review`                                                | `realizes`   | outbound  |
 | inter-layer | `product.feature.per-change-review`                                                        | `realizes`   | outbound  |
 | inter-layer | `motivation.requirement.each-review-change-reads-on-its-own`                               | `satisfies`  | outbound  |
+| inter-layer | `navigation.flowstep.change-review-step`                                                   | `uses`       | inbound   |
 | intra-layer | `application.applicationfunction.local-review-store`                                       | `realizes`   | inbound   |
 | intra-layer | `application.applicationservice.changeset-review-model`                                    | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.generated-api-client`                                      | `depends-on` | outbound  |
@@ -3726,6 +3830,8 @@ React Query hooks over GET /api/changesets and /api/changesets/:id (with each ch
 | inter-layer | `motivation.requirement.writing-in-progress-shows-before-apply`                                                           | `satisfies`  | outbound  |
 | inter-layer | `business.businessprocess.changeset-review-flow`                                                                          | `serves`     | outbound  |
 | inter-layer | `ux.view.changesets-view`                                                                                                 | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.changeset-inbox-step`                                                                                | `uses`       | inbound   |
+| inter-layer | `navigation.flowstep.cli-link-step`                                                                                       | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.a-page-load-asks-for-projects-checkouts-and-changesets-once-however-many-components-read-them`    | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-action-error-message-falls-back-to-the-raw-body-then-the-error-message`                 | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.changeset-action-error-message-returns-the-servers-error-message`                                 | `tests`      | inbound   |
@@ -3834,6 +3940,9 @@ React Query hook over GET /api/model, deriving the model graph index; useLiveMod
 | inter-layer | `ux.view.architecture-view`                                                                                                  | `serves`     | outbound  |
 | inter-layer | `ux.view.inspector-drawer`                                                                                                   | `serves`     | outbound  |
 | inter-layer | `ux.view.topbar-search`                                                                                                      | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.cli-link-step`                                                                                          | `uses`       | inbound   |
+| inter-layer | `navigation.flowstep.model-entry-step`                                                                                       | `uses`       | inbound   |
+| inter-layer | `navigation.flowstep.post-auth-model-entry-step`                                                                             | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.use-changeset-detail-hook-is-disabled-no-fetch-until-an-id-is-provided`                              | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.use-changeset-detail-hook-maps-stats-change-rows-when-an-id-is-provided`                             | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.use-live-model-updates-refetches-the-model-and-changesets-when-the-server-announces-a-model-change`  | `tests`      | inbound   |
@@ -3877,6 +3986,8 @@ data/useProjects.ts: React Query hooks over GET /api/projects and GET /api/proje
 | inter-layer | `api.operation.get-api-projects-project-checkouts`                                                | `references` | inbound   |
 | inter-layer | `api.operation.get-api-projects`                                                                  | `references` | inbound   |
 | inter-layer | `ux.view.checkout-picker-view`                                                                    | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.checkout-switch-step`                                                        | `uses`       | inbound   |
+| inter-layer | `navigation.flowstep.picker-entry-step`                                                           | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.to-projects-finds-the-farms-only-present-checkout`                        | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.to-projects-keeps-well-formed-projects-and-checkouts-main-checkout-first` | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.to-projects-reads-a-server-without-the-project-routes-as-unsupported`     | `tests`      | inbound   |
@@ -3906,6 +4017,9 @@ React Query hook over GET /api/spec: per-layer node schemas and relationship sch
 | inter-layer | `ux.view.model-view`                                                                                                                  | `serves`     | outbound  |
 | inter-layer | `ux.view.schema-view`                                                                                                                 | `serves`     | outbound  |
 | inter-layer | `ux.view.topbar-search`                                                                                                               | `serves`     | outbound  |
+| inter-layer | `navigation.flowstep.model-entry-step`                                                                                                | `uses`       | inbound   |
+| inter-layer | `navigation.flowstep.post-auth-model-entry-step`                                                                                      | `uses`       | inbound   |
+| inter-layer | `navigation.flowstep.schema-lookup-step`                                                                                              | `uses`       | inbound   |
 | inter-layer | `testing.testcasesketch.server-versions-reads-the-spec-version-from-the-spec-manifest-not-the-responses-version`                      | `tests`      | inbound   |
 | inter-layer | `testing.testcasesketch.use-spec-maps-the-api-spec-fixture-derives-per-layer-node-type-info-from-node-schemas-keys-plus-the-f2c5a9ff` | `tests`      | inbound   |
 | inter-layer | `testing.testcoveragetarget.cross-component-integration-test-coverage`                                                                | `covers`     | inbound   |
@@ -4107,4 +4221,4 @@ Manages the persistent WebSocket connection to the DR CLI's central process (/ws
 
 ---
 
-Generated: 2026-12-05T13:39:02.122Z | Model Version: 0.1.0
+Generated: 2026-12-07T20:34:23.676Z | Model Version: 0.1.0
