@@ -1,0 +1,16 @@
+id: changeset-1796675383636-xl8uhjkrj
+name: viewer-deployment-and-flows
+description: |-
+  Model how the viewer is run, and bring its navigation flows up to date with the code (#701).
+
+  **Deployment** (spec 0.19.0 technology.node: nodeType, environment, zone, instanceCount; composes nests, serves places the viewer application component): four environments - development (Vite dev server proxying to dr serve), ci (the Playwright E2E run: dr serve serving the built bundle), release (the GitHub Release the dr CLI's build downloads the bundle from) and production (the installed dr CLI's dr serve serving its bundled copy on a user's workstation). The Deployment view shows the Embedded Viewer SPA as a container instance on each host that serves it.
+
+  **Flows** (navigation flows, not call cascades): open a checkout from a dr link (repaired), pick a checkout, explore the model, review a changeset, read the architecture, ask DrBot. Each step navigates to its route and uses the application services behind the view it opens, which is what the Dynamic mapping reads.
+
+  **Done when** the Deployment view renders the nodes in the running viewer, dr validate adds no errors, and the as-built extraction accounts for the diff.
+created: 2026-12-07T20:29:43.655Z
+status: committed
+baseSnapshot: v2:sha256:ebe5018e8884f1ffc9797785273a59e9118efc4b03528e4e217f45fbf8051c26
+origin:
+  kind: cli
+purpose: plan

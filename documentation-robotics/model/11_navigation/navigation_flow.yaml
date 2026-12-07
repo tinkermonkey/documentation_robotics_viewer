@@ -5,7 +5,7 @@ navigation.navigationflow.authentication-to-model-flow:
   type: navigationflow
   layer_id: navigation
   name: Authentication to Model Flow
-  description: "From a dr CLI link to the checkout it names: the token is taken from the fragment (main.tsx), then the checkout route opens the Model view, the changeset or the element the link names; a bare /#/ opens the checkout picker."
+  description: "From a dr CLI link to the checkout it names: the token is taken from the fragment (main.tsx), the checkout link is read and replaced with the checkout's Model view, or the changeset or element a link form names; a bare /#/ opens the checkout picker (see Pick a Checkout Flow)."
   source_reference:
     provenance: manual
     locations:
@@ -13,4 +13,89 @@ navigation.navigationflow.authentication-to-model-flow:
   metadata:
     created_at: 2026-03-20T13:25:56.005Z
     updated_at: 2026-03-20T13:25:56.005Z
+    version: 1
+navigation.navigationflow.pick-a-checkout-flow:
+  id: 4db77603-ed88-4195-b593-d109a29f6905
+  path: navigation.navigationflow.pick-a-checkout-flow
+  spec_node_id: navigation.navigationflow
+  type: navigationflow
+  layer_id: navigation
+  name: Pick a Checkout Flow
+  description: "From no checkout to one: a bare /#/ (or an old unscoped /#/:section/:view link) opens the checkout picker, which lists the farm's projects and checkouts and carries the old link's page over to the one chosen; the topbar's checkout switcher changes checkout from inside the shell. A farm with one checkout opens it directly."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/CheckoutPicker.tsx
+        symbol: CheckoutPickerPage
+  metadata:
+    created_at: 2026-12-07T20:32:02.943Z
+    updated_at: 2026-12-07T20:32:02.943Z
+    version: 1
+navigation.navigationflow.explore-the-model-flow:
+  id: 879241f7-15a5-4d9a-9b1e-b9d4e71b294d
+  path: navigation.navigationflow.explore-the-model-flow
+  spec_node_id: navigation.navigationflow
+  type: navigationflow
+  layer_id: navigation
+  name: Explore the Model Flow
+  description: "Reading the model: open the Model view, choose an element (nav tree layer, node type, element; or topbar search), read it in the Inspector, open its page and follow its neighbours, and look its type up in the Schema view. Each move writes the URL (?layer, ?node, ?edge), so a link, reload or Back restores it."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/AppShell.tsx
+        symbol: AppShell
+  metadata:
+    created_at: 2026-12-07T20:32:09.766Z
+    updated_at: 2026-12-07T20:32:09.766Z
+    version: 1
+navigation.navigationflow.review-a-changeset-flow:
+  id: 671e9b2d-e6a0-4bb7-b190-f1ef5564c039
+  path: navigation.navigationflow.review-a-changeset-flow
+  spec_node_id: navigation.navigationflow
+  type: navigationflow
+  layer_id: navigation
+  name: Review a Changeset Flow
+  description: "The user workflow Review a Staged Changeset as navigation: open a changeset from the Changesets inbox, decide each change, check the reach of what was kept in the Impact tab, and apply the kept changes."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ChangesetCanvas.tsx
+        symbol: ChangesetCanvas
+  metadata:
+    created_at: 2026-12-07T20:32:24.468Z
+    updated_at: 2026-12-07T20:32:24.468Z
+    version: 1
+navigation.navigationflow.read-the-architecture-flow:
+  id: b7cd8bfd-e1fd-403f-bc29-a697ec0173d2
+  path: navigation.navigationflow.read-the-architecture-flow
+  spec_node_id: navigation.navigationflow
+  type: navigationflow
+  layer_id: navigation
+  name: Read the Architecture Flow
+  description: "Reading the model as C4: open the Architecture view at System Context, drill down through Container and Component, read the Deployment level one environment at a time, lay a changeset over the diagrams, and export what is drawn. The level, scope and selected box are in the URL (?level, ?scope, ?node)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ArchitectureCanvas.tsx
+        symbol: ArchitectureCanvas
+  metadata:
+    created_at: 2026-12-07T20:32:38.531Z
+    updated_at: 2026-12-07T20:32:38.531Z
+    version: 1
+navigation.navigationflow.ask-dr-bot-flow:
+  id: d727d068-6fff-48fc-a602-8e2178cde992
+  path: navigation.navigationflow.ask-dr-bot-flow
+  spec_node_id: navigation.navigationflow
+  type: navigationflow
+  layer_id: navigation
+  name: Ask DrBot Flow
+  description: "Asking DrBot, the model's chat agent, from any view of a checkout: open the panel from the topbar, then ask. The panel is a drawer over the view (not a route); its thread lives in the chat store, so it survives closing and a change of view."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ChatDrawer.tsx
+        symbol: ChatDrawer
+  metadata:
+    created_at: 2026-12-07T20:32:53.039Z
+    updated_at: 2026-12-07T20:32:53.039Z
     version: 1

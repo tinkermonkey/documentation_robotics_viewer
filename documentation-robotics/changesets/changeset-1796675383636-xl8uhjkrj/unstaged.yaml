@@ -1,0 +1,59 @@
+- sequence: 0
+  removedAt: 2
+  change:
+    type: add
+    elementId: technology.node.developer-workstation
+    layerName: technology
+    after:
+      id: 5945cdc7-e2ff-4550-b7e0-8fdc5928c4ed
+      path: technology.node.developer-workstation
+      spec_node_id: technology.node
+      type: node
+      layer_id: technology
+      name: Developer Workstation
+      description: "A developer's computer running the viewer from source: the Vite dev server for the viewer's own work and a dr serve for the data. Environment: development."
+      attributes:
+        nodeType: physical-server
+        environment: development
+        zone: developer machine
+        instanceCount: 1
+      source_reference:
+        provenance: manual
+        locations:
+          - file: package.json
+      metadata:
+        created_at: 2026-12-07T20:29:49.510Z
+        updated_at: 2026-12-07T20:29:49.510Z
+        version: 1
+    timestamp: 2026-12-07T20:29:49.521Z
+  rewritten: true
+
+- sequence: 95
+  removedAt: 164
+  change:
+    type: add
+    elementId: navigation.flowstep.changeset-apply-step
+    layerName: navigation
+    after:
+      id: 3ee60cf9-9d6b-4923-8fce-be24c02aefdc
+      path: navigation.flowstep.changeset-apply-step
+      spec_node_id: navigation.flowstep
+      type: flowstep
+      layer_id: navigation
+      name: Changeset Apply Step
+      description: "Fourth step: the Apply review lists what lands and what is left out, with drift against the model and overlaps; confirming commits the kept changes (POST /api/changesets/{id}/commit) and shows the commit's progress."
+      attributes:
+        sequence: 4
+        route: checkout-shell-route
+      source_reference:
+        provenance: manual
+        locations:
+          - file: src/apps/embedded/ui/ApplyReview.tsx
+            symbol: ApplyReview
+      metadata:
+        created_at: 2026-12-07T20:32:25.903Z
+        updated_at: 2026-12-07T20:32:25.903Z
+        version: 1
+    timestamp: 2026-12-07T20:32:25.924Z
+  rewritten: true
+

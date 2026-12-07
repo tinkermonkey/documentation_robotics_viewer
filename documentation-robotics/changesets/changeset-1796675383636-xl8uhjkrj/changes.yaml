@@ -1,0 +1,2572 @@
+- type: add
+  elementId: technology.node.developer-workstation
+  layerName: technology
+  after:
+    id: 5945cdc7-e2ff-4550-b7e0-8fdc5928c4ed
+    path: technology.node.developer-workstation
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: Developer Workstation
+    description: "A developer's computer running the viewer from source: the Vite dev server beside a dr serve that supplies the data. Environment: development."
+    attributes:
+      nodeType: physical-server
+      environment: development
+      zone: developer machine
+      instanceCount: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: package.json
+    metadata:
+      created_at: 2026-12-07T20:29:49.510Z
+      updated_at: 2026-12-07T20:29:49.510Z
+      version: 1
+  timestamp: 2026-12-07T20:30:41.487Z
+  sequenceNumber: 0
+
+- type: update
+  elementId: technology.node.vite-dev-server
+  layerName: technology
+  before:
+    id: dce99b19-09af-41db-916c-64ff61e4d22f
+    path: technology.node.vite-dev-server
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: Vite Dev Server
+    description: Development HTTP server node running on port 3001; spawned by Vite with HMR, hosts the embedded app during local development and E2E testing
+    attributes:
+      nodeType: container
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: vite.config.embedded.ts
+    metadata: &a2
+      created_at: 2026-03-20T12:37:51.369Z
+      updated_at: 2026-03-20T12:37:51.369Z
+      version: 1
+  after:
+    id: dce99b19-09af-41db-916c-64ff61e4d22f
+    path: technology.node.vite-dev-server
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: Vite Dev Server
+    description: "The Vite dev server, started by npm run dev on port 3001 (strictPort): serves the viewer from source with hot reload and proxies /api, /health and /ws to a dr serve (DR_API_URL and DR_WS_URL, default localhost:8080). The page is opened with the token from the link dr prints. A host process, so nodeType container (the spec has no process type)."
+    attributes:
+      nodeType: container
+      environment: development
+      zone: developer machine
+      instanceCount: 1
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-07T20:30:41.047Z
+  sequenceNumber: 1
+
+- type: add
+  elementId: technology.node.dr-serve-development
+  layerName: technology
+  after:
+    id: f5b458e6-d338-428a-ac18-f25663c71511
+    path: technology.node.dr-serve-development
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: dr serve (development)
+    description: "The dr CLI's central process (dr serve --foreground, default port 8080) that a developer runs beside the Vite dev server: the data API and WebSocket for every project and checkout of the farm, behind one token. It does not serve the viewer in this environment; the Vite dev server does. A host process, so nodeType container."
+    attributes:
+      nodeType: container
+      environment: development
+      zone: developer machine
+      instanceCount: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: README.md
+    metadata:
+      created_at: 2026-12-07T20:30:41.764Z
+      updated_at: 2026-12-07T20:30:41.764Z
+      version: 1
+  timestamp: 2026-12-07T20:30:41.776Z
+  sequenceNumber: 3
+
+- type: add
+  elementId: technology.node.user-workstation
+  layerName: technology
+  after:
+    id: 2b9b14a0-dd40-4937-b90d-0563e01fc390
+    path: technology.node.user-workstation
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: User Workstation
+    description: "A user's computer with the dr CLI installed. The CLI package carries a copy of the viewer bundle (its build downloads dr-viewer-bundle-<version>.zip from the viewer's GitHub Release into src/viewer, then copies it to dist/viewer), so dr serve serves the viewer with no viewer checkout. Environment: production."
+    attributes:
+      nodeType: physical-server
+      environment: production
+      zone: user machine
+      instanceCount: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: README.md
+    metadata:
+      created_at: 2026-12-07T20:30:42.062Z
+      updated_at: 2026-12-07T20:30:42.062Z
+      version: 1
+  timestamp: 2026-12-07T20:30:42.073Z
+  sequenceNumber: 4
+
+- type: add
+  elementId: technology.node.dr-serve-installed-cli
+  layerName: technology
+  after:
+    id: f0eccf5e-c486-4173-9f79-c7abc638d120
+    path: technology.node.dr-serve-installed-cli
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: dr serve (installed CLI)
+    description: "The dr CLI's central process (dr serve, or the one dr visualize starts; default port 8080) on a user's workstation: serves the bundled viewer and the data API and WebSocket for every project and checkout of the user's farm, behind one token (the viewer's pages carry it in the URL fragment). --viewer-path serves a bundle from another directory, such as a local npm run build. A host process, so nodeType container."
+    attributes:
+      nodeType: container
+      environment: production
+      zone: user machine
+      instanceCount: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: README.md
+    metadata:
+      created_at: 2026-12-07T20:30:42.358Z
+      updated_at: 2026-12-07T20:30:42.358Z
+      version: 1
+  timestamp: 2026-12-07T20:30:42.369Z
+  sequenceNumber: 5
+
+- type: add
+  elementId: technology.node.git-hub-actions-runner
+  layerName: technology
+  after:
+    id: 460ef010-0a72-489c-9d23-77a80d06b52a
+    path: technology.node.git-hub-actions-runner
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: GitHub Actions Runner
+    description: "The GitHub-hosted runner (ubuntu-24.04 for the Playwright E2E job, ubuntu-latest for the others) that type-checks, runs Vitest, builds the bundle and runs the E2E suite on every push and pull request, and on a v* tag zips dr-viewer-bundle and publishes the GitHub Release. Environment: ci."
+    attributes:
+      nodeType: virtual-machine
+      environment: ci
+      zone: GitHub-hosted runner
+      instanceCount: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: .github/workflows/test.yml
+    metadata:
+      created_at: 2026-12-07T20:30:42.653Z
+      updated_at: 2026-12-07T20:30:42.653Z
+      version: 1
+  timestamp: 2026-12-07T20:30:42.664Z
+  sequenceNumber: 6
+
+- type: add
+  elementId: technology.node.dr-serve-e2e
+  layerName: technology
+  after:
+    id: 14df0a8c-bfd4-4066-b8bd-3deea2258838
+    path: technology.node.dr-serve-e2e
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: dr serve (E2E)
+    description: "The dr serve that scripts/e2e-server.sh starts for the Playwright suite: port 8099, a scratch farm whose one project is a clone of the committed model, --state-dir and --token-file so it is isolated from any other dr process, serving dist/embedded/dr-viewer-bundle through --viewer-path. Stopped, and its scratch farm removed, when Playwright ends. A host process, so nodeType container."
+    attributes:
+      nodeType: container
+      environment: ci
+      zone: GitHub-hosted runner
+      instanceCount: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: scripts/e2e-server.sh
+    metadata:
+      created_at: 2026-12-07T20:30:42.945Z
+      updated_at: 2026-12-07T20:30:42.945Z
+      version: 1
+  timestamp: 2026-12-07T20:30:42.957Z
+  sequenceNumber: 7
+
+- type: add
+  elementId: technology.node.git-hub-releases
+  layerName: technology
+  after:
+    id: 2cf3505b-c1ce-4ebd-9518-78d37619b4e8
+    path: technology.node.git-hub-releases
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: GitHub Releases
+    description: "Where the tag-triggered CI job publishes dr-viewer-bundle-<version>.zip (softprops/action-gh-release), and where the dr CLI's build downloads the bundle it ships (scripts/download-viewer.sh in documentation_robotics). The only hosting the repository publishes to; the viewer has no web deployment of its own. Environment: release."
+    attributes:
+      nodeType: network-infrastructure
+      environment: release
+      zone: github.com
+    source_reference:
+      provenance: manual
+      locations:
+        - file: .github/workflows/ci.yml
+    metadata:
+      created_at: 2026-12-07T20:30:43.239Z
+      updated_at: 2026-12-07T20:30:43.239Z
+      version: 1
+  timestamp: 2026-12-07T20:30:43.251Z
+  sequenceNumber: 8
+
+- type: add
+  elementId: technology.path.vite-proxy-path
+  layerName: technology
+  after:
+    id: 9f8b3a68-bf36-4276-9f17-fcf1d633b161
+    path: technology.path.vite-proxy-path
+    spec_node_id: technology.path
+    type: path
+    layer_id: technology
+    name: Vite Proxy Path
+    description: "The Vite dev server's proxy (server.proxy in vite.config.embedded.ts): /api and /health over HTTP and /ws over WebSocket, from port 3001 to the dr serve at DR_API_URL / DR_WS_URL."
+    attributes:
+      pathType: point-to-point
+      protocol: http
+    source_reference:
+      provenance: manual
+      locations:
+        - file: vite.config.embedded.ts
+    metadata:
+      created_at: 2026-12-07T20:30:43.589Z
+      updated_at: 2026-12-07T20:30:43.589Z
+      version: 1
+  timestamp: 2026-12-07T20:30:43.602Z
+  sequenceNumber: 9
+
+- type: add
+  elementId: technology.path.release-publish-path
+  layerName: technology
+  after:
+    id: 4c533e30-c04d-49b8-a172-09b61f4f6d09
+    path: technology.path.release-publish-path
+    spec_node_id: technology.path
+    type: path
+    layer_id: technology
+    name: Release Publish Path
+    description: The CI job's upload of the bundle zip to the GitHub Release (HTTPS, with GITHUB_TOKEN).
+    attributes:
+      pathType: point-to-point
+      protocol: https
+    source_reference:
+      provenance: manual
+      locations:
+        - file: .github/workflows/ci.yml
+    metadata:
+      created_at: 2026-12-07T20:30:43.886Z
+      updated_at: 2026-12-07T20:30:43.886Z
+      version: 1
+  timestamp: 2026-12-07T20:30:43.898Z
+  sequenceNumber: 10
+
+- type: add
+  elementId: application.applicationcomponent.embedded-viewer-spa
+  layerName: application
+  after:
+    id: 1354dcc6-8559-463d-8c99-8dcaf5ebb999
+    path: application.applicationcomponent.embedded-viewer-spa
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Embedded Viewer SPA
+    description: "The viewer as deployed: the static bundle (index.html, hashed JS and CSS, fonts and licences, manifest.json) that dr serve or the Vite dev server serves and a browser runs. It reads its data from the dr serve that served it (REST and WebSocket, same origin; through the Vite proxy in development), so it is deployed wherever a dr serve is. Placed on each node that serves it."
+    attributes:
+      type: internal
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/main.tsx
+    metadata:
+      created_at: 2026-12-07T20:30:44.193Z
+      updated_at: 2026-12-07T20:30:44.193Z
+      version: 1
+  timestamp: 2026-12-07T20:30:44.206Z
+  sequenceNumber: 11
+
+- type: relationship-add
+  elementId: technology.node.developer-workstation::composes::technology.node.vite-dev-server
+  layerName: technology
+  after:
+    source: technology.node.developer-workstation
+    target: technology.node.vite-dev-server
+    predicate: composes
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:30:44.683Z
+  sequenceNumber: 12
+
+- type: relationship-add
+  elementId: technology.node.developer-workstation::composes::technology.node.dr-serve-development
+  layerName: technology
+  after:
+    source: technology.node.developer-workstation
+    target: technology.node.dr-serve-development
+    predicate: composes
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:30:45.161Z
+  sequenceNumber: 13
+
+- type: relationship-add
+  elementId: technology.node.user-workstation::composes::technology.node.dr-serve-installed-cli
+  layerName: technology
+  after:
+    source: technology.node.user-workstation
+    target: technology.node.dr-serve-installed-cli
+    predicate: composes
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:30:45.637Z
+  sequenceNumber: 14
+
+- type: relationship-add
+  elementId: technology.node.vite-dev-server::serves::application.applicationcomponent.embedded-viewer-spa
+  layerName: technology
+  after:
+    source: technology.node.vite-dev-server
+    target: application.applicationcomponent.embedded-viewer-spa
+    predicate: serves
+    layer: technology
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:30:46.570Z
+  sequenceNumber: 15
+
+- type: relationship-add
+  elementId: technology.node.dr-serve-installed-cli::serves::application.applicationcomponent.embedded-viewer-spa
+  layerName: technology
+  after:
+    source: technology.node.dr-serve-installed-cli
+    target: application.applicationcomponent.embedded-viewer-spa
+    predicate: serves
+    layer: technology
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:30:47.058Z
+  sequenceNumber: 16
+
+- type: relationship-add
+  elementId: technology.node.dr-serve-installed-cli::composes::technology.artifact.embedded-app-bundle
+  layerName: technology
+  after:
+    source: technology.node.dr-serve-installed-cli
+    target: technology.artifact.embedded-app-bundle
+    predicate: composes
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:30:47.992Z
+  sequenceNumber: 17
+
+- type: relationship-add
+  elementId: application.applicationcomponent.embedded-viewer-spa::depends-on::technology.artifact.embedded-app-bundle
+  layerName: application
+  after:
+    source: application.applicationcomponent.embedded-viewer-spa
+    target: technology.artifact.embedded-app-bundle
+    predicate: depends-on
+    layer: application
+    targetLayer: technology
+    category: structural
+  timestamp: 2026-12-07T20:30:49.395Z
+  sequenceNumber: 18
+
+- type: relationship-add
+  elementId: ux.uxapplication.embedded-architecture-viewer::aggregates::application.applicationcomponent.embedded-viewer-spa
+  layerName: ux
+  after:
+    source: ux.uxapplication.embedded-architecture-viewer
+    target: application.applicationcomponent.embedded-viewer-spa
+    predicate: aggregates
+    layer: ux
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:30:49.928Z
+  sequenceNumber: 19
+
+- type: relationship-add
+  elementId: technology.node.dr-serve-development::realizes::technology.technologyservice.dr-cli-rest-server
+  layerName: technology
+  after:
+    source: technology.node.dr-serve-development
+    target: technology.technologyservice.dr-cli-rest-server
+    predicate: realizes
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:30:50.409Z
+  sequenceNumber: 20
+
+- type: relationship-add
+  elementId: technology.node.dr-serve-development::realizes::technology.technologyservice.web-socket-model-service
+  layerName: technology
+  after:
+    source: technology.node.dr-serve-development
+    target: technology.technologyservice.web-socket-model-service
+    predicate: realizes
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:30:50.892Z
+  sequenceNumber: 21
+
+- type: relationship-add
+  elementId: technology.node.dr-serve-installed-cli::realizes::technology.technologyservice.dr-cli-rest-server
+  layerName: technology
+  after:
+    source: technology.node.dr-serve-installed-cli
+    target: technology.technologyservice.dr-cli-rest-server
+    predicate: realizes
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:30:51.394Z
+  sequenceNumber: 22
+
+- type: relationship-add
+  elementId: technology.node.dr-serve-installed-cli::realizes::technology.technologyservice.web-socket-model-service
+  layerName: technology
+  after:
+    source: technology.node.dr-serve-installed-cli
+    target: technology.technologyservice.web-socket-model-service
+    predicate: realizes
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:30:51.869Z
+  sequenceNumber: 23
+
+- type: relationship-add
+  elementId: technology.path.vite-proxy-path::connects::technology.node.vite-dev-server
+  layerName: technology
+  after:
+    source: technology.path.vite-proxy-path
+    target: technology.node.vite-dev-server
+    predicate: connects
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:30:53.285Z
+  sequenceNumber: 24
+
+- type: relationship-add
+  elementId: technology.path.vite-proxy-path::connects::technology.node.dr-serve-development
+  layerName: technology
+  after:
+    source: technology.path.vite-proxy-path
+    target: technology.node.dr-serve-development
+    predicate: connects
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:30:53.769Z
+  sequenceNumber: 25
+
+- type: relationship-add
+  elementId: technology.node.git-hub-actions-runner::composes::technology.node.dr-serve-e2e
+  layerName: technology
+  after:
+    source: technology.node.git-hub-actions-runner
+    target: technology.node.dr-serve-e2e
+    predicate: composes
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:31:00.180Z
+  sequenceNumber: 26
+
+- type: relationship-add
+  elementId: technology.node.dr-serve-e2e::serves::application.applicationcomponent.embedded-viewer-spa
+  layerName: technology
+  after:
+    source: technology.node.dr-serve-e2e
+    target: application.applicationcomponent.embedded-viewer-spa
+    predicate: serves
+    layer: technology
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:31:00.672Z
+  sequenceNumber: 27
+
+- type: relationship-add
+  elementId: technology.node.dr-serve-e2e::composes::technology.artifact.embedded-app-bundle
+  layerName: technology
+  after:
+    source: technology.node.dr-serve-e2e
+    target: technology.artifact.embedded-app-bundle
+    predicate: composes
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:31:01.160Z
+  sequenceNumber: 28
+
+- type: relationship-add
+  elementId: technology.node.git-hub-releases::composes::technology.artifact.embedded-app-bundle
+  layerName: technology
+  after:
+    source: technology.node.git-hub-releases
+    target: technology.artifact.embedded-app-bundle
+    predicate: composes
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:31:01.647Z
+  sequenceNumber: 29
+
+- type: relationship-add
+  elementId: technology.node.dr-serve-e2e::realizes::technology.technologyservice.dr-cli-rest-server
+  layerName: technology
+  after:
+    source: technology.node.dr-serve-e2e
+    target: technology.technologyservice.dr-cli-rest-server
+    predicate: realizes
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:31:02.136Z
+  sequenceNumber: 30
+
+- type: relationship-add
+  elementId: technology.node.dr-serve-e2e::realizes::technology.technologyservice.web-socket-model-service
+  layerName: technology
+  after:
+    source: technology.node.dr-serve-e2e
+    target: technology.technologyservice.web-socket-model-service
+    predicate: realizes
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:31:02.623Z
+  sequenceNumber: 31
+
+- type: relationship-add
+  elementId: technology.path.release-publish-path::connects::technology.node.git-hub-actions-runner
+  layerName: technology
+  after:
+    source: technology.path.release-publish-path
+    target: technology.node.git-hub-actions-runner
+    predicate: connects
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:31:03.112Z
+  sequenceNumber: 32
+
+- type: relationship-add
+  elementId: technology.path.release-publish-path::connects::technology.node.git-hub-releases
+  layerName: technology
+  after:
+    source: technology.path.release-publish-path
+    target: technology.node.git-hub-releases
+    predicate: connects
+    layer: technology
+    category: structural
+  timestamp: 2026-12-07T20:31:03.604Z
+  sequenceNumber: 33
+
+- type: update
+  elementId: navigation.navigationflow.authentication-to-model-flow
+  layerName: navigation
+  before:
+    id: 224c1c80-4e61-4450-b8b2-dfca369b0bf5
+    path: navigation.navigationflow.authentication-to-model-flow
+    spec_node_id: navigation.navigationflow
+    type: navigationflow
+    layer_id: navigation
+    name: Authentication to Model Flow
+    description: "From a dr CLI link to the checkout it names: the token is taken from the fragment (main.tsx), then the checkout route opens the Model view, the changeset or the element the link names; a bare /#/ opens the checkout picker."
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/main.tsx
+    metadata: &a2
+      created_at: 2026-03-20T13:25:56.005Z
+      updated_at: 2026-03-20T13:25:56.005Z
+      version: 1
+  after:
+    id: 224c1c80-4e61-4450-b8b2-dfca369b0bf5
+    path: navigation.navigationflow.authentication-to-model-flow
+    spec_node_id: navigation.navigationflow
+    type: navigationflow
+    layer_id: navigation
+    name: Authentication to Model Flow
+    description: "From a dr CLI link to the checkout it names: the token is taken from the fragment (main.tsx), the checkout link is read and replaced with the checkout's Model view, or the changeset or element a link form names; a bare /#/ opens the checkout picker (see Pick a Checkout Flow)."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-07T20:31:55.780Z
+  sequenceNumber: 34
+
+- type: update
+  elementId: navigation.flowstep.post-auth-model-entry-step
+  layerName: navigation
+  before:
+    id: 9bfba63a-1d09-40db-ba13-ac469fded305
+    path: navigation.flowstep.post-auth-model-entry-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Post-Auth Model Entry Step
+    description: Second step in the auth flow; the destination after successful token extraction; navigates to /model/graph with optional layer query param.
+    attributes:
+      sequence: 2
+      route: model-view-route
+    source_reference:
+      provenance: inferred
+      locations:
+        - file: src/apps/embedded/router.tsx
+    metadata: &a1
+      created_at: 2026-03-20T13:26:10.561Z
+      updated_at: 2026-03-20T13:26:10.561Z
+      version: 1
+  after:
+    id: 9bfba63a-1d09-40db-ba13-ac469fded305
+    path: navigation.flowstep.post-auth-model-entry-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Post-Auth Model Entry Step
+    description: "Last step of the link flow: the checkout shell renders the section the link names (the Model view's graph for a plain checkout link, the Changesets view for changesets/<id>, the Model view on the element for elements/<id>); the checkout's model and the spec are read for the view."
+    attributes:
+      sequence: 4
+      route: checkout-shell-route
+    source_reference:
+      provenance: inferred
+      locations:
+        - file: src/apps/embedded/router.tsx
+          symbol: AppShellRoute
+    metadata: *a1
+  timestamp: 2026-12-07T20:31:56.266Z
+  sequenceNumber: 35
+
+- type: add
+  elementId: navigation.flowstep.checkout-link-step
+  layerName: navigation
+  after:
+    id: cf2e9893-0b7c-41ea-bfe5-1eb5e626a1a0
+    path: navigation.flowstep.checkout-link-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Checkout Link Step
+    description: "Second step: a checkout link /#/p/<project>/c/<checkout> (the dr CLI's own, with or without a trailing slash) is replaced with the checkout's Model view; the route's params set the current checkout (checkoutStore) that every API call, query key, WebSocket subscription and DrBot send is scoped to."
+    attributes:
+      sequence: 2
+      route: checkout-index-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/router.tsx
+          symbol: checkoutIndexRoute
+    metadata:
+      created_at: 2026-12-07T20:31:56.563Z
+      updated_at: 2026-12-07T20:31:56.563Z
+      version: 1
+  timestamp: 2026-12-07T20:31:56.576Z
+  sequenceNumber: 36
+
+- type: add
+  elementId: navigation.flowstep.cli-link-step
+  layerName: navigation
+  after:
+    id: 2cf9abe8-0628-4e29-a4ce-a3c64c408393
+    path: navigation.flowstep.cli-link-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: CLI Link Step
+    description: "Third step: the CLI's link forms on the shell route are read (routes/checkoutLinks.ts): changesets/<id> opens the Changesets view on that changeset, with ?element=<id> its change to that element selected; elements/<id> waits for the model, resolves the dotted id or UUID and opens the Model view on that element, or says the id is missing. The history entry is replaced, so Back never returns to the raw link."
+    attributes:
+      sequence: 3
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/routes/checkoutLinks.ts
+          symbol: readCliLink
+    metadata:
+      created_at: 2026-12-07T20:31:56.873Z
+      updated_at: 2026-12-07T20:31:56.873Z
+      version: 1
+  timestamp: 2026-12-07T20:31:56.888Z
+  sequenceNumber: 37
+
+- type: relationship-add
+  elementId: navigation.navigationflow.authentication-to-model-flow::composes::navigation.flowstep.checkout-link-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.authentication-to-model-flow
+    target: navigation.flowstep.checkout-link-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:31:57.407Z
+  sequenceNumber: 38
+
+- type: relationship-add
+  elementId: navigation.navigationflow.authentication-to-model-flow::composes::navigation.flowstep.cli-link-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.authentication-to-model-flow
+    target: navigation.flowstep.cli-link-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:31:57.930Z
+  sequenceNumber: 39
+
+- type: relationship-add
+  elementId: navigation.navigationflow.authentication-to-model-flow::composes::navigation.flowstep.post-auth-model-entry-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.authentication-to-model-flow
+    target: navigation.flowstep.post-auth-model-entry-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:31:58.448Z
+  sequenceNumber: 40
+
+- type: relationship-add
+  elementId: navigation.flowstep.checkout-link-step::navigates-to::navigation.route.checkout-index-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.checkout-link-step
+    target: navigation.route.checkout-index-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:31:58.964Z
+  sequenceNumber: 41
+
+- type: relationship-add
+  elementId: navigation.flowstep.checkout-link-step::uses::application.applicationservice.checkout-scope
+  layerName: navigation
+  after:
+    source: navigation.flowstep.checkout-link-step
+    target: application.applicationservice.checkout-scope
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:31:59.481Z
+  sequenceNumber: 42
+
+- type: relationship-add
+  elementId: navigation.flowstep.cli-link-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.cli-link-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:00.001Z
+  sequenceNumber: 43
+
+- type: relationship-add
+  elementId: navigation.flowstep.cli-link-step::triggers::navigation.navigationtransition.cli-deep-link-transition
+  layerName: navigation
+  after:
+    source: navigation.flowstep.cli-link-step
+    target: navigation.navigationtransition.cli-deep-link-transition
+    predicate: triggers
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:00.529Z
+  sequenceNumber: 44
+
+- type: relationship-add
+  elementId: navigation.flowstep.cli-link-step::uses::application.applicationservice.use-changesets
+  layerName: navigation
+  after:
+    source: navigation.flowstep.cli-link-step
+    target: application.applicationservice.use-changesets
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:01.055Z
+  sequenceNumber: 45
+
+- type: relationship-add
+  elementId: navigation.flowstep.cli-link-step::uses::application.applicationservice.use-model
+  layerName: navigation
+  after:
+    source: navigation.flowstep.cli-link-step
+    target: application.applicationservice.use-model
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:01.583Z
+  sequenceNumber: 46
+
+- type: relationship-add
+  elementId: navigation.flowstep.post-auth-model-entry-step::uses::application.applicationservice.use-model
+  layerName: navigation
+  after:
+    source: navigation.flowstep.post-auth-model-entry-step
+    target: application.applicationservice.use-model
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:02.113Z
+  sequenceNumber: 47
+
+- type: relationship-add
+  elementId: navigation.flowstep.post-auth-model-entry-step::uses::application.applicationservice.use-spec
+  layerName: navigation
+  after:
+    source: navigation.flowstep.post-auth-model-entry-step
+    target: application.applicationservice.use-spec
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:02.641Z
+  sequenceNumber: 48
+
+- type: add
+  elementId: navigation.navigationflow.pick-a-checkout-flow
+  layerName: navigation
+  after:
+    id: 4db77603-ed88-4195-b593-d109a29f6905
+    path: navigation.navigationflow.pick-a-checkout-flow
+    spec_node_id: navigation.navigationflow
+    type: navigationflow
+    layer_id: navigation
+    name: Pick a Checkout Flow
+    description: "From no checkout to one: a bare /#/ (or an old unscoped /#/:section/:view link) opens the checkout picker, which lists the farm's projects and checkouts and carries the old link's page over to the one chosen; the topbar's checkout switcher changes checkout from inside the shell. A farm with one checkout opens it directly."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/CheckoutPicker.tsx
+          symbol: CheckoutPickerPage
+    metadata:
+      created_at: 2026-12-07T20:32:02.943Z
+      updated_at: 2026-12-07T20:32:02.943Z
+      version: 1
+  timestamp: 2026-12-07T20:32:02.959Z
+  sequenceNumber: 49
+
+- type: add
+  elementId: navigation.flowstep.picker-entry-step
+  layerName: navigation
+  after:
+    id: 89189007-6d4d-4bc5-9b71-0fa6ddbc5e6c
+    path: navigation.flowstep.picker-entry-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Picker Entry Step
+    description: "First step: the index route (or an old unscoped link, which redirects to it) renders the Checkout Picker View, listing the projects and checkouts the central process serves (GET /api/projects). The old link's section, view and search are held to carry over."
+    attributes:
+      sequence: 1
+      route: index-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/CheckoutPicker.tsx
+          symbol: CheckoutPickerPage
+    metadata:
+      created_at: 2026-12-07T20:32:03.268Z
+      updated_at: 2026-12-07T20:32:03.268Z
+      version: 1
+  timestamp: 2026-12-07T20:32:03.284Z
+  sequenceNumber: 50
+
+- type: add
+  elementId: navigation.flowstep.checkout-choice-step
+  layerName: navigation
+  after:
+    id: 83178473-8a56-4723-9697-aae3db38e563
+    path: navigation.flowstep.checkout-choice-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Checkout Choice Step
+    description: "Second step: choosing a checkout opens its shell at /p/<project>/c/<checkout>/<section>/<view>, with the carried section, view and search (the Model view when none), and sets the checkout every later call is scoped to. Choosing is skipped when the farm has one checkout."
+    attributes:
+      sequence: 2
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/CheckoutPicker.tsx
+          symbol: CheckoutPickerPage
+    metadata:
+      created_at: 2026-12-07T20:32:03.595Z
+      updated_at: 2026-12-07T20:32:03.595Z
+      version: 1
+  timestamp: 2026-12-07T20:32:03.610Z
+  sequenceNumber: 51
+
+- type: add
+  elementId: navigation.flowstep.checkout-switch-step
+  layerName: navigation
+  after:
+    id: 8b501e7f-9d05-4b32-aefa-4a23094bc111
+    path: navigation.flowstep.checkout-switch-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Checkout Switch Step
+    description: "Third step, from inside the shell: the topbar's checkout switcher lists the project's checkouts (GET /api/projects/{project}/checkouts) and sets the hash to the one chosen, on the same section; a removed checkout or a stopping process shows the checkout-unavailable page with a way back to the picker."
+    attributes:
+      sequence: 3
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/CheckoutPicker.tsx
+          symbol: CheckoutSwitcher
+    metadata:
+      created_at: 2026-12-07T20:32:03.921Z
+      updated_at: 2026-12-07T20:32:03.921Z
+      version: 1
+  timestamp: 2026-12-07T20:32:03.936Z
+  sequenceNumber: 52
+
+- type: relationship-add
+  elementId: navigation.navigationflow.pick-a-checkout-flow::composes::navigation.flowstep.picker-entry-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.pick-a-checkout-flow
+    target: navigation.flowstep.picker-entry-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:04.484Z
+  sequenceNumber: 53
+
+- type: relationship-add
+  elementId: navigation.navigationflow.pick-a-checkout-flow::composes::navigation.flowstep.checkout-choice-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.pick-a-checkout-flow
+    target: navigation.flowstep.checkout-choice-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:05.023Z
+  sequenceNumber: 54
+
+- type: relationship-add
+  elementId: navigation.navigationflow.pick-a-checkout-flow::composes::navigation.flowstep.checkout-switch-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.pick-a-checkout-flow
+    target: navigation.flowstep.checkout-switch-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:05.563Z
+  sequenceNumber: 55
+
+- type: relationship-add
+  elementId: navigation.flowstep.picker-entry-step::navigates-to::navigation.route.index-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.picker-entry-step
+    target: navigation.route.index-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:06.107Z
+  sequenceNumber: 56
+
+- type: relationship-add
+  elementId: navigation.flowstep.picker-entry-step::uses::application.applicationservice.use-projects
+  layerName: navigation
+  after:
+    source: navigation.flowstep.picker-entry-step
+    target: application.applicationservice.use-projects
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:06.657Z
+  sequenceNumber: 57
+
+- type: relationship-add
+  elementId: navigation.flowstep.checkout-choice-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.checkout-choice-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:07.200Z
+  sequenceNumber: 58
+
+- type: relationship-add
+  elementId: navigation.flowstep.checkout-choice-step::uses::application.applicationservice.checkout-scope
+  layerName: navigation
+  after:
+    source: navigation.flowstep.checkout-choice-step
+    target: application.applicationservice.checkout-scope
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:07.738Z
+  sequenceNumber: 59
+
+- type: relationship-add
+  elementId: navigation.flowstep.checkout-switch-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.checkout-switch-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:08.287Z
+  sequenceNumber: 60
+
+- type: relationship-add
+  elementId: navigation.flowstep.checkout-switch-step::uses::application.applicationservice.use-projects
+  layerName: navigation
+  after:
+    source: navigation.flowstep.checkout-switch-step
+    target: application.applicationservice.use-projects
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:08.902Z
+  sequenceNumber: 61
+
+- type: relationship-add
+  elementId: navigation.flowstep.checkout-switch-step::uses::application.applicationservice.checkout-scope
+  layerName: navigation
+  after:
+    source: navigation.flowstep.checkout-switch-step
+    target: application.applicationservice.checkout-scope
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:09.458Z
+  sequenceNumber: 62
+
+- type: add
+  elementId: navigation.navigationflow.explore-the-model-flow
+  layerName: navigation
+  after:
+    id: 879241f7-15a5-4d9a-9b1e-b9d4e71b294d
+    path: navigation.navigationflow.explore-the-model-flow
+    spec_node_id: navigation.navigationflow
+    type: navigationflow
+    layer_id: navigation
+    name: Explore the Model Flow
+    description: "Reading the model: open the Model view, choose an element (nav tree layer, node type, element; or topbar search), read it in the Inspector, open its page and follow its neighbours, and look its type up in the Schema view. Each move writes the URL (?layer, ?node, ?edge), so a link, reload or Back restores it."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/AppShell.tsx
+          symbol: AppShell
+    metadata:
+      created_at: 2026-12-07T20:32:09.766Z
+      updated_at: 2026-12-07T20:32:09.766Z
+      version: 1
+  timestamp: 2026-12-07T20:32:09.783Z
+  sequenceNumber: 63
+
+- type: add
+  elementId: navigation.flowstep.model-entry-step
+  layerName: navigation
+  after:
+    id: a60d728e-f76a-4755-8b12-bfbdec25cb59
+    path: navigation.flowstep.model-entry-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Model Entry Step
+    description: "First step: the checkout shell opens the Model view (model/graph), the whole model as a graph, with the model and the spec read for the checkout."
+    attributes:
+      sequence: 1
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/Canvas.tsx
+    metadata:
+      created_at: 2026-12-07T20:32:10.105Z
+      updated_at: 2026-12-07T20:32:10.105Z
+      version: 1
+  timestamp: 2026-12-07T20:32:10.122Z
+  sequenceNumber: 64
+
+- type: add
+  elementId: navigation.flowstep.element-selection-step
+  layerName: navigation
+  after:
+    id: 54b118b6-bc49-490e-87cc-264650d37159
+    path: navigation.flowstep.element-selection-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Element Selection Step
+    description: "Second step: an element is chosen in the nav tree (layer, node type, element) or found with the topbar's type-ahead search over elements and node types; the choice writes ?layer and ?node and centres the graph on it."
+    attributes:
+      sequence: 2
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/NavTree.tsx
+          symbol: NavTree
+    metadata:
+      created_at: 2026-12-07T20:32:10.445Z
+      updated_at: 2026-12-07T20:32:10.445Z
+      version: 1
+  timestamp: 2026-12-07T20:32:10.462Z
+  sequenceNumber: 65
+
+- type: add
+  elementId: navigation.flowstep.inspector-reading-step
+  layerName: navigation
+  after:
+    id: a4e3bd29-a331-4761-b5b7-6d6cdc0d9c7e
+    path: navigation.flowstep.inspector-reading-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Inspector Reading Step
+    description: "Third step: the Inspector opens beside the graph on the chosen element: its attributes and source reference, its relationships in, out and across layers, the layers its links reach (the followed-across-layers reach), and its annotations."
+    attributes:
+      sequence: 3
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/Inspector.tsx
+          symbol: Inspector
+    metadata:
+      created_at: 2026-12-07T20:32:10.787Z
+      updated_at: 2026-12-07T20:32:10.787Z
+      version: 1
+  timestamp: 2026-12-07T20:32:10.804Z
+  sequenceNumber: 66
+
+- type: add
+  elementId: navigation.flowstep.element-page-step
+  layerName: navigation
+  after:
+    id: 8dc4adb8-e4e6-424c-a443-10ef77097091
+    path: navigation.flowstep.element-page-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Element Page Step
+    description: "Fourth step: the element's page (model/page) in place of the graph, with its neighbourhood; a neighbour clicked pushes a history entry, so Back steps back through the pages read."
+    attributes:
+      sequence: 4
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/data/pageData.ts
+    metadata:
+      created_at: 2026-12-07T20:32:11.130Z
+      updated_at: 2026-12-07T20:32:11.130Z
+      version: 1
+  timestamp: 2026-12-07T20:32:11.147Z
+  sequenceNumber: 67
+
+- type: add
+  elementId: navigation.flowstep.schema-lookup-step
+  layerName: navigation
+  after:
+    id: 7101fe52-d0f6-4e53-82bd-c5e52c2c9ed9
+    path: navigation.flowstep.schema-lookup-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Schema Lookup Step
+    description: "Fifth step: the Schema section (spec/graph) shows the same node type in the spec: its attributes and the relationships the spec allows; the selection is kept in the same ?layer and ?node params."
+    attributes:
+      sequence: 5
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/data/specGraph.ts
+    metadata:
+      created_at: 2026-12-07T20:32:11.475Z
+      updated_at: 2026-12-07T20:32:11.475Z
+      version: 1
+  timestamp: 2026-12-07T20:32:11.492Z
+  sequenceNumber: 68
+
+- type: relationship-add
+  elementId: navigation.navigationflow.explore-the-model-flow::composes::navigation.flowstep.model-entry-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.explore-the-model-flow
+    target: navigation.flowstep.model-entry-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:12.065Z
+  sequenceNumber: 69
+
+- type: relationship-add
+  elementId: navigation.flowstep.model-entry-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.model-entry-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:12.630Z
+  sequenceNumber: 70
+
+- type: relationship-add
+  elementId: navigation.navigationflow.explore-the-model-flow::composes::navigation.flowstep.element-selection-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.explore-the-model-flow
+    target: navigation.flowstep.element-selection-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:13.191Z
+  sequenceNumber: 71
+
+- type: relationship-add
+  elementId: navigation.flowstep.element-selection-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.element-selection-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:13.754Z
+  sequenceNumber: 72
+
+- type: relationship-add
+  elementId: navigation.navigationflow.explore-the-model-flow::composes::navigation.flowstep.inspector-reading-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.explore-the-model-flow
+    target: navigation.flowstep.inspector-reading-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:14.319Z
+  sequenceNumber: 73
+
+- type: relationship-add
+  elementId: navigation.flowstep.inspector-reading-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.inspector-reading-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:14.885Z
+  sequenceNumber: 74
+
+- type: relationship-add
+  elementId: navigation.navigationflow.explore-the-model-flow::composes::navigation.flowstep.element-page-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.explore-the-model-flow
+    target: navigation.flowstep.element-page-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:15.452Z
+  sequenceNumber: 75
+
+- type: relationship-add
+  elementId: navigation.flowstep.element-page-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.element-page-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:16.034Z
+  sequenceNumber: 76
+
+- type: relationship-add
+  elementId: navigation.navigationflow.explore-the-model-flow::composes::navigation.flowstep.schema-lookup-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.explore-the-model-flow
+    target: navigation.flowstep.schema-lookup-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:16.615Z
+  sequenceNumber: 77
+
+- type: relationship-add
+  elementId: navigation.flowstep.schema-lookup-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.schema-lookup-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:17.186Z
+  sequenceNumber: 78
+
+- type: relationship-add
+  elementId: navigation.flowstep.model-entry-step::uses::application.applicationservice.use-model
+  layerName: navigation
+  after:
+    source: navigation.flowstep.model-entry-step
+    target: application.applicationservice.use-model
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:17.758Z
+  sequenceNumber: 79
+
+- type: relationship-add
+  elementId: navigation.flowstep.model-entry-step::uses::application.applicationservice.use-spec
+  layerName: navigation
+  after:
+    source: navigation.flowstep.model-entry-step
+    target: application.applicationservice.use-spec
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:18.333Z
+  sequenceNumber: 80
+
+- type: relationship-add
+  elementId: navigation.flowstep.model-entry-step::uses::application.applicationservice.model-graph-transform
+  layerName: navigation
+  after:
+    source: navigation.flowstep.model-entry-step
+    target: application.applicationservice.model-graph-transform
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:18.907Z
+  sequenceNumber: 81
+
+- type: relationship-add
+  elementId: navigation.flowstep.element-selection-step::uses::application.applicationservice.nav-tree-groups
+  layerName: navigation
+  after:
+    source: navigation.flowstep.element-selection-step
+    target: application.applicationservice.nav-tree-groups
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:19.484Z
+  sequenceNumber: 82
+
+- type: relationship-add
+  elementId: navigation.flowstep.element-selection-step::uses::application.applicationservice.search-index
+  layerName: navigation
+  after:
+    source: navigation.flowstep.element-selection-step
+    target: application.applicationservice.search-index
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:20.057Z
+  sequenceNumber: 83
+
+- type: relationship-add
+  elementId: navigation.flowstep.inspector-reading-step::uses::application.applicationservice.relationship-derivation
+  layerName: navigation
+  after:
+    source: navigation.flowstep.inspector-reading-step
+    target: application.applicationservice.relationship-derivation
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:20.630Z
+  sequenceNumber: 84
+
+- type: relationship-add
+  elementId: navigation.flowstep.inspector-reading-step::uses::application.applicationservice.layered-reach
+  layerName: navigation
+  after:
+    source: navigation.flowstep.inspector-reading-step
+    target: application.applicationservice.layered-reach
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:21.222Z
+  sequenceNumber: 85
+
+- type: relationship-add
+  elementId: navigation.flowstep.inspector-reading-step::uses::application.applicationservice.use-annotations
+  layerName: navigation
+  after:
+    source: navigation.flowstep.inspector-reading-step
+    target: application.applicationservice.use-annotations
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:21.805Z
+  sequenceNumber: 86
+
+- type: relationship-add
+  elementId: navigation.flowstep.element-page-step::uses::application.applicationservice.page-data-builder
+  layerName: navigation
+  after:
+    source: navigation.flowstep.element-page-step
+    target: application.applicationservice.page-data-builder
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:22.387Z
+  sequenceNumber: 87
+
+- type: relationship-add
+  elementId: navigation.flowstep.element-page-step::uses::application.applicationservice.neighborhood-graph
+  layerName: navigation
+  after:
+    source: navigation.flowstep.element-page-step
+    target: application.applicationservice.neighborhood-graph
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:22.969Z
+  sequenceNumber: 88
+
+- type: relationship-add
+  elementId: navigation.flowstep.schema-lookup-step::uses::application.applicationservice.use-spec
+  layerName: navigation
+  after:
+    source: navigation.flowstep.schema-lookup-step
+    target: application.applicationservice.use-spec
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:23.553Z
+  sequenceNumber: 89
+
+- type: relationship-add
+  elementId: navigation.flowstep.schema-lookup-step::uses::application.applicationservice.spec-graph-transform
+  layerName: navigation
+  after:
+    source: navigation.flowstep.schema-lookup-step
+    target: application.applicationservice.spec-graph-transform
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:24.140Z
+  sequenceNumber: 90
+
+- type: add
+  elementId: navigation.navigationflow.review-a-changeset-flow
+  layerName: navigation
+  after:
+    id: 671e9b2d-e6a0-4bb7-b190-f1ef5564c039
+    path: navigation.navigationflow.review-a-changeset-flow
+    spec_node_id: navigation.navigationflow
+    type: navigationflow
+    layer_id: navigation
+    name: Review a Changeset Flow
+    description: "The user workflow Review a Staged Changeset as navigation: open a changeset from the Changesets inbox, decide each change, check the reach of what was kept in the Impact tab, and apply the kept changes."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/ChangesetCanvas.tsx
+          symbol: ChangesetCanvas
+    metadata:
+      created_at: 2026-12-07T20:32:24.468Z
+      updated_at: 2026-12-07T20:32:24.468Z
+      version: 1
+  timestamp: 2026-12-07T20:32:24.487Z
+  sequenceNumber: 91
+
+- type: add
+  elementId: navigation.flowstep.changeset-inbox-step
+  layerName: navigation
+  after:
+    id: aa54aa54-4fb8-463b-82ee-f7d31924177a
+    path: navigation.flowstep.changeset-inbox-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Changeset Inbox Step
+    description: "First step: the Changesets view (changesets/list) lists the open and closed changesets by purpose, with their origin, drift and the reviewer's local progress; one is opened (changesets/<id>, the same page a dr CLI link opens)."
+    attributes:
+      sequence: 1
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/ChangesetInbox.tsx
+          symbol: ChangesetInbox
+    metadata:
+      created_at: 2026-12-07T20:32:24.828Z
+      updated_at: 2026-12-07T20:32:24.828Z
+      version: 1
+  timestamp: 2026-12-07T20:32:24.847Z
+  sequenceNumber: 92
+
+- type: add
+  elementId: navigation.flowstep.change-review-step
+  layerName: navigation
+  after:
+    id: 97f44a0f-e810-4f11-be79-190ec34e970b
+    path: navigation.flowstep.change-review-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Change Review Step
+    description: "Second step: each change is read on its own (before and after, its links, who made it) and kept, dropped or asked about; decisions are stored by the server (PUT /api/changesets/{id}/review) or, without it, in the browser (localStorage)."
+    attributes:
+      sequence: 2
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/ChangesetReviewPanel.tsx
+          symbol: ChangesetReviewPanel
+    metadata:
+      created_at: 2026-12-07T20:32:25.189Z
+      updated_at: 2026-12-07T20:32:25.189Z
+      version: 1
+  timestamp: 2026-12-07T20:32:25.209Z
+  sequenceNumber: 93
+
+- type: add
+  elementId: navigation.flowstep.impact-check-step
+  layerName: navigation
+  after:
+    id: 640d8740-2ce5-458a-95d3-bd6c04403d11
+    path: navigation.flowstep.impact-check-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Impact Check Step
+    description: "Third step: the Impact tab (?tab=impact) draws the existing elements the changes reach, in lanes by layer, with the focused element (?focus) and the opened type groups (?open) in the URL."
+    attributes:
+      sequence: 3
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/ChangesetImpactView.tsx
+          symbol: ChangesetImpactView
+    metadata:
+      created_at: 2026-12-07T20:32:25.545Z
+      updated_at: 2026-12-07T20:32:25.545Z
+      version: 1
+  timestamp: 2026-12-07T20:32:25.565Z
+  sequenceNumber: 94
+
+- type: add
+  elementId: navigation.flowstep.changeset-apply-step
+  layerName: navigation
+  after:
+    id: 3ee60cf9-9d6b-4923-8fce-be24c02aefdc
+    path: navigation.flowstep.changeset-apply-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Changeset Apply Step
+    description: "Fourth step: the Apply review lists what lands and what is left out, with drift against the model and overlaps; confirming commits the kept changes (POST /api/changesets/{id}/commit) and shows the commit's progress."
+    attributes:
+      sequence: 4
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/ApplyReview.tsx
+          symbol: ApplyConfirm
+    metadata:
+      created_at: 2026-12-07T20:32:25.903Z
+      updated_at: 2026-12-07T20:32:25.903Z
+      version: 1
+  timestamp: 2026-12-07T20:34:21.857Z
+  sequenceNumber: 95
+
+- type: relationship-add
+  elementId: navigation.navigationflow.review-a-changeset-flow::composes::navigation.flowstep.changeset-inbox-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.review-a-changeset-flow
+    target: navigation.flowstep.changeset-inbox-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:26.547Z
+  sequenceNumber: 96
+
+- type: relationship-add
+  elementId: navigation.navigationflow.review-a-changeset-flow::composes::navigation.flowstep.change-review-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.review-a-changeset-flow
+    target: navigation.flowstep.change-review-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:27.152Z
+  sequenceNumber: 97
+
+- type: relationship-add
+  elementId: navigation.navigationflow.review-a-changeset-flow::composes::navigation.flowstep.impact-check-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.review-a-changeset-flow
+    target: navigation.flowstep.impact-check-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:27.755Z
+  sequenceNumber: 98
+
+- type: relationship-add
+  elementId: navigation.navigationflow.review-a-changeset-flow::composes::navigation.flowstep.changeset-apply-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.review-a-changeset-flow
+    target: navigation.flowstep.changeset-apply-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:28.356Z
+  sequenceNumber: 99
+
+- type: relationship-add
+  elementId: navigation.flowstep.changeset-inbox-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.changeset-inbox-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:28.962Z
+  sequenceNumber: 100
+
+- type: relationship-add
+  elementId: navigation.flowstep.change-review-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.change-review-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:29.568Z
+  sequenceNumber: 101
+
+- type: relationship-add
+  elementId: navigation.flowstep.impact-check-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.impact-check-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:30.180Z
+  sequenceNumber: 102
+
+- type: relationship-add
+  elementId: navigation.flowstep.changeset-apply-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.changeset-apply-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:30.786Z
+  sequenceNumber: 103
+
+- type: relationship-add
+  elementId: navigation.navigationflow.review-a-changeset-flow::realizes::product.userworkflow.review-a-staged-changeset
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.review-a-changeset-flow
+    target: product.userworkflow.review-a-staged-changeset
+    predicate: realizes
+    layer: navigation
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-07T20:32:31.393Z
+  sequenceNumber: 104
+
+- type: relationship-add
+  elementId: navigation.flowstep.changeset-inbox-step::realizes::product.workflowstep.pick-a-changeset-to-review
+  layerName: navigation
+  after:
+    source: navigation.flowstep.changeset-inbox-step
+    target: product.workflowstep.pick-a-changeset-to-review
+    predicate: realizes
+    layer: navigation
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-07T20:32:32.007Z
+  sequenceNumber: 105
+
+- type: relationship-add
+  elementId: navigation.flowstep.change-review-step::realizes::product.workflowstep.decide-each-change
+  layerName: navigation
+  after:
+    source: navigation.flowstep.change-review-step
+    target: product.workflowstep.decide-each-change
+    predicate: realizes
+    layer: navigation
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-07T20:32:32.625Z
+  sequenceNumber: 106
+
+- type: relationship-add
+  elementId: navigation.flowstep.impact-check-step::realizes::product.workflowstep.check-the-reach
+  layerName: navigation
+  after:
+    source: navigation.flowstep.impact-check-step
+    target: product.workflowstep.check-the-reach
+    predicate: realizes
+    layer: navigation
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-07T20:32:33.238Z
+  sequenceNumber: 107
+
+- type: relationship-add
+  elementId: navigation.flowstep.changeset-apply-step::realizes::product.workflowstep.apply-the-kept-changes
+  layerName: navigation
+  after:
+    source: navigation.flowstep.changeset-apply-step
+    target: product.workflowstep.apply-the-kept-changes
+    predicate: realizes
+    layer: navigation
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-07T20:32:33.854Z
+  sequenceNumber: 108
+
+- type: relationship-add
+  elementId: navigation.flowstep.changeset-inbox-step::uses::application.applicationservice.use-changesets
+  layerName: navigation
+  after:
+    source: navigation.flowstep.changeset-inbox-step
+    target: application.applicationservice.use-changesets
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:34.468Z
+  sequenceNumber: 109
+
+- type: relationship-add
+  elementId: navigation.flowstep.changeset-inbox-step::uses::application.applicationservice.changeset-purpose
+  layerName: navigation
+  after:
+    source: navigation.flowstep.changeset-inbox-step
+    target: application.applicationservice.changeset-purpose
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:35.088Z
+  sequenceNumber: 110
+
+- type: relationship-add
+  elementId: navigation.flowstep.change-review-step::uses::application.applicationservice.use-changeset-review
+  layerName: navigation
+  after:
+    source: navigation.flowstep.change-review-step
+    target: application.applicationservice.use-changeset-review
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:35.707Z
+  sequenceNumber: 111
+
+- type: relationship-add
+  elementId: navigation.flowstep.change-review-step::uses::application.applicationservice.changeset-review-model
+  layerName: navigation
+  after:
+    source: navigation.flowstep.change-review-step
+    target: application.applicationservice.changeset-review-model
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:36.329Z
+  sequenceNumber: 112
+
+- type: relationship-add
+  elementId: navigation.flowstep.impact-check-step::uses::application.applicationservice.changeset-impact-analysis
+  layerName: navigation
+  after:
+    source: navigation.flowstep.impact-check-step
+    target: application.applicationservice.changeset-impact-analysis
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:36.954Z
+  sequenceNumber: 113
+
+- type: relationship-add
+  elementId: navigation.flowstep.changeset-apply-step::uses::application.applicationservice.changeset-drift
+  layerName: navigation
+  after:
+    source: navigation.flowstep.changeset-apply-step
+    target: application.applicationservice.changeset-drift
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:37.575Z
+  sequenceNumber: 114
+
+- type: relationship-add
+  elementId: navigation.flowstep.changeset-apply-step::uses::application.applicationservice.commit-progress
+  layerName: navigation
+  after:
+    source: navigation.flowstep.changeset-apply-step
+    target: application.applicationservice.commit-progress
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:38.198Z
+  sequenceNumber: 115
+
+- type: add
+  elementId: navigation.navigationflow.read-the-architecture-flow
+  layerName: navigation
+  after:
+    id: b7cd8bfd-e1fd-403f-bc29-a697ec0173d2
+    path: navigation.navigationflow.read-the-architecture-flow
+    spec_node_id: navigation.navigationflow
+    type: navigationflow
+    layer_id: navigation
+    name: Read the Architecture Flow
+    description: "Reading the model as C4: open the Architecture view at System Context, drill down through Container and Component, read the Deployment level one environment at a time, lay a changeset over the diagrams, and export what is drawn. The level, scope and selected box are in the URL (?level, ?scope, ?node)."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/ArchitectureCanvas.tsx
+          symbol: ArchitectureCanvas
+    metadata:
+      created_at: 2026-12-07T20:32:38.531Z
+      updated_at: 2026-12-07T20:32:38.531Z
+      version: 1
+  timestamp: 2026-12-07T20:32:38.553Z
+  sequenceNumber: 116
+
+- type: add
+  elementId: navigation.flowstep.architecture-entry-step
+  layerName: navigation
+  after:
+    id: 182ae219-812b-479d-afff-dfd38ec4e1cd
+    path: navigation.flowstep.architecture-entry-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Architecture Entry Step
+    description: "First step: the Architecture section (architecture/diagram) opens at the System Context level, the model read through the dr CLI's c4 mapping; a dr architecture link (?level, ?scope, ?node by model element id) is resolved to the box it names."
+    attributes:
+      sequence: 1
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/ArchitectureCanvas.tsx
+          symbol: ArchitectureCanvas
+    metadata:
+      created_at: 2026-12-07T20:32:38.898Z
+      updated_at: 2026-12-07T20:32:38.898Z
+      version: 1
+  timestamp: 2026-12-07T20:32:38.920Z
+  sequenceNumber: 117
+
+- type: add
+  elementId: navigation.flowstep.level-drill-down-step
+  layerName: navigation
+  after:
+    id: e3d90c8d-365e-4b7c-8457-4bc86dc7e9f2
+    path: navigation.flowstep.level-drill-down-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Level Drill-Down Step
+    description: "Second step: the level control and the breadcrumb move from Context to Container to Component, scoped to a container; a drill-down pushes a history entry, selecting a box replaces it."
+    attributes:
+      sequence: 2
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/ArchitectureLevelControl.tsx
+          symbol: ArchitectureLevelControl
+    metadata:
+      created_at: 2026-12-07T20:32:39.278Z
+      updated_at: 2026-12-07T20:32:39.278Z
+      version: 1
+  timestamp: 2026-12-07T20:32:39.301Z
+  sequenceNumber: 118
+
+- type: add
+  elementId: navigation.flowstep.deployment-reading-step
+  layerName: navigation
+  after:
+    id: 94804047-291c-481e-91d7-2dd09450d3d2
+    path: navigation.flowstep.deployment-reading-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Deployment Reading Step
+    description: "Third step: the Deployment level draws one environment at a time (chosen with the selector; ?scope=environment:<name>), its nodes nested, with the container instances each node serves and a footnote for containers no node serves."
+    attributes:
+      sequence: 3
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/DeploymentCanvas.tsx
+          symbol: DeploymentCanvas
+    metadata:
+      created_at: 2026-12-07T20:32:39.649Z
+      updated_at: 2026-12-07T20:32:39.649Z
+      version: 1
+  timestamp: 2026-12-07T20:32:39.671Z
+  sequenceNumber: 119
+
+- type: add
+  elementId: navigation.flowstep.changeset-overlay-step
+  layerName: navigation
+  after:
+    id: 475255f7-2253-4e8e-adeb-141514f75e06
+    path: navigation.flowstep.changeset-overlay-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Changeset Overlay Step
+    description: "Fourth step: a changeset is laid over the diagrams (the picker, or Open in Architecture on a changeset), marking what it adds, changes and removes; with an as-built changeset it compares plan and as-built (?changeset, ?built)."
+    attributes:
+      sequence: 4
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/C4ChangesetPicker.tsx
+          symbol: C4ChangesetPicker
+    metadata:
+      created_at: 2026-12-07T20:32:40.029Z
+      updated_at: 2026-12-07T20:32:40.029Z
+      version: 1
+  timestamp: 2026-12-07T20:32:40.052Z
+  sequenceNumber: 120
+
+- type: add
+  elementId: navigation.flowstep.diagram-export-step
+  layerName: navigation
+  after:
+    id: 8b039dd2-6a25-4359-854f-ddfd746eab31
+    path: navigation.flowstep.diagram-export-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: Diagram Export Step
+    description: "Fifth step: the Export menu saves the drawn view as SVG, PNG, Structurizr DSL or C4-PlantUML."
+    attributes:
+      sequence: 5
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/C4ExportMenu.tsx
+          symbol: C4ExportMenu
+    metadata:
+      created_at: 2026-12-07T20:32:40.422Z
+      updated_at: 2026-12-07T20:32:40.422Z
+      version: 1
+  timestamp: 2026-12-07T20:32:40.446Z
+  sequenceNumber: 121
+
+- type: relationship-add
+  elementId: navigation.navigationflow.read-the-architecture-flow::composes::navigation.flowstep.architecture-entry-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.read-the-architecture-flow
+    target: navigation.flowstep.architecture-entry-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:41.105Z
+  sequenceNumber: 122
+
+- type: relationship-add
+  elementId: navigation.flowstep.architecture-entry-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.architecture-entry-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:41.741Z
+  sequenceNumber: 123
+
+- type: relationship-add
+  elementId: navigation.navigationflow.read-the-architecture-flow::composes::navigation.flowstep.level-drill-down-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.read-the-architecture-flow
+    target: navigation.flowstep.level-drill-down-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:42.380Z
+  sequenceNumber: 124
+
+- type: relationship-add
+  elementId: navigation.flowstep.level-drill-down-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.level-drill-down-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:43.018Z
+  sequenceNumber: 125
+
+- type: relationship-add
+  elementId: navigation.navigationflow.read-the-architecture-flow::composes::navigation.flowstep.deployment-reading-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.read-the-architecture-flow
+    target: navigation.flowstep.deployment-reading-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:43.651Z
+  sequenceNumber: 126
+
+- type: relationship-add
+  elementId: navigation.flowstep.deployment-reading-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.deployment-reading-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:44.285Z
+  sequenceNumber: 127
+
+- type: relationship-add
+  elementId: navigation.navigationflow.read-the-architecture-flow::composes::navigation.flowstep.changeset-overlay-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.read-the-architecture-flow
+    target: navigation.flowstep.changeset-overlay-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:44.924Z
+  sequenceNumber: 128
+
+- type: relationship-add
+  elementId: navigation.flowstep.changeset-overlay-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.changeset-overlay-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:45.561Z
+  sequenceNumber: 129
+
+- type: relationship-add
+  elementId: navigation.navigationflow.read-the-architecture-flow::composes::navigation.flowstep.diagram-export-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.read-the-architecture-flow
+    target: navigation.flowstep.diagram-export-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:46.200Z
+  sequenceNumber: 130
+
+- type: relationship-add
+  elementId: navigation.flowstep.diagram-export-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.diagram-export-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:32:46.841Z
+  sequenceNumber: 131
+
+- type: relationship-add
+  elementId: navigation.flowstep.architecture-entry-step::uses::application.applicationservice.use-c4model
+  layerName: navigation
+  after:
+    source: navigation.flowstep.architecture-entry-step
+    target: application.applicationservice.use-c4model
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:47.492Z
+  sequenceNumber: 132
+
+- type: relationship-add
+  elementId: navigation.flowstep.architecture-entry-step::uses::application.applicationservice.c4-model-transform
+  layerName: navigation
+  after:
+    source: navigation.flowstep.architecture-entry-step
+    target: application.applicationservice.c4-model-transform
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:48.142Z
+  sequenceNumber: 133
+
+- type: relationship-add
+  elementId: navigation.flowstep.architecture-entry-step::uses::application.applicationservice.c4-link-resolution
+  layerName: navigation
+  after:
+    source: navigation.flowstep.architecture-entry-step
+    target: application.applicationservice.c4-link-resolution
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:48.796Z
+  sequenceNumber: 134
+
+- type: relationship-add
+  elementId: navigation.flowstep.level-drill-down-step::uses::application.applicationservice.c4-view-scoping
+  layerName: navigation
+  after:
+    source: navigation.flowstep.level-drill-down-step
+    target: application.applicationservice.c4-view-scoping
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:49.446Z
+  sequenceNumber: 135
+
+- type: relationship-add
+  elementId: navigation.flowstep.deployment-reading-step::uses::application.applicationservice.deployment-view
+  layerName: navigation
+  after:
+    source: navigation.flowstep.deployment-reading-step
+    target: application.applicationservice.deployment-view
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:50.095Z
+  sequenceNumber: 136
+
+- type: relationship-add
+  elementId: navigation.flowstep.changeset-overlay-step::uses::application.applicationservice.changeset-model-overlay
+  layerName: navigation
+  after:
+    source: navigation.flowstep.changeset-overlay-step
+    target: application.applicationservice.changeset-model-overlay
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:50.743Z
+  sequenceNumber: 137
+
+- type: relationship-add
+  elementId: navigation.flowstep.changeset-overlay-step::uses::application.applicationservice.c4-changeset-diff
+  layerName: navigation
+  after:
+    source: navigation.flowstep.changeset-overlay-step
+    target: application.applicationservice.c4-changeset-diff
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:51.393Z
+  sequenceNumber: 138
+
+- type: relationship-add
+  elementId: navigation.flowstep.changeset-overlay-step::uses::application.applicationservice.c4-plan-comparison
+  layerName: navigation
+  after:
+    source: navigation.flowstep.changeset-overlay-step
+    target: application.applicationservice.c4-plan-comparison
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:52.044Z
+  sequenceNumber: 139
+
+- type: relationship-add
+  elementId: navigation.flowstep.diagram-export-step::uses::application.applicationservice.c4-diagram-export
+  layerName: navigation
+  after:
+    source: navigation.flowstep.diagram-export-step
+    target: application.applicationservice.c4-diagram-export
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:32:52.698Z
+  sequenceNumber: 140
+
+- type: add
+  elementId: navigation.navigationflow.ask-dr-bot-flow
+  layerName: navigation
+  after:
+    id: d727d068-6fff-48fc-a602-8e2178cde992
+    path: navigation.navigationflow.ask-dr-bot-flow
+    spec_node_id: navigation.navigationflow
+    type: navigationflow
+    layer_id: navigation
+    name: Ask DrBot Flow
+    description: "Asking DrBot, the model's chat agent, from any view of a checkout: open the panel from the topbar, then ask. The panel is a drawer over the view (not a route); its thread lives in the chat store, so it survives closing and a change of view."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/ChatDrawer.tsx
+          symbol: ChatDrawer
+    metadata:
+      created_at: 2026-12-07T20:32:53.039Z
+      updated_at: 2026-12-07T20:32:53.039Z
+      version: 1
+  timestamp: 2026-12-07T20:32:53.064Z
+  sequenceNumber: 141
+
+- type: add
+  elementId: navigation.flowstep.dr-bot-open-step
+  layerName: navigation
+  after:
+    id: bda1666b-c6a6-411a-a2c2-c2f2a9104286
+    path: navigation.flowstep.dr-bot-open-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: DrBot Open Step
+    description: "First step: the topbar's DrBot launcher opens the floating panel, anchored to the current view's area and placed clear of the Inspector (docked as a column on request); the composer takes focus, and Escape closes it and returns focus to the launcher."
+    attributes:
+      sequence: 1
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/ChatDrawer.tsx
+          symbol: ChatDrawer
+    metadata:
+      created_at: 2026-12-07T20:32:53.434Z
+      updated_at: 2026-12-07T20:32:53.434Z
+      version: 1
+  timestamp: 2026-12-07T20:32:53.459Z
+  sequenceNumber: 142
+
+- type: add
+  elementId: navigation.flowstep.dr-bot-question-step
+  layerName: navigation
+  after:
+    id: 3d658994-ae3c-4e88-8426-ba8020d389fa
+    path: navigation.flowstep.dr-bot-question-step
+    spec_node_id: navigation.flowstep
+    type: flowstep
+    layer_id: navigation
+    name: DrBot Question Step
+    description: "Second step: submitting the composer (or a suggestion) sends the question over the WebSocket, scoped to the current checkout, with the context of what the user is looking at; the answer streams into the thread, with its tool calls, and a second question waits its turn."
+    attributes:
+      sequence: 2
+      route: checkout-shell-route
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/ChatPanel.tsx
+          symbol: ChatPanel
+    metadata:
+      created_at: 2026-12-07T20:32:53.828Z
+      updated_at: 2026-12-07T20:32:53.828Z
+      version: 1
+  timestamp: 2026-12-07T20:32:53.852Z
+  sequenceNumber: 143
+
+- type: relationship-add
+  elementId: navigation.navigationflow.ask-dr-bot-flow::composes::navigation.flowstep.dr-bot-open-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.ask-dr-bot-flow
+    target: navigation.flowstep.dr-bot-open-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:05.874Z
+  sequenceNumber: 144
+
+- type: relationship-add
+  elementId: navigation.navigationflow.ask-dr-bot-flow::composes::navigation.flowstep.dr-bot-question-step
+  layerName: navigation
+  after:
+    source: navigation.navigationflow.ask-dr-bot-flow
+    target: navigation.flowstep.dr-bot-question-step
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:06.531Z
+  sequenceNumber: 145
+
+- type: relationship-add
+  elementId: navigation.flowstep.dr-bot-open-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.dr-bot-open-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:07.188Z
+  sequenceNumber: 146
+
+- type: relationship-add
+  elementId: navigation.flowstep.dr-bot-question-step::navigates-to::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.flowstep.dr-bot-question-step
+    target: navigation.route.checkout-shell-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:07.849Z
+  sequenceNumber: 147
+
+- type: relationship-add
+  elementId: navigation.flowstep.dr-bot-open-step::uses::application.applicationservice.chat-panel-layout
+  layerName: navigation
+  after:
+    source: navigation.flowstep.dr-bot-open-step
+    target: application.applicationservice.chat-panel-layout
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:33:08.511Z
+  sequenceNumber: 148
+
+- type: relationship-add
+  elementId: navigation.flowstep.dr-bot-open-step::uses::application.applicationservice.chat-anchor
+  layerName: navigation
+  after:
+    source: navigation.flowstep.dr-bot-open-step
+    target: application.applicationservice.chat-anchor
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:33:09.183Z
+  sequenceNumber: 149
+
+- type: relationship-add
+  elementId: navigation.flowstep.dr-bot-question-step::uses::application.applicationservice.chat-service
+  layerName: navigation
+  after:
+    source: navigation.flowstep.dr-bot-question-step
+    target: application.applicationservice.chat-service
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:33:09.850Z
+  sequenceNumber: 150
+
+- type: relationship-add
+  elementId: navigation.flowstep.dr-bot-question-step::uses::application.applicationservice.chat-context-builder
+  layerName: navigation
+  after:
+    source: navigation.flowstep.dr-bot-question-step
+    target: application.applicationservice.chat-context-builder
+    predicate: uses
+    layer: navigation
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-07T20:33:10.513Z
+  sequenceNumber: 151
+
+- type: relationship-add
+  elementId: navigation.navigationguard.authentication-guard::protects::navigation.navigationflow.pick-a-checkout-flow
+  layerName: navigation
+  after:
+    source: navigation.navigationguard.authentication-guard
+    target: navigation.navigationflow.pick-a-checkout-flow
+    predicate: protects
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:47.693Z
+  sequenceNumber: 152
+
+- type: relationship-add
+  elementId: navigation.navigationguard.authentication-guard::protects::navigation.navigationflow.explore-the-model-flow
+  layerName: navigation
+  after:
+    source: navigation.navigationguard.authentication-guard
+    target: navigation.navigationflow.explore-the-model-flow
+    predicate: protects
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:48.350Z
+  sequenceNumber: 153
+
+- type: relationship-add
+  elementId: navigation.navigationguard.authentication-guard::protects::navigation.navigationflow.review-a-changeset-flow
+  layerName: navigation
+  after:
+    source: navigation.navigationguard.authentication-guard
+    target: navigation.navigationflow.review-a-changeset-flow
+    predicate: protects
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:49.013Z
+  sequenceNumber: 154
+
+- type: relationship-add
+  elementId: navigation.navigationguard.authentication-guard::protects::navigation.navigationflow.read-the-architecture-flow
+  layerName: navigation
+  after:
+    source: navigation.navigationguard.authentication-guard
+    target: navigation.navigationflow.read-the-architecture-flow
+    predicate: protects
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:49.686Z
+  sequenceNumber: 155
+
+- type: relationship-add
+  elementId: navigation.navigationguard.authentication-guard::protects::navigation.navigationflow.ask-dr-bot-flow
+  layerName: navigation
+  after:
+    source: navigation.navigationguard.authentication-guard
+    target: navigation.navigationflow.ask-dr-bot-flow
+    predicate: protects
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:50.352Z
+  sequenceNumber: 156
+
+- type: relationship-add
+  elementId: navigation.flowstep.model-entry-step::triggers::navigation.navigationtransition.tab-navigation-transition
+  layerName: navigation
+  after:
+    source: navigation.flowstep.model-entry-step
+    target: navigation.navigationtransition.tab-navigation-transition
+    predicate: triggers
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:51.023Z
+  sequenceNumber: 157
+
+- type: relationship-add
+  elementId: navigation.flowstep.changeset-inbox-step::triggers::navigation.navigationtransition.tab-navigation-transition
+  layerName: navigation
+  after:
+    source: navigation.flowstep.changeset-inbox-step
+    target: navigation.navigationtransition.tab-navigation-transition
+    predicate: triggers
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:51.691Z
+  sequenceNumber: 158
+
+- type: relationship-add
+  elementId: navigation.flowstep.architecture-entry-step::triggers::navigation.navigationtransition.tab-navigation-transition
+  layerName: navigation
+  after:
+    source: navigation.flowstep.architecture-entry-step
+    target: navigation.navigationtransition.tab-navigation-transition
+    predicate: triggers
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:52.423Z
+  sequenceNumber: 159
+
+- type: relationship-add
+  elementId: navigation.flowstep.schema-lookup-step::triggers::navigation.navigationtransition.tab-navigation-transition
+  layerName: navigation
+  after:
+    source: navigation.flowstep.schema-lookup-step
+    target: navigation.navigationtransition.tab-navigation-transition
+    predicate: triggers
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:53.101Z
+  sequenceNumber: 160
+
+- type: relationship-add
+  elementId: navigation.flowstep.element-selection-step::triggers::navigation.navigationtransition.layer-deep-link-transition
+  layerName: navigation
+  after:
+    source: navigation.flowstep.element-selection-step
+    target: navigation.navigationtransition.layer-deep-link-transition
+    predicate: triggers
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:53.775Z
+  sequenceNumber: 161
+
+- type: relationship-add
+  elementId: navigation.flowstep.element-page-step::triggers::navigation.navigationtransition.layer-deep-link-transition
+  layerName: navigation
+  after:
+    source: navigation.flowstep.element-page-step
+    target: navigation.navigationtransition.layer-deep-link-transition
+    predicate: triggers
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:54.453Z
+  sequenceNumber: 162
+
+- type: relationship-add
+  elementId: navigation.flowstep.level-drill-down-step::triggers::navigation.navigationtransition.layer-deep-link-transition
+  layerName: navigation
+  after:
+    source: navigation.flowstep.level-drill-down-step
+    target: navigation.navigationtransition.layer-deep-link-transition
+    predicate: triggers
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-07T20:33:55.135Z
+  sequenceNumber: 163
+

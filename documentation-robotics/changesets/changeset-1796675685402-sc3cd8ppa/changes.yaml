@@ -1,0 +1,481 @@
+- type: update
+  elementId: technology.systemsoftware.nodejs
+  layerName: technology
+  before:
+    id: 05ec48e0-8d2b-42df-9dd5-bbefa13dc5ef
+    path: technology.systemsoftware.nodejs
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Node.js
+    description: JavaScript runtime environment powering the build toolchain, dev server, and test execution pipeline
+    attributes:
+      softwareType: middleware
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: .github/workflows/test.yml
+          symbol: node-version
+    metadata: &a2
+      created_at: 2026-03-20T12:37:00.566Z
+      updated_at: 2026-03-24T09:10:00.000Z
+      version: 2
+  after:
+    id: 05ec48e0-8d2b-42df-9dd5-bbefa13dc5ef
+    path: technology.systemsoftware.nodejs
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Node.js
+    description: JavaScript runtime environment powering the build toolchain, dev server, and test execution pipeline
+    attributes:
+      softwareType: language-runtime
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-07T20:34:45.903Z
+  sequenceNumber: 0
+
+- type: update
+  elementId: technology.systemsoftware.react-19
+  layerName: technology
+  before:
+    id: 7c5dc636-5f00-45be-a8dd-40e684fb714c
+    path: technology.systemsoftware.react-19
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: React 19
+    description: Core UI rendering framework; component-based architecture with concurrent rendering, used via Vite plugin for JSX transformation
+    attributes:
+      softwareType: middleware
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: package.json
+          symbol: dependencies.react
+    metadata: &a2
+      created_at: 2026-03-20T12:37:07.331Z
+      updated_at: 2026-03-24T09:10:00.000Z
+      version: 2
+  after:
+    id: 7c5dc636-5f00-45be-a8dd-40e684fb714c
+    path: technology.systemsoftware.react-19
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: React 19
+    description: Core UI rendering framework; component-based architecture with concurrent rendering, used via Vite plugin for JSX transformation
+    attributes:
+      softwareType: library
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-07T20:34:46.374Z
+  sequenceNumber: 1
+
+- type: update
+  elementId: technology.systemsoftware.zustand-5
+  layerName: technology
+  before:
+    id: d2fb0d48-0e8a-4245-a83a-736863f56b96
+    path: technology.systemsoftware.zustand-5
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Zustand 5
+    description: Lightweight Zustand state management library; provides multiple isolated stores (modelStore, layerStore, elementStore, crossLayerStore, etc.) with no Redux/Context coupling
+    attributes:
+      softwareType: middleware
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: package.json
+          symbol: dependencies.zustand
+    metadata: &a2
+      created_at: 2026-03-20T12:37:23.261Z
+      updated_at: 2026-03-24T09:10:00.000Z
+      version: 2
+  after:
+    id: d2fb0d48-0e8a-4245-a83a-736863f56b96
+    path: technology.systemsoftware.zustand-5
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Zustand 5
+    description: Lightweight Zustand state management library; provides multiple isolated stores (modelStore, layerStore, elementStore, crossLayerStore, etc.) with no Redux/Context coupling
+    attributes:
+      softwareType: library
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-07T20:34:46.838Z
+  sequenceNumber: 2
+
+- type: update
+  elementId: technology.systemsoftware.tan-stack-router
+  layerName: technology
+  before:
+    id: 9c2aa58f-ef89-45ed-a778-8d7aed22b8fa
+    path: technology.systemsoftware.tan-stack-router
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: TanStack Router
+    description: "@tanstack/react-router 1.139 — fully type-safe file-based client-side router; powers the embedded app route hierarchy"
+    attributes:
+      softwareType: middleware
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: package.json
+          symbol: dependencies.@tanstack/react-router
+    metadata: &a2
+      created_at: 2026-03-20T12:37:23.514Z
+      updated_at: 2026-03-24T09:10:00.000Z
+      version: 2
+  after:
+    id: 9c2aa58f-ef89-45ed-a778-8d7aed22b8fa
+    path: technology.systemsoftware.tan-stack-router
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: TanStack Router
+    description: "@tanstack/react-router 1.139 — fully type-safe file-based client-side router; powers the embedded app route hierarchy"
+    attributes:
+      softwareType: library
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-07T20:34:47.306Z
+  sequenceNumber: 3
+
+- type: update
+  elementId: technology.systemsoftware.tan-stack-react-query
+  layerName: technology
+  before:
+    id: e17ec85b-c176-4d0f-965d-579d2a362bcd
+    path: technology.systemsoftware.tan-stack-react-query
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: TanStack React Query
+    description: "@tanstack/react-query 5.51 — data-fetching/caching layer over the DR CLI REST API; powers the data/ hooks (useModel, useSpec, useChangesets, useAnnotations) that replaced the old client-side YAML/JSON-Schema parsing services"
+    attributes:
+      softwareType: middleware
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: package.json
+          symbol: "@tanstack/react-query"
+    metadata: &a2
+      created_at: 2026-09-19T15:17:04.250Z
+      updated_at: 2026-09-19T15:17:04.250Z
+      version: 1
+  after:
+    id: e17ec85b-c176-4d0f-965d-579d2a362bcd
+    path: technology.systemsoftware.tan-stack-react-query
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: TanStack React Query
+    description: "@tanstack/react-query 5.51 — data-fetching/caching layer over the DR CLI REST API; powers the data/ hooks (useModel, useSpec, useChangesets, useAnnotations) that replaced the old client-side YAML/JSON-Schema parsing services"
+    attributes:
+      softwareType: library
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-07T20:34:47.780Z
+  sequenceNumber: 4
+
+- type: update
+  elementId: technology.systemsoftware.heimdall-ui
+  layerName: technology
+  before:
+    id: ecfed28a-069b-41d8-9092-427bc1655a1c
+    path: technology.systemsoftware.heimdall-ui
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Heimdall UI
+    description: "@tinkermonkey/heimdall-ui — the Heimdall design system, pinned to an exact npm version (0.16.0); provides the app shell components (PageHeader, GraphCanvas, GraphInspector, ChatContainer, SideBySideDiff, StatTile, etc.), the GraphCanvas layouts with their viewport events (onViewportDwell / onViewportNavigate, silent setViewport) and usePanZoom (onUserGesture), which replaced the old React Flow + custom layout-engine stack in the June 2026 UX rebuild"
+    attributes:
+      softwareType: middleware
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: package.json
+          symbol: "@tinkermonkey/heimdall-ui"
+    metadata: &a2
+      created_at: 2026-09-19T15:17:03.583Z
+      updated_at: 2026-09-19T15:17:03.583Z
+      version: 1
+  after:
+    id: ecfed28a-069b-41d8-9092-427bc1655a1c
+    path: technology.systemsoftware.heimdall-ui
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Heimdall UI
+    description: "@tinkermonkey/heimdall-ui — the Heimdall design system, pinned to an exact npm version (0.16.0); provides the app shell components (PageHeader, GraphCanvas, GraphInspector, ChatContainer, SideBySideDiff, StatTile, etc.), the GraphCanvas layouts with their viewport events (onViewportDwell / onViewportNavigate, silent setViewport) and usePanZoom (onUserGesture), which replaced the old React Flow + custom layout-engine stack in the June 2026 UX rebuild"
+    attributes:
+      softwareType: library
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-07T20:34:48.256Z
+  sequenceNumber: 5
+
+- type: update
+  elementId: technology.systemsoftware.vite-6
+  layerName: technology
+  before:
+    id: 89846523-4138-4486-8ed2-c11540d0eba9
+    path: technology.systemsoftware.vite-6
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Vite 6
+    description: Next-generation build toolchain and HMR dev server for the React application; handles TypeScript compilation, bundling, and WASM file copying
+    attributes:
+      softwareType: middleware
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: package.json
+          symbol: devDependencies.vite
+    metadata: &a2
+      created_at: 2026-03-20T12:37:00.807Z
+      updated_at: 2026-03-24T09:10:00.000Z
+      version: 2
+  after:
+    id: 89846523-4138-4486-8ed2-c11540d0eba9
+    path: technology.systemsoftware.vite-6
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Vite 6
+    description: Next-generation build toolchain and HMR dev server for the React application; handles TypeScript compilation, bundling, and WASM file copying
+    attributes:
+      softwareType: developer-tool
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-07T20:34:48.746Z
+  sequenceNumber: 6
+
+- type: update
+  elementId: technology.systemsoftware.type-script-59
+  layerName: technology
+  before:
+    id: 80cb8805-5803-4713-9330-8d6afd9d7261
+    path: technology.systemsoftware.type-script-59
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: TypeScript 5.9
+    description: Statically-typed JavaScript superset providing compile-time type safety across all source files, strict mode enabled
+    attributes:
+      softwareType: middleware
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: package.json
+          symbol: devDependencies.typescript
+    metadata: &a2
+      created_at: 2026-03-20T12:37:01.051Z
+      updated_at: 2026-03-24T09:10:00.000Z
+      version: 2
+  after:
+    id: 80cb8805-5803-4713-9330-8d6afd9d7261
+    path: technology.systemsoftware.type-script-59
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: TypeScript 5.9
+    description: Statically-typed JavaScript superset providing compile-time type safety across all source files, strict mode enabled
+    attributes:
+      softwareType: developer-tool
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-07T20:34:49.229Z
+  sequenceNumber: 7
+
+- type: update
+  elementId: technology.systemsoftware.vitest
+  layerName: technology
+  before:
+    id: 894197c8-b0ee-4058-a7ec-a76e9cc13288
+    path: technology.systemsoftware.vitest
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Vitest
+    description: Unit, integration and component test runner (npm test).
+    attributes:
+      softwareType: middleware
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: package.json
+          symbol: devDependencies.vitest
+    metadata: &a2
+      created_at: 2026-11-18T16:27:42.057Z
+      updated_at: 2026-11-18T16:27:42.057Z
+      version: 1
+  after:
+    id: 894197c8-b0ee-4058-a7ec-a76e9cc13288
+    path: technology.systemsoftware.vitest
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Vitest
+    description: Unit, integration and component test runner (npm test).
+    attributes:
+      softwareType: developer-tool
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-07T20:34:49.717Z
+  sequenceNumber: 8
+
+- type: update
+  elementId: technology.systemsoftware.playwright
+  layerName: technology
+  before:
+    id: 72551121-e5cb-4e72-a417-e83537c03445
+    path: technology.systemsoftware.playwright
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Playwright
+    description: "@playwright/test 1.60 — end-to-end browser automation framework; runs the tests/e2e suite (92 tests) against the built production bundle served by a `dr serve` of its own (scripts/e2e-server.sh: its test mode, with --state-dir, --token-file and --json, over a scratch farm holding a clone of the committed model), including @axe-core/playwright WCAG 2.1 AA checks on every view in light + dark. The Architecture specs skip against a dr CLI without the C4 mapping route (0.12.0). No longer used for unit/integration tests or Storybook (both removed in the Heimdall rebuild) — those run under Vitest."
+    attributes:
+      softwareType: middleware
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: package.json
+          symbol: devDependencies.@playwright/test
+    metadata: &a2
+      created_at: 2026-03-20T12:37:30.128Z
+      updated_at: 2026-03-24T09:10:00.000Z
+      version: 2
+  after:
+    id: 72551121-e5cb-4e72-a417-e83537c03445
+    path: technology.systemsoftware.playwright
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Playwright
+    description: "@playwright/test 1.60 — end-to-end browser automation framework; runs the tests/e2e suite (92 tests) against the built production bundle served by a `dr serve` of its own (scripts/e2e-server.sh: its test mode, with --state-dir, --token-file and --json, over a scratch farm holding a clone of the committed model), including @axe-core/playwright WCAG 2.1 AA checks on every view in light + dark. The Architecture specs skip against a dr CLI without the C4 mapping route (0.12.0). No longer used for unit/integration tests or Storybook (both removed in the Heimdall rebuild) — those run under Vitest."
+    attributes:
+      softwareType: developer-tool
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-07T20:34:50.207Z
+  sequenceNumber: 9
+
+- type: update
+  elementId: technology.systemsoftware.happy-dom
+  layerName: technology
+  before:
+    id: 7d7dbe47-7bb6-4203-ac25-3082df03ed8f
+    path: technology.systemsoftware.happy-dom
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Happy DOM
+    description: DOM implementation for Vitest component tests.
+    attributes:
+      softwareType: middleware
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: package.json
+          symbol: devDependencies.happy-dom
+    metadata: &a2
+      created_at: 2026-11-18T16:27:42.057Z
+      updated_at: 2026-11-18T16:27:42.057Z
+      version: 1
+  after:
+    id: 7d7dbe47-7bb6-4203-ac25-3082df03ed8f
+    path: technology.systemsoftware.happy-dom
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Happy DOM
+    description: DOM implementation for Vitest component tests.
+    attributes:
+      softwareType: developer-tool
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-07T20:34:50.703Z
+  sequenceNumber: 10
+
+- type: update
+  elementId: technology.systemsoftware.msw
+  layerName: technology
+  before:
+    id: 713e32ef-b74d-4620-8b86-c81b35478db8
+    path: technology.systemsoftware.msw
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: MSW
+    description: "Mock Service Worker: mocks the DR CLI REST API in integration and component tests."
+    attributes:
+      softwareType: middleware
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: package.json
+          symbol: devDependencies.msw
+    metadata: &a2
+      created_at: 2026-11-18T16:27:42.057Z
+      updated_at: 2026-11-18T16:27:42.057Z
+      version: 1
+  after:
+    id: 713e32ef-b74d-4620-8b86-c81b35478db8
+    path: technology.systemsoftware.msw
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: MSW
+    description: "Mock Service Worker: mocks the DR CLI REST API in integration and component tests."
+    attributes:
+      softwareType: developer-tool
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-07T20:34:51.196Z
+  sequenceNumber: 11
+
+- type: update
+  elementId: technology.systemsoftware.axe-core-playwright
+  layerName: technology
+  before:
+    id: bbfc8855-8634-4498-9b5c-fc8b6390013b
+    path: technology.systemsoftware.axe-core-playwright
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Axe Core Playwright
+    description: axe-core accessibility checks (WCAG 2.1 AA) run by the Playwright E2E suite on every view, light and dark.
+    attributes:
+      softwareType: middleware
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: package.json
+          symbol: devDependencies.@axe-core/playwright
+    metadata: &a2
+      created_at: 2026-11-18T16:27:42.057Z
+      updated_at: 2026-11-18T16:27:42.057Z
+      version: 1
+  after:
+    id: bbfc8855-8634-4498-9b5c-fc8b6390013b
+    path: technology.systemsoftware.axe-core-playwright
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Axe Core Playwright
+    description: axe-core accessibility checks (WCAG 2.1 AA) run by the Playwright E2E suite on every view, light and dark.
+    attributes:
+      softwareType: developer-tool
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-07T20:34:51.694Z
+  sequenceNumber: 12
+

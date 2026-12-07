@@ -16,67 +16,57 @@ Infrastructure, platforms, systems, and technology components.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 25    |
-| Intra-Layer Relationships | 18    |
-| Inter-Layer Relationships | 5     |
-| Inbound Relationships     | 2     |
-| Outbound Relationships    | 3     |
+| Elements                  | 34    |
+| Intra-Layer Relationships | 35    |
+| Inter-Layer Relationships | 9     |
+| Inbound Relationships     | 3     |
+| Outbound Relationships    | 6     |
 
 **Cross-Layer References**:
 
-- **Upstream layers**: [UX](./10-ux-layer-report.md)
+- **Upstream layers**: [Application](./05-application-layer-report.md), [UX](./10-ux-layer-report.md)
 - **Downstream layers**: [API](./07-api-layer-report.md), [Application](./05-application-layer-report.md)
 
 ## Intra-Layer Relationships
 
-```mermaid
-flowchart LR
-  subgraph technology
-    technology_artifact_embedded_app_bundle["Embedded App Bundle"]
-    technology_artifact_open_api_specification["OpenAPI Specification"]
-    technology_node_vite_dev_server["Vite Dev Server"]
-    technology_path_app_to_dr_cli_https_path["App to DR CLI HTTPS Path"]
-    technology_path_app_to_dr_cli_web_socket_path["App to DR CLI WebSocket Path"]
-    technology_systemsoftware_axe_core_playwright["Axe Core Playwright"]
-    technology_systemsoftware_happy_dom["Happy DOM"]
-    technology_systemsoftware_heimdall_ui["Heimdall UI"]
-    technology_systemsoftware_msw["MSW"]
-    technology_systemsoftware_nodejs["Node.js"]
-    technology_systemsoftware_playwright["Playwright"]
-    technology_systemsoftware_react_19["React 19"]
-    technology_systemsoftware_tan_stack_react_query["TanStack React Query"]
-    technology_systemsoftware_tan_stack_router["TanStack Router"]
-    technology_systemsoftware_type_script_59["TypeScript 5.9"]
-    technology_systemsoftware_vite_6["Vite 6"]
-    technology_systemsoftware_vitest["Vitest"]
-    technology_systemsoftware_zustand_5["Zustand 5"]
-    technology_technologyinterface_rest_https_interface["REST HTTPS Interface"]
-    technology_technologyinterface_web_socket_interface["WebSocket Interface"]
-    technology_technologyprocess_open_api_type_generation["OpenAPI Type Generation"]
-    technology_technologyprocess_playwright_test_execution["Playwright Test Execution"]
-    technology_technologyprocess_vite_build_pipeline["Vite Build Pipeline"]
-    technology_technologyservice_dr_cli_rest_server["DR CLI REST Server"]
-    technology_technologyservice_web_socket_model_service["WebSocket Model Service"]
-    technology_artifact_embedded_app_bundle -->|realizes| technology_systemsoftware_vite_6
-    technology_systemsoftware_axe_core_playwright -->|depends-on| technology_systemsoftware_playwright
-    technology_systemsoftware_playwright -->|depends-on| technology_systemsoftware_nodejs
-    technology_systemsoftware_react_19 -->|depends-on| technology_systemsoftware_nodejs
-    technology_systemsoftware_tan_stack_router -->|depends-on| technology_systemsoftware_react_19
-    technology_systemsoftware_type_script_59 -->|depends-on| technology_systemsoftware_nodejs
-    technology_systemsoftware_vite_6 -->|depends-on| technology_systemsoftware_nodejs
-    technology_systemsoftware_vitest -->|depends-on| technology_systemsoftware_happy_dom
-    technology_systemsoftware_vitest -->|depends-on| technology_systemsoftware_msw
-    technology_systemsoftware_zustand_5 -->|depends-on| technology_systemsoftware_react_19
-    technology_technologyinterface_rest_https_interface -->|assigned-to| technology_technologyservice_dr_cli_rest_server
-    technology_technologyinterface_rest_https_interface -->|serves| technology_technologyprocess_open_api_type_generation
-    technology_technologyinterface_rest_https_interface -->|serves| technology_technologyprocess_vite_build_pipeline
-    technology_technologyinterface_web_socket_interface -->|assigned-to| technology_technologyservice_web_socket_model_service
-    technology_technologyinterface_web_socket_interface -->|serves| technology_technologyprocess_playwright_test_execution
-    technology_technologyprocess_open_api_type_generation -->|accesses| technology_artifact_open_api_specification
-    technology_technologyprocess_vite_build_pipeline -->|accesses| technology_artifact_embedded_app_bundle
-    technology_technologyprocess_vite_build_pipeline -->|realizes| technology_technologyservice_dr_cli_rest_server
-  end
-```
+*This layer has >30 elements. Summary table shown instead of diagram.*
+
+| Element                                                  | Type                  | Relationships |
+| -------------------------------------------------------- | --------------------- | ------------- |
+| `technology.artifact.embedded-app-bundle`                | `artifact`            | 5             |
+| `technology.artifact.open-api-specification`             | `artifact`            | 1             |
+| `technology.node.developer-workstation`                  | `node`                | 2             |
+| `technology.node.dr-serve-development`                   | `node`                | 4             |
+| `technology.node.dr-serve-e2e`                           | `node`                | 4             |
+| `technology.node.dr-serve-installed-cli`                 | `node`                | 4             |
+| `technology.node.git-hub-actions-runner`                 | `node`                | 2             |
+| `technology.node.git-hub-releases`                       | `node`                | 2             |
+| `technology.node.user-workstation`                       | `node`                | 1             |
+| `technology.node.vite-dev-server`                        | `node`                | 2             |
+| `technology.path.app-to-dr-cli-https-path`               | `path`                | 0             |
+| `technology.path.app-to-dr-cli-web-socket-path`          | `path`                | 0             |
+| `technology.path.release-publish-path`                   | `path`                | 2             |
+| `technology.path.vite-proxy-path`                        | `path`                | 2             |
+| `technology.systemsoftware.axe-core-playwright`          | `systemsoftware`      | 1             |
+| `technology.systemsoftware.happy-dom`                    | `systemsoftware`      | 1             |
+| `technology.systemsoftware.heimdall-ui`                  | `systemsoftware`      | 0             |
+| `technology.systemsoftware.msw`                          | `systemsoftware`      | 1             |
+| `technology.systemsoftware.nodejs`                       | `systemsoftware`      | 4             |
+| `technology.systemsoftware.playwright`                   | `systemsoftware`      | 2             |
+| `technology.systemsoftware.react-19`                     | `systemsoftware`      | 3             |
+| `technology.systemsoftware.tan-stack-react-query`        | `systemsoftware`      | 0             |
+| `technology.systemsoftware.tan-stack-router`             | `systemsoftware`      | 1             |
+| `technology.systemsoftware.type-script-59`               | `systemsoftware`      | 1             |
+| `technology.systemsoftware.vite-6`                       | `systemsoftware`      | 2             |
+| `technology.systemsoftware.vitest`                       | `systemsoftware`      | 2             |
+| `technology.systemsoftware.zustand-5`                    | `systemsoftware`      | 1             |
+| `technology.technologyinterface.rest-https-interface`    | `technologyinterface` | 3             |
+| `technology.technologyinterface.web-socket-interface`    | `technologyinterface` | 2             |
+| `technology.technologyprocess.open-api-type-generation`  | `technologyprocess`   | 2             |
+| `technology.technologyprocess.playwright-test-execution` | `technologyprocess`   | 1             |
+| `technology.technologyprocess.vite-build-pipeline`       | `technologyprocess`   | 3             |
+| `technology.technologyservice.dr-cli-rest-server`        | `technologyservice`   | 5             |
+| `technology.technologyservice.web-socket-model-service`  | `technologyservice`   | 4             |
 
 ## Inter-Layer Dependencies
 
@@ -96,6 +86,7 @@ flowchart TB
   navigation["Navigation"]
   apm["APM"]
   testing["Testing"]
+  application --> technology
   technology --> api
   technology --> application
   ux --> technology
@@ -106,6 +97,10 @@ flowchart TB
 
 | Relationship ID                                                      | Source Node                                             | Dest Node                                                           | Dest Layer    | Predicate    | Cardinality  | Strength |
 | -------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------- | ------------- | ------------ | ------------ | -------- |
+| `application.applicationcomponent.depends-on.technology.artifact`    | `application.applicationcomponent.embedded-viewer-spa`  | `technology.artifact.embedded-app-bundle`                           | `technology`  | `depends-on` | many-to-many | medium   |
+| `technology.node.serves.application.applicationcomponent`            | `technology.node.dr-serve-e2e`                          | `application.applicationcomponent.embedded-viewer-spa`              | `application` | `serves`     | many-to-many | medium   |
+| `technology.node.serves.application.applicationcomponent`            | `technology.node.dr-serve-installed-cli`                | `application.applicationcomponent.embedded-viewer-spa`              | `application` | `serves`     | many-to-many | medium   |
+| `technology.node.serves.application.applicationcomponent`            | `technology.node.vite-dev-server`                       | `application.applicationcomponent.embedded-viewer-spa`              | `application` | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.api.openapidocument`            | `technology.technologyservice.dr-cli-rest-server`       | `api.openapidocument.dr-cli-visualization-server-open-api-document` | `api`         | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.application.applicationservice` | `technology.technologyservice.dr-cli-rest-server`       | `application.applicationservice.mapped-graph-client`                | `application` | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.application.applicationservice` | `technology.technologyservice.web-socket-model-service` | `application.applicationservice.commit-progress`                    | `application` | `serves`     | many-to-many | medium   |
@@ -130,10 +125,14 @@ Production Vite build output; bundled React application (JS/CSS) packaged as an 
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate  | Direction |
-| ----------- | -------------------------------------------------- | ---------- | --------- |
-| intra-layer | `technology.systemsoftware.vite-6`                 | `realizes` | outbound  |
-| intra-layer | `technology.technologyprocess.vite-build-pipeline` | `accesses` | inbound   |
+| Type        | Related Element                                        | Predicate    | Direction |
+| ----------- | ------------------------------------------------------ | ------------ | --------- |
+| inter-layer | `application.applicationcomponent.embedded-viewer-spa` | `depends-on` | inbound   |
+| intra-layer | `technology.systemsoftware.vite-6`                     | `realizes`   | outbound  |
+| intra-layer | `technology.node.dr-serve-e2e`                         | `composes`   | inbound   |
+| intra-layer | `technology.node.dr-serve-installed-cli`               | `composes`   | inbound   |
+| intra-layer | `technology.node.git-hub-releases`                     | `composes`   | inbound   |
+| intra-layer | `technology.technologyprocess.vite-build-pipeline`     | `accesses`   | inbound   |
 
 ### OpenAPI Specification {#openapi-specification}
 
@@ -155,19 +154,204 @@ OpenAPI 3.0 REST API contract (docs/api-spec.yaml) describing the DR CLI server 
 | ----------- | ------------------------------------------------------- | ---------- | --------- |
 | intra-layer | `technology.technologyprocess.open-api-type-generation` | `accesses` | inbound   |
 
+### Developer Workstation {#developer-workstation}
+
+**ID**: `technology.node.developer-workstation`
+
+**Type**: `node`
+
+A developer's computer running the viewer from source: the Vite dev server beside a dr serve that supplies the data. Environment: development.
+
+#### Attributes
+
+| Name          | Value             |
+| ------------- | ----------------- |
+| environment   | development       |
+| instanceCount | 1                 |
+| nodeType      | physical-server   |
+| zone          | developer machine |
+
+#### Relationships
+
+| Type        | Related Element                        | Predicate  | Direction |
+| ----------- | -------------------------------------- | ---------- | --------- |
+| intra-layer | `technology.node.dr-serve-development` | `composes` | outbound  |
+| intra-layer | `technology.node.vite-dev-server`      | `composes` | outbound  |
+
+### dr serve (development) {#dr-serve-development}
+
+**ID**: `technology.node.dr-serve-development`
+
+**Type**: `node`
+
+The dr CLI's central process (dr serve --foreground, default port 8080) that a developer runs beside the Vite dev server: the data API and WebSocket for every project and checkout of the farm, behind one token. It does not serve the viewer in this environment; the Vite dev server does. A host process, so nodeType container.
+
+#### Attributes
+
+| Name          | Value             |
+| ------------- | ----------------- |
+| environment   | development       |
+| instanceCount | 1                 |
+| nodeType      | container         |
+| zone          | developer machine |
+
+#### Relationships
+
+| Type        | Related Element                                         | Predicate  | Direction |
+| ----------- | ------------------------------------------------------- | ---------- | --------- |
+| intra-layer | `technology.node.developer-workstation`                 | `composes` | inbound   |
+| intra-layer | `technology.technologyservice.dr-cli-rest-server`       | `realizes` | outbound  |
+| intra-layer | `technology.technologyservice.web-socket-model-service` | `realizes` | outbound  |
+| intra-layer | `technology.path.vite-proxy-path`                       | `connects` | inbound   |
+
+### dr serve (E2E) {#dr-serve-e2e}
+
+**ID**: `technology.node.dr-serve-e2e`
+
+**Type**: `node`
+
+The dr serve that scripts/e2e-server.sh starts for the Playwright suite: port 8099, a scratch farm whose one project is a clone of the committed model, --state-dir and --token-file so it is isolated from any other dr process, serving dist/embedded/dr-viewer-bundle through --viewer-path. Stopped, and its scratch farm removed, when Playwright ends. A host process, so nodeType container.
+
+#### Attributes
+
+| Name          | Value                |
+| ------------- | -------------------- |
+| environment   | ci                   |
+| instanceCount | 1                    |
+| nodeType      | container            |
+| zone          | GitHub-hosted runner |
+
+#### Relationships
+
+| Type        | Related Element                                         | Predicate  | Direction |
+| ----------- | ------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationcomponent.embedded-viewer-spa`  | `serves`   | outbound  |
+| intra-layer | `technology.artifact.embedded-app-bundle`               | `composes` | outbound  |
+| intra-layer | `technology.technologyservice.dr-cli-rest-server`       | `realizes` | outbound  |
+| intra-layer | `technology.technologyservice.web-socket-model-service` | `realizes` | outbound  |
+| intra-layer | `technology.node.git-hub-actions-runner`                | `composes` | inbound   |
+
+### dr serve (installed CLI) {#dr-serve-installed-cli}
+
+**ID**: `technology.node.dr-serve-installed-cli`
+
+**Type**: `node`
+
+The dr CLI's central process (dr serve, or the one dr visualize starts; default port 8080) on a user's workstation: serves the bundled viewer and the data API and WebSocket for every project and checkout of the user's farm, behind one token (the viewer's pages carry it in the URL fragment). --viewer-path serves a bundle from another directory, such as a local npm run build. A host process, so nodeType container.
+
+#### Attributes
+
+| Name          | Value        |
+| ------------- | ------------ |
+| environment   | production   |
+| instanceCount | 1            |
+| nodeType      | container    |
+| zone          | user machine |
+
+#### Relationships
+
+| Type        | Related Element                                         | Predicate  | Direction |
+| ----------- | ------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationcomponent.embedded-viewer-spa`  | `serves`   | outbound  |
+| intra-layer | `technology.artifact.embedded-app-bundle`               | `composes` | outbound  |
+| intra-layer | `technology.technologyservice.dr-cli-rest-server`       | `realizes` | outbound  |
+| intra-layer | `technology.technologyservice.web-socket-model-service` | `realizes` | outbound  |
+| intra-layer | `technology.node.user-workstation`                      | `composes` | inbound   |
+
+### GitHub Actions Runner {#github-actions-runner}
+
+**ID**: `technology.node.git-hub-actions-runner`
+
+**Type**: `node`
+
+The GitHub-hosted runner (ubuntu-24.04 for the Playwright E2E job, ubuntu-latest for the others) that type-checks, runs Vitest, builds the bundle and runs the E2E suite on every push and pull request, and on a v\* tag zips dr-viewer-bundle and publishes the GitHub Release. Environment: ci.
+
+#### Attributes
+
+| Name          | Value                |
+| ------------- | -------------------- |
+| environment   | ci                   |
+| instanceCount | 1                    |
+| nodeType      | virtual-machine      |
+| zone          | GitHub-hosted runner |
+
+#### Relationships
+
+| Type        | Related Element                        | Predicate  | Direction |
+| ----------- | -------------------------------------- | ---------- | --------- |
+| intra-layer | `technology.node.dr-serve-e2e`         | `composes` | outbound  |
+| intra-layer | `technology.path.release-publish-path` | `connects` | inbound   |
+
+### GitHub Releases {#github-releases}
+
+**ID**: `technology.node.git-hub-releases`
+
+**Type**: `node`
+
+Where the tag-triggered CI job publishes dr-viewer-bundle-&lt;version&gt;.zip (softprops/action-gh-release), and where the dr CLI's build downloads the bundle it ships (scripts/download-viewer.sh in documentation_robotics). The only hosting the repository publishes to; the viewer has no web deployment of its own. Environment: release.
+
+#### Attributes
+
+| Name        | Value                  |
+| ----------- | ---------------------- |
+| environment | release                |
+| nodeType    | network-infrastructure |
+| zone        | github.com             |
+
+#### Relationships
+
+| Type        | Related Element                           | Predicate  | Direction |
+| ----------- | ----------------------------------------- | ---------- | --------- |
+| intra-layer | `technology.artifact.embedded-app-bundle` | `composes` | outbound  |
+| intra-layer | `technology.path.release-publish-path`    | `connects` | inbound   |
+
+### User Workstation {#user-workstation}
+
+**ID**: `technology.node.user-workstation`
+
+**Type**: `node`
+
+A user's computer with the dr CLI installed. The CLI package carries a copy of the viewer bundle (its build downloads dr-viewer-bundle-&lt;version&gt;.zip from the viewer's GitHub Release into src/viewer, then copies it to dist/viewer), so dr serve serves the viewer with no viewer checkout. Environment: production.
+
+#### Attributes
+
+| Name          | Value           |
+| ------------- | --------------- |
+| environment   | production      |
+| instanceCount | 1               |
+| nodeType      | physical-server |
+| zone          | user machine    |
+
+#### Relationships
+
+| Type        | Related Element                          | Predicate  | Direction |
+| ----------- | ---------------------------------------- | ---------- | --------- |
+| intra-layer | `technology.node.dr-serve-installed-cli` | `composes` | outbound  |
+
 ### Vite Dev Server {#vite-dev-server}
 
 **ID**: `technology.node.vite-dev-server`
 
 **Type**: `node`
 
-Development HTTP server node running on port 3001; spawned by Vite with HMR, hosts the embedded app during local development and E2E testing
+The Vite dev server, started by npm run dev on port 3001 (strictPort): serves the viewer from source with hot reload and proxies /api, /health and /ws to a dr serve (DR_API_URL and DR_WS_URL, default localhost:8080). The page is opened with the token from the link dr prints. A host process, so nodeType container (the spec has no process type).
 
 #### Attributes
 
-| Name     | Value     |
-| -------- | --------- |
-| nodeType | container |
+| Name          | Value             |
+| ------------- | ----------------- |
+| environment   | development       |
+| instanceCount | 1                 |
+| nodeType      | container         |
+| zone          | developer machine |
+
+#### Relationships
+
+| Type        | Related Element                                        | Predicate  | Direction |
+| ----------- | ------------------------------------------------------ | ---------- | --------- |
+| inter-layer | `application.applicationcomponent.embedded-viewer-spa` | `serves`   | outbound  |
+| intra-layer | `technology.node.developer-workstation`                | `composes` | inbound   |
+| intra-layer | `technology.path.vite-proxy-path`                      | `connects` | inbound   |
 
 ### App to DR CLI HTTPS Path {#app-to-dr-cli-https-path}
 
@@ -199,6 +383,50 @@ Persistent WebSocket path between browser application and DR CLI server; carries
 | pathType | bidirectional |
 | protocol | websocket     |
 
+### Release Publish Path {#release-publish-path}
+
+**ID**: `technology.path.release-publish-path`
+
+**Type**: `path`
+
+The CI job's upload of the bundle zip to the GitHub Release (HTTPS, with GITHUB_TOKEN).
+
+#### Attributes
+
+| Name     | Value          |
+| -------- | -------------- |
+| pathType | point-to-point |
+| protocol | https          |
+
+#### Relationships
+
+| Type        | Related Element                          | Predicate  | Direction |
+| ----------- | ---------------------------------------- | ---------- | --------- |
+| intra-layer | `technology.node.git-hub-actions-runner` | `connects` | outbound  |
+| intra-layer | `technology.node.git-hub-releases`       | `connects` | outbound  |
+
+### Vite Proxy Path {#vite-proxy-path}
+
+**ID**: `technology.path.vite-proxy-path`
+
+**Type**: `path`
+
+The Vite dev server's proxy (server.proxy in vite.config.embedded.ts): /api and /health over HTTP and /ws over WebSocket, from port 3001 to the dr serve at DR_API_URL / DR_WS_URL.
+
+#### Attributes
+
+| Name     | Value          |
+| -------- | -------------- |
+| pathType | point-to-point |
+| protocol | http           |
+
+#### Relationships
+
+| Type        | Related Element                        | Predicate  | Direction |
+| ----------- | -------------------------------------- | ---------- | --------- |
+| intra-layer | `technology.node.dr-serve-development` | `connects` | outbound  |
+| intra-layer | `technology.node.vite-dev-server`      | `connects` | outbound  |
+
 ### Axe Core Playwright {#axe-core-playwright}
 
 **ID**: `technology.systemsoftware.axe-core-playwright`
@@ -209,9 +437,9 @@ axe-core accessibility checks (WCAG 2.1 AA) run by the Playwright E2E suite on e
 
 #### Attributes
 
-| Name         | Value      |
-| ------------ | ---------- |
-| softwareType | middleware |
+| Name         | Value          |
+| ------------ | -------------- |
+| softwareType | developer-tool |
 
 #### Relationships
 
@@ -229,9 +457,9 @@ DOM implementation for Vitest component tests.
 
 #### Attributes
 
-| Name         | Value      |
-| ------------ | ---------- |
-| softwareType | middleware |
+| Name         | Value          |
+| ------------ | -------------- |
+| softwareType | developer-tool |
 
 #### Relationships
 
@@ -249,9 +477,9 @@ DOM implementation for Vitest component tests.
 
 #### Attributes
 
-| Name         | Value      |
-| ------------ | ---------- |
-| softwareType | middleware |
+| Name         | Value   |
+| ------------ | ------- |
+| softwareType | library |
 
 #### Relationships
 
@@ -270,9 +498,9 @@ Mock Service Worker: mocks the DR CLI REST API in integration and component test
 
 #### Attributes
 
-| Name         | Value      |
-| ------------ | ---------- |
-| softwareType | middleware |
+| Name         | Value          |
+| ------------ | -------------- |
+| softwareType | developer-tool |
 
 #### Relationships
 
@@ -290,9 +518,9 @@ JavaScript runtime environment powering the build toolchain, dev server, and tes
 
 #### Attributes
 
-| Name         | Value      |
-| ------------ | ---------- |
-| softwareType | middleware |
+| Name         | Value            |
+| ------------ | ---------------- |
+| softwareType | language-runtime |
 
 #### Relationships
 
@@ -313,9 +541,9 @@ JavaScript runtime environment powering the build toolchain, dev server, and tes
 
 #### Attributes
 
-| Name         | Value      |
-| ------------ | ---------- |
-| softwareType | middleware |
+| Name         | Value          |
+| ------------ | -------------- |
+| softwareType | developer-tool |
 
 #### Relationships
 
@@ -334,9 +562,9 @@ Core UI rendering framework; component-based architecture with concurrent render
 
 #### Attributes
 
-| Name         | Value      |
-| ------------ | ---------- |
-| softwareType | middleware |
+| Name         | Value   |
+| ------------ | ------- |
+| softwareType | library |
 
 #### Relationships
 
@@ -356,9 +584,9 @@ Core UI rendering framework; component-based architecture with concurrent render
 
 #### Attributes
 
-| Name         | Value      |
-| ------------ | ---------- |
-| softwareType | middleware |
+| Name         | Value   |
+| ------------ | ------- |
+| softwareType | library |
 
 ### TanStack Router {#tanstack-router}
 
@@ -370,9 +598,9 @@ Core UI rendering framework; component-based architecture with concurrent render
 
 #### Attributes
 
-| Name         | Value      |
-| ------------ | ---------- |
-| softwareType | middleware |
+| Name         | Value   |
+| ------------ | ------- |
+| softwareType | library |
 
 #### Relationships
 
@@ -390,9 +618,9 @@ Statically-typed JavaScript superset providing compile-time type safety across a
 
 #### Attributes
 
-| Name         | Value      |
-| ------------ | ---------- |
-| softwareType | middleware |
+| Name         | Value          |
+| ------------ | -------------- |
+| softwareType | developer-tool |
 
 #### Relationships
 
@@ -410,9 +638,9 @@ Next-generation build toolchain and HMR dev server for the React application; ha
 
 #### Attributes
 
-| Name         | Value      |
-| ------------ | ---------- |
-| softwareType | middleware |
+| Name         | Value          |
+| ------------ | -------------- |
+| softwareType | developer-tool |
 
 #### Relationships
 
@@ -431,9 +659,9 @@ Unit, integration and component test runner (npm test).
 
 #### Attributes
 
-| Name         | Value      |
-| ------------ | ---------- |
-| softwareType | middleware |
+| Name         | Value          |
+| ------------ | -------------- |
+| softwareType | developer-tool |
 
 #### Relationships
 
@@ -452,9 +680,9 @@ Lightweight Zustand state management library; provides multiple isolated stores 
 
 #### Attributes
 
-| Name         | Value      |
-| ------------ | ---------- |
-| softwareType | middleware |
+| Name         | Value   |
+| ------------ | ------- |
+| softwareType | library |
 
 #### Relationships
 
@@ -570,6 +798,9 @@ HTTP compute service exposing the DR model management REST API; the embedded app
 | ----------- | ------------------------------------------------------------------- | ------------- | --------- |
 | inter-layer | `api.openapidocument.dr-cli-visualization-server-open-api-document` | `serves`      | outbound  |
 | inter-layer | `application.applicationservice.mapped-graph-client`                | `serves`      | outbound  |
+| intra-layer | `technology.node.dr-serve-development`                              | `realizes`    | inbound   |
+| intra-layer | `technology.node.dr-serve-e2e`                                      | `realizes`    | inbound   |
+| intra-layer | `technology.node.dr-serve-installed-cli`                            | `realizes`    | inbound   |
 | intra-layer | `technology.technologyinterface.rest-https-interface`               | `assigned-to` | inbound   |
 | intra-layer | `technology.technologyprocess.vite-build-pipeline`                  | `realizes`    | inbound   |
 
@@ -592,8 +823,11 @@ Persistent WebSocket messaging service on the DR CLI server; delivers real-time 
 | Type        | Related Element                                       | Predicate     | Direction |
 | ----------- | ----------------------------------------------------- | ------------- | --------- |
 | inter-layer | `application.applicationservice.commit-progress`      | `serves`      | outbound  |
+| intra-layer | `technology.node.dr-serve-development`                | `realizes`    | inbound   |
+| intra-layer | `technology.node.dr-serve-e2e`                        | `realizes`    | inbound   |
+| intra-layer | `technology.node.dr-serve-installed-cli`              | `realizes`    | inbound   |
 | intra-layer | `technology.technologyinterface.web-socket-interface` | `assigned-to` | inbound   |
 
 ---
 
-Generated: 2026-12-05T00:34:38.669Z | Model Version: 0.1.0
+Generated: 2026-12-07T20:34:56.911Z | Model Version: 0.1.0
