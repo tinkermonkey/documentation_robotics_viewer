@@ -16,6 +16,9 @@ Cross-reference the Documentation Robotics model against an external code analyz
    - **Graph-only**: Routes discovered in the code but missing from the model (suspected gaps) ⚠
    - **Model-only**: Operations in the model but not discovered in the code (possible drift) ?
 
+   Each bucket is a lead, not a verdict: read the code to confirm it. What the analyzer can't see is
+   yours to check, never counted as a gap or as drift.
+
 4. Checks matched elements for connections the spec models but the model lacks, and looks for
    evidence of each in the analyzer's graph and the code
 5. Offers actionable next steps: add missing routes and connections, remove orphaned operations, or
@@ -152,7 +155,9 @@ Note: Index is stale (last updated: <timestamp>). Proceeding with current index.
 dr analyzer verify --layer api --json
 ```
 
-**Parse JSON output** — it contains the `VerifyReport` structure:
+**Read the `interpret` block first** (it opens the report's JSON the same way it opens `codebase_verify`): what each list
+is, where its entries came from (in the other layers a symbol a Tier 0 rule suggests is an element is under `suggested_to_check`, with `suggested_by` naming
+the rule; never a gap or drift), that the judgement is yours, and how to start. Then **parse the JSON output** — the `VerifyReport` structure:
 
 - `summary`: matched_count, gap_count, drift_count, ignored_count, total_graph_entries, total_model_entries
 - `buckets.matched`: array of matched entries
@@ -165,9 +170,11 @@ dr analyzer verify --layer api --json
 **Display the verification summary using exact format:**
 
 ```
-Verified N graph routes against M model operations.
-X matched, Y graph-only (suspected gaps), Z model-only (possible drift).
+Compared N graph routes with M model operations.
+X paired, Y graph-only (leads: possible gaps), Z model-only (leads: possible drift).
 ```
+
+Say in one line that these are leads and that you will read the code behind each before calling any a gap or drift.
 
 **Where:**
 
@@ -201,7 +208,8 @@ For each bucket (matched, in_graph_only, in_model_only):
 
 ### Step 5: Handle Graph-Only Entries (Suspected Gaps)
 
-**For each `in_graph_only` entry, offer to add it to the model:**
+**Read the code behind each `in_graph_only` entry first** (the handler at its source file and symbol: is it a route the
+product serves, a test fixture, an example?). Then, for one you judge is an operation, offer to add it to the model:
 
 ```
 Route discovered but not in model:
@@ -279,13 +287,13 @@ ignore:
 
 ### Step 6: Handle Model-Only Entries (Possible Drift)
 
-**For each `in_model_only` entry, offer investigation options:**
+**Read the code at each `in_model_only` entry's source file before anything else, then offer investigation options:**
 
 ```
 Operation in model but not discovered in code:
   api.operation.old-endpoint
 
-Possible reasons:
+The tool cannot tell you which of these it is; you can, by reading the code:
   - Code was refactored or removed
   - Route handler is in a file the analyzer didn't scan
   - Confidence threshold filtered it out
@@ -396,13 +404,13 @@ List each one with evidence: the triple, the two elements, and where the evidenc
 **After processing all buckets, summarize:**
 
 ```
-Verification Complete
+Verification Summary
 ====================================================
 
-Summary:
-✓ X matched (operations aligned)
-⚠ Y graph-only (suggested adds)
-? Z model-only (suggested removes/updates)
+Summary (what I read and decided, not what a count implies):
+✓ X paired with a model element (pairing is a suggestion: checked: <how>)
+⚠ Y graph-only leads (added: A, left out as not elements: B, still to read: C)
+? Z model-only leads (confirmed drift: D, in code the analyzer can't see: E, still to read: F)
 
 Next Steps:
 
@@ -418,9 +426,9 @@ Next Steps:
 
 **Provide clickable next-step recommendations:**
 
-- If gaps exist: `I found potential routes to add. Run /dr-map to extract more systematically.`
-- If drift exists: `Review model-only operations to see if they've been refactored or deprecated.`
-- If all matched: `✓ Model and code are well-aligned!`
+- If graph-only leads remain: `There are routes I haven't read yet. Use codebase_extract to see each as a card with its evidence, then decide.`
+- If model-only leads remain: `Read the code at each model-only operation's source to see whether it was refactored, moved or deprecated.`
+- If every entry was paired: say what you checked in the code. A pairing and an empty bucket are the analyzer's evidence; they don't show the model and code agree.
 
 ## Advanced Features
 
@@ -438,9 +446,9 @@ You: Generating verification report...
      ✓ Report written to: verify.json
 
      Summary:
-     - Matched: X
-     - Gaps: Y
-     - Drift: Z
+     - Paired: X
+     - Graph-only leads: Y
+     - Model-only leads: Z
 
      View report: cat verify.json | jq
 ```
@@ -506,7 +514,7 @@ Troubleshooting:
 
 ## Example Interactions
 
-### Example 1: Clean Verification
+### Example 1: Reading the Evidence
 
 ```
 User: /dr-verify
@@ -518,8 +526,9 @@ You: Checking analyzer status...
 
      Running verification...
 
-     Verified 45 graph routes against 40 model operations.
-     35 matched, 8 graph-only (suspected gaps), 2 model-only (possible drift).
+     Compared 45 graph routes with 40 model operations.
+     35 paired, 8 graph-only (leads: possible gaps), 2 model-only (leads: possible drift).
+     I will read the code behind each lead before calling it a gap or drift.
 
      Verifying against base model (no active changeset).
 
@@ -528,7 +537,7 @@ You: Checking analyzer status...
      ✓ api.operation.get-order (GET /api/v1/orders/{id})
      ... and 33 more
 
-     Graph-Only Routes (8 suspected gaps):
+     Graph-Only Routes (8 leads to read):
      ⚠ POST /api/v1/orders/bulk-create
         Source: src/routes/orders.ts:bulkCreate
         Add this operation? [a] Add [i] Ignore [s] Skip
@@ -538,10 +547,10 @@ You: Checking analyzer status...
         Source: src/legacy/endpoints.ts:oldEndpoint
         Options: [s] Show [q] Query [r] Remove [u] Update [i] Ignore [n] Next
 
-     Verification Complete
+     Verification Summary
      ====================================================
      Next Steps:
-     1. Review gaps: /dr-map ./src --layers api
+     1. Read the 8 graph-only leads in the code, then model the ones you judge are operations: /dr-map ./src --layers api
      2. Validate model: /dr-validate --strict
      3. Full report: /dr-verify --output verify.json
 ```

@@ -12,11 +12,12 @@ Plan `$ARGUMENTS` as a staged DR changeset instead of a prose plan.
 Follow the `dr_change_planning` skill for this change.
 In short:
 
-1. **Frame**: start with `project_status` with `task: "plan"`. Propose a kebab-case name and the
-   change's intent, and confirm both with the human before `changeset_create` takes them as `name`
-   and `intent` (or `changeset_activate` an existing one). Write the intent as markdown: one or two
+1. **Frame**: start with `project_status` with `task: "plan"`. Create a changeset without asking
+   (it is a communication tool, not a gate): `changeset_create` with a kebab-case `name` and the
+   change's `intent` taken from what was asked, which a human can rename (or `changeset_activate`
+   an existing one), and keep it accurate as the change moves. Write the intent as markdown: one or two
    sentences of intent, an **In scope** list naming the elements or areas (ids in code spans), and a
-   **Done when** line. Wait for their answer. Find or stage the goal, requirement or feature it serves.
+   **Done when** line. Find or stage the goal, requirement or feature it serves.
    With no model yet, confirm the model's name before `project_init`, and ask whether to bootstrap
    it from the code or let it grow with each change.
 2. **Orient**: `model_search`, `model_show`, `model_trace` for what exists; `spec_type` for each
@@ -41,7 +42,8 @@ In short:
    opens the plan on the graph in the viewer. The human comments there; read the comments with
    `annotation_list`, answer with `annotation_reply`, revise. Wait for agreement before building.
    The active changeset is per checkout (`.dr/active-changeset`), not shared through git: a reviewer
-   on the PR's branch finds the plan staged, not active, and opens it by name.
+   on the PR's branch finds the plan staged, not active, and opens it by name. Any time you point
+   at an element, layer or diagram, give a `viewer_link` url rather than describing it.
 6. **Build** from the brief: `changeset_brief` with `sections: ["changes"]` for each changed
    element's attributes and connections (for a large plan, one layer at a time with
    `layers: ["<layer>"]`, from the default brief's `byLayer`). Commit only the plan's own changeset directory
@@ -49,31 +51,40 @@ In short:
    The as-built verification record is created in Verify, after this build commit. Don't verify
    during the build: no `codebase_extract`, no as-built changeset and no `changeset_verify` until
    the build is committed.
-7. **Verify**, as its own step after the build is committed: `codebase_index` with `wait: 30`
-   (then `status: true`, `wait: 30` until it is done; if it reports `ignoreFile.missing`, ask the
-   developer to add those lines to their `.cbmignore`), then `codebase_extract`
-   with `since` (the branch the work started from) and `changeset: "<name>-as-built"`. Stage the
-   cards it returns that are elements with `model_add` (`sourceProvenance: "extracted"`), call it again for their relationships, then
-   `changeset_verify` the plan against `<name>-as-built`. The as-built comes from `codebase_extract`,
-   never by hand: never copy plan elements into it, and name each element after its card, not the
-   plan. Ask the developer about the cards you can't place with confidence, batched in one short
-   list, instead of guessing. Fix what diverges, in the code or in the plan, and `changeset_activate`
-   the plan again. `unverifiable` items (what extraction can't see) and `notes` (description-only
-   differences) need no plan edit; never edit the plan to match extracted placeholder text. Then the
-   plan is what lands; ask the human whether to discard the as-built changeset or keep it as a
-   record. It is the plan's verification record: `changeset_commit` refuses to land it,
+7. **Verify**, as its own step after the build is committed. It means the as-built record accounts for
+   every change in the diff, and you checked that by reading the code; extraction is the head start, not
+   the check. `codebase_index` with `wait: 30` (then `status: true`, `wait: 30` until it is done; if it
+   reports `ignoreFile.missing`, ask the developer to add those lines to their `.cbmignore`), then
+   `codebase_extract` with `since` (the branch the work started from) and `changeset: "<name>-as-built"`.
+   It returns a card for each changed declaration with its evidence and, where a rule has one, a
+   suggestion; it stages nothing for you. Read the diff and the code, then decide: accept the suggestions
+   you agree with in bulk (`decide` with `as: "suggestion"`), `model_add` the other cards that are
+   elements (`sourceProvenance: "extracted"`), and stage from the code what no card shows (an entry
+   point, a file-based route, a configuration file; `sourceProvenance: "manual"`). Call it again for
+   relationships: it suggests them with their evidence, and you accept the ones you judge right with
+   `acceptLinks`. Then `changeset_verify` the plan against `<name>-as-built`. The as-built comes from the
+   cards and the code, never copied from the plan: name each element after its card, not the plan. Ask
+   the developer about the cards you can't place with confidence, batched in one short list, instead of
+   guessing. Fix what diverges, in the code or in the plan, and `changeset_activate` the plan again.
+   `unverifiable` items (what the tools can't see) are yours to check by reading the code; they are
+   never counted as missing or drifted, and never accepted away. `notes` (description-only
+   differences) need no plan edit; never edit the plan to match extracted placeholder text. End with
+   a report: what you checked against the diff, what you added or corrected, and what you couldn't
+   settle. Then the plan is what lands; ask the human whether to discard the as-built changeset or keep
+   it as a record. It is the plan's verification record: `changeset_commit` refuses to land it,
    `force` or not. If they choose to discard it, call `changeset_discard` with `confirm: true`; if
    they choose to keep it, leave it staged and commit its directory with the plan's directory on
    the same branch and in the same PR; landing the plan moves it to `recorded` (kept, no longer
    staged work, no tool needed). Never land the verification record. To reconcile code drift, run
    `codebase_extract` with no plan active and `since` set to the commit `project_status` says the
-   model was last reconciled with: any other `since` makes a verification record.
+   model was last reconciled with: any other `since` makes a verification record. A bootstrap and a
+   reconcile work the same way: extraction first, then your own reading of the code.
 8. **Land**: the PR carries the plan, not the as-built changeset, and a person approves it there.
-   When the user asks you to land it, call `changeset_commit` (no dialog, no token: git and the PR
+   Land it with the code that builds it, once you have read the verify evidence against the code and settled it: `changeset_commit` (no dialog, no token: git and the PR
    are the gate; `changesets: [...]` lands several in order). Then commit its `filesToCommit`, the
-   changeset folder among them, with the code. `changeset_commit_preview` is the read-only dry run.
+   changeset folder among them, with the code. `changeset_commit_preview(changeset=<id>)` is the read-only dry run (it needs the changeset to preview: pass its id or name; it previews one at a time, with no fallback to the active one).
    A changeset-only (DrBot) session can't land: the user presses Apply in the viewer (`review_open`);
-   never point them to the `dr` CLI. Never land unasked, and never apply or discard the plan yourself.
+   never point them to the `dr` CLI. Never discard the plan yourself.
 
 If the `dr` MCP tools are not available, say so and point the user to
 `integrations/claude_code/docs/MCP_SERVER.md`.

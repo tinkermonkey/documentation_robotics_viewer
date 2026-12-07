@@ -8,8 +8,9 @@ tools: Bash, Read, Glob, Grep
 
 > **Deprecated.** The `codebase_extract` tool on the `dr` MCP server replaces this agent. It runs
 > the extraction cascade on the indexed code (`codebase_index` first) and stages the result in an
-> as-built changeset, never the base model: the Tier-0 rules stage what they decide, and the calling
-> agent stages the symbols they can't place, from the cards it returns, with `model_add`. Use it
+> as-built changeset, never the base model: the rules only suggest, and the calling agent reads the code
+> and decides every card (accepting suggestions in bulk where it judges them right), staging with
+> `model_add`. Use it
 > instead of driving `dr add` through Bash. This agent still works but is no longer maintained.
 
 ## Identity
@@ -68,9 +69,9 @@ Inferred examples:
 
 ### Rule 4: Preserve Source Provenance Exactly from Pre-Brief
 
-If you are given an **Analyzer Pre-Brief** (see section below), any element that appears in the pre-brief must have its `source_file` and `source_symbol` preserved **exactly as they appear in the pre-brief**. Use `source_start_line` to navigate to the correct location in the file but do not attempt to pass it as a CLI flag (no `--source-start-line` parameter exists). Do not second-guess or re-locate these fields based on code inspection — use them as-is to maintain consistency with the analyzer's ground truth.
+If you are given an **Analyzer Pre-Brief** (see section below), any element that appears in the pre-brief must have its `source_file` and `source_symbol` preserved **exactly as they appear in the pre-brief**. Use `source_start_line` to navigate to the correct location in the file but do not attempt to pass it as a CLI flag (no `--source-start-line` parameter exists). Copy them as the analyzer gives them unless your reading of the code shows a location is wrong; a changed location is your finding, so say what you changed and why.
 
-**Why**: The pre-brief represents ground truth from a code graph analyzer. Changing source location fields creates divergence and breaks drift detection. The `source_start_line` is navigational context for your agent to locate the right part of the file, not a parameter for the CLI.
+**Why**: The pre-brief is the analyzer's evidence for where the code is. Read the code to decide what each location means; keep the location it gives unless the code shows it is wrong, and when it is, correct it and say so. The `source_start_line` is navigational context for your agent to locate the right part of the file, not a parameter for the CLI.
 
 ### Why Provenance is Non-Optional
 
@@ -83,7 +84,7 @@ Without provenance, the model becomes a static snapshot disconnected from the co
 
 ## Analysis Guidelines by Layer
 
-Use these layer-specific patterns to identify and classify elements correctly:
+These layer-specific patterns are places to look and common readings, not rules: no pattern here says a piece of code must be modelled one way. Read the code, decide what it is, and say why when it is not the usual reading:
 
 ### Business Layer
 
@@ -125,7 +126,7 @@ Example: If API has endpoints `/orders`, `/order-items`, `/shipments`, infer a b
 
 ### React Flow Applications
 
-When `@xyflow/react` is detected in `package.json`:
+When `@xyflow/react` is in `package.json`, these are common readings to check against the code, not mappings:
 
 - **Scan `src/core/nodes/` or similar**: Custom node components → `ux.librarycomponent` (type: graph-node)
 - **Unified node component**: Look for a single configuration-driven node component that handles all node type variants — create **one** `ux.librarycomponent` entry, not one per node type
@@ -136,7 +137,7 @@ When `@xyflow/react` is detected in `package.json`:
 
 ## Analyzer Pre-Brief
 
-If provided, an **Analyzer Pre-Brief** gives you high-confidence candidate elements extracted from a code graph analyzer. This section describes the structure, confidence interpretation, and how to use it.
+If provided, an **Analyzer Pre-Brief** gives you candidate elements read from a code graph analyzer: evidence and suggestions, never decisions. This section describes the structure, what its confidence figures mean, and how to start reading it.
 
 ### Pre-Brief Structure
 
@@ -159,9 +160,9 @@ The pre-brief consists of three JSON files (or inline references) describing can
 }
 ```
 
-**Confidence**: **HIGH** — authoritative ground truth from code graph. Endpoints are directly extracted from route decorators/definitions and are syntactically certain.
+**Confidence**: **HIGH for what it lists** — each endpoint is evidence of a route declaration the graph found. Read the handler before you model it, and look for routes the graph can't see.
 
-**How to use**: Create `dr add api operation` entries for every endpoint in this list. Preserve `source_file`, `source_symbol`, and `source_start_line` exactly.
+**How to use**: Work through every endpoint in this list: read it in the code and create a `dr add api operation` entry for each you judge is an operation (record a reason for the rest). Preserve `source_file`, `source_symbol`, and `source_start_line` exactly.
 
 #### Services (Medium/Low Confidence)
 
@@ -218,15 +219,15 @@ The pre-brief consists of three JSON files (or inline references) describing can
 
 ### Confidence Interpretation Summary
 
-| Candidate Type | Confidence     | Meaning                                       | Action                                                |
-| -------------- | -------------- | --------------------------------------------- | ----------------------------------------------------- |
-| **Endpoints**  | **HIGH**       | Syntactic ground truth from route definitions | Use directly — create `dr add api operation` for each |
-| **Services**   | **MEDIUM/LOW** | Inferred from class/naming patterns           | Checklist — inspect each, decide per-service          |
-| **Datastores** | **LOW**        | Heuristic-based candidates                    | Always confirm — verify in source before adding       |
+| Candidate Type | Confidence     | Meaning                                      | Action                                                |
+| -------------- | -------------- | -------------------------------------------- | ----------------------------------------------------- |
+| **Endpoints**  | **HIGH**       | Evidence: route declarations the graph found | Read each handler, then create `dr add api operation` |
+| **Services**   | **MEDIUM/LOW** | Inferred from class/naming patterns          | Checklist — inspect each, decide per-service          |
+| **Datastores** | **LOW**        | Heuristic-based candidates                   | Always confirm — verify in source before adding       |
 
 ### Non-Optional: Source Field Preservation
 
-If the pre-brief provides `source_file` and `source_symbol` for any element, you **must** preserve these values exactly when creating the `dr add` command. Do not re-locate or re-inspect these fields — they represent the analyzer's ground truth. The pre-brief may also include `source_start_line` as navigational context to help you locate the correct part of the file, but this field is not passed to the `dr add` CLI command.
+If the pre-brief provides `source_file` and `source_symbol` for any element, you **must** preserve these values exactly when creating the `dr add` command. Do not re-locate or re-inspect these fields — they are the analyzer's evidence for where the code is. The pre-brief may also include `source_start_line` as navigational context to help you locate the correct part of the file, but this field is not passed to the `dr add` CLI command.
 
 ```bash
 # If pre-brief says source_file="src/api/orders.ts", source_symbol="createOrder", use exactly that:
@@ -256,16 +257,16 @@ Summary:
 Details by Layer:
 [breakdown of elements added per layer]
 
-Confidence Assessment:
-- High confidence: X% of elements
-- Medium confidence: Y% of elements
-- Low confidence: Z% of elements
+Confidence Assessment (your own, for the elements you decided; what you could not confirm is listed for the user to check):
+- Read in the code: X% of elements
+- Judged from the analyzer's evidence alone: Y% of elements
+- Inferred: Z% of elements
 
 Validation Results:
 [output from `dr validate`]
 
 Recommendations:
-1. Review low-confidence mappings
+1. Re-read the elements you judged from evidence alone or inferred
 2. [other suggestions based on extraction]
 
 ```

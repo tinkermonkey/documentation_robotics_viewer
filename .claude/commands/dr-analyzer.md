@@ -9,7 +9,7 @@ Discover, install, and manage code analyzers that scan your codebase and build a
 
 ## Overview
 
-Analyzers are optional but powerful: they enable verification of your architecture model against actual code, detection of missing or drifted elements, and deep code querying. The DR CLI currently supports **Codebase Memory** (CBM), a graph-based analyzer.
+Analyzers are optional but powerful: they enable verification of your architecture model against actual code, leads for missing or drifted elements (you read the code and judge each), and deep code querying. The DR CLI currently supports **Codebase Memory** (CBM), a graph-based analyzer.
 
 ## Key Concept: Dual-Root Architecture
 
@@ -206,10 +206,10 @@ dr analyzer endpoints [--name <analyzer>] [--json]
 
 - Method (HTTP verb)
 - Path (URL route)
-- Name (suggested element name)
+- Name (suggested element name; a suggestion)
 - ID Fragment (suggested element ID suffix)
 - Symbol (source code symbol)
-- Confidence (high/medium/low)
+- Confidence (high/medium/low: how sure the analyzer's mapping rule is, not a decision)
 - File (source file path)
 
 **Examples:**
@@ -247,7 +247,7 @@ dr analyzer services [--name <analyzer>] [--layer <layer>] [--json]
 - Layer (suggested layer)
 - Type (suggested element type)
 - Symbol (source code symbol)
-- Confidence (high/medium/low)
+- Confidence (high/medium/low: how sure the analyzer's mapping rule is, not a decision)
 - File (source file)
 
 **Examples:**
@@ -422,7 +422,7 @@ dr analyzer query "MATCH (n) WHERE n.name CONTAINS 'order' RETURN n"
 
 ### verify — Verify Model Against Code Graph
 
-Cross-reference your model against discovered code routes. Reports matched, graph-only (suspected gaps), and model-only (possible drift) entries.
+Compare your model with the code the analyzer found, as evidence. Reports paired, graph-only (leads: possible gaps) and model-only (leads: possible drift) entries, opens with an `interpret` block (what each list is, where it came from, how to start), and leaves the judgement to you: read the code behind each lead.
 
 ```bash
 dr analyzer verify [--name <analyzer>] [--layer <layer>...] [--json | --format <format>] [--output <path>]
@@ -440,9 +440,9 @@ dr analyzer verify [--name <analyzer>] [--layer <layer>...] [--json | --format <
 
 **Output Buckets:**
 
-- **Matched**: Graph routes that exist in model ✓
-- **Graph-Only**: Code routes not in model (suspected gaps) ⚠
-- **Model-Only**: Model operations not in code (possible drift) ?
+- **Matched**: Graph routes paired with a model operation ✓ (a pairing the analyzer suggests; the code confirms it)
+- **Graph-Only**: Code routes the model has no operation for ⚠ (a lead: read the handler, then add it or record it as not an operation)
+- **Model-Only**: Model operations the analyzer did not find in the code ? (a lead: read the code at its source; it may be drift, or code the analyzer can't see)
 
 Layers other than `api` are reported per layer under `layers`, with the same buckets plus `not_indexed` (an element whose file the analyzer excluded or parsed only in part: a parse gap, not drift). A layer whose check fails is listed under `layers_not_verified` with the reason, and not under `layers_verified`.
 
@@ -550,7 +550,7 @@ The analyzer cache must be rebuilt at the correct codebase root.
 ## Related Commands
 
 - `/dr-verify` — Interactive verification workflow against indexed code
-- `/dr-map` — Extract architecture model from codebase (consumes analyzer pre-briefs)
+- `/dr-map` — Map the codebase into the model (the cascade reads the analyzer's graph into cards for you to decide)
 - `/dr-validate` — Validate model integrity
 - `dr show <element-id>` — Inspect element details
 - `dr add <layer> <type> <name>` — Manually add elements
@@ -561,7 +561,7 @@ The analyzer cache must be rebuilt at the correct codebase root.
 
 When running DR commands in Claude Code, the analyzer integration enables:
 
-1. **Pre-briefs**: `/dr-map` consumes analyzer results to accelerate extraction
+1. **Cards**: `/dr-map` reads the analyzer's graph into cards with evidence and suggestions, which you interpret
 2. **Verification**: `/dr-verify` cross-references model against code
 3. **Querying**: Direct code graph access via `dr analyzer query`
 4. **Codebase Memory**: Shared cache of analyzer results across commands
