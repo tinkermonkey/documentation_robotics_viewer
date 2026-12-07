@@ -5,8 +5,7 @@ technology.technologyinterface.rest-https-interface:
   type: technologyinterface
   layer_id: technology
   name: REST HTTPS Interface
-  description: HTTPS interface point exposing DR CLI REST API endpoints to the
-    browser application; typed against the generated OpenAPI client
+  description: HTTPS interface point exposing DR CLI REST API endpoints to the browser application; typed against the generated OpenAPI client
   attributes:
     protocol: https
   source_reference:
@@ -25,8 +24,7 @@ technology.technologyinterface.web-socket-interface:
   type: technologyinterface
   layer_id: technology
   name: WebSocket Interface
-  description: WebSocket interface providing full-duplex communication channel for
-    real-time JSON-RPC 2.0 model update notifications
+  description: WebSocket interface providing full-duplex communication channel for real-time JSON-RPC 2.0 model update notifications
   attributes:
     protocol: websocket
   source_reference:

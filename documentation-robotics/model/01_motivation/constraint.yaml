@@ -5,8 +5,7 @@ motivation.constraint.browser-only-deployment:
   type: constraint
   layer_id: motivation
   name: Browser-Only Deployment
-  description: Viewer is a pure browser SPA with no server-side rendering; all
-    data fetched from external DR CLI server
+  description: Viewer is a pure browser SPA with no server-side rendering; all data fetched from external DR CLI server
   attributes:
     constraintType: technical
   source_reference:
@@ -24,8 +23,7 @@ motivation.constraint.dr-cli-server-dependency:
   type: constraint
   layer_id: motivation
   name: DR CLI Server Dependency
-  description: Viewer has no standalone mode; requires a running DR CLI server at
-    localhost:8080 to load model data
+  description: Viewer has no standalone mode; requires a running DR CLI server at localhost:8080 to load model data
   attributes:
     constraintType: organizational
   source_reference:
@@ -43,8 +41,7 @@ motivation.constraint.type-script-strict-mode:
   type: constraint
   layer_id: motivation
   name: TypeScript Strict Mode
-  description: All source files must be strongly typed TypeScript; no any types in
-    production code
+  description: All source files must be strongly typed TypeScript; no any types in production code
   attributes:
     constraintType: technical
   source_reference:

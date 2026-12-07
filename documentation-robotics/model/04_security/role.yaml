@@ -5,8 +5,7 @@ security.role.authenticated-viewer:
   type: role
   layer_id: security
   name: Authenticated Viewer
-  description: Role granted to users who possess a valid bearer token; can read
-    model data and write annotations
+  description: Role granted to users who possess a valid bearer token; can read model data and write annotations
   attributes:
     displayName: Authenticated Viewer
     level: 1

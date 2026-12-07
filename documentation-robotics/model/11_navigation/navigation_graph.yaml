@@ -5,9 +5,7 @@ navigation.navigationgraph.embedded-app-navigation-graph:
   type: navigationgraph
   layer_id: navigation
   name: Embedded App Navigation Graph
-  description: Root routing container for the hash-based SPA; uses TanStack Router
-    with createHashHistory(); defines the complete route tree with parent-child
-    relationships.
+  description: Root routing container for the hash-based SPA; uses TanStack Router with createHashHistory(); defines the complete route tree with parent-child relationships.
   attributes:
     version: "1.0"
     application: documentation-robotics-viewer

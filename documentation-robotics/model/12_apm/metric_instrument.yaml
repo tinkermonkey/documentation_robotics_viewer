@@ -5,10 +5,7 @@ apm.metricinstrument.web-socket-connection-state-gauge:
   type: metricinstrument
   layer_id: apm
   name: WebSocket Connection State Gauge
-  description: "Aspirational: the DR CLI WebSocket connection state (connected /
-    disconnected) as a gauge. Today it is app state in useConnectionStore, shown
-    as the topbar's connected indicator; no OpenTelemetry SDK is installed and
-    nothing exports it as a metric."
+  description: "Aspirational: the DR CLI WebSocket connection state (connected / disconnected) as a gauge. Today it is app state in useConnectionStore, shown as the topbar's connected indicator; no OpenTelemetry SDK is installed and nothing exports it as a metric."
   attributes:
     type: Gauge
     unit: state
@@ -28,9 +25,7 @@ apm.metricinstrument.web-socket-reconnection-attempt-counter:
   type: metricinstrument
   layer_id: apm
   name: WebSocket Reconnection Attempt Counter
-  description: "Aspirational: cumulative WebSocket reconnection attempts as a
-    counter. Today the count lives in WebSocketClient's reconnect loop; no
-    OpenTelemetry SDK is installed and nothing exports it as a metric."
+  description: "Aspirational: cumulative WebSocket reconnection attempts as a counter. Today the count lives in WebSocketClient's reconnect loop; no OpenTelemetry SDK is installed and nothing exports it as a metric."
   attributes:
     type: Counter
     unit: attempts

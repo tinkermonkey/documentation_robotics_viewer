@@ -5,9 +5,7 @@ testing.testcoveragetarget.service-and-store-unit-test-coverage:
   type: testcoveragetarget
   layer_id: testing
   name: Service and Store Unit Test Coverage
-  description: Coverage target for unit testing of all core services (dataLoader,
-    nodeTransformer, yamlParser, crossLayerProcessor, etc.) and Zustand stores;
-    ~40 spec files under tests/unit/; 1170 total tests via playwright.config.ts.
+  description: Coverage target for unit testing of all core services (dataLoader, nodeTransformer, yamlParser, crossLayerProcessor, etc.) and Zustand stores; ~40 spec files under tests/unit/; 1170 total tests via playwright.config.ts.
   attributes:
     targetType: ui-component
     priority: high
@@ -26,10 +24,7 @@ testing.testcoveragetarget.cross-component-integration-test-coverage:
   type: testcoveragetarget
   layer_id: testing
   name: Cross-Component Integration Test Coverage
-  description: "Coverage target for integration tests verifying cross-component
-    data flows: node transformer pipeline, cross-layer worker integration,
-    libavoid routing, chat service, and preference persistence; 7 files under
-    tests/integration/."
+  description: "Coverage target for integration tests verifying cross-component data flows: node transformer pipeline, cross-layer worker integration, libavoid routing, chat service, and preference persistence; 7 files under tests/integration/."
   attributes:
     targetType: integration-flow
     priority: high

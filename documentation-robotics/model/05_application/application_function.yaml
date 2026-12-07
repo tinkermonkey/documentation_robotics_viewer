@@ -5,8 +5,7 @@ application.applicationfunction.auth-store:
   type: applicationfunction
   layer_id: application
   name: Auth Store
-  description: Zustand store managing the DR CLI auth token, authentication state,
-    and magic-link token extraction
+  description: Zustand store managing the DR CLI auth token, authentication state, and magic-link token extraction
   source_reference:
     provenance: extracted
     locations:
@@ -23,8 +22,7 @@ application.applicationfunction.connection-store:
   type: applicationfunction
   layer_id: application
   name: Connection Store
-  description: Zustand store tracking WebSocket connection state
-    (connected/disconnected/reconnecting) to the DR CLI server
+  description: Zustand store tracking WebSocket connection state (connected/disconnected/reconnecting) to the DR CLI server
   source_reference:
     provenance: extracted
     locations:
@@ -41,8 +39,7 @@ application.applicationfunction.chat-store:
   type: applicationfunction
   layer_id: application
   name: Chat Store
-  description: Zustand store managing chat conversation history, streaming state,
-    and active tool invocations for the AI assistant
+  description: Zustand store managing chat conversation history, streaming state, and active tool invocations for the AI assistant
   source_reference:
     provenance: extracted
     locations:
@@ -59,13 +56,7 @@ application.applicationfunction.ui-store:
   type: applicationfunction
   layer_id: application
   name: UI Store
-  description: "Zustand store for UI state: view (Model, Schema, Changesets or
-    Architecture), layer, selection, changeset, graph/page mode, nav accordion,
-    graph settings and canvas tone, plus the Architecture view's C4 level, scope
-    element and selected box. A first visit gets a light canvas and DrBot
-    closed; preferences persist to localStorage and a persisted choice wins;
-    navigation state, the C4 level and scope included, is the router's and is
-    not persisted."
+  description: "Zustand store for UI state: view (Model, Schema, Changesets or Architecture), layer, selection, changeset, graph/page mode, nav accordion, graph settings and canvas tone, plus the Architecture view's C4 level, scope element and selected box. A first visit gets a light canvas and DrBot closed; preferences persist to localStorage and a persisted choice wins; navigation state, the C4 level and scope included, is the router's and is not persisted."
   source_reference:
     provenance: extracted
     locations:
@@ -82,9 +73,7 @@ application.applicationfunction.local-review-store:
   type: applicationfunction
   layer_id: application
   name: Local Review Store
-  description: Zustand store (persisted to localStorage as dr-viewer-local-review)
-    holding verdicts by changeset and sequence when the dr CLI can't store them,
-    and the blockers seen per kept delete.
+  description: Zustand store (persisted to localStorage as dr-viewer-local-review) holding verdicts by changeset and sequence when the dr CLI can't store them, and the blockers seen per kept delete.
   source_reference:
     provenance: extracted
     locations:
@@ -101,10 +90,7 @@ application.applicationfunction.checkout-store:
   type: applicationfunction
   layer_id: application
   name: Checkout Store
-  description: "stores/checkoutStore.ts: Zustand store holding the checkout the
-    route names and whether it is unavailable (and why). Not persisted: the URL
-    is the authority. Read outside React by the websocket client and the chat
-    service."
+  description: "stores/checkoutStore.ts: Zustand store holding the checkout the route names and whether it is unavailable (and why). Not persisted: the URL is the authority. Read outside React by the websocket client and the chat service."
   source_reference:
     provenance: manual
     locations:
@@ -121,11 +107,7 @@ application.applicationfunction.checkout-feed-subscription:
   type: applicationfunction
   layer_id: application
   name: Checkout Feed Subscription
-  description: "In websocketClient: sends {action: subscribe, project, checkout}
-    for the checkout shown (on connect, after a reconnect, and on a switch, with
-    unsubscribe for the one left), and drops every plain event stamped with
-    another project or checkout before it reaches a handler. Hands
-    checkout.removed and server.stopping to checkoutStore."
+  description: "In websocketClient: sends {action: subscribe, project, checkout} for the checkout shown (on connect, after a reconnect, and on a switch, with unsubscribe for the one left), and drops every plain event stamped with another project or checkout before it reaches a handler. Hands checkout.removed and server.stopping to checkoutStore."
   source_reference:
     provenance: manual
     locations:
@@ -142,12 +124,7 @@ application.applicationfunction.chat-frame-routing:
   type: applicationfunction
   layer_id: application
   name: Chat Frame Routing
-  description: "In chatService: sends project and checkout with chat.send,
-    chat.cancel and chat.status; ignores any chat notification whose
-    conversation_id or project/checkout is not the current conversation's;
-    starts a new conversation when the checkout changes (a conversation belongs
-    to one checkout); and marks the pending reply queued on chat.turn.queued
-    (position, the server's message) until chat.turn.started."
+  description: "In chatService: sends project and checkout with chat.send, chat.cancel and chat.status; ignores any chat notification whose conversation_id or project/checkout is not the current conversation's; starts a new conversation when the checkout changes (a conversation belongs to one checkout); and marks the pending reply queued on chat.turn.queued (position, the server's message) until chat.turn.started."
   source_reference:
     provenance: manual
     locations:

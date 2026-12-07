@@ -5,9 +5,7 @@ product.persona.architecture-reviewer:
   type: persona
   layer_id: product
   name: Architecture Reviewer
-  description: Reads a DR model and the changesets proposed against it, decides
-    each change, and leaves comments; usually an architect or engineer reviewing
-    an agent's or a colleague's plan.
+  description: Reads a DR model and the changesets proposed against it, decides each change, and leaves comments; usually an architect or engineer reviewing an agent's or a colleague's plan.
   attributes:
     category: primary
     proficiency: intermediate
@@ -22,8 +20,7 @@ product.persona.model-author:
   type: persona
   layer_id: product
   name: Model Author
-  description: Builds and evolves the DR model with the dr CLI and its agents;
-    uses the viewer to see the result, explore the schema and ask DrBot.
+  description: Builds and evolves the DR model with the dr CLI and its agents; uses the viewer to see the result, explore the schema and ask DrBot.
   attributes:
     category: primary
     proficiency: advanced

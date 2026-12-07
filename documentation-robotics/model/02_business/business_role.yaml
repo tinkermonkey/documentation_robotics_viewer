@@ -5,8 +5,7 @@ business.businessrole.architecture-reviewer:
   type: businessrole
   layer_id: business
   name: Architecture Reviewer
-  description: Team member who uses the viewer to review, annotate, and discuss
-    architecture models and changesets
+  description: Team member who uses the viewer to review, annotate, and discuss architecture models and changesets
   source_reference:
     provenance: inferred
     locations:
@@ -22,8 +21,7 @@ business.businessrole.model-author:
   type: businessrole
   layer_id: business
   name: Model Author
-  description: Architect who creates and updates the DR model via DR CLI; views
-    results in the viewer
+  description: Architect who creates and updates the DR model via DR CLI; views results in the viewer
   source_reference:
     provenance: inferred
     locations:

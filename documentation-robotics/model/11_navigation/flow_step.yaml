@@ -5,11 +5,7 @@ navigation.flowstep.token-extraction-step:
   type: flowstep
   layer_id: navigation
   name: Token Extraction Step
-  description: "First step of the auth flow: before the router starts (and on
-    popstate / hashchange, for a link opened in a tab that already shows the
-    viewer), main.tsx takes the magic link's token from the fragment (the dr
-    CLI's /#/p/<project>/c/<checkout>/...?token=) or the query string, stores it
-    for API and websocket calls and removes it from the address bar."
+  description: "First step of the auth flow: before the router starts (and on popstate / hashchange, for a link opened in a tab that already shows the viewer), main.tsx takes the magic link's token from the fragment (the dr CLI's /#/p/<project>/c/<checkout>/...?token=) or the query string, stores it for API and websocket calls and removes it from the address bar."
   attributes:
     sequence: 1
     route: index-route
@@ -29,8 +25,7 @@ navigation.flowstep.post-auth-model-entry-step:
   type: flowstep
   layer_id: navigation
   name: Post-Auth Model Entry Step
-  description: Second step in the auth flow; the destination after successful
-    token extraction; navigates to /model/graph with optional layer query param.
+  description: Second step in the auth flow; the destination after successful token extraction; navigates to /model/graph with optional layer query param.
   attributes:
     sequence: 2
     route: model-view-route

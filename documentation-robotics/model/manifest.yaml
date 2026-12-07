@@ -1,9 +1,8 @@
 version: 0.1.0
 schema: documentation-robotics-v1
-cli_version: 0.11.0
-spec_version: 0.16.0
+cli_version: 0.13.0
+spec_version: 0.19.0
 created: 2026-03-19T22:01:43.778Z
-updated: 2026-12-05T17:04:59.824Z
 project:
   name: Documentation Robotics Viewer
   description: ""
@@ -15,309 +14,63 @@ layers:
     name: Motivation
     path: documentation-robotics/model/01_motivation/
     enabled: true
-    elements:
-      constraint: 3
-      driver: 2
-      goal: 4
-      principle: 3
-      requirement: 18
-      stakeholder: 3
   business:
     order: 2
     name: Business
     path: documentation-robotics/model/02_business/
     enabled: true
-    elements:
-      businessfunction: 1
-      businessobject: 3
-      businessprocess: 3
-      businessrole: 2
-      businessservice: 5
   product:
     order: 3
     name: Product
     path: documentation-robotics/model/03_product/
     enabled: true
-    elements:
-      feature: 25
-      persona: 2
-      softwarecapability: 5
-      userworkflow: 1
-      workflowstep: 4
   security:
     order: 4
     name: Security
     path: documentation-robotics/model/04_security/
     enabled: true
-    elements:
-      actor: 2
-      authenticationconfig: 1
-      dataclassification: 1
-      permission: 2
-      role: 1
-      secureresource: 2
-      securitymodel: 1
-      securitypolicy: 1
-      threat: 1
   application:
     order: 5
     name: Application
     path: documentation-robotics/model/05_application/
     enabled: true
-    elements:
-      applicationevent: 4
-      applicationfunction: 8
-      applicationinterface: 2
-      applicationservice: 64
-      message: 1
   technology:
     order: 6
     name: Technology
     path: documentation-robotics/model/06_technology/
     enabled: true
-    elements:
-      artifact: 2
-      node: 1
-      path: 2
-      systemsoftware: 13
-      technologyinterface: 2
-      technologyprocess: 3
-      technologyservice: 2
   api:
     order: 7
     name: Api
     path: documentation-robotics/model/07_api/
     enabled: true
-    elements:
-      info: 1
-      openapidocument: 1
-      operation: 28
-      pathitem: 15
-      securityscheme: 2
   data-model:
     order: 8
     name: Data model
     path: documentation-robotics/model/08_data-model/
     enabled: true
-    elements:
-      objectschema: 38
-      schemadefinition: 3
   data-store:
     order: 9
     name: Data store
     path: documentation-robotics/model/09_data-store/
     enabled: true
-    elements:
-      collection: 6
-      database: 2
   ux:
     order: 10
     name: Ux
     path: documentation-robotics/model/10_ux/
     enabled: true
-    elements:
-      errorconfig: 1
-      librarycomponent: 22
-      statepattern: 1
-      subview: 19
-      uxapplication: 1
-      uxspec: 1
-      view: 9
   navigation:
     order: 11
     name: Navigation
     path: documentation-robotics/model/11_navigation/
     enabled: true
-    elements:
-      flowstep: 2
-      navigationflow: 1
-      navigationgraph: 1
-      navigationguard: 1
-      navigationtransition: 3
-      route: 4
   apm:
     order: 12
     name: Apm
     path: documentation-robotics/model/12_apm/
     enabled: true
-    elements:
-      alert: 1
-      instrumentationconfig: 1
-      instrumentationscope: 1
-      logconfiguration: 1
-      metricinstrument: 2
-      resource: 1
   testing:
     order: 13
     name: Testing
     path: documentation-robotics/model/13_testing/
     enabled: true
-    elements:
-      contextvariation: 1
-      coveragerequirement: 1
-      coveragesummary: 1
-      testcasesketch: 1204
-      testcoveragemodel: 1
-      testcoveragetarget: 2
-changeset_history:
-  - name: sync-pre-merge-fixes
-    committed_at: 2026-11-12T16:19:59.958Z
-    action: committed
-  - name: changeset-review-clarity
-    committed_at: 2026-11-18T14:48:34.532Z
-    action: committed
-  - name: model-sync-2026-11-18
-    committed_at: 2026-11-18T16:40:30.591Z
-    action: committed
-  - name: fix-websocket-test-links
-    committed_at: 2026-11-18T17:34:55.253Z
-    action: committed
-  - name: tier1-panel-warming-mode-routing
-    committed_at: 2026-11-19T13:21:53.123Z
-    action: committed
-  - name: remove-dead-pre-heimdall-stores
-    committed_at: 2026-11-19T13:48:50.441Z
-    action: committed
-  - name: apply-undecided-and-footer-versions
-    committed_at: 2026-11-19T13:49:26.664Z
-    action: committed
-  - name: drift-before-apply
-    committed_at: 2026-11-19T14:13:02.582Z
-    action: committed
-  - name: changeset-purposes-and-actions
-    committed_at: 2026-11-19T14:16:52.821Z
-    action: committed
-  - name: release-plans-merge
-    committed_at: 2026-11-19T14:20:09.775Z
-    action: committed
-  - name: node-page-markdown-description
-    committed_at: 2026-11-19T17:49:06.238Z
-    action: committed
-  - name: nav-tree-by-type
-    committed_at: 2026-11-19T17:50:11.905Z
-    action: committed
-  - name: topbar-search
-    committed_at: 2026-11-19T17:52:01.219Z
-    action: committed
-  - name: model-view-by-type
-    committed_at: 2026-11-19T18:22:21.095Z
-    action: committed
-  - name: drbot-floating-panel
-    committed_at: 2026-11-19T18:25:17.607Z
-    action: committed
-  - name: first-visit-defaults-light-closed-drbot
-    committed_at: 2026-11-20T00:56:27.099Z
-    action: committed
-  - name: changeset-description-markdown
-    committed_at: 2026-11-20T15:38:08.399Z
-    action: committed
-  - name: node-type-label
-    committed_at: 2026-11-20T15:39:35.546Z
-    action: committed
-  - name: c4-architecture-views-poc
-    committed_at: 2026-11-20T15:49:07.679Z
-    action: committed
-  - name: model-sync-2026-11-20
-    committed_at: 2026-11-20T15:49:34.127Z
-    action: committed
-  - name: c4-architecture-views-poc-as-built
-    committed_at: 2026-11-20T18:10:43.853Z
-    action: committed
-  - name: c4-changeset-overlay
-    committed_at: 2026-11-21T12:54:29.650Z
-    action: committed
-  - name: extract-02ab31d..59209a4
-    committed_at: 2026-11-21T16:42:09.848Z
-    action: committed
-  - name: c4-plan-vs-as-built
-    committed_at: 2026-11-23T20:18:09.918Z
-    action: committed
-  - name: c4-diagram-export
-    committed_at: 2026-11-24T10:59:48.976Z
-    action: committed
-  - name: scoped-checkout-routes
-    committed_at: 2026-11-24T12:04:19.629Z
-    action: committed
-  - name: nav-changeset-groups
-    committed_at: 2026-11-24T18:25:07.396Z
-    action: committed
-  - name: remove-pre-heimdall-leftovers
-    committed_at: 2026-11-24T18:40:04.210Z
-    action: committed
-  - name: c4-overlay-change-counts
-    committed_at: 2026-11-24T18:43:26.878Z
-    action: committed
-  - name: apply-commit-progress
-    committed_at: 2026-11-24T18:43:40.620Z
-    action: committed
-  - name: graph-history-replay
-    committed_at: 2026-11-24T18:45:44.553Z
-    action: committed
-  - name: first-load-loading-states
-    committed_at: 2026-11-24T18:48:38.491Z
-    action: committed
-  - name: reconcile-0.15-0.17
-    committed_at: 2026-11-25T14:21:11.195Z
-    action: committed
-  - name: ui-components-retyped-to-ux
-    committed_at: 2026-11-29T12:58:38.161Z
-    action: committed
-  - name: ui-components-modelled-once
-    committed_at: 2026-11-29T13:21:34.014Z
-    action: committed
-  - name: c4-reads-ux-components
-    committed_at: 2026-12-01T13:04:07.303Z
-    action: committed
-  - name: close-model-gaps-pr-670
-    committed_at: 2026-12-01T13:16:06.042Z
-    action: committed
-  - name: heimdall-ui-0-16
-    committed_at: 2026-12-01T13:44:17.258Z
-    action: committed
-  - name: ws-operation-keeps-its-constraint
-    committed_at: 2026-12-01T13:56:23.533Z
-    action: committed
-  - name: plan-comparison-evidence
-    committed_at: 2026-12-01T21:58:54.804Z
-    action: committed
-  - name: c4-reads-the-spec-mapping
-    committed_at: 2026-12-04T14:57:22.860Z
-    action: committed
-  - name: staged-annotations
-    committed_at: 2026-12-04T18:10:01.058Z
-    action: committed
-  - name: show-the-rest-of-drift
-    committed_at: 2026-12-04T18:32:47.139Z
-    action: committed
-  - name: show-recorded-and-still-writing
-    committed_at: 2026-12-04T18:43:05.254Z
-    action: committed
-  - name: apply-shows-commit-result
-    committed_at: 2026-12-04T18:50:03.700Z
-    action: committed
-  - name: e2e-on-dr-serve-test-mode
-    committed_at: 2026-12-04T19:04:12.298Z
-    action: committed
-  - name: links-by-element-id
-    committed_at: 2026-12-04T21:03:36.290Z
-    action: committed
-  - name: consistent-error-states
-    committed_at: 2026-12-04T21:15:46.366Z
-    action: committed
-  - name: navtree-on-sidebar
-    committed_at: 2026-12-04T23:55:12.389Z
-    action: committed
-  - name: heimdall-nested-layout
-    committed_at: 2026-12-05T00:34:38.663Z
-    action: committed
-  - name: c4-deployment-diagram
-    committed_at: 2026-12-05T13:39:02.101Z
-    action: committed
-  - name: deployment-group-keyboard
-    committed_at: 2026-12-05T17:04:59.823Z
-    action: committed
-reconciled:
-  changeset: reconcile-0.15-0.17
-  changeset_id: changeset-1795615818698-m16243fuk
-  landed_at: 2026-11-25T14:21:11.195Z
-  code_commit: ab91c34c88f5f757871099755a17cf5f0aecdd00

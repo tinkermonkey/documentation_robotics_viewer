@@ -5,8 +5,7 @@ product.softwarecapability.model-visualization:
   type: softwarecapability
   layer_id: product
   name: Model Visualization
-  description: Render a DR model layer by layer as a navigable graph or as pages,
-    with relationships followed across layers.
+  description: Render a DR model layer by layer as a navigable graph or as pages, with relationships followed across layers.
   attributes:
     status: delivered
   metadata:
@@ -34,8 +33,7 @@ product.softwarecapability.changeset-review:
   type: softwarecapability
   layer_id: product
   name: Changeset Review
-  description: Review a staged changeset change by change, see what it reaches,
-    and apply or discard it.
+  description: Review a staged changeset change by change, see what it reaches, and apply or discard it.
   attributes:
     status: delivered
   metadata:

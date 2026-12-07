@@ -5,9 +5,7 @@ technology.technologyservice.dr-cli-rest-server:
   type: technologyservice
   layer_id: technology
   name: DR CLI REST Server
-  description: HTTP compute service exposing the DR model management REST API; the
-    embedded app connects to this service to read/write architecture model
-    elements
+  description: HTTP compute service exposing the DR model management REST API; the embedded app connects to this service to read/write architecture model elements
   attributes:
     serviceType: compute
   source_reference:
@@ -26,9 +24,7 @@ technology.technologyservice.web-socket-model-service:
   type: technologyservice
   layer_id: technology
   name: WebSocket Model Service
-  description: Persistent WebSocket messaging service on the DR CLI server;
-    delivers real-time model change events to connected browser clients via
-    JSON-RPC 2.0
+  description: Persistent WebSocket messaging service on the DR CLI server; delivers real-time model change events to connected browser clients via JSON-RPC 2.0
   attributes:
     serviceType: messaging
   source_reference:

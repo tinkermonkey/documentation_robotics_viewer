@@ -5,11 +5,7 @@ testing.contextvariation.functional-unit-test-context:
   type: contextvariation
   layer_id: testing
   name: Functional Unit Test Context
-  description: Standard functional test context for unit, integration, and
-    component tests; runs under Vitest (node/happy-dom environments) against
-    mock data via MSW/mock WebSocket; fastest feedback loop (~262 tests, ~1.6s).
-    Playwright is no longer used for unit/integration tests — it now covers only
-    tests/e2e.
+  description: Standard functional test context for unit, integration, and component tests; runs under Vitest (node/happy-dom environments) against mock data via MSW/mock WebSocket; fastest feedback loop (~262 tests, ~1.6s). Playwright is no longer used for unit/integration tests — it now covers only tests/e2e.
   attributes:
     contextType: functional
   source_reference:

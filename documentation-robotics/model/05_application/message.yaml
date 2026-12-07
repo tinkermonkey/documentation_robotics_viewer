@@ -5,11 +5,7 @@ application.message.feed-subscription:
   type: message
   layer_id: application
   name: Feed Subscription
-  description: "{action: subscribe | unsubscribe, project, checkout}: the
-    websocket frame that adds or removes the socket's subscription to one
-    checkout's feed on the central process. The client sends subscribe for the
-    shown checkout on connect and on every switch (unsubscribe for the one left)
-    and again after a reconnect."
+  description: "{action: subscribe | unsubscribe, project, checkout}: the websocket frame that adds or removes the socket's subscription to one checkout's feed on the central process. The client sends subscribe for the shown checkout on connect and on every switch (unsubscribe for the one left) and again after a reconnect."
   attributes:
     messageType: command
   source_reference:

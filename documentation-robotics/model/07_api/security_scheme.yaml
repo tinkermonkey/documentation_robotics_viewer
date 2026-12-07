@@ -5,8 +5,7 @@ api.securityscheme.bearer-auth-scheme:
   type: securityscheme
   layer_id: api
   name: Bearer Auth Scheme
-  description: Token in Authorization header; used for REST API endpoints
-    requiring authentication
+  description: Token in Authorization header; used for REST API endpoints requiring authentication
   attributes:
     type: http
     scheme: bearer
@@ -26,8 +25,7 @@ api.securityscheme.query-auth-scheme:
   type: securityscheme
   layer_id: api
   name: Query Auth Scheme
-  description: Token as ?token= query param; used for WebSocket connection
-    authentication where Authorization headers cannot be set
+  description: Token as ?token= query param; used for WebSocket connection authentication where Authorization headers cannot be set
   attributes:
     type: apiKey
     in: query

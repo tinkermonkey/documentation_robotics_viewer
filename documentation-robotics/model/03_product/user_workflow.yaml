@@ -5,8 +5,7 @@ product.userworkflow.review-a-staged-changeset:
   type: userworkflow
   layer_id: product
   name: Review a Staged Changeset
-  description: "From the inbox to an applied changeset: open it, decide each
-    change, check its reach, apply what was kept."
+  description: "From the inbox to an applied changeset: open it, decide each change, check its reach, apply what was kept."
   attributes:
     complexity: moderate
   metadata:

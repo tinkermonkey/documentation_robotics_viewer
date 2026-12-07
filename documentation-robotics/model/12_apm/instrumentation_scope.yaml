@@ -5,9 +5,7 @@ apm.instrumentationscope.error-tracker-instrumentation-scope:
   type: instrumentationscope
   layer_id: apm
   name: Error Tracker Instrumentation Scope
-  description: Named instrumentation scope for the errorTracker and
-    exceptionClassifier services; groups all error/exception signals produced by
-    the frontend error handling subsystem.
+  description: Named instrumentation scope for the errorTracker and exceptionClassifier services; groups all error/exception signals produced by the frontend error handling subsystem.
   attributes:
     droppedAttributesCount: 0
   source_reference:

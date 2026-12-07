@@ -180,7 +180,7 @@ Isolated workspaces for safe experimentation:
 - **Impact Analysis**: Know which elements are affected by code changes
 - **Code-to-Architecture Sync**: Keep model updated as code evolves
 - **Team Communication**: Developers see where architectural decisions are implemented
-- **Automated Extraction**: Tools can verify/update references automatically
+- **Checkable references**: Tools compare references with the code as evidence; you read the code and decide what to update
 
 **When to use source tracking:**
 
@@ -208,12 +208,12 @@ dr add <layer> <type> <id> --name "Name" \
 
 **Provenance Types:**
 
-| Type        | When to Use                             | Example                           |
-| ----------- | --------------------------------------- | --------------------------------- |
-| `extracted` | Automatically detected by parsing tools | Code analyzer found API endpoint  |
-| `manual`    | Human reviewed code and linked manually | You read code and added reference |
-| `inferred`  | Determined through heuristics/patterns  | Naming convention match           |
-| `generated` | Created by code generation tool         | Model-to-code generator output    |
+| Type        | When to Use                                                         | Example                                           |
+| ----------- | ------------------------------------------------------------------- | ------------------------------------------------- |
+| `extracted` | Read from the code, with an analyzer's evidence, and decided by you | Code analyzer found a route you read and accepted |
+| `manual`    | Human reviewed code and linked manually                             | You read code and added reference                 |
+| `inferred`  | Determined through heuristics/patterns                              | Naming convention match                           |
+| `generated` | Created by code generation tool                                     | Model-to-code generator output                    |
 
 **Examples:**
 
@@ -446,6 +446,13 @@ Check for:
 - Apply with `dr changeset apply`
 
 ## Workflow: Extraction
+
+> **You interpret the code.** When the `dr` MCP server is available, start from `codebase_extract`
+> (`codebase_index` first): it returns a card per declaration with its evidence and, where a rule has one,
+> a suggestion. Suggestions are a head start, never decisions; nothing is staged until you decide, and you
+> accept the ones you agree with in bulk. Read the code and the diff for what the cards miss, and report
+> what you checked, added or corrected, and couldn't settle. The `dr_change_planning` skill has the
+> details. What the tools can't see is listed for you to check, never counted as drift.
 
 **When**: User wants to analyze codebase and create DR model
 
@@ -1283,7 +1290,7 @@ Would you like me to address these patterns?
 **After extraction:**
 
 ```
-✓ Extraction complete (35 elements created in changeset)
+✓ Extraction staged 35 elements in the changeset (I read the code behind them; cards I could not place: 4)
 
 Next steps:
 1. Review changeset: dr changeset diff

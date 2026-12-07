@@ -5,9 +5,7 @@ apm.logconfiguration.browser-console-error-log-configuration:
   type: logconfiguration
   layer_id: apm
   name: Browser Console Error Log Configuration
-  description: Log configuration for browser console error capture; the
-    errorTracker service writes structured error records with classification
-    category, stack trace, and context; minimum severity ERROR.
+  description: Log configuration for browser console error capture; the errorTracker service writes structured error records with classification category, stack trace, and context; minimum severity ERROR.
   attributes:
     serviceName: documentation-robotics-viewer
     minimumSeverity: ERROR

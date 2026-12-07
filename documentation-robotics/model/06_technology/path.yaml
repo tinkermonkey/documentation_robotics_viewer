@@ -5,8 +5,7 @@ technology.path.app-to-dr-cli-https-path:
   type: path
   layer_id: technology
   name: App to DR CLI HTTPS Path
-  description: HTTPS communication path from browser application to the DR CLI
-    REST server; carries JSON model management requests and responses
+  description: HTTPS communication path from browser application to the DR CLI REST server; carries JSON model management requests and responses
   attributes:
     pathType: point-to-point
     protocol: https
@@ -26,8 +25,7 @@ technology.path.app-to-dr-cli-web-socket-path:
   type: path
   layer_id: technology
   name: App to DR CLI WebSocket Path
-  description: Persistent WebSocket path between browser application and DR CLI
-    server; carries JSON-RPC 2.0 real-time model update messages
+  description: Persistent WebSocket path between browser application and DR CLI server; carries JSON-RPC 2.0 real-time model update messages
   attributes:
     pathType: bidirectional
     protocol: websocket

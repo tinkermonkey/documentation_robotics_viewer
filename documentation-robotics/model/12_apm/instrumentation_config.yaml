@@ -5,10 +5,7 @@ apm.instrumentationconfig.browser-error-instrumentation:
   type: instrumentationconfig
   layer_id: apm
   name: Browser Error Instrumentation
-  description: Manual browser error instrumentation configuration for the embedded
-    viewer; the errorTracker service captures runtime exceptions, classifies
-    them by category (network, rendering, data, auth), and logs structured error
-    records.
+  description: Manual browser error instrumentation configuration for the embedded viewer; the errorTracker service captures runtime exceptions, classifies them by category (network, rendering, data, auth), and logs structured error records.
   attributes:
     type: browser-error-tracking
     instrumentationType: manual

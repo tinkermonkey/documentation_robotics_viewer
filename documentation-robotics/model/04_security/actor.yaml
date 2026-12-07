@@ -5,8 +5,7 @@ security.actor.dr-cli-server:
   type: actor
   layer_id: security
   name: DR CLI Server
-  description: External DR CLI server that issues authentication tokens and serves
-    model data
+  description: External DR CLI server that issues authentication tokens and serves model data
   attributes:
     type: system
   source_reference:
@@ -24,8 +23,7 @@ security.actor.developer:
   type: actor
   layer_id: security
   name: Developer
-  description: Human user who authenticates via magic link to view and annotate
-    architecture models
+  description: Human user who authenticates via magic link to view and annotate architecture models
   attributes:
     type: human
   source_reference:

@@ -5,9 +5,7 @@ data-store.collection.model-manifest:
   type: collection
   layer_id: data-store
   name: Model Manifest
-  description: Single manifest.yaml file at the model root; contains model
-    version, project info, layer registry with file paths and element counts,
-    cross-reference totals, and validation statistics.
+  description: Single manifest.yaml file at the model root; contains model version, project info, layer registry with file paths and element counts, cross-reference totals, and validation statistics.
   attributes:
     collectionType: COLLECTION
   source_reference:
@@ -25,9 +23,7 @@ data-store.collection.layer-yaml-files:
   type: collection
   layer_id: data-store
   name: Layer YAML Files
-  description: Per-layer YAML files (e.g., 05_technology/systemsoftware.yaml)
-    containing element definitions keyed by element name; multiple files may
-    contribute elements to a single layer.
+  description: Per-layer YAML files (e.g., 05_technology/systemsoftware.yaml) containing element definitions keyed by element name; multiple files may contribute elements to a single layer.
   attributes:
     collectionType: COLLECTION
   source_reference:
@@ -45,10 +41,7 @@ data-store.collection.changeset-files:
   type: collection
   layer_id: data-store
   name: Changeset Files
-  description: YAML files in documentation-robotics/changesets/; each file
-    represents a named changeset with metadata, status
-    (active/applied/abandoned), and list of element changes with before/after
-    states.
+  description: YAML files in documentation-robotics/changesets/; each file represents a named changeset with metadata, status (active/applied/abandoned), and list of element changes with before/after states.
   attributes:
     collectionType: COLLECTION
   source_reference:
@@ -66,9 +59,7 @@ data-store.collection.auth-token-entry:
   type: collection
   layer_id: data-store
   name: Auth Token Entry
-  description: localStorage key storing the DR CLI bearer auth token extracted
-    from the magic link URL; read on startup, cleared on logout or invalid token
-    response.
+  description: localStorage key storing the DR CLI bearer auth token extracted from the magic link URL; read on startup, cleared on logout or invalid token response.
   attributes:
     collectionType: HASH
   source_reference:
@@ -87,9 +78,7 @@ data-store.collection.local-review-verdicts:
   type: collection
   layer_id: data-store
   name: Local Review Verdicts
-  description: "localStorage entry dr-viewer-local-review: review verdicts by
-    changeset id and sequence, kept in the browser when the dr CLI can't store
-    them."
+  description: "localStorage entry dr-viewer-local-review: review verdicts by changeset id and sequence, kept in the browser when the dr CLI can't store them."
   attributes:
     collectionType: COLLECTION
   source_reference:
@@ -108,10 +97,7 @@ data-store.collection.ui-preferences:
   type: collection
   layer_id: data-store
   name: UI Preferences
-  description: "localStorage entry dr-viewer-ui-preferences: the persisted part of
-    the UI store (canvas theme, DrBot open, graph layout and display settings,
-    inspector follow depth). With no entry yet, the canvas is light and DrBot is
-    closed. Navigation state is left to the URL."
+  description: "localStorage entry dr-viewer-ui-preferences: the persisted part of the UI store (canvas theme, DrBot open, graph layout and display settings, inspector follow depth). With no entry yet, the canvas is light and DrBot is closed. Navigation state is left to the URL."
   attributes:
     collectionType: COLLECTION
   source_reference:
