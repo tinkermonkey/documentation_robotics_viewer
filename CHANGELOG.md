@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **The viewer's own DR model** (#701): its Deployment view now shows four environments (development, ci, release, production) with the Embedded Viewer SPA as a container instance on each host that serves it, and its navigation layer holds six flows (open from a dr link, pick a checkout, explore the model, review a changeset, read the architecture, ask DrBot) linked to their routes and services. The 13 technology software elements are typed as what they are, so the Deployment view no longer lists them in an Unassigned environment. No source code changed.
+- **The viewer's own DR model on spec 0.20.0** (#703): the Vite dev server and the three `dr serve` nodes are `runtime-host` nodes, GitHub Releases is an `artifact-host`, and the Embedded Viewer SPA component is retired: the hosting nodes serve the Embedded Architecture Viewer UX application directly, which the Deployment view draws as the container instance on each. The view is unchanged (four environments, 11 boxes).
 
 ## [0.21.0] - 2026-12-05
 
