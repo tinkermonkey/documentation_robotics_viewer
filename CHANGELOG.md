@@ -7,8 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-08
+
+Works with dr CLI 0.17.0 for the layer report (an older CLI leaves the layer page as it was; everything else is unchanged). Built on heimdall-ui 0.19.1.
+
 ### Added
-- **The layer page carries the layer report's analysis** (#1843): below the spec node types, elements and cross-layer references, a Model-view layer page shows report quality (documentation coverage, spec and ArchiMate compliance, orphaned elements), the layers it depends on, relationship categories, every relationship classified (category, in the spec or not) with both ends linking to their element pages, circular dependencies through the layer and, for the data-model layer, its entities. It reads the dr CLI's `GET .../layers/{layerName}/report` (#1853); with an older CLI that has no such route the sections are simply absent. The classified list shows 100 relationships and a button asks for more.
+- **The layer page carries the layer report's analysis** (#707, #705, dr #1843): below the spec node types, elements and cross-layer references, a Model-view layer page shows report quality (documentation coverage, spec and ArchiMate compliance, orphaned elements), the layers it depends on, relationship categories, every relationship classified (category, in the spec or not) with both ends linking to their element pages, circular dependencies through the layer and, for the data-model layer, its entities. It reads the dr CLI's `GET .../layers/{layerName}/report` (dr #1853, CLI 0.17.0); with an older CLI that has no such route the sections are simply absent. The classified list shows 100 relationships and a button asks for more.
 
 ### Changed
 - **The viewer's own DR model** (#701): its Deployment view now shows four environments (development, ci, release, production) with the Embedded Viewer SPA as a container instance on each host that serves it, and its navigation layer holds six flows (open from a dr link, pick a checkout, explore the model, review a changeset, read the architecture, ask DrBot) linked to their routes and services. The 13 technology software elements are typed as what they are, so the Deployment view no longer lists them in an Unassigned environment. No source code changed.
