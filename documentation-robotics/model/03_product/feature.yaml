@@ -35,7 +35,7 @@ product.feature.page-view:
   type: feature
   layer_id: product
   name: Page View
-  description: Layer, node type and element detail pages with tables and a neighbourhood graph.
+  description: Layer, node type and element detail pages with tables and a neighbourhood graph; a layer page also shows the layer report's analysis (relationship classification, quality, cycles, data-model notes).
   attributes:
     priority: medium
     status: delivered

@@ -98,7 +98,7 @@ ux.subview.page-view:
   type: subview
   layer_id: ux
   name: Page View
-  description: "The page mode of the Model and Schema views (#/model/page): a layer, node type or element as a detail page with tables and a neighbourhood graph."
+  description: "The page mode of the Model and Schema views (#/model/page): a layer, node type or element as a detail page with tables and a neighbourhood graph. A Model-view layer page also carries the layer report's analysis (quality, layer dependencies, relationship categories and classifications, cycles, orphans, data-model entities), read from the dr CLI's layer report route; an older CLI without it leaves those sections out."
   attributes:
     title: Page
   source_reference:
