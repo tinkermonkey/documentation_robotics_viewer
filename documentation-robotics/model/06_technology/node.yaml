@@ -5,9 +5,9 @@ technology.node.vite-dev-server:
   type: node
   layer_id: technology
   name: Vite Dev Server
-  description: "The Vite dev server, started by npm run dev on port 3001 (strictPort): serves the viewer from source with hot reload and proxies /api, /health and /ws to a dr serve (DR_API_URL and DR_WS_URL, default localhost:8080). The page is opened with the token from the link dr prints. A host process, so nodeType container (the spec has no process type)."
+  description: "The Vite dev server, started by npm run dev on port 3001 (strictPort): serves the viewer from source with hot reload and proxies /api, /health and /ws to a dr serve (DR_API_URL and DR_WS_URL, default localhost:8080). The page is opened with the token from the link dr prints. A process on the developer workstation (runtime-host)."
   attributes:
-    nodeType: container
+    nodeType: runtime-host
     environment: development
     zone: developer machine
     instanceCount: 1
@@ -47,9 +47,9 @@ technology.node.dr-serve-development:
   type: node
   layer_id: technology
   name: dr serve (development)
-  description: "The dr CLI's central process (dr serve --foreground, default port 8080) that a developer runs beside the Vite dev server: the data API and WebSocket for every project and checkout of the farm, behind one token. It does not serve the viewer in this environment; the Vite dev server does. A host process, so nodeType container."
+  description: "The dr CLI's central process (dr serve --foreground, default port 8080) that a developer runs beside the Vite dev server: the data API and WebSocket for every project and checkout of the farm, behind one token. It does not serve the viewer in this environment; the Vite dev server does. A process on the developer workstation (runtime-host)."
   attributes:
-    nodeType: container
+    nodeType: runtime-host
     environment: development
     zone: developer machine
     instanceCount: 1
@@ -89,9 +89,9 @@ technology.node.dr-serve-installed-cli:
   type: node
   layer_id: technology
   name: dr serve (installed CLI)
-  description: "The dr CLI's central process (dr serve, or the one dr visualize starts; default port 8080) on a user's workstation: serves the bundled viewer and the data API and WebSocket for every project and checkout of the user's farm, behind one token (the viewer's pages carry it in the URL fragment). --viewer-path serves a bundle from another directory, such as a local npm run build. A host process, so nodeType container."
+  description: "The dr CLI's central process (dr serve, or the one dr visualize starts; default port 8080) on a user's workstation: serves the bundled viewer and the data API and WebSocket for every project and checkout of the user's farm, behind one token (the viewer's pages carry it in the URL fragment). --viewer-path serves a bundle from another directory, such as a local npm run build. A process on the user's workstation (runtime-host)."
   attributes:
-    nodeType: container
+    nodeType: runtime-host
     environment: production
     zone: user machine
     instanceCount: 1
@@ -131,9 +131,9 @@ technology.node.dr-serve-e2e:
   type: node
   layer_id: technology
   name: dr serve (E2E)
-  description: "The dr serve that scripts/e2e-server.sh starts for the Playwright suite: port 8099, a scratch farm whose one project is a clone of the committed model, --state-dir and --token-file so it is isolated from any other dr process, serving dist/embedded/dr-viewer-bundle through --viewer-path. Stopped, and its scratch farm removed, when Playwright ends. A host process, so nodeType container."
+  description: "The dr serve that scripts/e2e-server.sh starts for the Playwright suite: port 8099, a scratch farm whose one project is a clone of the committed model, --state-dir and --token-file so it is isolated from any other dr process, serving dist/embedded/dr-viewer-bundle through --viewer-path. Stopped, and its scratch farm removed, when Playwright ends. A process on the GitHub Actions runner (runtime-host)."
   attributes:
-    nodeType: container
+    nodeType: runtime-host
     environment: ci
     zone: GitHub-hosted runner
     instanceCount: 1
@@ -154,7 +154,7 @@ technology.node.git-hub-releases:
   name: GitHub Releases
   description: "Where the tag-triggered CI job publishes dr-viewer-bundle-<version>.zip (softprops/action-gh-release), and where the dr CLI's build downloads the bundle it ships (scripts/download-viewer.sh in documentation_robotics). The only hosting the repository publishes to; the viewer has no web deployment of its own. Environment: release."
   attributes:
-    nodeType: network-infrastructure
+    nodeType: artifact-host
     environment: release
     zone: github.com
   source_reference:
