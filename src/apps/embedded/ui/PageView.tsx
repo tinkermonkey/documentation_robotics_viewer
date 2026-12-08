@@ -62,6 +62,8 @@ import {
   type PageRow,
   type PageCell,
 } from '../data/pageData';
+import { layerReportTables, RELATIONSHIPS_MORE_ID } from '../data/layerReport';
+import { useLayerReport, showMoreRelationships } from '../data/useLayerReport';
 import { NodeTypeBadge } from './NodeTypeBadge';
 import { PredicateTooltip } from './PredicateTooltip';
 import { NeighborhoodGraphView } from './NeighborhoodGraphView';
@@ -79,16 +81,23 @@ export function usePageData(): PageData | null {
   const { raw: specRaw } = useSpec();
   const index = useMemo(() => buildModelIndex(model), [model]);
 
+  // The layer report's analysis joins the Model view's layer page (#1843).
+  const report = useLayerReport(layerId, view === 'model' && focus === 'layer');
+
   return useMemo(() => {
     if (!layerId || view === 'changesets' || view === 'architecture') return null;
     if (focus === 'layer') {
-      return layerPageData(view, layerId, model, index, specRaw);
+      const pg = layerPageData(view, layerId, model, index, specRaw);
+      if (pg && view === 'model' && report && report.layer === layerId) {
+        return { ...pg, tables: [...pg.tables, ...layerReportTables(report, index)] };
+      }
+      return pg;
     }
     if (!selectedId) return null;
     return view === 'spec'
       ? specNodePageData(layerId, selectedId, specRaw, model)
       : modelNodePageData(layerId, selectedId, model, index, specRaw);
-  }, [view, layerId, selectedId, focus, model, index, specRaw]);
+  }, [view, layerId, selectedId, focus, model, index, specRaw, report]);
 }
 
 /** Translate a `PageNavTarget` into the matching `uiStore` navigation action. */
@@ -133,6 +142,7 @@ function useNavigate() {
  *  or a `predicate` tooltip with no `edge` (a Schema-view relationship schema
  *  has no live edge to highlight). */
 function cellNavTarget(cell: PageCell): PageNavTarget | undefined {
+  if (cell.target) return cell.target;
   if (cell.tooltip?.kind === 'nodeType') {
     return {
       kind: 'specNode',
@@ -505,6 +515,11 @@ function Tables({
   spec: SpecPayload | undefined;
   onNavigate: (t?: PageNavTarget) => void;
 }) {
+  // The only paged table today is the layer report's classified relationships.
+  const layerId = useUiStore((s) => s.layerId);
+  const onMore = (id: string) => {
+    if (id === RELATIONSHIPS_MORE_ID && layerId) showMoreRelationships(layerId);
+  };
   return (
     <>
       {pg.tables.map((t) => (
@@ -566,6 +581,27 @@ function Tables({
               {t.rows.map((r, i) => (
                 <TableRow key={i} row={r} widths={t.widths} spec={spec} onNavigate={onNavigate} />
               ))}
+              {t.more && (
+                <button
+                  type="button"
+                  className="drv-cell-link"
+                  data-testid="page-table-more"
+                  onClick={() => onMore(t.more!.id)}
+                  style={{
+                    marginTop: 8,
+                    padding: '6px 10px',
+                    border: '1px solid rgb(var(--canvas-border))',
+                    borderRadius: 6,
+                    background: 'none',
+                    cursor: 'pointer',
+                    fontFamily: MONO,
+                    fontSize: 11,
+                    color: 'rgb(var(--canvas-fg-2))',
+                  }}
+                >
+                  Showing {t.more.shown} of {t.more.total} · show more
+                </button>
+              )}
             </div>
           )}
         </div>

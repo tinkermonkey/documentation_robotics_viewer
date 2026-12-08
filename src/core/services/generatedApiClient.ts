@@ -139,6 +139,28 @@ export class ApiClient {
     return response.json();
   }
 
+  async getapiprojectsprojectcheckoutscheckoutmappings(project: string, checkout: string): Promise<unknown> {
+    const baseUrl = this.getBaseUrl();
+    const pathStr = `/api/projects/${encodeURIComponent(project)}/checkouts/${encodeURIComponent(checkout)}/mappings`;
+    const url = `${baseUrl}${pathStr}`;
+
+    const options: RequestInit = {
+      method: 'GET',
+      headers: this.getHeaders(),
+      credentials: 'include'
+    };
+
+    
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+      throw new ApiError('GET /api/projects/:project/checkouts/:checkout/mappings', response.status, await response.text());
+    }
+
+    return response.json();
+  }
+
   async getapiprojectsprojectcheckoutscheckoutmappingsid(project: string, checkout: string, id: string): Promise<unknown> {
     const baseUrl = this.getBaseUrl();
     const pathStr = `/api/projects/${encodeURIComponent(project)}/checkouts/${encodeURIComponent(checkout)}/mappings/${encodeURIComponent(id)}`;
@@ -200,6 +222,39 @@ export class ApiClient {
 
     if (!response.ok) {
       throw new ApiError('GET /api/projects/:project/checkouts/:checkout/layers/:layerName', response.status, await response.text());
+    }
+
+    return response.json();
+  }
+
+  async getapiprojectsprojectcheckoutscheckoutlayerslayerNamereport(project: string, checkout: string, layerName: string, query?: { limit?: string, offset?: string, entityLimit?: string, entityOffset?: string }): Promise<unknown> {
+    const baseUrl = this.getBaseUrl();
+    const pathStr = `/api/projects/${encodeURIComponent(project)}/checkouts/${encodeURIComponent(checkout)}/layers/${encodeURIComponent(layerName)}/report`;
+    
+    const queryString = new URLSearchParams();
+    if (query) {
+      Object.entries(query).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          queryString.append(key, value);
+        }
+      });
+    }
+    const url = queryString.toString()
+      ? `${baseUrl}${pathStr}?${queryString.toString()}`
+      : `${baseUrl}${pathStr}`;
+
+    const options: RequestInit = {
+      method: 'GET',
+      headers: this.getHeaders(),
+      credentials: 'include'
+    };
+
+    
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+      throw new ApiError('GET /api/projects/:project/checkouts/:checkout/layers/:layerName/report', response.status, await response.text());
     }
 
     return response.json();
@@ -938,6 +993,18 @@ const apiClient = getApiClient();
   }
 
   /**
+   * React Query hook for getapiprojectsprojectcheckoutscheckoutmappings
+   * Auto-manages caching and invalidation
+   */
+  export function useGetapiprojectsprojectcheckoutscheckoutmappings(project: string, checkout: string, options?: QueryOptions) {
+    return useQuery({
+      queryKey: ['getapiprojectsprojectcheckoutscheckoutmappings', project, checkout],
+      queryFn: () => apiClient.getapiprojectsprojectcheckoutscheckoutmappings(project, checkout),
+      ...options
+    });
+  }
+
+  /**
    * React Query hook for getapiprojectsprojectcheckoutscheckoutmappingsid
    * Auto-manages caching and invalidation
    */
@@ -973,6 +1040,18 @@ const apiClient = getApiClient();
     return useQuery({
       queryKey: ['getapiprojectsprojectcheckoutscheckoutlayerslayerName', project, checkout, layerName],
       queryFn: () => apiClient.getapiprojectsprojectcheckoutscheckoutlayerslayerName(project, checkout, layerName),
+      ...options
+    });
+  }
+
+  /**
+   * React Query hook for getapiprojectsprojectcheckoutscheckoutlayerslayerNamereport
+   * Auto-manages caching and invalidation
+   */
+  export function useGetapiprojectsprojectcheckoutscheckoutlayerslayerNamereport(project: string, checkout: string, layerName: string, options?: QueryOptions) {
+    return useQuery({
+      queryKey: ['getapiprojectsprojectcheckoutscheckoutlayerslayerNamereport', project, checkout, layerName],
+      queryFn: () => apiClient.getapiprojectsprojectcheckoutscheckoutlayerslayerNamereport(project, checkout, layerName),
       ...options
     });
   }

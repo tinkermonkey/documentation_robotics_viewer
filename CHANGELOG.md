@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **The layer page carries the layer report's analysis** (#1843): below the spec node types, elements and cross-layer references, a Model-view layer page shows report quality (documentation coverage, spec and ArchiMate compliance, orphaned elements), the layers it depends on, relationship categories, every relationship classified (category, in the spec or not) with both ends linking to their element pages, circular dependencies through the layer and, for the data-model layer, its entities. It reads the dr CLI's `GET .../layers/{layerName}/report` (#1853); with an older CLI that has no such route the sections are simply absent. The classified list shows 100 relationships and a button asks for more.
+
 ### Changed
 - **The viewer's own DR model** (#701): its Deployment view now shows four environments (development, ci, release, production) with the Embedded Viewer SPA as a container instance on each host that serves it, and its navigation layer holds six flows (open from a dr link, pick a checkout, explore the model, review a changeset, read the architecture, ask DrBot) linked to their routes and services. The 13 technology software elements are typed as what they are, so the Deployment view no longer lists them in an Unassigned environment. No source code changed.
 - **The viewer's own DR model on spec 0.20.0** (#703): the Vite dev server and the three `dr serve` nodes are `runtime-host` nodes, GitHub Releases is an `artifact-host`, and the Embedded Viewer SPA component is retired: the hosting nodes serve the Embedded Architecture Viewer UX application directly, which the Deployment view draws as the container instance on each. The view is unchanged (four environments, 11 boxes).

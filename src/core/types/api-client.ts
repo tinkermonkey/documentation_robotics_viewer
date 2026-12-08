@@ -37,7 +37,7 @@ export interface paths {
                             warnings?: string[];
                             /** @description API version (the version of this HTTP API, not of the dr CLI or the spec) */
                             version: string;
-                            /** @description Version of the dr CLI that is serving this API, e.g. "0.5.0" */
+                            /** @description Version of the dr CLI that is serving this API, e.g. "0.5.0"; "unknown" when it runs from a checkout or a local build, so a recorded fixture can tell a release from a source build */
                             cliVersion: string;
                             /** @description Id of the process, as its server record has it. Only with the auth token */
                             serverId?: string;
@@ -197,6 +197,83 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/projects/:project/checkouts/:checkout/mappings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the spec mappings
+         * @description The spec mappings this server carries (id, title, target), so a client can offer a mapping up front instead of learning one is missing from a 404 on GET /mappings/{id}., in the named project's checkout
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The project's name in the farm */
+                    project: string;
+                    /** @description `main` for the main worktree, else the name git gives the linked worktree */
+                    checkout: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Mappings */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description The spec mappings this server carries, in manifest order */
+                            mappings: {
+                                /** @description The mapping's id: the `:id` of GET and POST /mappings/{id} */
+                                id: string;
+                                title: string;
+                                /** @description The vocabulary it reads the model into (for example c4) */
+                                target: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description The farm lists no such project or checkout, or the checkout is not on disk */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Error message */
+                            error: string;
+                        };
+                    };
+                };
+                /** @description Server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Error message */
+                            error: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/projects/:project/checkouts/:checkout/mappings/:id": {
         parameters: {
             query?: never;
@@ -206,7 +283,7 @@ export interface paths {
         };
         /**
          * Get the model read through a spec mapping
-         * @description Apply a spec mapping (for example c4) to the model, with the active changeset projected, and return the mapped graph: elements, relationships, what each was made from, and what no rule placed. The mapping is a suggestion about how the model usually reads in the target; read unplaced and issues., in the named project's checkout
+         * @description Apply a spec mapping (for example c4) to the model, with the active changeset projected, and return the mapped graph: elements, relationships, what each was made from, and what no rule placed; for a mapping with `sequences` rules (c4-dynamic), one scenario per navigation flow with its numbered interactions between elements of the graph. The mapping is a suggestion about how the model usually reads in the target; read unplaced and issues., in the named project's checkout
          */
         get: {
             parameters: {
@@ -311,6 +388,38 @@ export interface paths {
                             };
                             /** @description Placements the model left open, and what the engine added to stand in */
                             issues: string[];
+                            /** @description One scenario per model element a `sequences` rule reads (a navigation flow); empty when the mapping has none */
+                            sequences: {
+                                /** @description The scenario node's dotted id */
+                                id: string;
+                                name: string;
+                                description?: string;
+                                rule: string;
+                                /** @description Ids of the model elements behind it */
+                                sources: string[];
+                                /** @description Element ids in order of first appearance */
+                                participants: string[];
+                                /** @description The interactions, in diagram order */
+                                steps: {
+                                    /** @description The diagram number, 1..n over the scenario with no gaps */
+                                    sequence: number;
+                                    /** @description An element's id in this graph (a participant, or the actor) */
+                                    sourceId: string;
+                                    /** @description An element's id in this graph */
+                                    targetId: string;
+                                    label: string;
+                                    /** @description The model step it comes from: its dotted id */
+                                    stepId: string;
+                                    /** @description The step's own `sequence` attribute */
+                                    stepSequence: number | null;
+                                    /** @description The interaction rule that made it */
+                                    rule: string;
+                                    /** @description The model links walked to find its ends */
+                                    linkIds: string[];
+                                }[];
+                                /** @description What the rule could not place for this scenario */
+                                issues: string[];
+                            }[];
                             /** @description The spec version the mapping was compiled against */
                             specVersion: string | null;
                             /** @description What could not be read from the model */
@@ -479,6 +588,38 @@ export interface paths {
                             };
                             /** @description Placements the model left open, and what the engine added to stand in */
                             issues: string[];
+                            /** @description One scenario per model element a `sequences` rule reads (a navigation flow); empty when the mapping has none */
+                            sequences: {
+                                /** @description The scenario node's dotted id */
+                                id: string;
+                                name: string;
+                                description?: string;
+                                rule: string;
+                                /** @description Ids of the model elements behind it */
+                                sources: string[];
+                                /** @description Element ids in order of first appearance */
+                                participants: string[];
+                                /** @description The interactions, in diagram order */
+                                steps: {
+                                    /** @description The diagram number, 1..n over the scenario with no gaps */
+                                    sequence: number;
+                                    /** @description An element's id in this graph (a participant, or the actor) */
+                                    sourceId: string;
+                                    /** @description An element's id in this graph */
+                                    targetId: string;
+                                    label: string;
+                                    /** @description The model step it comes from: its dotted id */
+                                    stepId: string;
+                                    /** @description The step's own `sequence` attribute */
+                                    stepSequence: number | null;
+                                    /** @description The interaction rule that made it */
+                                    rule: string;
+                                    /** @description The model links walked to find its ends */
+                                    linkIds: string[];
+                                }[];
+                                /** @description What the rule could not place for this scenario */
+                                issues: string[];
+                            }[];
                             /** @description The spec version the mapping was compiled against */
                             specVersion: string | null;
                             /** @description What could not be read from the model */
@@ -563,6 +704,195 @@ export interface paths {
                     };
                 };
                 /** @description Layer not found; or the farm lists no such project or checkout, or the checkout is not on disk */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Error message */
+                            error: string;
+                        };
+                    };
+                };
+                /** @description Server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Error message */
+                            error: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/:project/checkouts/:checkout/layers/:layerName/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get layer report
+         * @description The layer report as structured data, not rendered markdown: the layer's statistics, upstream and downstream layers, its classified relationships (category, directionality, spec compliance), the cycles through it, quality figures and, for the data-model layer, its entity notes. Counts are true totals; the relationship list is a page (limit, offset) and so is the data-model entity list (entityLimit, entityOffset), each page carrying its total and nextOffset. Built from the same data as the markdown report export., in the named project's checkout
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Relationships to return (default 100) */
+                    limit?: number;
+                    /** @description Where in the relationships to start (default 0) */
+                    offset?: number | null;
+                    /** @description Data-model entities to return (default 100) */
+                    entityLimit?: number;
+                    /** @description Where in the entities to start (default 0) */
+                    entityOffset?: number | null;
+                };
+                header?: never;
+                path: {
+                    /** @description The project's name in the farm */
+                    project: string;
+                    /** @description `main` for the main worktree, else the name git gives the linked worktree */
+                    checkout: string;
+                    layerName: "motivation" | "business" | "product" | "security" | "application" | "technology" | "api" | "data-model" | "data-store" | "ux" | "navigation" | "apm" | "testing";
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Layer report built successfully */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            layer: "motivation" | "business" | "product" | "security" | "application" | "technology" | "api" | "data-model" | "data-store" | "ux" | "navigation" | "apm" | "testing";
+                            layerNumber: number;
+                            /** @description ISO timestamp the report was built */
+                            generatedAt: string;
+                            statistics: {
+                                elementCount: number;
+                                intraRelationshipCount: number;
+                                interRelationshipCount: number;
+                                /** @description Inter-layer relationships targeting this layer */
+                                inboundRelationshipCount: number;
+                                /** @description Inter-layer relationships sourced from this layer */
+                                outboundRelationshipCount: number;
+                            };
+                            /** @description Layers with relationships into this one */
+                            upstreamLayers: ("motivation" | "business" | "product" | "security" | "application" | "technology" | "api" | "data-model" | "data-store" | "ux" | "navigation" | "apm" | "testing")[];
+                            /** @description Layers this one has relationships out to */
+                            downstreamLayers: ("motivation" | "business" | "product" | "security" | "application" | "technology" | "api" | "data-model" | "data-store" | "ux" | "navigation" | "apm" | "testing")[];
+                            relationships: {
+                                /** @description Relationships with this layer at either end */
+                                total: number;
+                                intraLayerCount: number;
+                                interLayerCount: number;
+                                byCategory: {
+                                    [key: string]: number;
+                                };
+                                byPredicate: {
+                                    [key: string]: number;
+                                };
+                                /** @description Cycles that pass through this layer */
+                                circularDependencies: {
+                                    /** @description Element ids around the cycle */
+                                    elements: string[];
+                                    predicates: string[];
+                                    pathLength: number;
+                                }[];
+                                /** @description One page of the classified relationships, ordered by id */
+                                items: {
+                                    id: string;
+                                    /** @description Source element id */
+                                    source: string;
+                                    /** @description Target element id */
+                                    target: string;
+                                    predicate: string;
+                                    category: string;
+                                    archimateAlignment: string | null;
+                                    directionality: string;
+                                    transitivity: boolean;
+                                    symmetry: boolean;
+                                    reflexivity?: boolean;
+                                    sourceLayer: string;
+                                    targetLayer: string;
+                                    isCrossLayer: boolean;
+                                    isSpecCompliant: boolean;
+                                }[];
+                                page: {
+                                    /** @description True total of the list, whatever the page */
+                                    total: number;
+                                    /** @description Where this page starts */
+                                    offset: number;
+                                    /** @description Entries asked for in this page */
+                                    limit: number;
+                                    /** @description Where the next page starts; null on the last page */
+                                    nextOffset: number | null;
+                                };
+                            };
+                            quality: {
+                                elementCount: number;
+                                documentedElements: number;
+                                /** @description Percent 0-100 */
+                                documentationCoverage: number;
+                                /** @description Element ids with no relationship at either end */
+                                orphanedElements: string[];
+                                unknownPredicateCount: number;
+                                /** @description Percent 0-100 */
+                                specCompliance: number;
+                                /** @description Percent 0-100 */
+                                archimateCompliance: number;
+                            };
+                            /** @description Present for the data-model layer only */
+                            dataModel: {
+                                entityCount: number;
+                                attributeCount: number;
+                                relationshipCount: number;
+                                entities: {
+                                    id: string;
+                                    name: string;
+                                    layer: string;
+                                    attributes: string[];
+                                    relatedEntities: string[];
+                                    isReferenced: boolean;
+                                }[];
+                                entitiesPage: {
+                                    /** @description True total of the list, whatever the page */
+                                    total: number;
+                                    /** @description Where this page starts */
+                                    offset: number;
+                                    /** @description Entries asked for in this page */
+                                    limit: number;
+                                    /** @description Where the next page starts; null on the last page */
+                                    nextOffset: number | null;
+                                };
+                                entityCoverage: number;
+                                attributeCoverage: number;
+                                avgAttributesPerEntity: number;
+                                maxAttributesPerEntity: number;
+                                avgRelationshipsPerEntity: number;
+                                referencedEntities: number;
+                                orphanedEntities: string[];
+                            } | null;
+                        };
+                    };
+                };
+                /** @description The farm lists no such project or checkout, or the checkout is not on disk */
                 404: {
                     headers: {
                         [name: string]: unknown;

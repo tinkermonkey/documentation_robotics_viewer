@@ -47,6 +47,8 @@ describe('useLiveModelUpdates', () => {
     expect(invalidate.mock.calls.map(([f]) => f?.queryKey)).toEqual([
       ['getapiprojectsprojectcheckoutscheckoutmodel', 'test-project', 'main'],
       ['getapiprojectsprojectcheckoutscheckoutlayerslayerName', 'test-project', 'main'],
+      // The layer page's report analysis (#1843).
+      ['getapiprojectsprojectcheckoutscheckoutlayerslayerNamereport', 'test-project', 'main'],
       ['getapiprojectsprojectcheckoutscheckoutchangesets', 'test-project', 'main'],
       ['getapiprojectsprojectcheckoutscheckoutchangesetschangesetId', 'test-project', 'main'],
       // A plan compared with what was built reads the model too.
