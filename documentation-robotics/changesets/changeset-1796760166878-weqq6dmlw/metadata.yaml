@@ -1,0 +1,18 @@
+id: changeset-1796760166878-weqq6dmlw
+name: viewer-adopts-spec-0-20-types
+description: |-
+  Use the types spec 0.20.0 added, in the viewer's own deployment model (#703).
+
+  - vite-dev-server, dr-serve-development, dr-serve-installed-cli, dr-serve-e2e: nodeType container to runtime-host (they are processes, not containers).
+  - git-hub-releases: network-infrastructure to artifact-host.
+  - Retire the stand-in application.applicationcomponent.embedded-viewer-spa. The four runtime hosts serve ux.uxapplication.embedded-architecture-viewer instead, and the UX application no longer aggregates the component.
+  - The component's depends-on link to technology.artifact.embedded-app-bundle goes with it. The spec has no relationship from ux.uxapplication to technology.artifact, so no replacement is added; reported as a spec gap.
+
+  **Done when** the Deployment view shows four environments with one SPA container per hosting node and no duplicate.
+created: 2026-12-08T20:02:46.897Z
+modified: 2026-12-08T20:03:14.316Z
+status: committed
+baseSnapshot: v2:sha256:90e5317bf33a20385138baf9c113ddef58db256fd3044b9de043650707460d75
+origin:
+  kind: cli
+purpose: plan

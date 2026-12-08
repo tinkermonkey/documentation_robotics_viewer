@@ -1,0 +1,483 @@
+- type: update
+  elementId: technology.node.vite-dev-server
+  layerName: technology
+  before:
+    id: dce99b19-09af-41db-916c-64ff61e4d22f
+    path: technology.node.vite-dev-server
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: Vite Dev Server
+    description: "The Vite dev server, started by npm run dev on port 3001 (strictPort): serves the viewer from source with hot reload and proxies /api, /health and /ws to a dr serve (DR_API_URL and DR_WS_URL, default localhost:8080). The page is opened with the token from the link dr prints. A host process, so nodeType container (the spec has no process type)."
+    attributes:
+      nodeType: container
+      environment: development
+      zone: developer machine
+      instanceCount: 1
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: vite.config.embedded.ts
+    metadata: &a2
+      created_at: 2026-03-20T12:37:51.369Z
+      updated_at: 2026-03-20T12:37:51.369Z
+      version: 1
+  after:
+    id: dce99b19-09af-41db-916c-64ff61e4d22f
+    path: technology.node.vite-dev-server
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: Vite Dev Server
+    description: "The Vite dev server, started by npm run dev on port 3001 (strictPort): serves the viewer from source with hot reload and proxies /api, /health and /ws to a dr serve (DR_API_URL and DR_WS_URL, default localhost:8080). The page is opened with the token from the link dr prints. A host process, so nodeType container (the spec has no process type)."
+    attributes:
+      nodeType: runtime-host
+      environment: development
+      zone: developer machine
+      instanceCount: 1
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-08T20:02:47.359Z
+  sequenceNumber: 0
+#
+- type: update
+  elementId: technology.node.dr-serve-development
+  layerName: technology
+  before:
+    id: f5b458e6-d338-428a-ac18-f25663c71511
+    path: technology.node.dr-serve-development
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: dr serve (development)
+    description: "The dr CLI's central process (dr serve --foreground, default port 8080) that a developer runs beside the Vite dev server: the data API and WebSocket for every project and checkout of the farm, behind one token. It does not serve the viewer in this environment; the Vite dev server does. A host process, so nodeType container."
+    attributes:
+      nodeType: container
+      environment: development
+      zone: developer machine
+      instanceCount: 1
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: README.md
+    metadata: &a2
+      created_at: 2026-12-07T20:30:41.764Z
+      updated_at: 2026-12-07T20:30:41.764Z
+      version: 1
+  after:
+    id: f5b458e6-d338-428a-ac18-f25663c71511
+    path: technology.node.dr-serve-development
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: dr serve (development)
+    description: "The dr CLI's central process (dr serve --foreground, default port 8080) that a developer runs beside the Vite dev server: the data API and WebSocket for every project and checkout of the farm, behind one token. It does not serve the viewer in this environment; the Vite dev server does. A host process, so nodeType container."
+    attributes:
+      nodeType: runtime-host
+      environment: development
+      zone: developer machine
+      instanceCount: 1
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-08T20:02:47.831Z
+  sequenceNumber: 1
+#
+- type: update
+  elementId: technology.node.dr-serve-installed-cli
+  layerName: technology
+  before:
+    id: f0eccf5e-c486-4173-9f79-c7abc638d120
+    path: technology.node.dr-serve-installed-cli
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: dr serve (installed CLI)
+    description: "The dr CLI's central process (dr serve, or the one dr visualize starts; default port 8080) on a user's workstation: serves the bundled viewer and the data API and WebSocket for every project and checkout of the user's farm, behind one token (the viewer's pages carry it in the URL fragment). --viewer-path serves a bundle from another directory, such as a local npm run build. A host process, so nodeType container."
+    attributes:
+      nodeType: container
+      environment: production
+      zone: user machine
+      instanceCount: 1
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: README.md
+    metadata: &a2
+      created_at: 2026-12-07T20:30:42.358Z
+      updated_at: 2026-12-07T20:30:42.358Z
+      version: 1
+  after:
+    id: f0eccf5e-c486-4173-9f79-c7abc638d120
+    path: technology.node.dr-serve-installed-cli
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: dr serve (installed CLI)
+    description: "The dr CLI's central process (dr serve, or the one dr visualize starts; default port 8080) on a user's workstation: serves the bundled viewer and the data API and WebSocket for every project and checkout of the user's farm, behind one token (the viewer's pages carry it in the URL fragment). --viewer-path serves a bundle from another directory, such as a local npm run build. A host process, so nodeType container."
+    attributes:
+      nodeType: runtime-host
+      environment: production
+      zone: user machine
+      instanceCount: 1
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-08T20:02:48.298Z
+  sequenceNumber: 2
+#
+- type: update
+  elementId: technology.node.dr-serve-e2e
+  layerName: technology
+  before:
+    id: 14df0a8c-bfd4-4066-b8bd-3deea2258838
+    path: technology.node.dr-serve-e2e
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: dr serve (E2E)
+    description: "The dr serve that scripts/e2e-server.sh starts for the Playwright suite: port 8099, a scratch farm whose one project is a clone of the committed model, --state-dir and --token-file so it is isolated from any other dr process, serving dist/embedded/dr-viewer-bundle through --viewer-path. Stopped, and its scratch farm removed, when Playwright ends. A host process, so nodeType container."
+    attributes:
+      nodeType: container
+      environment: ci
+      zone: GitHub-hosted runner
+      instanceCount: 1
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: scripts/e2e-server.sh
+    metadata: &a2
+      created_at: 2026-12-07T20:30:42.945Z
+      updated_at: 2026-12-07T20:30:42.945Z
+      version: 1
+  after:
+    id: 14df0a8c-bfd4-4066-b8bd-3deea2258838
+    path: technology.node.dr-serve-e2e
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: dr serve (E2E)
+    description: "The dr serve that scripts/e2e-server.sh starts for the Playwright suite: port 8099, a scratch farm whose one project is a clone of the committed model, --state-dir and --token-file so it is isolated from any other dr process, serving dist/embedded/dr-viewer-bundle through --viewer-path. Stopped, and its scratch farm removed, when Playwright ends. A host process, so nodeType container."
+    attributes:
+      nodeType: runtime-host
+      environment: ci
+      zone: GitHub-hosted runner
+      instanceCount: 1
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-08T20:02:48.769Z
+  sequenceNumber: 3
+#
+- type: update
+  elementId: technology.node.git-hub-releases
+  layerName: technology
+  before:
+    id: 2cf3505b-c1ce-4ebd-9518-78d37619b4e8
+    path: technology.node.git-hub-releases
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: GitHub Releases
+    description: "Where the tag-triggered CI job publishes dr-viewer-bundle-<version>.zip (softprops/action-gh-release), and where the dr CLI's build downloads the bundle it ships (scripts/download-viewer.sh in documentation_robotics). The only hosting the repository publishes to; the viewer has no web deployment of its own. Environment: release."
+    attributes:
+      nodeType: network-infrastructure
+      environment: release
+      zone: github.com
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: .github/workflows/ci.yml
+    metadata: &a2
+      created_at: 2026-12-07T20:30:43.239Z
+      updated_at: 2026-12-07T20:30:43.239Z
+      version: 1
+  after:
+    id: 2cf3505b-c1ce-4ebd-9518-78d37619b4e8
+    path: technology.node.git-hub-releases
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: GitHub Releases
+    description: "Where the tag-triggered CI job publishes dr-viewer-bundle-<version>.zip (softprops/action-gh-release), and where the dr CLI's build downloads the bundle it ships (scripts/download-viewer.sh in documentation_robotics). The only hosting the repository publishes to; the viewer has no web deployment of its own. Environment: release."
+    attributes:
+      nodeType: artifact-host
+      environment: release
+      zone: github.com
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-08T20:02:49.253Z
+  sequenceNumber: 4
+#
+- type: update
+  elementId: technology.node.vite-dev-server
+  layerName: technology
+  before:
+    id: dce99b19-09af-41db-916c-64ff61e4d22f
+    path: technology.node.vite-dev-server
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: Vite Dev Server
+    description: "The Vite dev server, started by npm run dev on port 3001 (strictPort): serves the viewer from source with hot reload and proxies /api, /health and /ws to a dr serve (DR_API_URL and DR_WS_URL, default localhost:8080). The page is opened with the token from the link dr prints. A host process, so nodeType container (the spec has no process type)."
+    attributes: &a1
+      nodeType: runtime-host
+      environment: development
+      zone: developer machine
+      instanceCount: 1
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: vite.config.embedded.ts
+    metadata: &a3
+      created_at: 2026-03-20T12:37:51.369Z
+      updated_at: 2026-03-20T12:37:51.369Z
+      version: 1
+  after:
+    id: dce99b19-09af-41db-916c-64ff61e4d22f
+    path: technology.node.vite-dev-server
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: Vite Dev Server
+    description: "The Vite dev server, started by npm run dev on port 3001 (strictPort): serves the viewer from source with hot reload and proxies /api, /health and /ws to a dr serve (DR_API_URL and DR_WS_URL, default localhost:8080). The page is opened with the token from the link dr prints. A process on the developer workstation (runtime-host)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T20:02:55.249Z
+  sequenceNumber: 5
+#
+- type: update
+  elementId: technology.node.dr-serve-development
+  layerName: technology
+  before:
+    id: f5b458e6-d338-428a-ac18-f25663c71511
+    path: technology.node.dr-serve-development
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: dr serve (development)
+    description: "The dr CLI's central process (dr serve --foreground, default port 8080) that a developer runs beside the Vite dev server: the data API and WebSocket for every project and checkout of the farm, behind one token. It does not serve the viewer in this environment; the Vite dev server does. A host process, so nodeType container."
+    attributes: &a1
+      nodeType: runtime-host
+      environment: development
+      zone: developer machine
+      instanceCount: 1
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: README.md
+    metadata: &a3
+      created_at: 2026-12-07T20:30:41.764Z
+      updated_at: 2026-12-07T20:30:41.764Z
+      version: 1
+  after:
+    id: f5b458e6-d338-428a-ac18-f25663c71511
+    path: technology.node.dr-serve-development
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: dr serve (development)
+    description: "The dr CLI's central process (dr serve --foreground, default port 8080) that a developer runs beside the Vite dev server: the data API and WebSocket for every project and checkout of the farm, behind one token. It does not serve the viewer in this environment; the Vite dev server does. A process on the developer workstation (runtime-host)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T20:02:55.723Z
+  sequenceNumber: 6
+#
+- type: update
+  elementId: technology.node.dr-serve-installed-cli
+  layerName: technology
+  before:
+    id: f0eccf5e-c486-4173-9f79-c7abc638d120
+    path: technology.node.dr-serve-installed-cli
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: dr serve (installed CLI)
+    description: "The dr CLI's central process (dr serve, or the one dr visualize starts; default port 8080) on a user's workstation: serves the bundled viewer and the data API and WebSocket for every project and checkout of the user's farm, behind one token (the viewer's pages carry it in the URL fragment). --viewer-path serves a bundle from another directory, such as a local npm run build. A host process, so nodeType container."
+    attributes: &a1
+      nodeType: runtime-host
+      environment: production
+      zone: user machine
+      instanceCount: 1
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: README.md
+    metadata: &a3
+      created_at: 2026-12-07T20:30:42.358Z
+      updated_at: 2026-12-07T20:30:42.358Z
+      version: 1
+  after:
+    id: f0eccf5e-c486-4173-9f79-c7abc638d120
+    path: technology.node.dr-serve-installed-cli
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: dr serve (installed CLI)
+    description: "The dr CLI's central process (dr serve, or the one dr visualize starts; default port 8080) on a user's workstation: serves the bundled viewer and the data API and WebSocket for every project and checkout of the user's farm, behind one token (the viewer's pages carry it in the URL fragment). --viewer-path serves a bundle from another directory, such as a local npm run build. A process on the user's workstation (runtime-host)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T20:02:56.198Z
+  sequenceNumber: 7
+#
+- type: update
+  elementId: technology.node.dr-serve-e2e
+  layerName: technology
+  before:
+    id: 14df0a8c-bfd4-4066-b8bd-3deea2258838
+    path: technology.node.dr-serve-e2e
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: dr serve (E2E)
+    description: "The dr serve that scripts/e2e-server.sh starts for the Playwright suite: port 8099, a scratch farm whose one project is a clone of the committed model, --state-dir and --token-file so it is isolated from any other dr process, serving dist/embedded/dr-viewer-bundle through --viewer-path. Stopped, and its scratch farm removed, when Playwright ends. A host process, so nodeType container."
+    attributes: &a1
+      nodeType: runtime-host
+      environment: ci
+      zone: GitHub-hosted runner
+      instanceCount: 1
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: scripts/e2e-server.sh
+    metadata: &a3
+      created_at: 2026-12-07T20:30:42.945Z
+      updated_at: 2026-12-07T20:30:42.945Z
+      version: 1
+  after:
+    id: 14df0a8c-bfd4-4066-b8bd-3deea2258838
+    path: technology.node.dr-serve-e2e
+    spec_node_id: technology.node
+    type: node
+    layer_id: technology
+    name: dr serve (E2E)
+    description: "The dr serve that scripts/e2e-server.sh starts for the Playwright suite: port 8099, a scratch farm whose one project is a clone of the committed model, --state-dir and --token-file so it is isolated from any other dr process, serving dist/embedded/dr-viewer-bundle through --viewer-path. Stopped, and its scratch farm removed, when Playwright ends. A process on the GitHub Actions runner (runtime-host)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T20:02:56.672Z
+  sequenceNumber: 8
+#
+- type: relationship-delete
+  elementId: technology.node.vite-dev-server::serves::application.applicationcomponent.embedded-viewer-spa
+  layerName: technology
+  before:
+    source: technology.node.vite-dev-server
+    target: application.applicationcomponent.embedded-viewer-spa
+    predicate: serves
+    layer: technology
+    targetLayer: application
+  timestamp: 2026-12-08T20:02:57.164Z
+  sequenceNumber: 9
+#
+- type: relationship-add
+  elementId: technology.node.vite-dev-server::serves::ux.uxapplication.embedded-architecture-viewer
+  layerName: technology
+  after:
+    source: technology.node.vite-dev-server
+    target: ux.uxapplication.embedded-architecture-viewer
+    predicate: serves
+    layer: technology
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-08T20:02:57.659Z
+  sequenceNumber: 10
+#
+- type: relationship-delete
+  elementId: technology.node.dr-serve-e2e::serves::application.applicationcomponent.embedded-viewer-spa
+  layerName: technology
+  before:
+    source: technology.node.dr-serve-e2e
+    target: application.applicationcomponent.embedded-viewer-spa
+    predicate: serves
+    layer: technology
+    targetLayer: application
+  timestamp: 2026-12-08T20:02:58.145Z
+  sequenceNumber: 11
+#
+- type: relationship-add
+  elementId: technology.node.dr-serve-e2e::serves::ux.uxapplication.embedded-architecture-viewer
+  layerName: technology
+  after:
+    source: technology.node.dr-serve-e2e
+    target: ux.uxapplication.embedded-architecture-viewer
+    predicate: serves
+    layer: technology
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-08T20:02:58.644Z
+  sequenceNumber: 12
+#
+- type: relationship-delete
+  elementId: technology.node.dr-serve-installed-cli::serves::application.applicationcomponent.embedded-viewer-spa
+  layerName: technology
+  before:
+    source: technology.node.dr-serve-installed-cli
+    target: application.applicationcomponent.embedded-viewer-spa
+    predicate: serves
+    layer: technology
+    targetLayer: application
+  timestamp: 2026-12-08T20:02:59.135Z
+  sequenceNumber: 13
+#
+- type: relationship-add
+  elementId: technology.node.dr-serve-installed-cli::serves::ux.uxapplication.embedded-architecture-viewer
+  layerName: technology
+  after:
+    source: technology.node.dr-serve-installed-cli
+    target: ux.uxapplication.embedded-architecture-viewer
+    predicate: serves
+    layer: technology
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-08T20:02:59.654Z
+  sequenceNumber: 14
+#
+- type: relationship-delete
+  elementId: ux.uxapplication.embedded-architecture-viewer::aggregates::application.applicationcomponent.embedded-viewer-spa
+  layerName: ux
+  before:
+    source: ux.uxapplication.embedded-architecture-viewer
+    target: application.applicationcomponent.embedded-viewer-spa
+    predicate: aggregates
+    layer: ux
+    targetLayer: application
+  timestamp: 2026-12-08T20:03:04.627Z
+  sequenceNumber: 15
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.embedded-viewer-spa::depends-on::technology.artifact.embedded-app-bundle
+  layerName: application
+  before:
+    source: application.applicationcomponent.embedded-viewer-spa
+    target: technology.artifact.embedded-app-bundle
+    predicate: depends-on
+    layer: application
+    targetLayer: technology
+  timestamp: 2026-12-08T20:03:05.147Z
+  sequenceNumber: 16
+#
+- type: delete
+  elementId: application.applicationcomponent.embedded-viewer-spa
+  layerName: application
+  before:
+    id: 1354dcc6-8559-463d-8c99-8dcaf5ebb999
+    path: application.applicationcomponent.embedded-viewer-spa
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Embedded Viewer SPA
+    description: "The viewer as deployed: the static bundle (index.html, hashed JS and CSS, fonts and licences, manifest.json) that dr serve or the Vite dev server serves and a browser runs. It reads its data from the dr serve that served it (REST and WebSocket, same origin; through the Vite proxy in development), so it is deployed wherever a dr serve is. Placed on each node that serves it."
+    attributes:
+      type: internal
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/main.tsx
+    metadata:
+      created_at: 2026-12-07T20:30:44.193Z
+      updated_at: 2026-12-07T20:30:44.193Z
+      version: 1
+  timestamp: 2026-12-08T20:03:08.120Z
+  sequenceNumber: 17
+#

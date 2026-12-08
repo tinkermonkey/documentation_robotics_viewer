@@ -709,12 +709,6 @@
   properties:
     source_provenance: inferred
     confidence: high
-- source: application.applicationcomponent.embedded-viewer-spa
-  target: technology.artifact.embedded-app-bundle
-  predicate: depends-on
-  layer: application
-  targetLayer: technology
-  category: structural
 - source: application.applicationevent.chat-turn-queued
   target: application.applicationfunction.chat-frame-routing
   predicate: triggers
@@ -4986,10 +4980,10 @@
   layer: technology
   category: structural
 - source: technology.node.dr-serve-e2e
-  target: application.applicationcomponent.embedded-viewer-spa
+  target: ux.uxapplication.embedded-architecture-viewer
   predicate: serves
   layer: technology
-  targetLayer: application
+  targetLayer: ux
   category: structural
 - source: technology.node.dr-serve-installed-cli
   target: technology.artifact.embedded-app-bundle
@@ -5007,10 +5001,10 @@
   layer: technology
   category: structural
 - source: technology.node.dr-serve-installed-cli
-  target: application.applicationcomponent.embedded-viewer-spa
+  target: ux.uxapplication.embedded-architecture-viewer
   predicate: serves
   layer: technology
-  targetLayer: application
+  targetLayer: ux
   category: structural
 - source: technology.node.git-hub-actions-runner
   target: technology.node.dr-serve-e2e
@@ -5028,10 +5022,10 @@
   layer: technology
   category: structural
 - source: technology.node.vite-dev-server
-  target: application.applicationcomponent.embedded-viewer-spa
+  target: ux.uxapplication.embedded-architecture-viewer
   predicate: serves
   layer: technology
-  targetLayer: application
+  targetLayer: ux
   category: structural
 - source: technology.path.release-publish-path
   target: technology.node.git-hub-actions-runner
@@ -14528,12 +14522,6 @@
   predicate: satisfies
   layer: ux
   targetLayer: motivation
-  category: structural
-- source: ux.uxapplication.embedded-architecture-viewer
-  target: application.applicationcomponent.embedded-viewer-spa
-  predicate: aggregates
-  layer: ux
-  targetLayer: application
   category: structural
 - source: ux.uxapplication.embedded-architecture-viewer
   target: ux.uxspec.architecture-exploration-spec
