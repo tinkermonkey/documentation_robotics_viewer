@@ -1,0 +1,10 @@
+id: changeset-1796764337010-ed5hsyu9f
+name: layer-page-report-sections
+description: "The layer page carries the layer report's analysis, read from the CLI's layer report route (viewer PR 705, #1843)"
+created: 2026-12-08T21:12:17.027Z
+modified: 2026-12-08T21:12:37.764Z
+status: committed
+baseSnapshot: v2:sha256:226781873e036faee5148720136e30a924db58df9aecb3699a09a2a626ff6f65
+origin:
+  kind: plan
+purpose: plan
