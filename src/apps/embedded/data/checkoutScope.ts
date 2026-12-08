@@ -20,6 +20,7 @@ export type { CheckoutRef } from '../stores/checkoutStore';
 export const SCOPED_QUERY = {
   model: 'getapiprojectsprojectcheckoutscheckoutmodel',
   layer: 'getapiprojectsprojectcheckoutscheckoutlayerslayerName',
+  layerReport: 'getapiprojectsprojectcheckoutscheckoutlayerslayerNamereport',
   tier1: 'getapiprojectsprojectcheckoutscheckouttier1',
   changesets: 'getapiprojectsprojectcheckoutscheckoutchangesets',
   changeset: 'getapiprojectsprojectcheckoutscheckoutchangesetschangesetId',

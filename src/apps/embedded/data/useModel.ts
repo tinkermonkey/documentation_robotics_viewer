@@ -113,6 +113,7 @@ export function useLiveModelUpdates() {
       invalidateCheckout(queryClient, ref, [
         SCOPED_QUERY.model,
         SCOPED_QUERY.layer,
+        SCOPED_QUERY.layerReport,
         SCOPED_QUERY.changesets,
         SCOPED_QUERY.changeset,
       ]);

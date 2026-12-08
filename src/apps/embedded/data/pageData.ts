@@ -102,6 +102,8 @@ export interface PageCell {
   kind: PageCellKind;
   color?: string;
   tooltip?: PageCellTooltip;
+  /** Where clicking this cell goes, when it differs from its row's `target`. */
+  target?: PageNavTarget;
 }
 
 export interface PageRow {
@@ -116,6 +118,8 @@ export interface PageTable {
   widths: string;
   rows: PageRow[];
   emptyText: string;
+  /** The rows are a page of a longer list: `shown` of `total`, with a button that asks for more. */
+  more?: { id: string; shown: number; total: number };
 }
 
 export interface PageData {
