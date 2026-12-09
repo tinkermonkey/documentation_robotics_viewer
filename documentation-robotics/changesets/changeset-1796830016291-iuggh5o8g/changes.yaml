@@ -1,0 +1,13 @@
+- type: relationship-add
+  elementId: technology.artifact.embedded-app-bundle::realizes::ux.uxapplication.embedded-architecture-viewer
+  layerName: technology
+  after:
+    source: technology.artifact.embedded-app-bundle
+    target: ux.uxapplication.embedded-architecture-viewer
+    predicate: realizes
+    layer: technology
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-09T15:26:58.092Z
+  sequenceNumber: 0
+#

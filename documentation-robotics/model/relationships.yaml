@@ -4944,6 +4944,12 @@
   properties:
     source_provenance: inferred
     confidence: high
+- source: technology.artifact.embedded-app-bundle
+  target: ux.uxapplication.embedded-architecture-viewer
+  predicate: realizes
+  layer: technology
+  targetLayer: ux
+  category: structural
 - source: technology.node.developer-workstation
   target: technology.node.dr-serve-development
   predicate: composes
