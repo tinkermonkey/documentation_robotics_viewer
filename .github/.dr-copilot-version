@@ -1,5 +1,5 @@
-version: 0.16.0
-installed_at: 2026-12-08T20:01:29.680Z
+version: 0.17.0
+installed_at: 2026-12-09T15:26:47.582Z
 components:
   agents:
     dr-advisor.md:
@@ -25,7 +25,7 @@ components:
       hash: 271efd3d
       modified: false
     dr_06_technology_layer/SKILL.md:
-      hash: e2c768cf
+      hash: dfe6fb69
       modified: false
     dr_07_api_layer/SKILL.md:
       hash: 77ad800a
@@ -37,7 +37,7 @@ components:
       hash: 4bfd2a16
       modified: false
     dr_10_ux_layer/SKILL.md:
-      hash: eeaee4b7
+      hash: ba858318
       modified: false
     dr_11_navigation_layer/SKILL.md:
       hash: "08740619"
