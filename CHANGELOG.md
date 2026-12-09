@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **The viewer's own DR model on spec 0.21.0**: the Embedded App Bundle artifact now `realizes` the Embedded Architecture Viewer UX application, the link left out in #703 until the spec had it. No source code changed.
+
 ## [0.22.0] - 2026-12-08
 
 Works with dr CLI 0.17.0 for the layer report (an older CLI leaves the layer page as it was; everything else is unchanged). Built on heimdall-ui 0.19.1.

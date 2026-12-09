@@ -1,0 +1,15 @@
+id: changeset-1796830016291-iuggh5o8g
+name: embedded-bundle-realizes-uxapp
+description: |-
+  Link the Embedded App Bundle artifact to the Embedded Architecture Viewer UX application with `technology.artifact realizes ux.uxapplication`, new in spec 0.21.0. It was left out of #703/#704 because spec 0.20.0 had no such relationship.
+
+  **In scope:** `technology.artifact.embedded-app-bundle`, `ux.uxapplication.embedded-architecture-viewer`.
+
+  **Done when:** the relationship is in the model and `dr validate` passes.
+created: 2026-12-09T15:26:56.316Z
+modified: 2026-12-09T15:27:04.364Z
+status: committed
+baseSnapshot: v2:sha256:e87d9574d0bab30fcb940cd0ad0ca53c5902cb9dbf5ec7c37c6b2841ac18b8df
+origin:
+  kind: plan
+purpose: plan
