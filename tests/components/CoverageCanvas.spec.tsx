@@ -2,7 +2,7 @@
 /**
  * CoverageCanvas.spec.tsx — the Architecture view's Coverage level (#718) against the MSW-served model and spec
  * fixtures: the heat map and its totals, opening a pair, the pair's element matrix, the metric and tab controls,
- * and the Rules tab's slot. The numbers are tests/unit/coverage.spec.ts's.
+ * and the Rules tab. The numbers are tests/unit/coverage.spec.ts's.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -93,22 +93,57 @@ describe('CoverageCanvas', () => {
     expect(screen.queryByTestId('coverage-grid')).not.toBeInTheDocument();
   });
 
-  it('leaves a slot for the Rules tab, with the open pair', async () => {
+  it('lists the spec\'s rules for the open pair on the Rules tab, with the links of a modelled one', async () => {
     await renderCoverage();
     act(() => useUiStore.getState().showCoverage(modelled.key));
     fireEvent.click(within(await screen.findByTestId('coverage-tabs')).getByText('Rules'));
-    const slot = await screen.findByTestId('coverage-rules-slot');
-    expect(slot).toHaveAttribute('data-pair', modelled.key);
+    const rules = await screen.findByTestId('coverage-rules');
+    expect(rules).toHaveAttribute('data-pair', modelled.key);
     expect(useUiStore.getState().coverageTab).toBe('rules');
+    const rows = within(rules).getAllByTestId('coverage-rule');
+    expect(rows).toHaveLength(modelled.allowed);
+    expect(rows.filter((r) => r.getAttribute('data-used') === 'true')).toHaveLength(modelled.used);
+    expect(screen.getByTestId('coverage-rules-types')).toHaveTextContent(`${modelled.used} of ${modelled.allowed} rule`);
+    const usedRow = rows.find((r) => r.getAttribute('data-used') === 'true')!;
+    const type = modelled.types.find((t) => t.id === usedRow.getAttribute('data-rule'))!;
+    fireEvent.click(within(usedRow).getByTestId('coverage-rule-toggle'));
+    expect(within(usedRow).getAllByTestId('coverage-rule-link')).toHaveLength(Math.min(type.linkIds.length, 20));
     fireEvent.click(within(screen.getByTestId('coverage-tabs')).getByText('Heat map'));
     expect(await screen.findByTestId('coverage-grid')).toBeInTheDocument();
+  });
+
+  it('filters the rules by status and text, and lists every pair\'s rules when none is open', async () => {
+    await renderCoverage();
+    act(() => useUiStore.getState().showCoverage(null, 'rules'));
+    const rules = await screen.findByTestId('coverage-rules');
+    const total = [...coverage.pairs.values()].reduce((sum, p) => sum + p.allowed, 0);
+    expect(within(rules).getAllByTestId('coverage-rule')).toHaveLength(total);
+    fireEvent.click(within(screen.getByTestId('coverage-rules-status')).getByText('Not modelled'));
+    const unused = within(rules).getAllByTestId('coverage-rule');
+    expect(unused.length).toBeGreaterThan(0);
+    expect(unused.every((r) => r.getAttribute('data-used') === 'false')).toBe(true);
+    fireEvent.click(within(screen.getByTestId('coverage-rules-status')).getByText('Modelled'));
+    expect(within(rules).getAllByTestId('coverage-rule').every((r) => r.getAttribute('data-used') === 'true')).toBe(true);
+    fireEvent.click(within(screen.getByTestId('coverage-rules-status')).getByText('All'));
+    fireEvent.change(screen.getByTestId('coverage-rules-search'), { target: { value: 'zzz-no-such-rule' } });
+    expect(await screen.findByTestId('coverage-rules-empty')).toBeInTheDocument();
+  });
+
+  it('opens a pair from a group heading and returns to all pairs', async () => {
+    await renderCoverage();
+    act(() => useUiStore.getState().showCoverage(null, 'rules'));
+    const group = (await screen.findAllByTestId('coverage-rules-group')).find((g) => g.getAttribute('data-pair') === modelled.key)!;
+    fireEvent.click(within(within(group).getByRole('heading')).getByRole('button'));
+    expect(useUiStore.getState()).toMatchObject({ c4Scope: modelled.key, coverageTab: 'rules' });
+    fireEvent.click(await screen.findByTestId('coverage-rules-all'));
+    await waitFor(() => expect(useUiStore.getState().c4Scope).toBeNull());
   });
 
   it('opens the rules for a pair from its panel', async () => {
     await renderCoverage();
     act(() => useUiStore.getState().showCoverage(modelled.key));
     fireEvent.click(await screen.findByTestId('coverage-open-rules'));
-    expect(await screen.findByTestId('coverage-rules-slot')).toHaveAttribute('data-pair', modelled.key);
+    expect(await screen.findByTestId('coverage-rules')).toHaveAttribute('data-pair', modelled.key);
   });
 
   it('drops a pair the spec and model do not have', async () => {

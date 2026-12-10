@@ -1,0 +1,15 @@
+id: changeset-1796927767778-69xxzf06v
+name: coverage-rules-tab
+description: |-
+  The Coverage view's Rules tab (#719, part of #647): the spec's relationship rules by layer pair, against what the model has.
+
+  **In scope:** `ux.subview.coverage-rules` (new), `ux.subview.coverage-canvas` (the slot becomes the tab).
+
+  **Done when:** the model has a Coverage Rules sub-view composed by the Coverage Canvas and serving Link Coverage, tied to `CoverageRules.tsx`.
+created: 2026-12-10T18:36:07.788Z
+modified: 2026-12-10T18:36:51.029Z
+status: committed
+baseSnapshot: v2:sha256:b429ccfeacbe7684da180b15b5c6ccb9f19486a37867cab64cfdbe8a0669f9dd
+origin:
+  kind: plan
+purpose: plan

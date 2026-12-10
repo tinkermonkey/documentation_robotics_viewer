@@ -1,0 +1,81 @@
+- type: add
+  elementId: ux.subview.coverage-rules
+  layerName: ux
+  after:
+    id: 05672a29-6258-4009-8f1f-2beb8354f8d5
+    path: ux.subview.coverage-rules
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Coverage Rules
+    description: "The Coverage view's Rules tab: the spec's relationship rules (link types) by layer pair, each with whether the model uses it and, opened, its model links; a Modelled / Not modelled filter and a text filter; the model's links the spec has no rule for."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/CoverageRules.tsx
+          symbol: CoverageRules
+    metadata:
+      created_at: 2026-12-10T18:36:11.326Z
+      updated_at: 2026-12-10T18:36:11.326Z
+      version: 1
+  timestamp: 2026-12-10T18:36:11.425Z
+  sequenceNumber: 0
+#
+- type: update
+  elementId: ux.subview.coverage-canvas
+  layerName: ux
+  before:
+    id: 57952b05-ea38-4839-88a2-1dc924b792df
+    path: ux.subview.coverage-canvas
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Coverage Canvas
+    description: "The Coverage level's shell: page header, Heat map / Rules tabs (the Rules tab is a slot for a pair's rules), the level control and the loading, error and no-baseline states."
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/CoverageCanvas.tsx
+          symbol: CoverageCanvas
+    metadata: &a2
+      created_at: 2026-12-10T15:56:45.609Z
+      updated_at: 2026-12-10T15:56:45.609Z
+      version: 1
+  after:
+    id: 57952b05-ea38-4839-88a2-1dc924b792df
+    path: ux.subview.coverage-canvas
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Coverage Canvas
+    description: "The Coverage level's shell: page header, Heat map / Rules tabs (the Rules tab renders Coverage Rules), the level control and the loading, error and no-baseline states."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-10T18:36:12.408Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: application.applicationservice.link-coverage::serves::ux.subview.coverage-rules
+  layerName: application
+  after:
+    source: application.applicationservice.link-coverage
+    target: ux.subview.coverage-rules
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-10T18:36:12.832Z
+  sequenceNumber: 2
+#
+- type: relationship-add
+  elementId: ux.view.architecture-view::composes::ux.subview.coverage-rules
+  layerName: ux
+  after:
+    source: ux.view.architecture-view
+    target: ux.subview.coverage-rules
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-10T18:36:15.953Z
+  sequenceNumber: 3
+#

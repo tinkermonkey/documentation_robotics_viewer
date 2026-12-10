@@ -56,7 +56,7 @@ src/
 │   │   │                                          # details drawer) + the POC renderer (boundary, C4 cards, right-angle arrows)
 │   │   ├── DeploymentCanvas.tsx DeploymentDiagram.tsx ArchitectureLevelControl.tsx  # Architecture view, Deployment level:
 │   │   │                      # environment selector, nested nodes + instances, "not deployed" footnote; the five-level control
-│   │   ├── CoverageCanvas.tsx CoverageHeatMap.tsx CoveragePair.tsx coverage.css  # Architecture view, Coverage level (#718):
+│   │   ├── CoverageCanvas.tsx CoverageHeatMap.tsx CoveragePair.tsx CoverageRules.tsx coverage.css  # Architecture view, Coverage level (#718):
 │   │   │                      # the shell (Heat map / Rules tabs; the Rules tab is a slot, #719), the layer-pair heat map, one pair's panel + element matrix
 │   │   ├── C4ChangesetPicker.tsx C4ChangesetBar.tsx c4Marks.ts opStyles.ts  # changeset overlay: picker, bar, mark words,
 │   │   │                                          # op outlines shared with the Impact tab
@@ -460,9 +460,7 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   pair's own elements. State: the pair is `uiStore.c4Scope`, plus `coverageTab` (`map | matrix | rules`) and
   `coverageMetric` (`types | links`), none persisted; `showCoverage(pair, tab)` and `setCoverageMetric` navigate
   (`navSeq`, so a history step), `restoreCoverage` is the router's. URL: `?level=coverage&scope=<pair>&tab=matrix|rules
-  &metric=links`; an unknown pair is dropped. **Rules tab slot (#719):** `RulesTab({ coverage, pair })` in
-  `CoverageCanvas.tsx` renders `data-testid="coverage-rules-slot"` with `data-pair`; the Rules work replaces its body
-  and reads `Coverage` / `LinkType.linkIds` from `data/coverage.ts`. DrBot's context names the open pair.
+  &metric=links`; an unknown pair is dropped. **Rules tab (#719):** `ui/CoverageRules.tsx`, given the `Coverage`, the open pair (null: every pair) and the model. Lists the spec's relationship rules (each `LinkType`: source type, predicate, destination type, cardinality, required) grouped by layer pair in spec order, each with whether the model uses it (`linkIds`) and, opened, its model links (a way into the Model view); a status filter (All / Modelled / Not modelled) and a text filter are local to the tab; a group heading opens that pair, "All pairs" clears it; the model's links the spec has no rule for close the list. Test ids `coverage-rules`, `coverage-rule` (`data-used`), `coverage-rule-toggle`, `coverage-rules-status`, `coverage-rules-search`, `coverage-rules-all`, `coverage-rules-offspec`. Nothing is recounted: the numbers are `data/coverage.ts`'s. DrBot's context names the open pair.
 - **Node page descriptions** (#593) — `PageView` shows the record's own `description` in a "Description"
   section above the stats and facts, as markdown via `ui/MarkdownText.tsx` (Heimdall `ChatMarkdownContent`:
   react-markdown, no raw HTML, `javascript:` links stripped; `.drv-markdown` sets it as 14px `--canvas-fg-2` page
