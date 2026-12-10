@@ -14,7 +14,7 @@ import {
   type HistoryStepInput,
 } from '@/apps/embedded/routes/historyPolicy';
 import { formatOpenParam, parseOpenParam, parseSeqParam } from '@/apps/embedded/routes/shellParams';
-import { c4CanvasKey, graphCanvasKey, impactCanvasKey, impactLanesKey, liveCanvasKey, type LiveCanvasKeyInput } from '@/apps/embedded/ui/graphViewport';
+import { c4CanvasKey, graphCanvasKey, impactCanvasKey, impactLanesKey, liveCanvasKey, traceCanvasKey, traceLanesKey, type LiveCanvasKeyInput } from '@/apps/embedded/ui/graphViewport';
 
 const move = (kind: GraphMoveKind, target: string | null, at = 10_000): GraphMove => ({ seq: 1, kind, target, at });
 const input = (over: Partial<HistoryStepInput>): HistoryStepInput => ({
@@ -114,6 +114,19 @@ describe('shell params', () => {
   });
 });
 
+describe('Trace history (#648)', () => {
+  it('pushes opening a trace (a destination), and each element picked in it', () => {
+    expect(decideHistoryStep(input({ destination: true }))).toBe('push');
+    expect(decideHistoryStep(input({ move: move('select', 'el-2') }))).toBe('push');
+  });
+
+  it('pushes opening and closing the Testing fold as steps of their own, and a close never merges into the open it undoes', () => {
+    const opened = { kind: 'expand' as const, target: 'testing', at: 10_000 };
+    expect(decideHistoryStep(input({ move: move('expand', 'testing') }))).toBe('push');
+    expect(decideHistoryStep(input({ move: move('expand', 'close:testing', 10_100), lastPush: opened }))).toBe('push');
+  });
+});
+
 describe('liveCanvasKey', () => {
   const base: LiveCanvasKeyInput = {
     view: 'model',
@@ -150,6 +163,22 @@ describe('liveCanvasKey', () => {
   it('leaves the Impact labels out of the scope (not in the URL), but not out of the lanes\' React key', () => {
     expect(impactCanvasKey(base)).toBe('impact:cs::1');
     expect(impactLanesKey(impactCanvasKey(base), 'all')).not.toBe(impactLanesKey(impactCanvasKey(base), 'reached'));
+  });
+
+  it('is the Trace lanes in Model while an element is traced, scoped to the element and the follow depth (#648)', () => {
+    const traced = { ...base, traceId: 'el-1' };
+    expect(liveCanvasKey(traced)).toBe(traceCanvasKey({ traceId: 'el-1', inspectorFollow: 1 }));
+    expect(liveCanvasKey(traced)).toBe('trace:el-1:1');
+    expect(liveCanvasKey({ ...traced, traceId: 'el-2' })).not.toBe(liveCanvasKey(traced));
+    expect(liveCanvasKey({ ...traced, inspectorFollow: 2 })).not.toBe(liveCanvasKey(traced));
+    expect(liveCanvasKey({ ...base, traceId: null })).toBe(graphCanvasKey(base));
+    // Not in Schema, which has no trace.
+    expect(liveCanvasKey({ ...traced, view: 'spec' })).toBe(graphCanvasKey({ ...base, view: 'spec' }));
+  });
+
+  it('leaves the fold out of the Trace scope, but not out of the lanes\' React key', () => {
+    const key = traceCanvasKey({ traceId: 'el-1', inspectorFollow: 1 });
+    expect(traceLanesKey(key, true)).not.toBe(traceLanesKey(key, false));
   });
 
   it('is the C4 diagram in Architecture, ignoring a scope the level ignores', () => {

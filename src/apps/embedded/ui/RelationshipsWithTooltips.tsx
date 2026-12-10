@@ -71,6 +71,8 @@ export interface FollowedRelationshipsProps {
   follow: FollowDepth;
   onFollowChange: (follow: FollowDepth) => void;
   onNodeSelect: (targetId: string) => void;
+  /** Open the selection's trace in the Model's Trace lanes (#648); absent: no link. */
+  onOpenTrace?: () => void;
 }
 
 /**
@@ -87,6 +89,7 @@ export function FollowedRelationships({
   follow,
   onFollowChange,
   onNodeSelect,
+  onOpenTrace,
 }: FollowedRelationshipsProps) {
   const { followed, nodeCount, layerCount, byLayer } = reach;
   const stripLabel = `Reached by layer: ${byLayer
@@ -122,6 +125,17 @@ export function FollowedRelationships({
       <div className="graph-inspector__rel-via" style={{ padding: 0 }} data-testid="inspector-reach-summary">
         reach {plural(nodeCount, 'element')} across {plural(layerCount, 'layer')}
       </div>
+      {onOpenTrace && nodeCount > 0 && (
+        <button
+          type="button"
+          className="drv-impact__reset"
+          style={{ alignSelf: 'flex-start' }}
+          onClick={onOpenTrace}
+          data-testid="inspector-open-trace"
+        >
+          Open trace in Lanes
+        </button>
+      )}
       {followed.length > 0 ? (
         <ul className="graph-inspector__rels">
           {followed.map((rel) => (

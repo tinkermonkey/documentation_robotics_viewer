@@ -197,11 +197,15 @@ interface AppShellSearch {
   /** The opened lanes / groups (`uiStore.openGroups`), comma-separated: the
    *  Model by-type lanes' folded types, or the Impact tab's type groups. */
   open?: string;
+  /** Model view: the element whose trace across layers the lanes draw
+   *  (`uiStore.traceId`; an element's UUID or dotted id). Its `node` is the
+   *  selection inside the trace, and `open` the folded lane opened. */
+  trace?: string;
 }
 
 /** The search params the router compares to tell a new destination from the
  *  one in the URL: every key but `vp` (and `element`, consumed on arrival). */
-const COMPARED_KEYS = ['layer', 'node', 'edge', 'changeset', 'level', 'scope', 'built', 'tab', 'seq', 'focus', 'open'] as const;
+const COMPARED_KEYS = ['layer', 'node', 'edge', 'changeset', 'level', 'scope', 'built', 'tab', 'seq', 'focus', 'open', 'trace'] as const;
 
 /** Combine layer/node/edge/changeset into one string so a single ref comparison
  *  (see prevSelectionKeyRef below) detects a change in any of them. */
@@ -294,6 +298,8 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
   const impactFocus = useUiStore((s) => s.impactFocus);
   const openGroups = useUiStore((s) => s.openGroups);
   const modelView = useUiStore((s) => s.modelView);
+  const traceId = useUiStore((s) => s.traceId);
+  const restoreTrace = useUiStore((s) => s.restoreTrace);
   const graphMove = useUiStore((s) => s.graphMove);
   const restoreChangeset = useUiStore((s) => s.restoreChangeset);
   const restoreOpenGroups = useUiStore((s) => s.restoreOpenGroups);
@@ -324,6 +330,7 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
   const prevNavSeqRef = useRef(navSeq);
   const prevVpRef = useRef<string | undefined>(undefined);
   const prevTabRef = useRef(useUiStore.getState().changesetTab);
+  const prevTraceRef = useRef(useUiStore.getState().traceId);
   const prevMoveSeqRef = useRef(0);
   const prevStateKeyRef = useRef<string | null>(null);
   // The last push this tab made, so a repeat of it (a double-click) or the
@@ -450,6 +457,34 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
     } else if (search.node && search.node !== selectedId) {
       selectNode(search.node);
     }
+    // The Trace (after selectLayer, which clears it): `?trace=` is an element's UUID or dotted id,
+    // made the canonical UUID (and its layer, when the link has none) once the model is in; one the
+    // model hasn't got is dropped, like a dead `?node=`.
+    if (section === 'model') {
+      const wanted = search.trace ?? null;
+      if (wanted && modelLoaded) {
+        const el = buildModelIndex(model).byEndpoint.get(wanted);
+        if (!el) {
+          restoreTrace(null);
+          router.navigate({ to: '.', search: (prev) => ({ ...prev, trace: undefined }), replace: true });
+        } else if (el.id !== wanted || !search.layer) {
+          router.navigate({
+            to: '.',
+            search: (prev) => ({
+              ...prev,
+              trace: el.id,
+              layer: prev.layer ?? el.layer_id,
+              node: prev.node || prev.edge ? prev.node : el.id,
+            }),
+            replace: true,
+          });
+        } else {
+          restoreTrace(wanted);
+        }
+      } else {
+        restoreTrace(wanted);
+      }
+    }
     // The by-type lanes' opened types (after selectLayer, which clears them).
     if (section === 'model') {
       const open = parseOpenParam(search.open);
@@ -460,7 +495,7 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
     // would make this effect re-fire the moment IT calls
     // selectLayer/selectNode/selectEdge/selectChangeset, fighting its own update.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [section, search.layer, search.node, search.edge, search.changeset, search.level, search.scope, search.built, search.tab, search.seq, search.focus, search.open, modelLoaded, model.links]);
+  }, [section, search.layer, search.node, search.edge, search.changeset, search.level, search.scope, search.built, search.tab, search.seq, search.focus, search.open, search.trace, modelLoaded, model.links]);
 
   // URL → store: viewport. Runs after the selection effect above, so on
   // back/forward the layer it scopes to is already in the store. A URL with
@@ -502,6 +537,7 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
       prevNavSeqRef.current = navSeq;
       prevVpRef.current = search.vp;
       prevTabRef.current = changesetTab;
+      prevTraceRef.current = traceId;
       prevMoveSeqRef.current = graphMove?.seq ?? 0;
       return;
     }
@@ -543,7 +579,8 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
             // selectedId, so at most one of these is ever defined here.
             node: selectedId ?? undefined,
             edge: selectedEdgeId ?? undefined,
-            open: view === 'model' && modelView === 'type-lanes' ? formatOpenParam(openGroups) : undefined,
+            open: view === 'model' && (modelView === 'type-lanes' || traceId) ? formatOpenParam(openGroups) : undefined,
+            trace: view === 'model' ? (traceId ?? undefined) : undefined,
             vp,
           };
     const stateKey = `${targetSection}/${targetView}?${COMPARED_KEYS.map((k) => targetSearch[k] ?? '').join('&')}`;
@@ -557,10 +594,11 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
     const layerChanged = prevLayerRef.current !== null && prevLayerRef.current !== layerId;
     const navigated = prevNavSeqRef.current !== navSeq;
     const tabChanged = view === 'changesets' && prevTabRef.current !== changesetTab;
+    const traceChanged = view === 'model' && prevTraceRef.current !== traceId;
     const move = graphMove && graphMove.seq !== prevMoveSeqRef.current ? graphMove : null;
     const vpChanged = prevVpRef.current !== vp;
     const stateChanged = prevStateKeyRef.current !== stateKey;
-    if (!viewChanged && !selectionChanged && !modeChanged && !navigated && !vpChanged && !stateChanged && !move && !tabChanged) return;
+    if (!viewChanged && !selectionChanged && !modeChanged && !navigated && !vpChanged && !stateChanged && !move && !tabChanged && !traceChanged) return;
     prevViewRef.current = view;
     prevSelectionKeyRef.current = key;
     prevModeRef.current = mode;
@@ -568,6 +606,7 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
     prevNavSeqRef.current = navSeq;
     prevVpRef.current = vp;
     prevTabRef.current = changesetTab;
+    prevTraceRef.current = traceId;
     prevStateKeyRef.current = stateKey;
     if (graphMove) prevMoveSeqRef.current = graphMove.seq;
 
@@ -610,6 +649,7 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
       layerChanged ||
       navigated ||
       tabChanged ||
+      traceChanged ||
       (mode === 'page' && view !== 'architecture' && view !== 'changesets' && selectionChanged) ||
       // Opening or closing a changeset: the inbox and each changeset are
       // destinations of their own.
@@ -640,7 +680,7 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
     // guard; re-running on their own changes would re-check a URL the store
     // effects above are about to make it match.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view, mode, layerId, selectedId, selectedEdgeId, changesetId, changesetTab, changeSeq, impactFocus, openGroups, modelView, navSeq, graphViewport, graphMove, canvasKey, c4Level, c4Scope, c4SelectedId, c4ChangesetId, c4BuiltId]);
+  }, [view, mode, layerId, selectedId, selectedEdgeId, changesetId, changesetTab, changeSeq, impactFocus, openGroups, modelView, traceId, navSeq, graphViewport, graphMove, canvasKey, c4Level, c4Scope, c4SelectedId, c4ChangesetId, c4BuiltId]);
 
   // `?element=` (the dr CLI's changeset link with an element): once the
   // changeset's detail is here, select its change to that element (the first,
@@ -682,6 +722,7 @@ function validateShellSearch(search: Record<string, unknown>): AppShellSearch {
     seq: parseSeqParam(search.seq) ?? undefined,
     focus: str('focus'),
     open: str('open'),
+    trace: str('trace'),
   };
 }
 

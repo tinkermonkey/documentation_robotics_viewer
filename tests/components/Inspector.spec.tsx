@@ -10,7 +10,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { screen, within, waitFor, fireEvent } from '@testing-library/react';
+import { screen, within, waitFor, fireEvent, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { Inspector } from '@/apps/embedded/ui/Inspector';
@@ -340,5 +340,31 @@ describe('Inspector — AnnotationsSection mounting', () => {
       expect(useUiStore.getState().view).toBe('spec'),
     );
     expect(screen.queryByTestId('annotations-section')).not.toBeInTheDocument();
+  });
+});
+
+describe('Inspector — Open trace in Lanes (#648)', () => {
+  it('opens the selection\'s trace in the Model view, in its own layer', async () => {
+    useUiStore.setState({ traceId: null });
+    renderModelSelection('application', DATA_LOADER_UUID);
+    const section = await screen.findByTestId('inspector-followed');
+    await userEvent.setup().click(within(section).getByRole('button', { name: 'Open trace in Lanes' }));
+    expect(useUiStore.getState()).toMatchObject({
+      traceId: DATA_LOADER_UUID,
+      selectedId: DATA_LOADER_UUID,
+      layerId: 'application',
+      view: 'model',
+      mode: 'graph',
+    });
+  });
+
+  it('offers no link once that element is the one traced', async () => {
+    renderModelSelection('application', DATA_LOADER_UUID);
+    useUiStore.getState().openTrace(DATA_LOADER_UUID, 'application');
+    const section = await screen.findByTestId('inspector-followed');
+    expect(within(section).queryByRole('button', { name: 'Open trace in Lanes' })).not.toBeInTheDocument();
+    // …but another element in the same trace offers its own.
+    act(() => useUiStore.getState().selectTraceNode(MODEL_LOADING_UUID, 'business'));
+    expect(await within(await screen.findByTestId('inspector-followed')).findByRole('button', { name: 'Open trace in Lanes' })).toBeInTheDocument();
   });
 });

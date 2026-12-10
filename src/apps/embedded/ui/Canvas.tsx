@@ -128,8 +128,10 @@ import { useViewportHistory } from './useViewportHistory';
 import { graphCanvasKey } from './graphViewport';
 import { TypeLanesView } from './TypeLanesView';
 import { HIVE_MIN_TYPES, TypeHiveView } from './TypeHiveView';
+import { TraceView } from './TraceView';
 import { useModel } from '../data/useModel';
 import { useSpec } from '../data/useSpec';
+import { buildModelLayeredIndex } from '../data/reach';
 import { combineLoadStates, loadStateOf } from '../data/loadState';
 import { LoadStatus } from './LoadStatus';
 import {
@@ -157,10 +159,12 @@ const MODE_OPTIONS = [
 
 /** The Model view's View control (#594). "type" is a DR node type; the UI
  *  never calls these groups layers. */
-const MODEL_VIEW_OPTIONS: { value: ModelView; label: string }[] = [
+const MODEL_VIEW_OPTIONS: { value: ModelView | 'trace'; label: string }[] = [
   { value: 'graph', label: 'Graph' },
   { value: 'type-lanes', label: 'Lanes by type' },
   { value: 'type-hive', label: 'Hive by type' },
+  // The selected element's trace across layers (#648); `uiStore.traceId`, not a persisted ModelView.
+  { value: 'trace', label: 'Trace' },
 ];
 
 /** Hive by type needs HIVE_MIN_TYPES node types; a layer with fewer shows lanes. */
@@ -233,8 +237,12 @@ function GraphHeaderControls() {
   const layerId = useUiStore((s) => s.layerId);
   const modelView = useUiStore((s) => s.modelView);
   const setModelView = useUiStore((s) => s.setModelView);
+  const traceId = useUiStore((s) => s.traceId);
+  const selectedId = useUiStore((s) => s.selectedId);
+  const openTrace = useUiStore((s) => s.openTrace);
   const typeCount = useLayerTypeCount(view === 'model' ? layerId : null);
-  const shownView = view === 'model' ? effectiveModelView(modelView, typeCount) : 'graph';
+  const tracing = view === 'model' && !!traceId;
+  const shownView = view === 'model' ? (tracing ? 'trace' : effectiveModelView(modelView, typeCount)) : 'graph';
 
   return (
     <div
@@ -245,9 +253,16 @@ function GraphHeaderControls() {
         <GraphControl label="View" testId="model-view-control" inline>
           <SegmentedControl
             value={shownView}
-            onChange={(v) => setModelView(v as ModelView)}
+            onChange={(v) => {
+              if (v !== 'trace') setModelView(v as ModelView);
+              else if (selectedId && layerId && !tracing) openTrace(selectedId, layerId);
+            }}
             options={MODEL_VIEW_OPTIONS.map((o) =>
-              o.value === 'type-hive' && typeCount < HIVE_MIN_TYPES ? { ...o, disabled: true } : o,
+              (o.value === 'type-hive' && typeCount < HIVE_MIN_TYPES) ||
+              // A trace is of an element: select one first.
+              (o.value === 'trace' && !tracing && !selectedId)
+                ? { ...o, disabled: true }
+                : o,
             )}
             aria-label="View"
           />
@@ -263,6 +278,7 @@ function GraphHeaderControls() {
           />
         </GraphControl>
       )}
+      {!tracing && (
       <GraphControl label="Relations" testId="graph-relations-control" inline>
         <SegmentedControl
           value={showAllRelations ? 'all' : 'structural'}
@@ -272,6 +288,7 @@ function GraphHeaderControls() {
           options={RELATIONS_OPTIONS}
         />
       </GraphControl>
+      )}
       {/* Foreign (other-layer) nodes only exist on the Model's mixed graph. */}
       {view === 'model' && shownView === 'graph' && (
         <GraphControl label="Inter-layer" testId="graph-inter-layer-control" inline>
@@ -602,7 +619,19 @@ export function Canvas() {
   const modelView = useUiStore((s) => s.modelView);
   const typeCount = useLayerTypeCount(!isSpec ? layerId : null);
   const shownView: ModelView = isSpec ? 'graph' : effectiveModelView(modelView, typeCount);
-  const byType = shownView !== 'graph';
+  // The trace of an element across layers (#648) replaces the layer's graph, whichever View is chosen.
+  const traceId = useUiStore((s) => s.traceId);
+  const selectTraceNode = useUiStore((s) => s.selectTraceNode);
+  const tracing = !isSpec && !!traceId;
+  const layered = useMemo(() => (tracing ? buildModelLayeredIndex(model, index) : null), [tracing, model, index]);
+  const selectFromTrace = useCallback(
+    (id: string, nodeLayerId: string) => {
+      setCanvasClick({ id, navSeq: useUiStore.getState().navSeq });
+      selectTraceNode(id, nodeLayerId);
+    },
+    [selectTraceNode],
+  );
+  const byType = !tracing && shownView !== 'graph';
   // The by-type views draw only the layer's own elements and their links (the
   // Relations control still applies), never inter-layer neighbours.
   const typeNodes = useMemo(
@@ -953,7 +982,17 @@ export function Canvas() {
               <CanvasEmptyState message={noContentMessage} />
             ) : (
               <>
-                {shownView === 'type-lanes' ? (
+                {tracing && layered && traceId ? (
+                  <TraceView
+                    layered={layered}
+                    traceId={traceId}
+                    selectedId={selectedId}
+                    centerOnSelect={centerOnSelect}
+                    onSelect={selectFromTrace}
+                    onBackgroundClick={() => clearGraphSelection(layerId)}
+                    fullscreenContainerRef={canvasAreaRef}
+                  />
+                ) : shownView === 'type-lanes' ? (
                   <TypeLanesView
                     layerId={layerId}
                     nodes={typeNodes}
@@ -1017,7 +1056,7 @@ export function Canvas() {
                 {/* Floats over the graph itself (top-left) — same card
                     language as the built-in bottom-left GraphToolbar. Its
                     settings only apply to the mixed graph. */}
-                {!byType && <GraphControls />}
+                {!byType && !tracing && <GraphControls />}
                 {dwelledEdgeId && edgeTooltipContent && (
                   <TooltipCard
                     key={dwelledEdgeId}

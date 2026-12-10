@@ -1,0 +1,53 @@
+- type: add
+  elementId: application.applicationservice.trace-of
+  layerName: application
+  after:
+    id: afb81359-53c3-4209-9506-0c511b9829b6
+    path: application.applicationservice.trace-of
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: traceOf
+    description: The trace of `elementId` at `follow` depth over the whole-model layered index; null when the element isn't in the model.
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/trace.ts
+          symbol: traceOf
+    metadata:
+      created_at: 2026-12-10T14:19:35.037Z
+      updated_at: 2026-12-10T14:19:35.037Z
+      version: 1
+  timestamp: 2026-12-10T14:19:35.852Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
+#
+- type: add
+  elementId: ux.subview.trace-view
+  layerName: ux
+  after:
+    id: 20d71e47-cc1e-454d-be34-7ed4113d8bbe
+    path: ux.subview.trace-view
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: TraceView
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/TraceView.tsx
+          symbol: TraceView
+    metadata:
+      created_at: 2026-12-10T14:19:35.037Z
+      updated_at: 2026-12-10T14:19:35.037Z
+      version: 1
+  timestamp: 2026-12-10T14:19:35.852Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-1
+#

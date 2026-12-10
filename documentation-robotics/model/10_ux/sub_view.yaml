@@ -341,3 +341,20 @@ ux.subview.deployment-canvas:
     created_at: 2026-12-05T13:38:49.690Z
     updated_at: 2026-12-05T13:38:49.690Z
     version: 1
+ux.subview.trace-view:
+  id: 9060e321-6eb4-4e96-8c0c-abfc014fb1c0
+  path: ux.subview.trace-view
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Trace View
+  description: "The Model view's Trace: layer lanes of what one element reaches, with a bar naming the element, its element and layer counts, a Mode control (Lanes; the slot for Stack), the Follow depth and a Fold testing toggle."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/TraceView.tsx
+        symbol: TraceView
+  metadata:
+    created_at: 2026-12-10T13:33:18.759Z
+    updated_at: 2026-12-10T13:33:18.759Z
+    version: 1

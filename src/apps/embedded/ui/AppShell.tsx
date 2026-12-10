@@ -98,7 +98,8 @@ function useDefaultSelection() {
       if (model.nodes.length === 0) return;
       // A link's `?node=` with no `?layer=` is selected already: the router reads
       // its layer off the element (#653), so a default must not replace it.
-      if (useUiStore.getState().selectedId) return;
+      // Nor a `?trace=` link: the router gives it its element's layer and selection.
+      if (useUiStore.getState().selectedId || useUiStore.getState().traceId) return;
       const layer = model.nodesByLayer[DEFAULT_LAYER]?.length
         ? DEFAULT_LAYER
         : Object.keys(model.nodesByLayer)[0];

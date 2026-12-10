@@ -929,3 +929,47 @@ body.dark-canvas {
 .drv-type-lanes .graph-lane__title tspan {
   display: none;
 }
+
+/* ---- Model › Trace (TraceView, #648) ---------------------------------------
+ * The bar above the lanes: what is traced, its reach per lane, and the
+ * Follow / fold controls. The lanes themselves are Heimdall's. */
+.drv-trace__bar {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 10px 22px;
+  border-bottom: 1px solid rgb(var(--canvas-border));
+}
+.drv-trace__title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  color: rgb(var(--canvas-fg-1));
+}
+.drv-trace__lanes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: rgb(var(--canvas-fg-2));
+}
+.drv-trace__lane-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.drv-trace__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-left: auto;
+}
+.drv-trace__controls .drv-impact__reset[aria-pressed='true'] {
+  border-color: rgb(var(--accent-primary, 251 191 36));
+}

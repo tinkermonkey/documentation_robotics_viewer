@@ -1,0 +1,14 @@
+id: changeset-1796912375838-getu1qrwd
+name: extract-c90b222..5ef4da8
+description: As-built record of the Trace view build (#648), verifying the trace-view plan.
+created: 2026-12-10T14:19:35.849Z
+modified: 2026-12-10T14:20:08.582Z
+status: recorded
+baseSnapshot: v2:sha256:6c4f3b53735e74230061589b64bbd6001652acf18298b34ff4b3b41e5d1e0fb4
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796909593975-zih14p0co
+scope:
+  since: origin/main
+  codeCommit: 5ef4da8e40d7b265378c1affda18df1f40752b97

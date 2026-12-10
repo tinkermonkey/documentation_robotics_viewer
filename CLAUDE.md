@@ -44,6 +44,7 @@ src/
 │   │   ├── TopbarSearch.tsx topbar-search.css     # type-ahead over elements + node types (data/search.ts)
 │   │   ├── Canvas.tsx Inspector.tsx               # Model + Schema views (branch on uiStore.view);
 │   │   │                                          # Inspector is a Heimdall DetailDrawer overlay INSIDE Canvas, not an AppShell column
+│   │   ├── TraceView.tsx      # Model › Trace: GraphCanvas layer-lanes over data/trace.ts (title, Mode, Follow, Fold testing)
 │   │   ├── ChangesetCanvas.tsx ChangesetInspector.tsx   # Changesets keeps a permanent Inspector column (not a drawer)
 │   │   ├── ChangesetInbox.tsx ChangesetReviewPanel.tsx ChangeInspector.tsx ApplyReview.tsx  # per-change review
 │   │   ├── CommitProgressBar.tsx  # a commit in flight: determinate from changeset.commit.progress, else indeterminate (#628)
@@ -76,6 +77,7 @@ src/
 │   │   ├── specGraph.ts       # /api/spec → node-type graph
 │   │   ├── relationships.ts   # in/out/cross-layer RelationshipLink derivation
 │   │   ├── reach.ts followDepth.ts   # whole-model Heimdall layered index + inspector "followed across layers" reach
+│   │   ├── trace.ts           # pure: an element's reach as a Trace (lanes per layer, Testing folded past 12), Model › Trace
 │   │   ├── changesetImpact.ts # changeset over the model → multi-origin reach subgraph + per-layer blast radius
 │   │   ├── modelOverlay.ts    # the model with a changeset applied (staged) or reverted (applied); netChanges is shared
 │   │   ├── changesetReview.ts useChangesetReview.ts  # pure review model + verdict hook (server or localStorage)
@@ -701,7 +703,26 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   heimdall-ui. The `.graph-inspector__empty-mini` suppression in `domain-and-nav.css` is scoped to
   `GraphInspector`'s own root so this section's empty state still shows. Not built from the prototype
   (Claude Design canvas, design #6): hop-2 ghost nodes on the graph (would re-run the layout on every
-  selection) and the "Open trace in Lanes" link (no Architecture view yet).
+  selection). "Open trace in Lanes" opens the Trace view (below).
+- **Trace view** (#648, heimdall-ui 0.19.1) — a fourth option in the Model View control (Graph · Lanes by type · Hive
+  by type · Trace) and the Inspector's "Open trace in Lanes" button (`inspector-open-trace`, offered when the element
+  reaches anything and isn't the trace already open). Trace is NOT a persisted `modelView` value: it is
+  `uiStore.traceId` (not persisted, URL `?trace=`), which replaces the layer graph while set; the View control shows
+  Trace then, and is disabled with nothing selected. `data/trace.ts`'s `traceOf(layered, id, follow, { fold,
+  expanded })` runs `computeReach` and returns nodes, one edge per predicate (`category` structural / relational),
+  per-layer lanes and the fold: Testing (`TRACE_FOLD_LAYERS`) folds into one `fold:testing` node ("N tests") once it
+  holds more than `TRACE_FOLD_THRESHOLD` (12). `ui/TraceView.tsx` draws it with `GraphCanvas layout="layer-lanes"`
+  and its own bar: "Trace of <name>", "N elements in M layers", per-layer count chips, a Mode control (Lanes only:
+  the Stack slot, #716) and the shared Follow control (`inspectorFollow`), and a "Fold testing" toggle. The fold is
+  `uiStore.openGroups` membership only (`'testing'` in it = unfolded; the toggle and a click on the fold node call
+  `openGroup` / `closeGroup`), so it is a graph move (`expand`), is in `?open=`, and Back replays it. Actions:
+  `openTrace(id, layerId)` (a destination: bumps `navSeq`; clears `openGroups` unless it is the same trace),
+  `selectTraceNode` (a select move that keeps the trace, selects in the nav tree) and `restoreTrace` (the router's;
+  no move). Every other navigation (`setView`, `selectLayer`, `navigateToElement`, `setModelView`, ...) clears
+  `traceId`, so choosing another View leaves the trace. The router canonicalises `?trace=` (a dotted id becomes the
+  UUID, layer and node filled from the element; one the model lacks is dropped by replace) and `useDefaultSelection`
+  leaves a deep link alone. Viewport: `traceCanvasKey` (`trace:<id>:<follow>`) is the `?vp=` scope,
+  `traceLanesKey` adds the fold to the canvas's React key.
 - **Annotations** — REST CRUD + replies in the inspector for Model elements. `useLiveAnnotationUpdates`
   (`data/useAnnotations.ts`, mounted in `AppShell`) refetches on the server's `annotation.added` (that
   element's list), `annotation.updated` / `annotation.deleted` (the whole `['annotations']` prefix — they carry
@@ -807,7 +828,7 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   double-click's second click (`e.detail > 1`), so select + open is one step plus the drill. The state each
   move changes is in the URL, each param read only in its own view (`routes/shellParams.ts`): `?tab=impact`,
   `?seq=` (a number), `?focus=` (Impact focus) and `?open=` (the opened lanes / groups, `uiStore.openGroups`,
-  sorted, comma-separated: the Model by-type lanes' folded types, the Impact tab's `layer|type` groups;
+  sorted, comma-separated: the Model by-type lanes' folded types, the Impact tab's `layer|type` groups, a Trace's unfolded `testing` lane;
   cleared with the layer, changeset, view or Model view, and by a navigation into another view).
   `?focus=` / `?open=` stay in the URL on the Review tab while the changeset is open, so returning to Impact
   finds them. The router restores the Changesets view in one
@@ -823,7 +844,7 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   coalesces), so each history entry holds the last view seen there. A viewport is tagged with the key of the
   canvas it belongs to, `liveCanvasKey` (`ui/graphViewport.ts`): `graphCanvasKey` (Model/Schema, also the
   GraphCanvas React key), `impactCanvasKey` (changeset, focus, follow depth; not the Labels control, which isn't in the URL: the
-  lanes' React key adds it, `impactLanesKey`) or
+  lanes' React key adds it, `impactLanesKey`) `traceCanvasKey` (trace element, follow depth; the fold is `traceLanesKey`) or
   `c4CanvasKey` (level, scope, overlay, as-built; also `C4Diagram`'s React key); none on the inbox or the
   Review tab. A layer, view, layout, focus or diagram change drops it rather than applying world coordinates
   to a different layout. The URL's `tag` is `scopeTag(key)`: layout/display settings live in each viewer's
