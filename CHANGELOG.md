@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-10
+
+Built on heimdall-ui 0.19.1; no dr CLI change needed.
+
 ### Added
 - **Stack mode for the Trace** (#716): the Trace's Mode control gains Stack, the same trace drawn as heimdall-ui's 3D layer stack, one plane per layer with the traced element's reach lit and a column through the planes. It shares the Follow depth, the Testing fold and selection with the lanes; choosing Stack is a history step and `?tab=stack` carries it in a link. Lanes stays the default.
 - **Coverage view** (#718): the Architecture view gains a Coverage level (a nav row and a fifth control option). A heat map of the 13 layers shows, for each pair, how many of the link types the spec allows between them this model uses (a dashed cell: allowed, none modelled), with three totals; a Links metric shows how many links each pair holds. A pair opens a panel listing its allowed link types and an element matrix of the two layers. The baseline is computed in the viewer from `/api/spec`. `?level=coverage&scope=<source>:<target>&tab=&metric=` carries it in a link.
