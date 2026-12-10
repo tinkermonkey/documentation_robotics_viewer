@@ -5,42 +5,31 @@
  * The view shell: a page header (the Architecture level control, and a Heat map / Rules tab control), and one of
  *  - the heat map (`CoverageHeatMap`) with the open layer pair's panel beside it (`CoveragePairPanel`),
  *  - that pair's element matrix (`tab=matrix`; the same panel, with the links of the selected cell),
- *  - the Rules tab (`tab=rules`): `RulesTab`, below, the slot the Rules work (#719) fills.
+ *  - the Rules tab (`tab=rules`): `CoverageRules` (#719), every link type the spec allows, or the open pair's.
  *
  * State is `uiStore`'s: `c4Level` 'coverage', the open pair in `c4Scope` (`pairKey`, URL `?scope=`), `coverageTab`
  * (`?tab=matrix|rules`) and `coverageMetric` (`?metric=links`). The numbers are `data/coverage.ts`'s
  * (`useCoverage`): the baseline is computed in the viewer from `/api/spec`.
- *
- * To add the Rules tab: replace `RulesTab`'s body with the Rules component, given the whole `Coverage` (its `pairs`
- * hold every link type, `LinkType.linkIds` says whether the model has it) and the open pair (null: every pair).
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button, PageHeader, SegmentedControl } from '@tinkermonkey/heimdall-ui';
 import { ArchitectureLevelControl } from './ArchitectureLevelControl';
 import { CoverageHeatMap } from './CoverageHeatMap';
+import { CoverageRules } from './CoverageRules';
 import { CoveragePairMatrix, CoveragePairPanel, pairTitle } from './CoveragePair';
 import { LoadStatus } from './LoadStatus';
 import { useChatAnchor } from './chatAnchor';
 import { useUiStore } from './uiStore';
 import { useModel } from '../data/useModel';
 import { useCoverage } from '../data/useCoverage';
-import { parsePairKey, type Coverage, type PairCoverage, type PairLink } from '../data/coverage';
+import { parsePairKey, type PairLink } from '../data/coverage';
 import type { ArchitectureLevel } from '../data/c4/c4Level';
 
 const TABS = [
   { value: 'map', label: 'Heat map' },
   { value: 'rules', label: 'Rules' },
 ];
-
-/** The Rules tab's slot (#719): what the spec's relationship rules say against what the model has. */
-function RulesTab({ coverage, pair }: { coverage: Coverage; pair: PairCoverage | null }) {
-  return (
-    <div className="cov-slot" data-testid="coverage-rules-slot" data-pair={pair?.key ?? ''} data-types={coverage.totals.typesAllowed}>
-      The Rules tab is not built yet.
-    </div>
-  );
-}
 
 export function CoverageCanvas() {
   const tab = useUiStore((s) => s.coverageTab);
@@ -111,7 +100,7 @@ export function CoverageCanvas() {
             The spec sent no relationship rules, so there is nothing to measure the model against.
           </div>
         ) : tab === 'rules' ? (
-          <RulesTab coverage={coverage} pair={pair} />
+          <CoverageRules coverage={coverage} pair={pair} model={model} />
         ) : (
           <>
             <div className="cov-main">

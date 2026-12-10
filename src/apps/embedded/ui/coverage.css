@@ -246,3 +246,44 @@ button.cov-cell:focus-visible,
   padding: 32px 24px;
   color: rgb(var(--canvas-fg-2));
 }
+
+/* Rules tab (#719). */
+.cov-rules {
+  color: rgb(var(--canvas-fg-1));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 22px;
+  overflow: auto;
+  flex: 1;
+}
+.cov-rules__group {
+  max-width: 880px;
+}
+.cov-rules__title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.cov-rules__search {
+  min-width: 180px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgb(var(--canvas-border));
+  background: transparent;
+  color: rgb(var(--canvas-fg-1));
+  font: inherit;
+}
+.cov-rule {
+  list-style: none;
+  padding: 4px 0;
+}
+.cov-rule__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.cov-rule--unused {
+  color: rgb(var(--canvas-fg-2));
+}

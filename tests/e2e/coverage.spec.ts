@@ -2,7 +2,7 @@
  * coverage.spec.ts — the Architecture view's Coverage level (#718) against the built bundle and the repo's
  * committed model: the heat map from `/api/spec` and `/api/model`, a pair opened from it (the pair in `?scope=`, one
  * history step), its element matrix (`?tab=matrix`), the Links metric (`?metric=links`, Heimdall's layer heat map),
- * the Rules tab's slot (`?tab=rules`) and a deep link.
+ * the Rules tab (`?tab=rules`) and a deep link.
  *
  * A pair's link count is checked against a second reading from `/api/model` alone (an end is an element's UUID or
  * dotted id). The test's slug is simpler than the viewer's (the dr CLI's kebab-case port), so it resolves fewer
@@ -93,12 +93,27 @@ test.describe('Architecture view — Coverage', () => {
     await expect(page.getByTestId('coverage-links-map')).toBeVisible();
   });
 
-  test('the Rules tab has its slot, with the pair open, from the tab control and the panel', async ({ page, request }) => {
+  test('the Rules tab lists the pair\'s rules from the panel, filters them and lists all pairs', async ({ page, request }) => {
     const { key } = await busiestPair(request);
     await gotoView(page, `${COVERAGE}&scope=${encodeURIComponent(key)}`);
+    await expect(page.getByTestId('coverage-panel')).toBeVisible();
+    const allowed = await page.getByTestId('coverage-type').count();
     await page.getByTestId('coverage-open-rules').click();
-    await expect(page.getByTestId('coverage-rules-slot')).toHaveAttribute('data-pair', key);
+    const rules = page.getByTestId('coverage-rules');
+    await expect(rules).toHaveAttribute('data-pair', key);
     expect(param(page, 'tab')).toBe('rules');
+    await expect(rules.getByTestId('coverage-rule')).toHaveCount(allowed);
+    // A modelled rule opens onto the model's links.
+    await rules.locator('[data-testid="coverage-rule"][data-used="true"]').first().getByTestId('coverage-rule-toggle').click();
+    await expect(rules.getByTestId('coverage-rule-link').first()).toBeVisible();
+    // Not modelled: only rules with no link.
+    await page.getByTestId('coverage-rules-status').getByText('Not modelled').click();
+    await expect(rules.locator('[data-testid="coverage-rule"][data-used="true"]')).toHaveCount(0);
+    await page.getByTestId('coverage-rules-status').getByText('All').click();
+    await page.getByTestId('coverage-rules-all').click();
+    await expect(rules).toHaveAttribute('data-pair', '');
+    expect(param(page, 'scope')).toBeNull();
+    expect(await rules.getByTestId('coverage-rule').count()).toBeGreaterThan(allowed);
     await page.getByTestId('coverage-tabs').getByText('Heat map').click();
     await expect(page.getByTestId('coverage-grid')).toBeVisible();
   });
@@ -119,4 +134,12 @@ test.describe('Architecture view — Coverage', () => {
       expect(results.violations).toEqual([]);
     });
   }
+
+  test('the Rules tab has no axe violations', async ({ page }) => {
+    await gotoView(page, `${COVERAGE}&tab=rules`);
+    await page.getByTestId('coverage-rule-toggle').first().click();
+    await expect(page.getByTestId('coverage-rule-link').first()).toBeVisible();
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    expect(results.violations).toEqual([]);
+  });
 });
