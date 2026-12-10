@@ -1,0 +1,248 @@
+/**
+ * coverage.css — the Architecture view's Coverage level: KPI row, layer-pair heat map, pair panel, element matrix.
+ *
+ * Canvas tokens only, so the dark canvas flips it. A cell's state is told apart by its fill AND its outline and
+ * text (dashed rose = allowed, none modelled), never by colour alone.
+ */
+
+.cov-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.cov-main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 16px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cov-kpis {
+  display: flex;
+  gap: 12px;
+}
+
+.cov-kpis > * {
+  flex: 1;
+}
+
+.cov-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: rgb(var(--canvas-fg-2));
+}
+
+.cov-map {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.cov-grid {
+  display: grid;
+  grid-template-columns: 112px repeat(var(--cov-cols), minmax(36px, 52px));
+  gap: 3px;
+  align-items: center;
+}
+
+.cov-grid__head {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-align: center;
+  color: rgb(var(--canvas-fg-3));
+}
+
+.cov-grid__row {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-align: right;
+  padding-right: 6px;
+  color: rgb(var(--canvas-fg-2));
+}
+
+.cov-cell {
+  height: 34px;
+  border-radius: 4px;
+  border: 1px solid rgb(var(--canvas-border) / 0.5);
+  background: transparent;
+  color: rgb(var(--canvas-fg-1));
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button.cov-cell {
+  cursor: pointer;
+}
+
+button.cov-cell:focus-visible,
+.cov-cell--selected {
+  outline: 2px solid rgb(var(--canvas-fg-1));
+  outline-offset: 1px;
+}
+
+.cov-cell--none {
+  border-color: rgb(var(--canvas-border) / 0.25);
+}
+
+/* Allowed, none modelled: dashed rose outline. */
+.cov-cell--gap {
+  border: 1px dashed rgb(var(--status-rose));
+  color: rgb(var(--canvas-fg-2));
+}
+
+/* Some or all of the allowed link types used: amber, darker with the share (--cov-share, 0..1). */
+.cov-cell--partial,
+.cov-cell--full {
+  border-color: transparent;
+  background: rgb(var(--accent-primary) / calc(0.18 + var(--cov-share, 0) * 0.66));
+  color: rgb(var(--canvas-fg-1));
+}
+
+.cov-cell--full {
+  font-weight: 600;
+}
+
+/* Links within a layer: context, not coverage. */
+.cov-cell--diagonal {
+  background: rgb(var(--canvas-surface));
+  color: rgb(var(--canvas-fg-3));
+  border-color: transparent;
+}
+
+/* The model has links the spec has no link type for: a heavy solid violet outline. */
+.cov-cell--off-spec {
+  border: 2px solid rgb(var(--status-violet));
+  color: rgb(var(--canvas-fg-1));
+}
+
+.cov-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: rgb(var(--canvas-fg-2));
+  width: 170px;
+}
+
+.cov-legend__item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cov-legend__swatch {
+  width: 20px;
+  height: 14px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.cov-panel {
+  width: 320px;
+  flex: none;
+  border-left: 1px solid rgb(var(--canvas-border));
+  background: rgb(var(--canvas-surface));
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+.cov-panel__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: rgb(var(--canvas-fg-1));
+}
+
+.cov-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cov-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(var(--canvas-border));
+}
+
+.cov-bar > div {
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(var(--accent-primary));
+}
+
+.cov-types {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cov-type {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid rgb(var(--canvas-border));
+  font-size: 12px;
+  color: rgb(var(--canvas-fg-1));
+}
+
+.cov-type--unused {
+  border-style: dashed;
+  border-color: rgb(var(--status-rose));
+}
+
+.cov-type__count {
+  font-family: 'JetBrains Mono', monospace;
+  color: rgb(var(--canvas-fg-3));
+  white-space: nowrap;
+}
+
+.cov-type__shape {
+  color: rgb(var(--canvas-fg-3));
+}
+
+.cov-note {
+  font-size: 12px;
+  color: rgb(var(--canvas-fg-3));
+}
+
+.cov-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgb(var(--canvas-fg-2));
+}
+
+.cov-matrix {
+  min-height: 360px;
+  flex: 1;
+  overflow: auto;
+}
+
+.cov-slot {
+  padding: 32px 24px;
+  color: rgb(var(--canvas-fg-2));
+}

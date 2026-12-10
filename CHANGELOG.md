@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Coverage view** (#718): the Architecture view gains a Coverage level (a nav row and a fifth control option). A heat map of the 13 layers shows, for each pair, how many of the link types the spec allows between them this model uses (a dashed cell: allowed, none modelled), with three totals; a Links metric shows how many links each pair holds. A pair opens a panel listing its allowed link types and an element matrix of the two layers. The baseline is computed in the viewer from `/api/spec`. `?level=coverage&scope=<source>:<target>&tab=&metric=` carries it in a link. A Rules tab holds the place for the pair's rules (#719).
 - **Trace view** (#648): the Model view's View control gains Trace, and the Inspector's "Followed across layers" gains "Open trace in Lanes". A trace draws what an element reaches as lanes, one per layer, at the Follow depth you chose. The Testing lane folds into one node once it holds more than 12 elements; "Fold testing" or the node opens it. Opening a trace, picking a node in it, folding and unfolding are history steps, and `?trace=` (a UUID or dotted id), `?open=` and `?vp=` carry it in a link. A Mode control holds the place for a Stack mode (#716).
 
 ### Changed

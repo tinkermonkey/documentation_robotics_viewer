@@ -187,8 +187,11 @@ interface AppShellSearch {
    *  too, so switching back to the graph returns to the same view), the Impact
    *  lanes or the C4 diagram. The tag scopes it to that canvas. */
   vp?: string;
-  /** Changesets view: `impact` when the Impact tab is shown (absent: Review). */
+  /** Changesets view: `impact` when the Impact tab is shown (absent: Review). Architecture, Coverage level:
+   *  `matrix` (a pair's element matrix) or `rules` (the Rules tab); absent: the heat map. */
   tab?: string;
+  /** Architecture, Coverage level: `links` when the heat map counts links (absent: link types). */
+  metric?: string;
   /** Changesets view: the reviewed change (`uiStore.changeSeq`), by sequence.
    *  A number, so the URL reads `seq=12` (a numeric string would be quoted). */
   seq?: number;
@@ -205,7 +208,7 @@ interface AppShellSearch {
 
 /** The search params the router compares to tell a new destination from the
  *  one in the URL: every key but `vp` (and `element`, consumed on arrival). */
-const COMPARED_KEYS = ['layer', 'node', 'edge', 'changeset', 'level', 'scope', 'built', 'tab', 'seq', 'focus', 'open', 'trace'] as const;
+const COMPARED_KEYS = ['layer', 'node', 'edge', 'changeset', 'level', 'scope', 'built', 'tab', 'metric', 'seq', 'focus', 'open', 'trace'] as const;
 
 /** Combine layer/node/edge/changeset into one string so a single ref comparison
  *  (see prevSelectionKeyRef below) detects a change in any of them. */
@@ -291,6 +294,9 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
   const c4ChangesetId = useUiStore((s) => s.c4ChangesetId);
   const c4BuiltId = useUiStore((s) => s.c4BuiltId);
   const restoreC4 = useUiStore((s) => s.restoreC4);
+  const restoreCoverage = useUiStore((s) => s.restoreCoverage);
+  const coverageTab = useUiStore((s) => s.coverageTab);
+  const coverageMetric = useUiStore((s) => s.coverageMetric);
   const graphViewport = useUiStore((s) => s.graphViewport);
   const canvasKey = useUiStore(liveCanvasKey);
   const changesetTab = useUiStore((s) => s.changesetTab);
@@ -367,7 +373,7 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
       // ArchitectureCanvas may have resolved a link (`?node=` by dotted id) and restored the store, and the
       // store → URL write has not reached the URL: re-applying that URL would undo the restore and leave the
       // Context diagram (#687). Only a URL not yet applied (a deep link, Back / Forward) is applied.
-      const urlKey = JSON.stringify([search.level, search.scope, search.node, search.changeset, search.built]);
+      const urlKey = JSON.stringify([search.level, search.scope, search.node, search.changeset, search.built, search.tab, search.metric]);
       if (appliedArchUrlRef.current === urlKey) return;
       appliedArchUrlRef.current = urlKey;
       const level = parseArchitectureLevel(search.level) ?? 'context';
@@ -384,6 +390,12 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
         s.c4BuiltId !== built
       ) {
         restoreC4(level, scope, selected, overlay, built);
+      }
+      if (level === 'coverage') {
+        restoreCoverage(
+          search.tab === 'matrix' || search.tab === 'rules' ? search.tab : 'map',
+          search.metric === 'links' ? 'links' : 'types',
+        );
       }
       return;
     }
@@ -561,6 +573,8 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
             node: c4SelectedId ?? undefined,
             changeset: c4ChangesetId ?? undefined,
             built: c4ChangesetId ? (c4BuiltId ?? undefined) : undefined,
+            tab: c4Level === 'coverage' && coverageTab !== 'map' ? coverageTab : undefined,
+            metric: c4Level === 'coverage' && coverageMetric === 'links' ? 'links' : undefined,
             vp,
           }
         : view === 'changesets'
@@ -641,7 +655,9 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
       (!levelHasScope(targetSearch.level as ArchitectureLevel) || (search.scope ?? undefined) === targetSearch.scope) &&
       (search.node ?? undefined) === targetSearch.node &&
       (search.changeset ?? undefined) === targetSearch.changeset &&
-      (search.built ?? undefined) === targetSearch.built;
+      (search.built ?? undefined) === targetSearch.built &&
+      (search.tab ?? undefined) === targetSearch.tab &&
+      (search.metric ?? undefined) === targetSearch.metric;
 
     const destination =
       viewChanged ||
@@ -680,7 +696,7 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
     // guard; re-running on their own changes would re-check a URL the store
     // effects above are about to make it match.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view, mode, layerId, selectedId, selectedEdgeId, changesetId, changesetTab, changeSeq, impactFocus, openGroups, modelView, traceId, navSeq, graphViewport, graphMove, canvasKey, c4Level, c4Scope, c4SelectedId, c4ChangesetId, c4BuiltId]);
+  }, [view, mode, layerId, selectedId, selectedEdgeId, changesetId, changesetTab, changeSeq, impactFocus, openGroups, modelView, traceId, navSeq, graphViewport, graphMove, canvasKey, c4Level, c4Scope, c4SelectedId, c4ChangesetId, c4BuiltId, coverageTab, coverageMetric]);
 
   // `?element=` (the dr CLI's changeset link with an element): once the
   // changeset's detail is here, select its change to that element (the first,

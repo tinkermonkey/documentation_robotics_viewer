@@ -1,0 +1,15 @@
+id: changeset-1796918197644-7sv3h7687
+name: coverage-view
+description: |-
+  The Architecture view gains a Coverage level: a heat map of how many of the link types the spec allows between each pair of layers this model uses, a pair drill-down and an element matrix (#718).
+
+  **In scope:** `product.feature.coverage-view`, `application.applicationservice.link-coverage` (`data/coverage.ts`), `ux.subview.coverage-canvas` (`ui/CoverageCanvas.tsx`), `ux.subview.coverage-heat-map` (`ui/CoverageHeatMap.tsx`), `ux.subview.coverage-pair-panel` (`ui/CoveragePair.tsx`), composed by `ux.view.architecture-view`.
+
+  **Done when:** the elements carry their source references and are wired to the Architecture view and the existing personas.
+created: 2026-12-10T15:56:37.658Z
+modified: 2026-12-10T15:57:23.442Z
+status: committed
+baseSnapshot: v2:sha256:a1bcd1a441c76e8a9f3defada46bef5c3c88edc8dc9c6d82e828a2803753cc6a
+origin:
+  kind: plan
+purpose: plan

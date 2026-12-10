@@ -32,6 +32,7 @@ import { useChatStore } from '../stores/chatStore';
 import { chatService } from '../services/chatService';
 import { useUiStore } from './uiStore';
 import { layerLabel } from './domain';
+import { parsePairKey } from '../data/coverage';
 import { useModel } from '../data/useModel';
 import { useChangesets } from '../data/useChangesets';
 import { buildModelIndex, dottedId, edgeMetadata } from '../data/modelGraph';
@@ -156,6 +157,15 @@ export function ChatPanel() {
     const cs = s.view === 'changesets' ? changesets.list.find((c) => c.id === s.changesetId) : undefined;
     let c4: ChatContextC4 | undefined;
     if (s.view === 'architecture') {
+      if (s.c4Level === 'coverage') {
+        const pair = parsePairKey(s.c4Scope);
+        return buildChatContext({
+          c4: { level: 'coverage', scopeName: pair ? `${layerLabel(pair.source)} → ${layerLabel(pair.target)}` : undefined },
+          view: s.view,
+          mode: s.mode,
+          layerId: s.layerId,
+        });
+      }
       if (s.c4Level === 'deployment') {
         // The Deployment diagram's boxes are named by the dotted id of the element behind them (an instance
         // `<container>@<host>`): that is what DrBot can look up in the model.

@@ -14,6 +14,7 @@
 import {
   buildLayeredIndex,
   computeReach,
+  type BuildLayeredIndexOptions,
   type GraphEdgeData,
   type GraphNodeData,
   type LayeredIndex,
@@ -46,15 +47,20 @@ export interface ElementReach {
 
 const NO_REACH: ElementReach = { followed: [], nodeCount: 0, layerCount: 0, byLayer: [] };
 
+/** The layering the whole model is drawn in: one layer per DR layer slug in spec order, by `domainColor`. */
+export const MODEL_LAYERING: BuildLayeredIndexOptions = {
+  layerBy: 'domainColor',
+  layers: LAYER_ORDER.map((id) => ({ id, label: layerLabel(id) })),
+};
+
 /**
- * The whole model as a Heimdall layered index, one layer per DR layer slug in
- * spec order. Link endpoints are resolved through the shared dual
- * (UUID + dotted id) index; unresolvable links are skipped, as everywhere else.
+ * The whole model as Heimdall graph data (nodes by UUID, a layer each; links resolved through the shared dual
+ * UUID + dotted id index, unresolvable ones skipped, as everywhere else). `MODEL_LAYERING` layers it.
  */
-export function buildModelLayeredIndex(
+export function modelLayeredGraph(
   model: ModelDerived,
   index: ModelIndex,
-): LayeredIndex {
+): { nodes: GraphNodeData[]; edges: GraphEdgeData[] } {
   const nodes: GraphNodeData[] = model.nodes.map((n) => ({
     id: n.id,
     label: n.name,
@@ -73,10 +79,16 @@ export function buildModelLayeredIndex(
       label: link.type,
     });
   });
-  return buildLayeredIndex(nodes, edges, {
-    layerBy: 'domainColor',
-    layers: LAYER_ORDER.map((id) => ({ id, label: layerLabel(id) })),
-  });
+  return { nodes, edges };
+}
+
+/** The whole model as a Heimdall layered index (`modelLayeredGraph`, layered by `MODEL_LAYERING`). */
+export function buildModelLayeredIndex(
+  model: ModelDerived,
+  index: ModelIndex,
+): LayeredIndex {
+  const { nodes, edges } = modelLayeredGraph(model, index);
+  return buildLayeredIndex(nodes, edges, MODEL_LAYERING);
 }
 
 /** The reach of `elementId` (a node UUID) at `follow` depth. */

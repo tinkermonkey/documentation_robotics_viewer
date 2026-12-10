@@ -432,3 +432,18 @@ product.feature.trace-view:
     created_at: 2026-12-10T13:33:18.758Z
     updated_at: 2026-12-10T13:33:18.758Z
     version: 1
+product.feature.coverage-view:
+  id: 6492ac13-c126-4539-9c14-81d07663a16c
+  path: product.feature.coverage-view
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Coverage View
+  description: "The Architecture view's Coverage level: a heat map of the 13 layers showing, for each pair, how many of the link types the spec allows between them this model uses (a dashed cell is allowed with none modelled), totals, a Links metric, a pair panel listing its allowed link types and an element matrix of the two layers."
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-12-10T15:56:45.608Z
+    updated_at: 2026-12-10T15:56:45.608Z
+    version: 1

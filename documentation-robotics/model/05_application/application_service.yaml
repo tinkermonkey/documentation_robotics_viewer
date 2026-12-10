@@ -1305,3 +1305,22 @@ application.applicationservice.trace-lanes:
     created_at: 2026-12-10T13:33:18.758Z
     updated_at: 2026-12-10T13:33:18.758Z
     version: 1
+application.applicationservice.link-coverage:
+  id: 0bd0c025-b3c4-4e4c-b7ad-3512fbbb7b0d
+  path: application.applicationservice.link-coverage
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Link Coverage
+  description: "Computes in the viewer, from /api/spec, the link types the spec allows between layers (one per relationship schema) and matches each model link to one by source type, predicate and target type: per pair used and allowed link types, links, off-spec and unresolved counts, cross-layer totals."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/coverage.ts
+        symbol: buildCoverage
+  metadata:
+    created_at: 2026-12-10T15:56:45.609Z
+    updated_at: 2026-12-10T15:56:45.609Z
+    version: 1
