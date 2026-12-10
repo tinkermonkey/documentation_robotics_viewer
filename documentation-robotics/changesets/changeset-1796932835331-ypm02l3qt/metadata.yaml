@@ -1,0 +1,15 @@
+id: changeset-1796932835331-ypm02l3qt
+name: trace-stack-mode
+description: |-
+  The Trace view gains a Stack mode (viewer #716): the same trace drawn as heimdall-ui's 3D layer stack, chosen from the Mode control (Lanes · Stack), a history step carried by `?tab=stack`.
+
+  **In scope:** `ux.subview.trace-view` (its description names the two modes).
+
+  **Done when:** the model's Trace View says what the code does and points at `TraceView`.
+created: 2026-12-10T20:00:35.343Z
+modified: 2026-12-10T20:01:27.523Z
+status: committed
+baseSnapshot: v2:sha256:3d1e802ce2b0ff20701a1dbdd487c7f259377e1be721f88ea18cf535ee5ce44e
+origin:
+  kind: plan
+purpose: plan
