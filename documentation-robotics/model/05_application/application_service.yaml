@@ -1286,3 +1286,22 @@ application.applicationservice.deployment-view:
     created_at: 2026-12-05T13:38:49.689Z
     updated_at: 2026-12-05T13:38:49.689Z
     version: 1
+application.applicationservice.trace-lanes:
+  id: 60bb1270-c28b-4206-97e2-42765e3ff44c
+  path: application.applicationservice.trace-lanes
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Trace Lanes
+  description: "Turns one element's computeReach over the whole-model layered index into a Trace: nodes, one edge per predicate, per-layer lanes with counts, and the Testing fold (a fold:testing node once the lane passes 12, merged edges, opened through the opened-groups set)."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/trace.ts
+        symbol: traceOf
+  metadata:
+    created_at: 2026-12-10T13:33:18.758Z
+    updated_at: 2026-12-10T13:33:18.758Z
+    version: 1

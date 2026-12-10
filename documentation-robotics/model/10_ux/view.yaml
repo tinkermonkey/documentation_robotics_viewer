@@ -5,7 +5,7 @@ ux.view.model-view:
   type: view
   layer_id: ux
   name: Model View
-  description: A layer of the model as a graph of its elements (with inter-layer neighbours), or in page mode as the layer / element record. In graph mode a View control in the page header picks Graph (the mixed graph, with Layout), Lanes by type or Hive by type; the selection opens in the Inspector drawer in every view.
+  description: A layer of the model as a graph of its elements (with inter-layer neighbours), or in page mode as the layer / element record. In graph mode a View control in the page header picks Graph (the mixed graph, with Layout), Lanes by type, Hive by type or Trace (one element's reach as lanes per layer, opened from the Inspector's Followed across layers); the selection opens in the Inspector drawer in every view.
   attributes:
     type: page
     title: Model

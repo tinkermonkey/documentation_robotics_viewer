@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1796912375838-getu1qrwd",
+  "changesetName": "extract-c90b222..5ef4da8",
+  "gitHead": "5ef4da8e40d7b265378c1affda18df1f40752b97",
+  "since": "origin/main",
+  "layers": [
+    "application",
+    "ux",
+    "product"
+  ],
+  "writtenAt": "2026-12-10T14:19:36.120Z",
+  "staged": [
+    {
+      "id": "application.applicationservice.trace-of",
+      "file": "src/apps/embedded/data/trace.ts",
+      "symbol": "traceOf",
+      "name": "traceOf",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.subview.trace-view",
+      "file": "src/apps/embedded/ui/TraceView.tsx",
+      "symbol": "TraceView",
+      "name": "TraceView",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationservice.graph-viewport-key::serves::application.applicationfunction.ui-store",
+    "application.applicationservice.graph-viewport-key::serves::ux.subview.trace-view",
+    "application.applicationservice.layer-domain-palette::serves::ux.subview.relationships-with-tooltips",
+    "application.applicationservice.layer-domain-palette::serves::ux.subview.trace-view",
+    "application.applicationservice.spec-graph-transform::serves::ux.librarycomponent.app-shell",
+    "application.applicationservice.trace-of::depends-on::application.applicationservice.structural-predicate-classifier",
+    "application.applicationservice.trace-of::serves::ux.subview.trace-view",
+    "application.applicationservice.use-model::serves::ux.librarycomponent.app-shell",
+    "application.applicationservice.use-spec::serves::ux.librarycomponent.app-shell",
+    "application.applicationservice.use-viewport-history::serves::ux.subview.trace-view",
+    "ux.view.inspector-drawer::composes::ux.librarycomponent.node-type-badge"
+  ],
+  "suggestedDeletes": []
+}

@@ -1824,6 +1824,12 @@
   targetLayer: product
   category: structural
 - source: application.applicationservice.layered-reach
+  target: ux.subview.trace-view
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
+- source: application.applicationservice.layered-reach
   target: ux.view.inspector-drawer
   predicate: serves
   layer: application
@@ -2208,6 +2214,23 @@
   category: structural
 - source: application.applicationservice.structural-predicate-classifier
   target: ux.view.schema-view
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
+- source: application.applicationservice.trace-lanes
+  target: application.applicationservice.structural-predicate-classifier
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.trace-lanes
+  target: product.feature.trace-view
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.trace-lanes
+  target: ux.subview.trace-view
   predicate: serves
   layer: application
   targetLayer: ux
@@ -4669,6 +4692,21 @@
   layer: product
   category: structural
 - source: product.feature.topbar-search
+  target: product.persona.model-author
+  predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.trace-view
+  target: product.softwarecapability.model-visualization
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.trace-view
+  target: product.persona.architecture-reviewer
+  predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.trace-view
   target: product.persona.model-author
   predicate: serves
   layer: product
@@ -14873,6 +14911,11 @@
   layer: ux
   category: structural
 - source: ux.view.model-view
+  target: ux.subview.trace-view
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.model-view
   target: technology.systemsoftware.heimdall-ui
   predicate: depends-on
   layer: ux
@@ -14886,6 +14929,12 @@
   category: structural
 - source: ux.view.model-view
   target: product.feature.model-view-by-type
+  predicate: realizes
+  layer: ux
+  targetLayer: product
+  category: structural
+- source: ux.view.model-view
+  target: product.feature.trace-view
   predicate: realizes
   layer: ux
   targetLayer: product

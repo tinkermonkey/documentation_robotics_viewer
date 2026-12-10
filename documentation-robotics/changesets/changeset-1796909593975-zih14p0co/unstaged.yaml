@@ -1,0 +1,14 @@
+- sequence: 6
+  removedAt: 13
+  change:
+    type: relationship-add
+    elementId: application.applicationservice.trace-lanes::depends-on::application.applicationservice.layered-reach
+    layerName: application
+    after:
+      source: application.applicationservice.trace-lanes
+      target: application.applicationservice.layered-reach
+      predicate: depends-on
+      layer: application
+      category: structural
+    timestamp: 2026-12-10T13:33:22.489Z
+#

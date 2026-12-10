@@ -1,0 +1,15 @@
+id: changeset-1796909593975-zih14p0co
+name: trace-view
+description: |-
+  The Model view gains a Trace: an element's reach drawn as lanes per layer, with the Testing lane folded, opened from the Inspector's "Followed across layers" (#648).
+
+  **In scope:** `product.feature.trace-view`, `application.applicationservice.trace-lanes` (`data/trace.ts`), `ux.subview.trace-view` (`ui/TraceView.tsx`), composed by `ux.view.model-view`.
+
+  **Done when:** the three elements carry their source references and are wired to the Model view, the layered reach and the existing personas.
+created: 2026-12-10T13:33:13.990Z
+modified: 2026-12-10T14:20:08.571Z
+status: committed
+baseSnapshot: v2:sha256:6c4f3b53735e74230061589b64bbd6001652acf18298b34ff4b3b41e5d1e0fb4
+origin:
+  kind: plan
+purpose: plan
