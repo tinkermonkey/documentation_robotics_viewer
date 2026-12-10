@@ -122,4 +122,12 @@ describe('withChatContext', () => {
     );
     expect(withChatContext('Hi', null)).toBe('Hi');
   });
+
+  it('names the Coverage view and the layer pair open in it, without a diagram selection', () => {
+    const open = buildChatContext({ view: 'architecture', mode: 'graph', layerId: null, c4: { level: 'coverage', scopeName: 'Testing → Application' } })!;
+    expect(open).toContain("Diagram: Coverage (the spec's link types against the model's links, by layer pair)");
+    expect(open).toContain('Layer pair open: Testing → Application');
+    expect(open).not.toContain('Nothing selected on the diagram');
+    expect(buildChatContext({ view: 'architecture', mode: 'graph', layerId: null, c4: { level: 'coverage' } })).toContain('No layer pair open.');
+  });
 });

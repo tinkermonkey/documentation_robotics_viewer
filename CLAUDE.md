@@ -55,7 +55,9 @@ src/
 │   │   ├── ArchitectureCanvas.tsx C4Diagram.tsx c4-diagram.css  # Architecture view: C4 diagrams (level control, breadcrumb,
 │   │   │                                          # details drawer) + the POC renderer (boundary, C4 cards, right-angle arrows)
 │   │   ├── DeploymentCanvas.tsx DeploymentDiagram.tsx ArchitectureLevelControl.tsx  # Architecture view, Deployment level:
-│   │   │                      # environment selector, nested nodes + instances, "not deployed" footnote; the four-level control
+│   │   │                      # environment selector, nested nodes + instances, "not deployed" footnote; the five-level control
+│   │   ├── CoverageCanvas.tsx CoverageHeatMap.tsx CoveragePair.tsx coverage.css  # Architecture view, Coverage level (#718):
+│   │   │                      # the shell (Heat map / Rules tabs; the Rules tab is a slot, #719), the layer-pair heat map, one pair's panel + element matrix
 │   │   ├── C4ChangesetPicker.tsx C4ChangesetBar.tsx c4Marks.ts opStyles.ts  # changeset overlay: picker, bar, mark words,
 │   │   │                                          # op outlines shared with the Impact tab
 │   │   ├── C4PlanComparisonBar.tsx verdictStyles.ts  # plan vs as built: the pair's bar + verdict marks
@@ -77,6 +79,7 @@ src/
 │   │   ├── specGraph.ts       # /api/spec → node-type graph
 │   │   ├── relationships.ts   # in/out/cross-layer RelationshipLink derivation
 │   │   ├── reach.ts followDepth.ts   # whole-model Heimdall layered index + inspector "followed across layers" reach
+│   │   ├── coverage.ts useCoverage.ts  # pure: what the spec allows between layers vs what the model links (Coverage level)
 │   │   ├── trace.ts           # pure: an element's reach as a Trace (lanes per layer, Testing folded past 12), Model › Trace
 │   │   ├── changesetImpact.ts # changeset over the model → multi-origin reach subgraph + per-layer blast radius
 │   │   ├── modelOverlay.ts    # the model with a changeset applied (staged) or reverted (applied); netChanges is shared
@@ -438,6 +441,28 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   `tests/fixtures/c4-deployment-mapping.json` (`tests/helpers/deploymentMapped.ts`); E2E
   (`tests/e2e/deployment.spec.ts`) replays it through `page.route`, and its real-CLI tests skip with a reason
   when the server lacks the mapping (`deploymentMappingAvailable`).
+- **Architecture view: Coverage** (#718, heimdall-ui 0.19.1) — a fifth level of the Architecture view (`level=coverage`,
+  nav row "Coverage" under Deployment, `data-testid="nav-c4-coverage"`): which link types the spec allows between
+  layers and how many this model uses. The baseline is computed in the viewer, not by the dr CLI: `data/coverage.ts`
+  (`buildCoverage(spec, model, index)`) takes each `/api/spec` relationship schema as one allowed link type (source
+  type, predicate, destination type) and matches each model link by `"<src layer.type>|<tgt layer.type>|<link type>"`,
+  ends resolved through `buildModelIndex` (UUID or dotted id). A type is used when it has at least one link; a link
+  with no schema is off-spec and one whose ends don't resolve is counted apart, never dropped. Totals are
+  cross-layer only (the diagonal is context); a pair is `<source>:<target>` (`pairKey` / `parsePairKey`), its state
+  `none | gap | partial | full | off-spec`. `useCoverage()` is the hook (model + spec load states; no baseline when the
+  spec has no relationship schemas, and the page says so). `ui/CoverageCanvas.tsx` is the shell: page header, a
+  Heat map / Rules `SegmentedControl`, the level control, then the body. `CoverageHeatMap.tsx`: three `StatTile`s, a
+  Link types / Links metric control, and for Link types a viewer-drawn 13x13 grid of `used/allowed` cells (Heimdall's
+  `AdjacencyMatrix aggregate="layer"` carries counts only, no allowed baseline, so it cannot draw used/allowed or the
+  dashed "allowed, none modelled" cells); the Links metric uses `AdjacencyMatrix aggregate="layer"` with
+  `onLayerCellSelect`. `CoveragePair.tsx`: a pair's panel (chips, progress bar, reading, link-type list with link
+  counts, Open element matrix, Open rules for this pair) and `CoveragePairMatrix`, a Heimdall `AdjacencyMatrix` of the
+  pair's own elements. State: the pair is `uiStore.c4Scope`, plus `coverageTab` (`map | matrix | rules`) and
+  `coverageMetric` (`types | links`), none persisted; `showCoverage(pair, tab)` and `setCoverageMetric` navigate
+  (`navSeq`, so a history step), `restoreCoverage` is the router's. URL: `?level=coverage&scope=<pair>&tab=matrix|rules
+  &metric=links`; an unknown pair is dropped. **Rules tab slot (#719):** `RulesTab({ coverage, pair })` in
+  `CoverageCanvas.tsx` renders `data-testid="coverage-rules-slot"` with `data-pair`; the Rules work replaces its body
+  and reads `Coverage` / `LinkType.linkIds` from `data/coverage.ts`. DrBot's context names the open pair.
 - **Node page descriptions** (#593) — `PageView` shows the record's own `description` in a "Description"
   section above the stats and facts, as markdown via `ui/MarkdownText.tsx` (Heimdall `ChatMarkdownContent`:
   react-markdown, no raw HTML, `javascript:` links stripped; `.drv-markdown` sets it as 14px `--canvas-fg-2` page
@@ -869,7 +894,7 @@ npm run dev
 npm run build
 
 # Tests
-npm test            # Vitest: unit + integration + component (~1200 tests)
+npm test            # Vitest: unit + integration + component (~1380 tests)
 npm run test:watch  # Vitest watch
 npm run test:cov    # Vitest with coverage
 npm run test:types  # type-check the tests (tsconfig.test.json)

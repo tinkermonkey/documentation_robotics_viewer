@@ -32,6 +32,11 @@ import {
   type ChatPanelSize,
 } from './chatPanelLayout';
 
+/** The Coverage view's tabs (#718, #719): the layer-pair heat map, a pair's element matrix, the spec's rules. */
+export type CoverageTab = 'map' | 'matrix' | 'rules';
+/** What the Coverage heat map counts: link types (used of allowed) or the model's links. */
+export type CoverageMetric = 'types' | 'links';
+
 export type ViewKind = 'model' | 'spec' | 'changesets' | 'architecture';
 export type CanvasMode = 'graph' | 'page';
 export type PageFocus = 'layer' | 'node';
@@ -128,6 +133,11 @@ interface UiState {
    *  compared with (null: no comparison, the plain overlay). Not persisted (the
    *  URL's `?built=`). */
   c4BuiltId: string | null;
+  /** Architecture view, Coverage level (#718): the open tab. The layer pair it is about is `c4Scope`
+   *  (`pairKey`: `<source>:<target>`, null: none); `rules` is the Rules tab (#719). Not persisted (`?tab=`). */
+  coverageTab: CoverageTab;
+  /** Architecture view, Coverage level: what the heat map counts. Not persisted (`?metric=links`). */
+  coverageMetric: CoverageMetric;
   canvasDark: boolean;
   chatOpen: boolean;
   /** The floating DrBot panel's size (#597), persisted; see chatPanelLayout. */
@@ -298,6 +308,13 @@ interface UiState {
    *  the Changesets view's "Open in Architecture" opens view, diagram and
    *  overlay in one step. */
   showC4: (level: ArchitectureLevel, scope?: string | null, options?: { changesetId?: string | null; builtId?: string | null }) => void;
+  /** Open the Coverage view on a layer pair (`pairKey`, null: none) and tab: a deliberate navigation (pushes
+   *  history). The metric stays. */
+  showCoverage: (pair: string | null, tab?: CoverageTab) => void;
+  /** Change what the heat map counts: a navigation too (it is in the URL). */
+  setCoverageMetric: (metric: CoverageMetric) => void;
+  /** Restore the Coverage tab and metric from the URL: no history push. */
+  restoreCoverage: (tab: CoverageTab, metric: CoverageMetric) => void;
   /** Lay a changeset over the current C4 diagram (null: none). A deliberate
    *  navigation (pushes history); keeps the level, scope and selected box (a
    *  box that only the old overlay drew is for the canvas to let go of). The
@@ -408,6 +425,8 @@ export const useUiStore = create<UiState>()(
       c4SelectedId: null,
       c4ChangesetId: null,
       c4BuiltId: null,
+      coverageTab: 'map',
+      coverageMetric: 'types',
       // A first visit (nothing persisted yet) gets a light canvas and DrBot
       // closed, at any width (#596, #597). A later explicit choice via
       // toggleCanvasDark / toggleChat persists and overrides these.
@@ -671,11 +690,26 @@ export const useUiStore = create<UiState>()(
           c4Level,
           c4Scope: levelHasScope(c4Level) ? scope : null,
           c4SelectedId: null,
+          coverageTab: 'map',
           ...(options && options.changesetId !== undefined
             ? { c4ChangesetId: options.changesetId, c4BuiltId: options.changesetId ? (options.builtId ?? null) : null }
             : {}),
           expandedSections: onlySection('architecture'),
         })),
+      showCoverage: (pair, tab = 'map') =>
+        set((s) => ({
+          navSeq: s.navSeq + 1,
+          view: 'architecture',
+          c4Level: 'coverage',
+          c4Scope: pair,
+          c4SelectedId: null,
+          coverageTab: tab,
+          expandedSections: onlySection('architecture'),
+        })),
+      setCoverageMetric: (coverageMetric) =>
+        set((s) => (s.coverageMetric === coverageMetric ? {} : { coverageMetric, navSeq: s.navSeq + 1 })),
+      restoreCoverage: (coverageTab, coverageMetric) =>
+        set((s) => (s.coverageTab === coverageTab && s.coverageMetric === coverageMetric ? {} : { coverageTab, coverageMetric })),
       showC4Overlay: (c4ChangesetId, builtId = null) =>
         set((s) =>
           s.c4ChangesetId === c4ChangesetId && s.c4BuiltId === (c4ChangesetId ? builtId : null) && s.view === 'architecture'

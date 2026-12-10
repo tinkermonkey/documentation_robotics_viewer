@@ -42,6 +42,8 @@ export function resetUiStore(): void {
     c4Scope: null,
     c4SelectedId: null,
     c4ChangesetId: null,
+    coverageTab: 'map',
+    coverageMetric: 'types',
     canvasDark: false,
     chatOpen: false,
     chatPanelSize: { width: 440, height: 640 },

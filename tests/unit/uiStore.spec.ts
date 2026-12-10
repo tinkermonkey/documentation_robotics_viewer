@@ -1077,4 +1077,39 @@ describe('Trace (#648)', () => {
     useUiStore.getState().closeGroup('testing');
     expect(useUiStore.getState().graphMove).toBe(move);
   });
+
+  describe('Coverage (#718)', () => {
+    it('showCoverage opens the level on a pair and tab as a navigation, and showC4 returns to the plain heat map', () => {
+      const before = useUiStore.getState().navSeq;
+      useUiStore.getState().showCoverage('testing:application', 'matrix');
+      expect(useUiStore.getState()).toMatchObject({
+        view: 'architecture',
+        c4Level: 'coverage',
+        c4Scope: 'testing:application',
+        coverageTab: 'matrix',
+        navSeq: before + 1,
+      });
+      useUiStore.getState().showC4('coverage');
+      expect(useUiStore.getState()).toMatchObject({ c4Scope: null, coverageTab: 'map' });
+      useUiStore.getState().showC4('container');
+      expect(useUiStore.getState()).toMatchObject({ c4Level: 'container', c4Scope: null });
+    });
+
+    it('the metric is a navigation, the same one again is nothing, and a restore pushes none', () => {
+      const before = useUiStore.getState().navSeq;
+      useUiStore.getState().setCoverageMetric('links');
+      expect(useUiStore.getState()).toMatchObject({ coverageMetric: 'links', navSeq: before + 1 });
+      useUiStore.getState().setCoverageMetric('links');
+      expect(useUiStore.getState().navSeq).toBe(before + 1);
+      useUiStore.getState().restoreCoverage('rules', 'types');
+      expect(useUiStore.getState()).toMatchObject({ coverageTab: 'rules', coverageMetric: 'types', navSeq: before + 1 });
+    });
+
+    it('is not persisted', () => {
+      useUiStore.getState().showCoverage('testing:application', 'rules');
+      useUiStore.getState().setCoverageMetric('links');
+      const stored = JSON.parse(localStorage.getItem(PERSIST_KEY) ?? '{}');
+      expect(JSON.stringify(stored)).not.toMatch(/coverage/i);
+    });
+  });
 });

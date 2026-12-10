@@ -33,7 +33,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button, DetailDrawer, PageHeader } from '@tinkermonkey/heimdall-ui';
 import { ArchitectureLevelControl } from './ArchitectureLevelControl';
 import { DeploymentCanvas } from './DeploymentCanvas';
-import type { ArchitectureLevel } from '../data/c4/c4Level';
+import { c4LevelOf, type ArchitectureLevel } from '../data/c4/c4Level';
+import { CoverageCanvas } from './CoverageCanvas';
 import { useUiStore } from './uiStore';
 import { layerLabel } from './domain';
 import { useChatAnchor } from './chatAnchor';
@@ -490,16 +491,17 @@ function C4Details({
   );
 }
 
-/** The Architecture view: the C4 diagrams, or (its Deployment level) the Deployment diagram. */
+/** The Architecture view: the C4 diagrams, or (its Deployment level) the Deployment diagram, or Coverage. */
 export function ArchitectureCanvas() {
   const level = useUiStore((s) => s.c4Level);
+  if (level === 'coverage') return <CoverageCanvas />;
   return level === 'deployment' ? <DeploymentCanvas /> : <C4Canvas />;
 }
 
 function C4Canvas() {
   const storeLevel = useUiStore((s) => s.c4Level);
-  // The Deployment level is drawn by DeploymentCanvas; this one only ever holds a C4 level.
-  const c4Level: C4Level = storeLevel === 'deployment' ? 'context' : storeLevel;
+  // The Deployment and Coverage levels are drawn by their own canvases; this one only ever holds a C4 level.
+  const c4Level: C4Level = c4LevelOf(storeLevel);
   const c4Scope = useUiStore((s) => s.c4Scope);
   const c4SelectedId = useUiStore((s) => s.c4SelectedId);
   const c4ChangesetId = useUiStore((s) => s.c4ChangesetId);
