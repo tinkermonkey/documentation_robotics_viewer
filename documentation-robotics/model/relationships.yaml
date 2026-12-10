@@ -1835,6 +1835,18 @@
   layer: application
   targetLayer: ux
   category: structural
+- source: application.applicationservice.link-coverage
+  target: product.feature.coverage-view
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.link-coverage
+  target: ux.subview.coverage-canvas
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
 - source: application.applicationservice.load-state
   target: ux.view.model-view
   predicate: serves
@@ -4455,6 +4467,21 @@
   category: structural
 - source: product.feature.consistent-error-states
   target: product.persona.architecture-reviewer
+  predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.coverage-view
+  target: product.softwarecapability.model-visualization
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.coverage-view
+  target: product.persona.architecture-reviewer
+  predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.coverage-view
+  target: product.persona.model-author
   predicate: serves
   layer: product
   category: structural
@@ -14644,6 +14671,21 @@
   layer: ux
   category: structural
 - source: ux.view.architecture-view
+  target: ux.subview.coverage-canvas
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.architecture-view
+  target: ux.subview.coverage-heat-map
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.architecture-view
+  target: ux.subview.coverage-pair-panel
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.architecture-view
   target: ux.subview.deployment-canvas
   predicate: composes
   layer: ux
@@ -14680,6 +14722,12 @@
   category: structural
 - source: ux.view.architecture-view
   target: product.feature.c4-plan-vs-as-built
+  predicate: realizes
+  layer: ux
+  targetLayer: product
+  category: structural
+- source: ux.view.architecture-view
+  target: product.feature.coverage-view
   predicate: realizes
   layer: ux
   targetLayer: product

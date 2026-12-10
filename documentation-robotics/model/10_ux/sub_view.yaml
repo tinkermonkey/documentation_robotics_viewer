@@ -358,3 +358,54 @@ ux.subview.trace-view:
     created_at: 2026-12-10T13:33:18.759Z
     updated_at: 2026-12-10T13:33:18.759Z
     version: 1
+ux.subview.coverage-canvas:
+  id: 57952b05-ea38-4839-88a2-1dc924b792df
+  path: ux.subview.coverage-canvas
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Coverage Canvas
+  description: "The Coverage level's shell: page header, Heat map / Rules tabs (the Rules tab is a slot for a pair's rules), the level control and the loading, error and no-baseline states."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/CoverageCanvas.tsx
+        symbol: CoverageCanvas
+  metadata:
+    created_at: 2026-12-10T15:56:45.609Z
+    updated_at: 2026-12-10T15:56:45.609Z
+    version: 1
+ux.subview.coverage-heat-map:
+  id: b6e51138-49c2-4706-9521-3200a1545265
+  path: ux.subview.coverage-heat-map
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Coverage Heat Map
+  description: Three totals, a Link types / Links metric control and the layer-pair grid (used/allowed per cell; Heimdall's AdjacencyMatrix for the Links metric), with a legend.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/CoverageHeatMap.tsx
+        symbol: CoverageHeatMap
+  metadata:
+    created_at: 2026-12-10T15:56:45.609Z
+    updated_at: 2026-12-10T15:56:45.609Z
+    version: 1
+ux.subview.coverage-pair-panel:
+  id: d4821a4e-bb5c-4e55-8c34-51b9a606cfb7
+  path: ux.subview.coverage-pair-panel
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Coverage Pair Panel
+  description: "One layer pair: link-type and link chips, a progress bar, a reading, the allowed link types with their link counts, Open element matrix and Open rules for this pair; and the element matrix of the pair's two layers."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/CoveragePair.tsx
+        symbol: CoveragePairPanel
+  metadata:
+    created_at: 2026-12-10T15:56:45.609Z
+    updated_at: 2026-12-10T15:56:45.609Z
+    version: 1
