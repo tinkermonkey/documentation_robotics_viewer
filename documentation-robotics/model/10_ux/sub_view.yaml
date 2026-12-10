@@ -365,7 +365,7 @@ ux.subview.coverage-canvas:
   type: subview
   layer_id: ux
   name: Coverage Canvas
-  description: "The Coverage level's shell: page header, Heat map / Rules tabs (the Rules tab is a slot for a pair's rules), the level control and the loading, error and no-baseline states."
+  description: "The Coverage level's shell: page header, Heat map / Rules tabs (the Rules tab renders Coverage Rules), the level control and the loading, error and no-baseline states."
   source_reference:
     provenance: extracted
     locations:
@@ -408,4 +408,21 @@ ux.subview.coverage-pair-panel:
   metadata:
     created_at: 2026-12-10T15:56:45.609Z
     updated_at: 2026-12-10T15:56:45.609Z
+    version: 1
+ux.subview.coverage-rules:
+  id: 05672a29-6258-4009-8f1f-2beb8354f8d5
+  path: ux.subview.coverage-rules
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Coverage Rules
+  description: "The Coverage view's Rules tab: the spec's relationship rules (link types) by layer pair, each with whether the model uses it and, opened, its model links; a Modelled / Not modelled filter and a text filter; the model's links the spec has no rule for."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/CoverageRules.tsx
+        symbol: CoverageRules
+  metadata:
+    created_at: 2026-12-10T18:36:11.326Z
+    updated_at: 2026-12-10T18:36:11.326Z
     version: 1

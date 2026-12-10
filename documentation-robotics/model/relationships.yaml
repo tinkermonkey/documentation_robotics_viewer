@@ -1847,6 +1847,12 @@
   layer: application
   targetLayer: ux
   category: structural
+- source: application.applicationservice.link-coverage
+  target: ux.subview.coverage-rules
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
 - source: application.applicationservice.load-state
   target: ux.view.model-view
   predicate: serves
@@ -14682,6 +14688,11 @@
   category: structural
 - source: ux.view.architecture-view
   target: ux.subview.coverage-pair-panel
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.architecture-view
+  target: ux.subview.coverage-rules
   predicate: composes
   layer: ux
   category: structural
