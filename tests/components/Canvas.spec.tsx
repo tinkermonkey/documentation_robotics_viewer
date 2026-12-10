@@ -26,6 +26,8 @@ import { renderWithProviders } from '../helpers/renderWithProviders';
  *  positions aren't asserted here). Still renders the real component
  *  underneath, so every other test in this file is unaffected. */
 let lastGraphCanvasProps: GraphCanvasProps | undefined;
+/** The same for the Trace's Stack (#716): the layered graph it was given. */
+let lastLayerStackGraph: { select: (id: string | null) => void } | undefined;
 
 vi.mock('@tinkermonkey/heimdall-ui', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@tinkermonkey/heimdall-ui')>();
@@ -34,6 +36,10 @@ vi.mock('@tinkermonkey/heimdall-ui', async (importOriginal) => {
     GraphCanvas: (props: GraphCanvasProps) => {
       lastGraphCanvasProps = props;
       return <actual.GraphCanvas {...props} />;
+    },
+    LayerStack: (props: React.ComponentProps<typeof actual.LayerStack>) => {
+      lastLayerStackGraph = props.graph as unknown as typeof lastLayerStackGraph;
+      return <actual.LayerStack {...props} />;
     },
   };
 });
@@ -1122,7 +1128,7 @@ const MODEL_LOADING_UUID = 'a138ca69-d437-4841-b96f-5fb5dd703380';
 
 describe('Canvas — Model view, Trace (#648)', () => {
   beforeEach(() => {
-    useUiStore.setState({ modelView: 'graph', traceId: null, inspectorFollow: 1, openGroups: [] });
+    useUiStore.setState({ modelView: 'graph', traceId: null, traceMode: 'lanes', inspectorFollow: 1, openGroups: [] });
   });
 
   it('offers Trace once an element is selected, and opens the lanes of its trace across layers', async () => {
@@ -1185,6 +1191,35 @@ describe('Canvas — Model view, Trace (#648)', () => {
     expect(useUiStore.getState().graphMove).toMatchObject({ kind: 'select', target: MODEL_LOADING_UUID });
     // Still the same trace.
     expect(screen.getByTestId('trace-title')).toHaveTextContent('Data Loader');
+  });
+
+  it('Stack draws the same trace as the 3D layer stack; a click on an element selects it and keeps the trace (#716)', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Canvas />);
+    useUiStore.getState().setView('model');
+    useUiStore.getState().openTrace(DATA_LOADER_UUID, 'application');
+    await screen.findByTestId('trace-view');
+    const summary = screen.getByTestId('trace-summary').textContent;
+    expect(screen.getByTestId('trace-mode-control')).toBeInTheDocument();
+    expect(within(screen.getByTestId('trace-mode-control')).getByRole('radio', { name: 'Lanes' })).toBeChecked();
+
+    await user.click(within(screen.getByTestId('trace-mode-control')).getByRole('radio', { name: 'Stack' }));
+    expect(useUiStore.getState().traceMode).toBe('stack');
+    expect(await screen.findByTestId('trace-stack')).toBeInTheDocument();
+    expect(screen.queryByTestId('trace-lanes')).not.toBeInTheDocument();
+    expect(screen.getByTestId('trace-summary')).toHaveTextContent(summary!);
+    expect(screen.getByTestId('trace-stack')).toHaveAttribute('aria-label', expect.stringMatching(/^Trace of Data Loader: /));
+
+    act(() => lastLayerStackGraph!.select(MODEL_LOADING_UUID));
+    expect(useUiStore.getState()).toMatchObject({ traceId: DATA_LOADER_UUID, selectedId: MODEL_LOADING_UUID, layerId: 'business' });
+
+    // Nothing (the background) deselects, like the lanes' background does.
+    act(() => lastLayerStackGraph!.select(null));
+    expect(useUiStore.getState()).toMatchObject({ traceId: DATA_LOADER_UUID, selectedId: null });
+
+    await user.click(within(screen.getByTestId('trace-mode-control')).getByRole('radio', { name: 'Lanes' }));
+    expect(await screen.findByTestId('trace-lanes')).toBeInTheDocument();
+    expect(screen.queryByTestId('trace-stack')).not.toBeInTheDocument();
   });
 
   it('choosing another View leaves the trace', async () => {

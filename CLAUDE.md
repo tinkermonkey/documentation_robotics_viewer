@@ -735,8 +735,7 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   expanded })` runs `computeReach` and returns nodes, one edge per predicate (`category` structural / relational),
   per-layer lanes and the fold: Testing (`TRACE_FOLD_LAYERS`) folds into one `fold:testing` node ("N tests") once it
   holds more than `TRACE_FOLD_THRESHOLD` (12). `ui/TraceView.tsx` draws it with `GraphCanvas layout="layer-lanes"`
-  and its own bar: "Trace of <name>", "N elements in M layers", per-layer count chips, a Mode control (Lanes only:
-  the Stack slot, #716) and the shared Follow control (`inspectorFollow`), and a "Fold testing" toggle. The fold is
+  and its own bar: "Trace of <name>", "N elements in M layers", per-layer count chips, a Mode control (Lanes · Stack, #716) and the shared Follow control (`inspectorFollow`), and a "Fold testing" toggle. The fold is
   `uiStore.openGroups` membership only (`'testing'` in it = unfolded; the toggle and a click on the fold node call
   `openGroup` / `closeGroup`), so it is a graph move (`expand`), is in `?open=`, and Back replays it. Actions:
   `openTrace(id, layerId)` (a destination: bumps `navSeq`; clears `openGroups` unless it is the same trace),
@@ -746,6 +745,14 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   UUID, layer and node filled from the element; one the model lacks is dropped by replace) and `useDefaultSelection`
   leaves a deep link alone. Viewport: `traceCanvasKey` (`trace:<id>:<follow>`) is the `?vp=` scope,
   `traceLanesKey` adds the fold to the canvas's React key.
+  **Stack** (#716, a second tier): the Mode control's Stack draws the SAME `useLayeredGraph` (origin, Follow depth,
+  fold) as heimdall-ui's `LayerStack`, the 3D layer stack (`data-testid="trace-stack"`), instead of the lanes' `GraphCanvas`.
+  `uiStore.traceMode` (`'lanes' | 'stack'`, not persisted) is the URL's `?tab=stack` (absent: Lanes; read and written
+  only while a trace is open, `restoreTraceMode` is the router's). `setTraceMode` is a destination (bumps `navSeq`, like
+  the Coverage metric), so Back leaves the Stack. A click on a stack node comes through `useLayeredGraph`'s `onSelect`
+  (set only in Stack mode, so the lanes' own `onNodeSelect` never double-reports); a click on nothing is the
+  background click. The Stack's camera is the scene's own, so it has no `?vp=`: `traceCanvasKey` takes the mode
+  (`trace:<id>:<follow>:stack`) and a lanes viewport never applies to it. The scene keeps clear of the Inspector drawer.
 - **Annotations** — REST CRUD + replies in the inspector for Model elements. `useLiveAnnotationUpdates`
   (`data/useAnnotations.ts`, mounted in `AppShell`) refetches on the server's `annotation.added` (that
   element's list), `annotation.updated` / `annotation.deleted` (the whole `['annotations']` prefix — they carry

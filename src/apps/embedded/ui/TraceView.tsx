@@ -12,8 +12,13 @@
  * A lane that holds more than `TRACE_FOLD_THRESHOLD` elements and is Testing
  * is folded into one node ("47 tests"); clicking it, or the Fold testing
  * toggle, opens it. The opened lane is `uiStore.openGroups` / `?open=`, so
- * Back closes it again (#619). Lanes ⇄ Stack is a slot the toolbar keeps for
- * the Stack mode (#716); only Lanes is built.
+ * Back closes it again (#619).
+ *
+ * Mode (#716): Lanes (the default) or Stack, the same trace as Heimdall's 3D
+ * layer stack, a second tier for exploring it. Both draw one `useLayeredGraph`
+ * (same origin, Follow depth, fold and selection rules); `uiStore.traceMode`
+ * (the URL's `?tab=stack`) is a destination, so Back leaves the Stack. The
+ * Stack's camera is the scene's own: it has no `?vp=` (the canvas key says so).
  *
  * Selection is the Canvas's: the Inspector drawer shows it. The toolbar sits
  * bottom-left, clear of the drawer, and Fullscreen takes the Canvas's graph
@@ -23,13 +28,14 @@
 import { useMemo, type RefObject } from 'react';
 import {
   GraphCanvas,
+  LayerStack,
   SegmentedControl,
   followOptionLabel,
   useLayeredGraph,
   type LayeredIndex,
 } from '@tinkermonkey/heimdall-ui';
 import { layerColor, layerLabel } from './domain';
-import { useUiStore } from './uiStore';
+import { useUiStore, type TraceMode } from './uiStore';
 import { traceCanvasKey, traceLanesKey } from './graphViewport';
 import { useViewportHistory } from './useViewportHistory';
 import { IMPACT_LAYERING } from '../data/changesetImpact';
@@ -38,8 +44,10 @@ import { foldLayerOf, traceOf, traceSummary } from '../data/trace';
 
 const FOLLOW_OPTIONS = FOLLOW_DEPTHS.map((d) => ({ value: d, label: followOptionLabel(d) }));
 
-/** The Trace's lane mode. Stack (#716) will add its own option here. */
-const TRACE_MODES = [{ value: 'lanes', label: 'Lanes' }];
+const TRACE_MODES: { value: TraceMode; label: string }[] = [
+  { value: 'lanes', label: 'Lanes' },
+  { value: 'stack', label: 'Stack' },
+];
 
 export interface TraceViewProps {
   /** The whole-model layered index (`data/reach.ts`). */
@@ -70,7 +78,9 @@ export function TraceView({
   const openGroups = useUiStore((s) => s.openGroups);
   const openGroup = useUiStore((s) => s.openGroup);
   const closeGroup = useUiStore((s) => s.closeGroup);
-  const canvasKey = traceCanvasKey({ traceId, inspectorFollow: follow });
+  const mode = useUiStore((s) => s.traceMode);
+  const setMode = useUiStore((s) => s.setTraceMode);
+  const canvasKey = traceCanvasKey({ traceId, inspectorFollow: follow, traceMode: mode });
   const viewportProps = useViewportHistory(canvasKey);
   const expanded = useMemo<ReadonlySet<string>>(() => new Set(openGroups), [openGroups]);
 
@@ -78,6 +88,16 @@ export function TraceView({
   const selectedInGraph = trace && selectedId && trace.hopOf.has(selectedId) && trace.nodes.some((n) => n.id === selectedId)
     ? selectedId
     : null;
+
+  const selectNode = (id: string) => {
+    const foldLayer = foldLayerOf(id);
+    if (foldLayer) {
+      openGroup(foldLayer);
+      return;
+    }
+    const node = trace?.nodes.find((n) => n.id === id);
+    if (node) onSelect(id, node.domainColor ?? '');
+  };
 
   const graph = useLayeredGraph({
     nodes: trace?.nodes ?? [],
@@ -88,6 +108,9 @@ export function TraceView({
     selectedIds: trace ? [trace.originId] : [],
     follow,
     onFollowChange: (f) => setFollow(Math.max(0, Math.min(2, f)) as FollowDepth),
+    // The Stack reports a click only here (the lanes' GraphCanvas has `onNodeSelect`): null is the
+    // background (or the origin clicked again), which deselects like the lanes' background does.
+    onSelect: mode === 'stack' ? (id) => (id ? selectNode(id) : onBackgroundClick()) : undefined,
   });
 
   if (!trace) {
@@ -109,15 +132,6 @@ export function TraceView({
       if (lane.folded) openGroup(lane.layerId);
       else closeGroup(lane.layerId);
     }
-  };
-  const onNode = (id: string) => {
-    const foldLayer = foldLayerOf(id);
-    if (foldLayer) {
-      openGroup(foldLayer);
-      return;
-    }
-    const node = trace.nodes.find((n) => n.id === id);
-    if (node) onSelect(id, node.domainColor ?? '');
   };
   const originLabel = origin?.label ?? traceId;
   const name = `Trace of ${originLabel}: ${traceSummary(trace)}`;
@@ -148,8 +162,8 @@ export function TraceView({
           <div className="drv-impact__ctl">
             <span className="drv-impact__eyebrow" aria-hidden="true">Mode</span>
             <SegmentedControl
-              value="lanes"
-              onChange={() => undefined}
+              value={mode}
+              onChange={(v) => setMode(v as TraceMode)}
               options={TRACE_MODES}
               aria-label="Trace mode"
               data-testid="trace-mode-control"
@@ -178,26 +192,40 @@ export function TraceView({
           )}
         </div>
       </div>
-      <GraphCanvas
-        // Refit when the lanes' extent changes (another element, depth or fold).
-        key={traceLanesKey(canvasKey, folded)}
-        layout="layer-lanes"
-        layeredGraph={graph}
-        laneOptions={{ intraLinks: 'bundled', skipLayerRouting: 'gutter', nodeLabels: 'all' }}
-        selectedNodeId={selectedInGraph ?? undefined}
-        centerOnSelect={centerOnSelect}
-        onNodeSelect={onNode}
-        onBackgroundClick={onBackgroundClick}
-        {...viewportProps}
-        fullscreenContainerRef={fullscreenContainerRef}
-        toolbarPosition="bottom-left"
-        fitView
-        fitPadding={40}
-        className="drv-trace-lanes"
-        style={{ flex: 1, minHeight: 0 }}
-        aria-label={name}
-        data-testid="trace-lanes"
-      />
+      {mode === 'stack' ? (
+        <div className="drv-trace-stack" style={{ flex: 1, minHeight: 0, position: 'relative' }}>
+          <LayerStack
+            key={traceLanesKey(canvasKey, folded)}
+            graph={graph}
+            nodeLabels="reached"
+            // The Inspector drawer floats over the right edge: keep the scene clear of it, as the lanes' fit does.
+            style={{ position: 'absolute', inset: 0, right: drawerOpen ? drawerWidth + 16 : 0 }}
+            aria-label={name}
+            data-testid="trace-stack"
+          />
+        </div>
+      ) : (
+        <GraphCanvas
+          // Refit when the lanes' extent changes (another element, depth or fold).
+          key={traceLanesKey(canvasKey, folded)}
+          layout="layer-lanes"
+          layeredGraph={graph}
+          laneOptions={{ intraLinks: 'bundled', skipLayerRouting: 'gutter', nodeLabels: 'all' }}
+          selectedNodeId={selectedInGraph ?? undefined}
+          centerOnSelect={centerOnSelect}
+          onNodeSelect={selectNode}
+          onBackgroundClick={onBackgroundClick}
+          {...viewportProps}
+          fullscreenContainerRef={fullscreenContainerRef}
+          toolbarPosition="bottom-left"
+          fitView
+          fitPadding={40}
+          className="drv-trace-lanes"
+          style={{ flex: 1, minHeight: 0 }}
+          aria-label={name}
+          data-testid="trace-lanes"
+        />
+      )}
     </div>
   );
 }

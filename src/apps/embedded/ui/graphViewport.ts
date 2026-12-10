@@ -50,8 +50,9 @@ export function graphCanvasKey(s: GraphCanvasKeyInput): string {
  *  follow depth (the persisted preference). Folding the Testing lane is not
  *  part of it: it changes the lanes' extent, not what a viewport means, and is
  *  in the URL's `?open=`. */
-export function traceCanvasKey(s: { traceId: string; inspectorFollow: number }): string {
-  return `trace:${s.traceId}:${s.inspectorFollow}`;
+export function traceCanvasKey(s: { traceId: string; inspectorFollow: number; traceMode?: 'lanes' | 'stack' }): string {
+  // The Stack has no viewport of its own (its camera is the scene's), so it is its own canvas: a `?vp=` of the lanes never applies to it.
+  return `trace:${s.traceId}:${s.inspectorFollow}${s.traceMode === 'stack' ? ':stack' : ''}`;
 }
 
 /** The Trace lanes' React key: the canvas key plus whether Testing is folded,
@@ -90,6 +91,7 @@ export function c4CanvasKey(s: {
 
 export interface LiveCanvasKeyInput extends GraphCanvasKeyInput {
   traceId?: string | null;
+  traceMode?: 'lanes' | 'stack';
   changesetId: string | null;
   changesetTab: 'changes' | 'impact';
   impactFocus: string | null;
@@ -105,7 +107,7 @@ export interface LiveCanvasKeyInput extends GraphCanvasKeyInput {
  *  it was), the Model's Trace lanes, the Impact lanes, or the C4 diagram. Null where no canvas is shown
  *  (the changeset inbox, the Review tab). */
 export function liveCanvasKey(s: LiveCanvasKeyInput): string | null {
-  if (s.view === 'model' && s.traceId) return traceCanvasKey({ traceId: s.traceId, inspectorFollow: s.inspectorFollow });
+  if (s.view === 'model' && s.traceId) return traceCanvasKey({ traceId: s.traceId, inspectorFollow: s.inspectorFollow, traceMode: s.traceMode });
   if (s.view === 'model' || s.view === 'spec') return graphCanvasKey(s);
   if (s.view === 'changesets') return s.changesetId && s.changesetTab === 'impact' ? impactCanvasKey(s) : null;
   return c4CanvasKey(s);
