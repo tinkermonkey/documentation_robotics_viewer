@@ -101,6 +101,11 @@ interface UiState {
    *  (`group:<layer>|<type>`, by `<layer>|<type>`). Sorted, no duplicates.
    *  Cleared when the layer, changeset or view changes. The URL's `?open=`. */
   openGroups: string[];
+  /** Model view: the element whose trace across layers the canvas draws as
+   *  lanes (#648), a model element's UUID; null: the View control's own choice.
+   *  Not persisted: the URL's `?trace=`. Cleared by anything that leaves it: a
+   *  View choice, another layer, view or element opened from outside the trace. */
+  traceId: string | null;
   /** The last deliberate move in a graph (#619): a selection, focus, expand,
    *  recentre, dwell or fit, written in the same store write as the state it
    *  changes. The router reads a new one (by `seq`) to decide push / replace /
@@ -269,6 +274,15 @@ interface UiState {
   openGroup: (id: string) => void;
   /** Set the opened lanes / groups without a move (the URL, a reset). */
   restoreOpenGroups: (ids: readonly string[]) => void;
+  /** Close an opened lane or group again (`openGroup`'s undo): a graph move of its own. */
+  closeGroup: (id: string) => void;
+  /** Open the trace of an element in the Model view (#648): a destination (it
+   *  pushes a history entry) that keeps the element selected. */
+  openTrace: (elementId: string, layerId: string) => void;
+  /** A click on an element inside the trace: selects it (and its layer), the trace stays. */
+  selectTraceNode: (elementId: string, layerId: string) => void;
+  /** Back / Forward and deep links: the URL's `?trace=`. A write of no move. */
+  restoreTrace: (traceId: string | null) => void;
   /** Restore the Changesets view from the URL in one write, without a move:
    *  the open changeset, tab, reviewed change, Impact focus and open groups. */
   restoreChangeset: (state: {
@@ -419,12 +433,15 @@ export const useUiStore = create<UiState>()(
       nodeDisplay: 'card',
       showInterLayerNodes: true,
       modelView: 'graph',
+      traceId: null,
       inspectorFollow: 1,
 
       // A view change opens that view's section alone (the nav is an
       // accordion: opening a section collapses its siblings, #560).
       setView: (view) =>
-        set((s) => (s.view === view ? { view } : { view, expandedSections: onlySection(view), openGroups: [] })),
+        set((s) =>
+          s.view === view ? { view } : { view, expandedSections: onlySection(view), openGroups: [], traceId: null },
+        ),
 
       selectLayer: (layerId) =>
         set((s) => {
@@ -439,6 +456,8 @@ export const useUiStore = create<UiState>()(
             expandedSections: onlySection(s.view),
             expandedLayers,
             ...(s.layerId !== layerId ? { openGroups: [] } : {}),
+            // Another layer from the nav tree leaves the trace behind.
+            traceId: null,
           };
         }),
 
@@ -494,6 +513,7 @@ export const useUiStore = create<UiState>()(
             : new Set(s.expandedLayers).add(layerKey('model', layerId));
           return {
             navSeq: s.navSeq + 1,
+            traceId: null,
             view: 'model',
             layerId,
             selectedId: elementId,
@@ -503,7 +523,7 @@ export const useUiStore = create<UiState>()(
             expandedSections: onlySection('model'),
             expandedLayers,
             // Opened groups belong to one view's graph: Impact's `layer|type` ids mean nothing in Model.
-            ...(sameLayer && s.view === 'model' ? {} : { openGroups: [] }),
+            ...(sameLayer && s.view === 'model' && !s.traceId ? {} : { openGroups: [] }),
           };
         }),
 
@@ -515,6 +535,7 @@ export const useUiStore = create<UiState>()(
             : new Set(s.expandedLayers).add(layerKey('model', layerId));
           return {
             navSeq: s.navSeq + 1,
+            traceId: null,
             view: 'model',
             mode: 'graph',
             layerId,
@@ -525,7 +546,7 @@ export const useUiStore = create<UiState>()(
             expandedSections: onlySection('model'),
             expandedLayers,
             // Opened groups belong to one view's graph: Impact's `layer|type` ids mean nothing in Model.
-            ...(sameLayer && s.view === 'model' ? {} : { openGroups: [] }),
+            ...(sameLayer && s.view === 'model' && !s.traceId ? {} : { openGroups: [] }),
           };
         }),
 
@@ -537,6 +558,7 @@ export const useUiStore = create<UiState>()(
             : new Set(s.expandedLayers).add(layerKey('spec', layerId));
           return {
             navSeq: s.navSeq + 1,
+            traceId: null,
             view: 'spec',
             layerId,
             selectedId: specNodeId,
@@ -611,6 +633,36 @@ export const useUiStore = create<UiState>()(
             : { openGroups: normalizeGroups([...s.openGroups, id]), graphMove: nextMove(s, 'expand', id) },
         ),
       restoreOpenGroups: (ids) => set({ openGroups: normalizeGroups(ids) }),
+      closeGroup: (id) =>
+        set((s) =>
+          s.openGroups.includes(id)
+            ? { openGroups: s.openGroups.filter((g) => g !== id), graphMove: nextMove(s, 'expand', `close:${id}`) }
+            : {},
+        ),
+      openTrace: (elementId, layerId) =>
+        set((s) => ({
+          navSeq: s.navSeq + 1,
+          view: 'model',
+          mode: 'graph',
+          traceId: elementId,
+          layerId,
+          selectedId: elementId,
+          selectedEdgeId: null,
+          highlightedEdgeId: null,
+          focus: 'node',
+          openGroups: s.traceId === elementId ? s.openGroups : [],
+        })),
+      selectTraceNode: (elementId, layerId) =>
+        set((s) => ({
+          layerId,
+          selectedId: elementId,
+          selectedEdgeId: null,
+          highlightedEdgeId: null,
+          focus: 'node',
+          expandedLayers: new Set(s.expandedLayers).add(layerKey('model', layerId)),
+          graphMove: nextMove(s, 'select', elementId),
+        })),
+      restoreTrace: (traceId) => set((s) => (s.traceId === traceId ? {} : { traceId })),
 
       showC4: (c4Level, scope = null, options) =>
         set((s) => ({
@@ -729,6 +781,7 @@ export const useUiStore = create<UiState>()(
             expandedSections: onlySection(sectionId),
             expandedLayers,
             ...(s.layerId !== layerId || s.view !== sectionId ? { openGroups: [] } : {}),
+            traceId: null,
           };
         }),
 
@@ -747,7 +800,12 @@ export const useUiStore = create<UiState>()(
       toggleShowInterLayerNodes: () =>
         set((s) => ({ showInterLayerNodes: !s.showInterLayerNodes })),
 
-      setModelView: (modelView) => set((s) => (s.modelView === modelView ? {} : { modelView, openGroups: [] })),
+      setModelView: (modelView) =>
+        set((s) => {
+          // Choosing a View leaves the trace (and what was opened in it) behind, whichever it is.
+          if (s.modelView === modelView && !s.traceId) return {};
+          return { modelView, openGroups: [], traceId: null };
+        }),
 
       setInspectorFollow: (inspectorFollow) => set({ inspectorFollow }),
 

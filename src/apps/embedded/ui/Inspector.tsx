@@ -109,6 +109,8 @@ export function Inspector() {
   const clearEdgeSelection = useUiStore((s) => s.clearEdgeSelection);
   const inspectorFollow = useUiStore((s) => s.inspectorFollow);
   const setInspectorFollow = useUiStore((s) => s.setInspectorFollow);
+  const traceId = useUiStore((s) => s.traceId);
+  const openTrace = useUiStore((s) => s.openTrace);
 
   const { derived: model, isSuccess: modelLoaded } = useModel();
   const { raw: specRaw } = useSpec();
@@ -261,6 +263,12 @@ export function Inspector() {
                   follow={inspectorFollow}
                   onFollowChange={setInspectorFollow}
                   onNodeSelect={handleSelect}
+                  // The element already traced in the lanes has nothing more to open.
+                  onOpenTrace={
+                    modelNode && modelNode.id !== traceId
+                      ? () => openTrace(modelNode.id, modelNode.layer_id)
+                      : undefined
+                  }
                 />
               )}
             </div>

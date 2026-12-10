@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Trace view** (#648): the Model view's View control gains Trace, and the Inspector's "Followed across layers" gains "Open trace in Lanes". A trace draws what an element reaches as lanes, one per layer, at the Follow depth you chose. The Testing lane folds into one node once it holds more than 12 elements; "Fold testing" or the node opens it. Opening a trace, picking a node in it, folding and unfolding are history steps, and `?trace=` (a UUID or dotted id), `?open=` and `?vp=` carry it in a link. A Mode control holds the place for a Stack mode (#716).
+
 ### Changed
 - **The viewer's own DR model on spec 0.21.0**: the Embedded App Bundle artifact now `realizes` the Embedded Architecture Viewer UX application, the link left out in #703 until the spec had it. No source code changed.
 

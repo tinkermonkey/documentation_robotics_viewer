@@ -1067,6 +1067,7 @@ describe('Canvas — Model view by type (#594)', () => {
       'Graph',
       'Lanes by type',
       'Hive by type',
+      'Trace',
     ]);
     expect(within(control).getByRole('radio', { name: 'Graph' })).toBeChecked();
 
@@ -1112,5 +1113,105 @@ describe('Canvas — Model view by type (#594)', () => {
     expect(await screen.findByTestId('graph-layout-control')).toBeInTheDocument();
     expect(screen.queryByTestId('model-view-control')).not.toBeInTheDocument();
     expect(screen.queryByTestId('type-lanes-view')).not.toBeInTheDocument();
+  });
+});
+
+// Application "Data Loader" serves business "Model Loading and Rendering" (the model fixture).
+const DATA_LOADER_UUID = 'a5342d6f-daf4-4a6e-a98b-7fada2561798';
+const MODEL_LOADING_UUID = 'a138ca69-d437-4841-b96f-5fb5dd703380';
+
+describe('Canvas — Model view, Trace (#648)', () => {
+  beforeEach(() => {
+    useUiStore.setState({ modelView: 'graph', traceId: null, inspectorFollow: 1, openGroups: [] });
+  });
+
+  it('offers Trace once an element is selected, and opens the lanes of its trace across layers', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Canvas />);
+    useUiStore.getState().setView('model');
+    useUiStore.getState().selectLayer('application');
+    const control = await screen.findByTestId('model-view-control');
+    // A trace is of an element: nothing selected, nothing to trace.
+    expect(within(control).getByRole('radio', { name: 'Trace' })).toBeDisabled();
+
+    act(() => useUiStore.getState().selectNode(DATA_LOADER_UUID));
+    const trace = within(screen.getByTestId('model-view-control')).getByRole('radio', { name: 'Trace' });
+    expect(trace).toBeEnabled();
+    await user.click(trace);
+
+    expect(useUiStore.getState()).toMatchObject({ traceId: DATA_LOADER_UUID, selectedId: DATA_LOADER_UUID, layerId: 'application' });
+    expect(await screen.findByTestId('trace-view')).toBeInTheDocument();
+    expect(screen.getByTestId('trace-title')).toHaveTextContent('Data Loader');
+    expect(screen.getByTestId('trace-summary')).toHaveTextContent(/^\d+ elements? in \d+ layers$/);
+    await waitFor(() => expect(lastGraphCanvasProps?.layout).toBe('layer-lanes'));
+    expect(lastGraphCanvasProps?.toolbarPosition).toBe('bottom-left');
+    expect(screen.getByTestId('trace-lanes')).toHaveAttribute('aria-label', expect.stringMatching(/^Trace of Data Loader: /));
+    expect(within(screen.getByTestId('model-view-control')).getByRole('radio', { name: 'Trace' })).toBeChecked();
+    // The mixed graph's own controls don't apply to a trace.
+    expect(screen.queryByTestId('graph-layout-control')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('graph-inter-layer-control')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('graph-relations-control')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('graph-controls')).not.toBeInTheDocument();
+    // It lists the lanes it draws: the origin's layer and the one it serves.
+    const lanes = screen.getByTestId('trace-lane-counts');
+    expect(lanes.querySelector('[data-layer="business"]')).not.toBeNull();
+  });
+
+  it('draws the trace at the persisted Follow depth, and the control changes it', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Canvas />);
+    useUiStore.getState().setView('model');
+    useUiStore.getState().openTrace(DATA_LOADER_UUID, 'application');
+    const follow = await screen.findByTestId('trace-follow-control');
+    expect(within(follow).getByRole('radio', { name: '+1 layer' })).toBeChecked();
+    const count = () => Number(screen.getByTestId('trace-summary').textContent!.match(/^(\d+)/)![1]);
+    const one = count();
+    await user.click(within(follow).getByRole('radio', { name: 'Direct' }));
+    expect(useUiStore.getState().inspectorFollow).toBe(0);
+    await waitFor(() => expect(count()).toBeLessThanOrEqual(one));
+    await user.click(within(screen.getByTestId('trace-follow-control')).getByRole('radio', { name: '+2 layers' }));
+    expect(useUiStore.getState().inspectorFollow).toBe(2);
+    await waitFor(() => expect(count()).toBeGreaterThanOrEqual(one));
+  });
+
+  it('a click on an element in the lanes selects it, in its own layer, and keeps the trace', async () => {
+    renderWithProviders(<Canvas />);
+    useUiStore.getState().setView('model');
+    useUiStore.getState().openTrace(DATA_LOADER_UUID, 'application');
+    await screen.findByTestId('trace-view');
+    await waitFor(() => expect(lastGraphCanvasProps?.layout).toBe('layer-lanes'));
+    act(() => lastGraphCanvasProps!.onNodeSelect?.(MODEL_LOADING_UUID));
+    expect(useUiStore.getState()).toMatchObject({ traceId: DATA_LOADER_UUID, selectedId: MODEL_LOADING_UUID, layerId: 'business' });
+    expect(useUiStore.getState().graphMove).toMatchObject({ kind: 'select', target: MODEL_LOADING_UUID });
+    // Still the same trace.
+    expect(screen.getByTestId('trace-title')).toHaveTextContent('Data Loader');
+  });
+
+  it('choosing another View leaves the trace', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Canvas />);
+    useUiStore.getState().setView('model');
+    useUiStore.getState().openTrace(DATA_LOADER_UUID, 'application');
+    await screen.findByTestId('trace-view');
+    await user.click(within(screen.getByTestId('model-view-control')).getByRole('radio', { name: 'Graph' }));
+    expect(useUiStore.getState().traceId).toBeNull();
+    expect(screen.queryByTestId('trace-view')).not.toBeInTheDocument();
+    expect(await screen.findByTestId('graph-layout-control')).toBeInTheDocument();
+  });
+
+  it('says so when the traced element is not in the model', async () => {
+    renderWithProviders(<Canvas />);
+    useUiStore.getState().setView('model');
+    useUiStore.getState().openTrace('no-such-element', 'application');
+    expect(await screen.findByTestId('trace-missing')).toBeInTheDocument();
+  });
+
+  it('offers no Trace in the Schema view', async () => {
+    renderWithProviders(<Canvas />);
+    useUiStore.setState({ traceId: DATA_LOADER_UUID });
+    useUiStore.getState().setView('spec');
+    useUiStore.getState().selectLayer('application');
+    expect(await screen.findByTestId('graph-layout-control')).toBeInTheDocument();
+    expect(screen.queryByTestId('trace-view')).not.toBeInTheDocument();
   });
 });

@@ -1008,3 +1008,73 @@ describe('graph moves (#619)', () => {
     expect(s().openGroups).toEqual([]);
   });
 });
+
+describe('Trace (#648)', () => {
+  beforeEach(reset);
+
+  it('opens the trace of an element as a destination, keeping it selected in its layer', () => {
+    const before = useUiStore.getState().navSeq;
+    useUiStore.getState().openTrace('el-1', 'application');
+    const s = useUiStore.getState();
+    expect(s).toMatchObject({ view: 'model', mode: 'graph', traceId: 'el-1', layerId: 'application', selectedId: 'el-1', selectedEdgeId: null });
+    expect(s.navSeq).toBe(before + 1);
+  });
+
+  it('is not persisted: a reload starts without a trace', () => {
+    useUiStore.getState().openTrace('el-1', 'application');
+    expect(localStorage.getItem(PERSIST_KEY) ?? '').not.toContain('el-1');
+    expect(JSON.parse(localStorage.getItem(PERSIST_KEY) ?? '{}').state ?? {}).not.toHaveProperty('traceId');
+  });
+
+  it('picking an element in the trace selects it and its layer, and the trace stays, as a select move', () => {
+    useUiStore.getState().openTrace('el-1', 'application');
+    const seq = useUiStore.getState().graphMove?.seq ?? 0;
+    useUiStore.getState().selectTraceNode('el-2', 'api');
+    const s = useUiStore.getState();
+    expect(s).toMatchObject({ traceId: 'el-1', selectedId: 'el-2', layerId: 'api' });
+    expect(s.graphMove).toMatchObject({ kind: 'select', target: 'el-2' });
+    expect(s.graphMove!.seq).toBeGreaterThan(seq);
+  });
+
+  it('a background click clears the selection but keeps the trace', () => {
+    useUiStore.getState().openTrace('el-1', 'application');
+    useUiStore.getState().clearGraphSelection('application');
+    expect(useUiStore.getState()).toMatchObject({ traceId: 'el-1', selectedId: null });
+  });
+
+  it.each([
+    ['choosing a View', () => useUiStore.getState().setModelView('graph')],
+    ['another layer from the nav tree', () => useUiStore.getState().selectLayer('api')],
+    ['opening a layer in the nav tree', () => useUiStore.getState().toggleLayer('model', 'api')],
+    ['navigating to an element', () => useUiStore.getState().navigateToElement('el-9', 'api')],
+    ['another view', () => useUiStore.getState().setView('changesets')],
+  ])('%s leaves the trace', (_name, act) => {
+    useUiStore.getState().openTrace('el-1', 'application');
+    useUiStore.getState().openGroup('testing');
+    act();
+    expect(useUiStore.getState().traceId).toBeNull();
+    expect(useUiStore.getState().openGroups).toEqual([]);
+  });
+
+  it('restoreTrace writes no move (Back / Forward, a deep link)', () => {
+    const move = useUiStore.getState().graphMove;
+    useUiStore.getState().restoreTrace('el-1');
+    expect(useUiStore.getState().traceId).toBe('el-1');
+    expect(useUiStore.getState().graphMove).toBe(move);
+    useUiStore.getState().restoreTrace(null);
+    expect(useUiStore.getState().traceId).toBeNull();
+  });
+
+  it('openGroup / closeGroup are moves of their own, and closing one that is not open does nothing', () => {
+    useUiStore.getState().openTrace('el-1', 'application');
+    useUiStore.getState().openGroup('testing');
+    expect(useUiStore.getState().openGroups).toEqual(['testing']);
+    expect(useUiStore.getState().graphMove).toMatchObject({ kind: 'expand', target: 'testing' });
+    useUiStore.getState().closeGroup('testing');
+    expect(useUiStore.getState().openGroups).toEqual([]);
+    expect(useUiStore.getState().graphMove).toMatchObject({ kind: 'expand', target: 'close:testing' });
+    const move = useUiStore.getState().graphMove;
+    useUiStore.getState().closeGroup('testing');
+    expect(useUiStore.getState().graphMove).toBe(move);
+  });
+});

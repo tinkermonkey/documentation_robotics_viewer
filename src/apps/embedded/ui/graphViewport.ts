@@ -46,6 +46,20 @@ export function graphCanvasKey(s: GraphCanvasKeyInput): string {
   return s.view === 'model' && s.modelView && s.modelView !== 'graph' ? `${base}:${s.modelView}` : base;
 }
 
+/** Identity of the Model view's Trace lanes (#648): the traced element and the
+ *  follow depth (the persisted preference). Folding the Testing lane is not
+ *  part of it: it changes the lanes' extent, not what a viewport means, and is
+ *  in the URL's `?open=`. */
+export function traceCanvasKey(s: { traceId: string; inspectorFollow: number }): string {
+  return `trace:${s.traceId}:${s.inspectorFollow}`;
+}
+
+/** The Trace lanes' React key: the canvas key plus whether Testing is folded,
+ *  so a fold or unfold refits (as the Impact lanes' Labels do). */
+export function traceLanesKey(canvasKey: string, folded: boolean): string {
+  return `${canvasKey}:${folded ? 'folded' : 'open'}`;
+}
+
 /** Identity of the Changesets view's Impact lanes, which `?vp=` is scoped to:
  *  changeset, focus and follow depth (all in the URL or the persisted
  *  preferences). The Labels control is not part of it: it isn't in the URL, so
@@ -75,6 +89,7 @@ export function c4CanvasKey(s: {
 }
 
 export interface LiveCanvasKeyInput extends GraphCanvasKeyInput {
+  traceId?: string | null;
   changesetId: string | null;
   changesetTab: 'changes' | 'impact';
   impactFocus: string | null;
@@ -87,9 +102,10 @@ export interface LiveCanvasKeyInput extends GraphCanvasKeyInput {
 
 /** The key of the canvas the current view draws, whose viewport `?vp=` holds:
  *  the Model / Schema graph (kept in page mode, so the graph comes back where
- *  it was), the Impact lanes, or the C4 diagram. Null where no canvas is shown
+ *  it was), the Model's Trace lanes, the Impact lanes, or the C4 diagram. Null where no canvas is shown
  *  (the changeset inbox, the Review tab). */
 export function liveCanvasKey(s: LiveCanvasKeyInput): string | null {
+  if (s.view === 'model' && s.traceId) return traceCanvasKey({ traceId: s.traceId, inspectorFollow: s.inspectorFollow });
   if (s.view === 'model' || s.view === 'spec') return graphCanvasKey(s);
   if (s.view === 'changesets') return s.changesetId && s.changesetTab === 'impact' ? impactCanvasKey(s) : null;
   return c4CanvasKey(s);
