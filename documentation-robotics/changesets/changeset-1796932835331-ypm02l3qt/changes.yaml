@@ -1,0 +1,33 @@
+- type: update
+  elementId: ux.subview.trace-view
+  layerName: ux
+  before:
+    id: 9060e321-6eb4-4e96-8c0c-abfc014fb1c0
+    path: ux.subview.trace-view
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Trace View
+    description: "The Model view's Trace: layer lanes of what one element reaches, with a bar naming the element, its element and layer counts, a Mode control (Lanes; the slot for Stack), the Follow depth and a Fold testing toggle."
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/TraceView.tsx
+          symbol: TraceView
+    metadata: &a2
+      created_at: 2026-12-10T13:33:18.759Z
+      updated_at: 2026-12-10T13:33:18.759Z
+      version: 1
+  after:
+    id: 9060e321-6eb4-4e96-8c0c-abfc014fb1c0
+    path: ux.subview.trace-view
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Trace View
+    description: "The Model view's Trace: what one element reaches, drawn as layer lanes (the default) or as heimdall-ui's 3D layer stack (Stack, a second tier), with a bar naming the element, its element and layer counts, a Mode control (Lanes · Stack), the Follow depth and a Fold testing toggle."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-10T20:00:52.366Z
+  sequenceNumber: 0
+#

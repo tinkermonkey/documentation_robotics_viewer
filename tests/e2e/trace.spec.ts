@@ -233,6 +233,48 @@ test.describe('Model › Trace (#648)', () => {
     expect(await historyLength(page)).toBe(length);
   });
 
+  test('Stack draws the same trace as the 3D layer stack; the mode is a history step and a copied URL keeps it (#716)', async ({ page, request }) => {
+    const { plain } = await pick(request);
+    await openTrace(page, plain);
+    const summary = await page.getByTestId('trace-summary').textContent();
+    const start = await historyLength(page);
+
+    await page.getByTestId('trace-mode-control').getByRole('radio', { name: 'Stack' }).click();
+    await expect(page.getByTestId('trace-stack')).toBeVisible();
+    await expect(page.getByTestId('trace-lanes')).toHaveCount(0);
+    await expect.poll(() => param(page, 'tab')).toBe('stack');
+    expect(param(page, 'trace')).toBe(plain.id);
+    // The same trace: same title and counts, the traced element a node of the stack.
+    await expect(page.getByTestId('trace-title')).toHaveText(plain.name);
+    await expect(page.getByTestId('trace-summary')).toHaveText(summary!);
+    await expect(page.getByTestId('trace-stack').getByText(plain.name).first()).toBeVisible();
+    expect(await historyLength(page)).toBe(start + 1);
+
+    // A copied URL reopens the stack; a reload keeps it.
+    await page.reload();
+    await expect(page.getByTestId('trace-stack')).toBeVisible();
+    expect(param(page, 'tab')).toBe('stack');
+
+    // Back leaves the stack for the lanes, Forward returns.
+    await page.goBack();
+    await expect(page.getByTestId('trace-lanes')).toBeVisible();
+    expect(param(page, 'tab')).toBeNull();
+    await expect(page.getByTestId('trace-mode-control').getByRole('radio', { name: 'Lanes' })).toBeChecked();
+    await page.goForward();
+    await expect(page.getByTestId('trace-stack')).toBeVisible();
+  });
+
+  test('the Follow depth applies to the Stack as it does to the lanes (#716)', async ({ page, request }) => {
+    const { plain } = await pick(request);
+    await gotoView(page, `${ROUTES.model}?layer=${plain.layer}&node=${plain.id}&trace=${plain.id}&tab=stack`);
+    await expect(page.getByTestId('trace-stack')).toBeVisible({ timeout: 15_000 });
+    const count = async () => Number((await page.getByTestId('trace-summary').textContent())!.match(/^(\d+)/)![1]);
+    const one = await count();
+    await page.getByTestId('trace-follow-control').getByRole('radio', { name: 'Direct' }).click();
+    await expect.poll(count).toBeLessThanOrEqual(one);
+    await expect(page.getByTestId('trace-stack')).toBeVisible();
+  });
+
   test('Choosing another View leaves the trace; the next View choice does not bring it back', async ({ page, request }) => {
     const { plain } = await pick(request);
     await openTrace(page, plain);

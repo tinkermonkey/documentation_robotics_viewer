@@ -1056,6 +1056,26 @@ describe('Trace (#648)', () => {
     expect(useUiStore.getState().openGroups).toEqual([]);
   });
 
+  it('starts in Lanes; choosing Stack is a destination (it pushes), and a restore is not (#716)', () => {
+    useUiStore.getState().openTrace('el-1', 'application');
+    expect(useUiStore.getState().traceMode).toBe('lanes');
+    const nav = useUiStore.getState().navSeq;
+    useUiStore.getState().setTraceMode('stack');
+    expect(useUiStore.getState()).toMatchObject({ traceMode: 'stack', traceId: 'el-1' });
+    expect(useUiStore.getState().navSeq).toBe(nav + 1);
+    useUiStore.getState().setTraceMode('stack');
+    expect(useUiStore.getState().navSeq).toBe(nav + 1);
+    useUiStore.getState().restoreTraceMode('lanes');
+    expect(useUiStore.getState()).toMatchObject({ traceMode: 'lanes' });
+    expect(useUiStore.getState().navSeq).toBe(nav + 1);
+  });
+
+  it('keeps the mode out of the persisted preferences', () => {
+    useUiStore.getState().setTraceMode('stack');
+    expect(JSON.parse(localStorage.getItem(PERSIST_KEY) ?? '{}').state ?? {}).not.toHaveProperty('traceMode');
+    useUiStore.getState().restoreTraceMode('lanes');
+  });
+
   it('restoreTrace writes no move (Back / Forward, a deep link)', () => {
     const move = useUiStore.getState().graphMove;
     useUiStore.getState().restoreTrace('el-1');

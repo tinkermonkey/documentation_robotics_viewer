@@ -176,6 +176,13 @@ describe('liveCanvasKey', () => {
     expect(liveCanvasKey({ ...traced, view: 'spec' })).toBe(graphCanvasKey({ ...base, view: 'spec' }));
   });
 
+  it('is its own canvas in Stack mode, so a lanes viewport never applies to the stack (#716)', () => {
+    const traced = { ...base, traceId: 'el-1' };
+    expect(liveCanvasKey({ ...traced, traceMode: 'stack' })).toBe('trace:el-1:1:stack');
+    expect(liveCanvasKey({ ...traced, traceMode: 'lanes' })).toBe(liveCanvasKey(traced));
+    expect(liveCanvasKey({ ...traced, traceMode: 'stack' })).not.toBe(liveCanvasKey(traced));
+  });
+
   it('leaves the fold out of the Trace scope, but not out of the lanes\' React key', () => {
     const key = traceCanvasKey({ traceId: 'el-1', inspectorFollow: 1 });
     expect(traceLanesKey(key, true)).not.toBe(traceLanesKey(key, false));

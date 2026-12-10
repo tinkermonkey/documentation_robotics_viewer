@@ -188,7 +188,8 @@ interface AppShellSearch {
    *  lanes or the C4 diagram. The tag scopes it to that canvas. */
   vp?: string;
   /** Changesets view: `impact` when the Impact tab is shown (absent: Review). Architecture, Coverage level:
-   *  `matrix` (a pair's element matrix) or `rules` (the Rules tab); absent: the heat map. */
+   *  `matrix` (a pair's element matrix) or `rules` (the Rules tab); absent: the heat map.
+   *  Model view, Trace: `stack` (the 3D layer stack); absent: the lanes. */
   tab?: string;
   /** Architecture, Coverage level: `links` when the heat map counts links (absent: link types). */
   metric?: string;
@@ -305,6 +306,8 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
   const openGroups = useUiStore((s) => s.openGroups);
   const modelView = useUiStore((s) => s.modelView);
   const traceId = useUiStore((s) => s.traceId);
+  const traceMode = useUiStore((s) => s.traceMode);
+  const restoreTraceMode = useUiStore((s) => s.restoreTraceMode);
   const restoreTrace = useUiStore((s) => s.restoreTrace);
   const graphMove = useUiStore((s) => s.graphMove);
   const restoreChangeset = useUiStore((s) => s.restoreChangeset);
@@ -492,9 +495,11 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
           });
         } else {
           restoreTrace(wanted);
+          restoreTraceMode(search.tab === 'stack' ? 'stack' : 'lanes');
         }
       } else {
         restoreTrace(wanted);
+        restoreTraceMode(wanted && search.tab === 'stack' ? 'stack' : 'lanes');
       }
     }
     // The by-type lanes' opened types (after selectLayer, which clears them).
@@ -595,6 +600,7 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
             edge: selectedEdgeId ?? undefined,
             open: view === 'model' && (modelView === 'type-lanes' || traceId) ? formatOpenParam(openGroups) : undefined,
             trace: view === 'model' ? (traceId ?? undefined) : undefined,
+            tab: view === 'model' && traceId && traceMode === 'stack' ? 'stack' : undefined,
             vp,
           };
     const stateKey = `${targetSection}/${targetView}?${COMPARED_KEYS.map((k) => targetSearch[k] ?? '').join('&')}`;
@@ -696,7 +702,7 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
     // guard; re-running on their own changes would re-check a URL the store
     // effects above are about to make it match.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view, mode, layerId, selectedId, selectedEdgeId, changesetId, changesetTab, changeSeq, impactFocus, openGroups, modelView, traceId, navSeq, graphViewport, graphMove, canvasKey, c4Level, c4Scope, c4SelectedId, c4ChangesetId, c4BuiltId, coverageTab, coverageMetric]);
+  }, [view, mode, layerId, selectedId, selectedEdgeId, changesetId, changesetTab, changeSeq, impactFocus, openGroups, modelView, traceId, traceMode, navSeq, graphViewport, graphMove, canvasKey, c4Level, c4Scope, c4SelectedId, c4ChangesetId, c4BuiltId, coverageTab, coverageMetric]);
 
   // `?element=` (the dr CLI's changeset link with an element): once the
   // changeset's detail is here, select its change to that element (the first,

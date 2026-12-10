@@ -34,6 +34,9 @@ import {
 
 /** The Coverage view's tabs (#718, #719): the layer-pair heat map, a pair's element matrix, the spec's rules. */
 export type CoverageTab = 'map' | 'matrix' | 'rules';
+
+/** The Trace's drawing (#716): the layer lanes, or the 3D layer stack (a second tier). */
+export type TraceMode = 'lanes' | 'stack';
 /** What the Coverage heat map counts: link types (used of allowed) or the model's links. */
 export type CoverageMetric = 'types' | 'links';
 
@@ -111,6 +114,9 @@ interface UiState {
    *  Not persisted: the URL's `?trace=`. Cleared by anything that leaves it: a
    *  View choice, another layer, view or element opened from outside the trace. */
   traceId: string | null;
+  /** Model view, Trace: how the trace is drawn, Lanes or the 3D Stack (#716). Not
+   *  persisted: the URL's `?tab=stack` (absent: Lanes), read only while a trace is open. */
+  traceMode: TraceMode;
   /** The last deliberate move in a graph (#619): a selection, focus, expand,
    *  recentre, dwell or fit, written in the same store write as the state it
    *  changes. The router reads a new one (by `seq`) to decide push / replace /
@@ -293,6 +299,10 @@ interface UiState {
   selectTraceNode: (elementId: string, layerId: string) => void;
   /** Back / Forward and deep links: the URL's `?trace=`. A write of no move. */
   restoreTrace: (traceId: string | null) => void;
+  /** Choose Lanes or Stack: a destination (it pushes history, as the Coverage tab does). */
+  setTraceMode: (mode: TraceMode) => void;
+  /** Back / Forward and deep links: the URL's `?tab=`. A write of no move. */
+  restoreTraceMode: (mode: TraceMode) => void;
   /** Restore the Changesets view from the URL in one write, without a move:
    *  the open changeset, tab, reviewed change, Impact focus and open groups. */
   restoreChangeset: (state: {
@@ -453,6 +463,7 @@ export const useUiStore = create<UiState>()(
       showInterLayerNodes: true,
       modelView: 'graph',
       traceId: null,
+      traceMode: 'lanes',
       inspectorFollow: 1,
 
       // A view change opens that view's section alone (the nav is an
@@ -682,6 +693,8 @@ export const useUiStore = create<UiState>()(
           graphMove: nextMove(s, 'select', elementId),
         })),
       restoreTrace: (traceId) => set((s) => (s.traceId === traceId ? {} : { traceId })),
+      setTraceMode: (traceMode) => set((s) => (s.traceMode === traceMode ? {} : { traceMode, navSeq: s.navSeq + 1 })),
+      restoreTraceMode: (traceMode) => set((s) => (s.traceMode === traceMode ? {} : { traceMode })),
 
       showC4: (c4Level, scope = null, options) =>
         set((s) => ({
