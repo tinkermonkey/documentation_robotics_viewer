@@ -4186,6 +4186,16 @@
   layer: navigation
   category: structural
 - source: navigation.navigationgraph.embedded-app-navigation-graph
+  target: navigation.route.architecture-section-route
+  predicate: composes
+  layer: navigation
+  category: structural
+- source: navigation.navigationgraph.embedded-app-navigation-graph
+  target: navigation.route.changesets-section-route
+  predicate: composes
+  layer: navigation
+  category: structural
+- source: navigation.navigationgraph.embedded-app-navigation-graph
   target: navigation.route.checkout-index-route
   predicate: composes
   layer: navigation
@@ -4197,6 +4207,21 @@
   category: structural
 - source: navigation.navigationgraph.embedded-app-navigation-graph
   target: navigation.route.index-route
+  predicate: composes
+  layer: navigation
+  category: structural
+- source: navigation.navigationgraph.embedded-app-navigation-graph
+  target: navigation.route.model-section-route
+  predicate: composes
+  layer: navigation
+  category: structural
+- source: navigation.navigationgraph.embedded-app-navigation-graph
+  target: navigation.route.root-route
+  predicate: composes
+  layer: navigation
+  category: structural
+- source: navigation.navigationgraph.embedded-app-navigation-graph
+  target: navigation.route.schema-section-route
   predicate: composes
   layer: navigation
   category: structural
@@ -4277,8 +4302,45 @@
   predicate: navigates-to
   layer: navigation
   category: structural
+- source: navigation.route.architecture-section-route
+  target: ux.view.architecture-view
+  predicate: maps-to
+  layer: navigation
+  targetLayer: ux
+  category: structural
+- source: navigation.route.architecture-section-route
+  target: navigation.route.changesets-section-route
+  predicate: navigates-to
+  layer: navigation
+  category: structural
+- source: navigation.route.architecture-section-route
+  target: navigation.route.model-section-route
+  predicate: navigates-to
+  layer: navigation
+  category: structural
+- source: navigation.route.changesets-section-route
+  target: ux.view.changesets-view
+  predicate: maps-to
+  layer: navigation
+  targetLayer: ux
+  category: structural
+- source: navigation.route.changesets-section-route
+  target: navigation.route.architecture-section-route
+  predicate: navigates-to
+  layer: navigation
+  category: structural
+- source: navigation.route.changesets-section-route
+  target: navigation.route.model-section-route
+  predicate: navigates-to
+  layer: navigation
+  category: structural
 - source: navigation.route.checkout-index-route
   target: navigation.route.checkout-shell-route
+  predicate: navigates-to
+  layer: navigation
+  category: structural
+- source: navigation.route.checkout-index-route
+  target: navigation.route.model-section-route
   predicate: navigates-to
   layer: navigation
   category: structural
@@ -4295,6 +4357,26 @@
   targetLayer: data-model
   category: structural
 - source: navigation.route.checkout-shell-route
+  target: navigation.route.architecture-section-route
+  predicate: aggregates
+  layer: navigation
+  category: structural
+- source: navigation.route.checkout-shell-route
+  target: navigation.route.changesets-section-route
+  predicate: aggregates
+  layer: navigation
+  category: structural
+- source: navigation.route.checkout-shell-route
+  target: navigation.route.model-section-route
+  predicate: aggregates
+  layer: navigation
+  category: structural
+- source: navigation.route.checkout-shell-route
+  target: navigation.route.schema-section-route
+  predicate: aggregates
+  layer: navigation
+  category: structural
+- source: navigation.route.checkout-shell-route
   target: navigation.navigationtransition.cli-deep-link-transition
   predicate: flows-to
   layer: navigation
@@ -4305,28 +4387,15 @@
   layer: navigation
   category: structural
 - source: navigation.route.checkout-shell-route
-  target: ux.view.architecture-view
+  target: ux.view.checkout-shell-view
   predicate: maps-to
   layer: navigation
   targetLayer: ux
   category: structural
 - source: navigation.route.checkout-shell-route
-  target: ux.view.changesets-view
-  predicate: maps-to
+  target: navigation.route.index-route
+  predicate: navigates-to
   layer: navigation
-  targetLayer: ux
-  category: structural
-- source: navigation.route.checkout-shell-route
-  target: ux.view.model-view
-  predicate: maps-to
-  layer: navigation
-  targetLayer: ux
-  category: structural
-- source: navigation.route.checkout-shell-route
-  target: ux.view.schema-view
-  predicate: maps-to
-  layer: navigation
-  targetLayer: ux
   category: structural
 - source: navigation.route.checkout-shell-route
   target: motivation.requirement.keep-checkouts-apart-in-one-browser
@@ -4365,14 +4434,46 @@
   targetLayer: ux
   category: structural
 - source: navigation.route.index-route
-  target: navigation.route.app-shell-sectionview-route
-  predicate: navigates-to
-  layer: navigation
-  category: structural
-- source: navigation.route.index-route
   target: navigation.route.checkout-shell-route
   predicate: navigates-to
   layer: navigation
+  category: structural
+- source: navigation.route.model-section-route
+  target: ux.view.model-view
+  predicate: maps-to
+  layer: navigation
+  targetLayer: ux
+  category: structural
+- source: navigation.route.model-section-route
+  target: navigation.route.schema-section-route
+  predicate: navigates-to
+  layer: navigation
+  category: structural
+- source: navigation.route.root-route
+  target: navigation.route.app-shell-sectionview-route
+  predicate: aggregates
+  layer: navigation
+  category: structural
+- source: navigation.route.root-route
+  target: navigation.route.checkout-index-route
+  predicate: aggregates
+  layer: navigation
+  category: structural
+- source: navigation.route.root-route
+  target: navigation.route.checkout-shell-route
+  predicate: aggregates
+  layer: navigation
+  category: structural
+- source: navigation.route.root-route
+  target: navigation.route.index-route
+  predicate: aggregates
+  layer: navigation
+  category: structural
+- source: navigation.route.schema-section-route
+  target: ux.view.schema-view
+  predicate: maps-to
+  layer: navigation
+  targetLayer: ux
   category: structural
 - source: product.feature.c4-architecture-diagrams
   target: product.softwarecapability.model-visualization
@@ -14743,6 +14844,11 @@
   layer: ux
   category: structural
 - source: ux.uxspec.architecture-exploration-spec
+  target: ux.view.checkout-shell-view
+  predicate: aggregates
+  layer: ux
+  category: structural
+- source: ux.uxspec.architecture-exploration-spec
   target: ux.view.dr-bot-chat-drawer
   predicate: aggregates
   layer: ux
@@ -14790,11 +14896,6 @@
   category: structural
 - source: ux.view.architecture-view
   target: ux.subview.c4-plan-comparison-bar
-  predicate: composes
-  layer: ux
-  category: structural
-- source: ux.view.architecture-view
-  target: ux.subview.checkout-switcher
   predicate: composes
   layer: ux
   category: structural
@@ -14962,12 +15063,12 @@
   layer: ux
   category: structural
 - source: ux.view.changesets-view
-  target: ux.subview.changeset-review-list
+  target: ux.subview.changeset-inspector
   predicate: composes
   layer: ux
   category: structural
 - source: ux.view.changesets-view
-  target: ux.subview.checkout-switcher
+  target: ux.subview.changeset-review-list
   predicate: composes
   layer: ux
   category: structural
@@ -15047,6 +15148,16 @@
   layer: ux
   targetLayer: motivation
   category: structural
+- source: ux.view.checkout-shell-view
+  target: ux.librarycomponent.app-shell
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.checkout-shell-view
+  target: ux.subview.checkout-switcher
+  predicate: composes
+  layer: ux
+  category: structural
 - source: ux.view.dr-bot-chat-drawer
   target: product.feature.dr-bot-chat-drawer
   predicate: realizes
@@ -15098,7 +15209,12 @@
   targetLayer: business
   category: structural
 - source: ux.view.model-view
-  target: ux.subview.checkout-switcher
+  target: ux.subview.annotations-section
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.model-view
+  target: ux.subview.edge-inspector
   predicate: composes
   layer: ux
   category: structural
@@ -15114,6 +15230,11 @@
   category: structural
 - source: ux.view.model-view
   target: ux.subview.page-view
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.model-view
+  target: ux.subview.relationships-with-tooltips
   predicate: composes
   layer: ux
   category: structural
@@ -15171,12 +15292,17 @@
   targetLayer: motivation
   category: structural
 - source: ux.view.schema-view
-  target: ux.subview.checkout-switcher
+  target: ux.subview.edge-inspector
   predicate: composes
   layer: ux
   category: structural
 - source: ux.view.schema-view
   target: ux.subview.page-view
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.schema-view
+  target: ux.subview.relationships-with-tooltips
   predicate: composes
   layer: ux
   category: structural

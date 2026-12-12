@@ -74,3 +74,103 @@ navigation.route.checkout-index-route:
     created_at: 2026-11-24T11:32:08.565Z
     updated_at: 2026-11-24T11:32:08.565Z
     version: 1
+navigation.route.root-route:
+  id: 5a72377d-cc01-4795-baeb-c1b2e7608e09
+  path: navigation.route.root-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Root Route
+  description: "The router's root route (TanStack createRootRoute): renders RootShell, which opens the WebSocket and sets its token, then the matched child's Outlet. Parent of the four routes in the route table: the index, the old unscoped shell route, the checkout index and the checkout shell. It binds no view of its own."
+  attributes:
+    type: public
+    path: __root__
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/router.tsx
+        symbol: rootRoute
+  metadata:
+    created_at: 2026-12-12T17:08:04.988Z
+    updated_at: 2026-12-12T17:08:04.988Z
+    version: 1
+navigation.route.model-section-route:
+  id: a4c15ab3-1ba6-4ab0-8e6d-0a7d06cdd7a8
+  path: navigation.route.model-section-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Model Section Route
+  description: "The Model section of a checkout: /#/p/:project/c/:checkout/model/:view, the shell route with :section = model (SECTION_TO_VIEW), :view graph or page. Not a separate entry in the route table: the shell route serves it. Default view graph."
+  attributes:
+    type: protected
+    path: /p/$project/c/$checkout/model/$view
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/router.tsx
+        symbol: SECTION_TO_VIEW
+  metadata:
+    created_at: 2026-12-12T17:08:04.988Z
+    updated_at: 2026-12-12T17:08:04.988Z
+    version: 1
+navigation.route.schema-section-route:
+  id: 36bbbda0-67aa-4cab-b330-9d41049f2529
+  path: navigation.route.schema-section-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Schema Section Route
+  description: "The Schema section of a checkout: /#/p/:project/c/:checkout/spec/:view, the shell route with :section = spec (SECTION_TO_VIEW), :view graph or page. Not a separate entry in the route table: the shell route serves it."
+  attributes:
+    type: protected
+    path: /p/$project/c/$checkout/spec/$view
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/router.tsx
+        symbol: SECTION_TO_VIEW
+  metadata:
+    created_at: 2026-12-12T17:08:04.988Z
+    updated_at: 2026-12-12T17:08:04.988Z
+    version: 1
+navigation.route.changesets-section-route:
+  id: 89d92708-13a7-4975-9271-7f93c3a0846c
+  path: navigation.route.changesets-section-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Changesets Section Route
+  description: "The Changesets section of a checkout: /#/p/:project/c/:checkout/changesets/:view, the shell route with :section = changesets (SECTION_TO_VIEW), default view list (the inbox); also where the CLI's changesets/<id> link lands. Not a separate entry in the route table: the shell route serves it."
+  attributes:
+    type: protected
+    path: /p/$project/c/$checkout/changesets/$view
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/router.tsx
+        symbol: SECTION_TO_VIEW
+  metadata:
+    created_at: 2026-12-12T17:08:04.988Z
+    updated_at: 2026-12-12T17:08:04.988Z
+    version: 1
+navigation.route.architecture-section-route:
+  id: 60f61ea4-5bd1-4509-b4f8-75d4e745baea
+  path: navigation.route.architecture-section-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Architecture Section Route
+  description: "The Architecture section of a checkout: /#/p/:project/c/:checkout/architecture/:view, the shell route with :section = architecture (SECTION_TO_VIEW), default view diagram; ?level picks the C4 level, Deployment or Coverage. Not a separate entry in the route table: the shell route serves it."
+  attributes:
+    type: protected
+    path: /p/$project/c/$checkout/architecture/$view
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/router.tsx
+        symbol: SECTION_TO_VIEW
+  metadata:
+    created_at: 2026-12-12T17:08:04.988Z
+    updated_at: 2026-12-12T17:08:04.988Z
+    version: 1

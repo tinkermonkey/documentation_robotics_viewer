@@ -1,0 +1,674 @@
+- type: add
+  elementId: navigation.route.root-route
+  layerName: navigation
+  after:
+    id: 5a72377d-cc01-4795-baeb-c1b2e7608e09
+    path: navigation.route.root-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Root Route
+    description: "The router's root route (TanStack createRootRoute): renders RootShell, which opens the WebSocket and sets its token, then the matched child's Outlet. Parent of the four routes in the route table: the index, the old unscoped shell route, the checkout index and the checkout shell. It binds no view of its own."
+    attributes:
+      type: public
+      path: __root__
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/router.tsx
+          symbol: rootRoute
+    metadata:
+      created_at: 2026-12-12T17:08:04.988Z
+      updated_at: 2026-12-12T17:08:04.988Z
+      version: 1
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 0
+#
+- type: add
+  elementId: navigation.route.model-section-route
+  layerName: navigation
+  after:
+    id: a4c15ab3-1ba6-4ab0-8e6d-0a7d06cdd7a8
+    path: navigation.route.model-section-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Model Section Route
+    description: "The Model section of a checkout: /#/p/:project/c/:checkout/model/:view, the shell route with :section = model (SECTION_TO_VIEW), :view graph or page. Not a separate entry in the route table: the shell route serves it. Default view graph."
+    attributes:
+      type: protected
+      path: /p/$project/c/$checkout/model/$view
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/router.tsx
+          symbol: SECTION_TO_VIEW
+    metadata:
+      created_at: 2026-12-12T17:08:04.988Z
+      updated_at: 2026-12-12T17:08:04.988Z
+      version: 1
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 1
+#
+- type: add
+  elementId: navigation.route.schema-section-route
+  layerName: navigation
+  after:
+    id: 36bbbda0-67aa-4cab-b330-9d41049f2529
+    path: navigation.route.schema-section-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Schema Section Route
+    description: "The Schema section of a checkout: /#/p/:project/c/:checkout/spec/:view, the shell route with :section = spec (SECTION_TO_VIEW), :view graph or page. Not a separate entry in the route table: the shell route serves it."
+    attributes:
+      type: protected
+      path: /p/$project/c/$checkout/spec/$view
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/router.tsx
+          symbol: SECTION_TO_VIEW
+    metadata:
+      created_at: 2026-12-12T17:08:04.988Z
+      updated_at: 2026-12-12T17:08:04.988Z
+      version: 1
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 2
+#
+- type: add
+  elementId: navigation.route.changesets-section-route
+  layerName: navigation
+  after:
+    id: 89d92708-13a7-4975-9271-7f93c3a0846c
+    path: navigation.route.changesets-section-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Changesets Section Route
+    description: "The Changesets section of a checkout: /#/p/:project/c/:checkout/changesets/:view, the shell route with :section = changesets (SECTION_TO_VIEW), default view list (the inbox); also where the CLI's changesets/<id> link lands. Not a separate entry in the route table: the shell route serves it."
+    attributes:
+      type: protected
+      path: /p/$project/c/$checkout/changesets/$view
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/router.tsx
+          symbol: SECTION_TO_VIEW
+    metadata:
+      created_at: 2026-12-12T17:08:04.988Z
+      updated_at: 2026-12-12T17:08:04.988Z
+      version: 1
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 3
+#
+- type: add
+  elementId: navigation.route.architecture-section-route
+  layerName: navigation
+  after:
+    id: 60f61ea4-5bd1-4509-b4f8-75d4e745baea
+    path: navigation.route.architecture-section-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Architecture Section Route
+    description: "The Architecture section of a checkout: /#/p/:project/c/:checkout/architecture/:view, the shell route with :section = architecture (SECTION_TO_VIEW), default view diagram; ?level picks the C4 level, Deployment or Coverage. Not a separate entry in the route table: the shell route serves it."
+    attributes:
+      type: protected
+      path: /p/$project/c/$checkout/architecture/$view
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/router.tsx
+          symbol: SECTION_TO_VIEW
+    metadata:
+      created_at: 2026-12-12T17:08:04.988Z
+      updated_at: 2026-12-12T17:08:04.988Z
+      version: 1
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 4
+#
+- type: add
+  elementId: ux.view.checkout-shell-view
+  layerName: ux
+  after:
+    id: 550c391b-f82d-42ce-903c-eb64e7f678a1
+    path: ux.view.checkout-shell-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Checkout Shell View
+    description: "The frame every section of a checkout is drawn in: topbar (with the project and checkout switcher and the search box), nav tree, the section's canvas, the DrBot drawer and the status bar. Rendered by the checkout shell route around the Model, Schema, Changesets and Architecture sections."
+    attributes:
+      type: page
+      title: Checkout
+      routable: true
+      layout: app-shell
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/AppShell.tsx
+          symbol: AppShell
+    metadata:
+      created_at: 2026-12-12T17:08:04.989Z
+      updated_at: 2026-12-12T17:08:04.989Z
+      version: 1
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 5
+#
+- type: relationship-add
+  elementId: navigation.navigationgraph.embedded-app-navigation-graph::composes::navigation.route.root-route
+  layerName: navigation
+  after:
+    source: navigation.navigationgraph.embedded-app-navigation-graph
+    target: navigation.route.root-route
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 6
+#
+- type: relationship-add
+  elementId: navigation.navigationgraph.embedded-app-navigation-graph::composes::navigation.route.model-section-route
+  layerName: navigation
+  after:
+    source: navigation.navigationgraph.embedded-app-navigation-graph
+    target: navigation.route.model-section-route
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 7
+#
+- type: relationship-add
+  elementId: navigation.navigationgraph.embedded-app-navigation-graph::composes::navigation.route.schema-section-route
+  layerName: navigation
+  after:
+    source: navigation.navigationgraph.embedded-app-navigation-graph
+    target: navigation.route.schema-section-route
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 8
+#
+- type: relationship-add
+  elementId: navigation.navigationgraph.embedded-app-navigation-graph::composes::navigation.route.changesets-section-route
+  layerName: navigation
+  after:
+    source: navigation.navigationgraph.embedded-app-navigation-graph
+    target: navigation.route.changesets-section-route
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 9
+#
+- type: relationship-add
+  elementId: navigation.navigationgraph.embedded-app-navigation-graph::composes::navigation.route.architecture-section-route
+  layerName: navigation
+  after:
+    source: navigation.navigationgraph.embedded-app-navigation-graph
+    target: navigation.route.architecture-section-route
+    predicate: composes
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 10
+#
+- type: relationship-add
+  elementId: navigation.route.root-route::aggregates::navigation.route.index-route
+  layerName: navigation
+  after:
+    source: navigation.route.root-route
+    target: navigation.route.index-route
+    predicate: aggregates
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 11
+#
+- type: relationship-add
+  elementId: navigation.route.root-route::aggregates::navigation.route.app-shell-sectionview-route
+  layerName: navigation
+  after:
+    source: navigation.route.root-route
+    target: navigation.route.app-shell-sectionview-route
+    predicate: aggregates
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 12
+#
+- type: relationship-add
+  elementId: navigation.route.root-route::aggregates::navigation.route.checkout-index-route
+  layerName: navigation
+  after:
+    source: navigation.route.root-route
+    target: navigation.route.checkout-index-route
+    predicate: aggregates
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 13
+#
+- type: relationship-add
+  elementId: navigation.route.root-route::aggregates::navigation.route.checkout-shell-route
+  layerName: navigation
+  after:
+    source: navigation.route.root-route
+    target: navigation.route.checkout-shell-route
+    predicate: aggregates
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 14
+#
+- type: relationship-add
+  elementId: navigation.route.checkout-shell-route::aggregates::navigation.route.model-section-route
+  layerName: navigation
+  after:
+    source: navigation.route.checkout-shell-route
+    target: navigation.route.model-section-route
+    predicate: aggregates
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 15
+#
+- type: relationship-add
+  elementId: navigation.route.checkout-shell-route::aggregates::navigation.route.schema-section-route
+  layerName: navigation
+  after:
+    source: navigation.route.checkout-shell-route
+    target: navigation.route.schema-section-route
+    predicate: aggregates
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 16
+#
+- type: relationship-add
+  elementId: navigation.route.checkout-shell-route::aggregates::navigation.route.changesets-section-route
+  layerName: navigation
+  after:
+    source: navigation.route.checkout-shell-route
+    target: navigation.route.changesets-section-route
+    predicate: aggregates
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 17
+#
+- type: relationship-add
+  elementId: navigation.route.checkout-shell-route::aggregates::navigation.route.architecture-section-route
+  layerName: navigation
+  after:
+    source: navigation.route.checkout-shell-route
+    target: navigation.route.architecture-section-route
+    predicate: aggregates
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 18
+#
+- type: relationship-add
+  elementId: navigation.route.checkout-shell-route::maps-to::ux.view.checkout-shell-view
+  layerName: navigation
+  after:
+    source: navigation.route.checkout-shell-route
+    target: ux.view.checkout-shell-view
+    predicate: maps-to
+    layer: navigation
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 19
+#
+- type: relationship-add
+  elementId: navigation.route.model-section-route::maps-to::ux.view.model-view
+  layerName: navigation
+  after:
+    source: navigation.route.model-section-route
+    target: ux.view.model-view
+    predicate: maps-to
+    layer: navigation
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 20
+#
+- type: relationship-add
+  elementId: navigation.route.schema-section-route::maps-to::ux.view.schema-view
+  layerName: navigation
+  after:
+    source: navigation.route.schema-section-route
+    target: ux.view.schema-view
+    predicate: maps-to
+    layer: navigation
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 21
+#
+- type: relationship-add
+  elementId: navigation.route.changesets-section-route::maps-to::ux.view.changesets-view
+  layerName: navigation
+  after:
+    source: navigation.route.changesets-section-route
+    target: ux.view.changesets-view
+    predicate: maps-to
+    layer: navigation
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 22
+#
+- type: relationship-add
+  elementId: navigation.route.architecture-section-route::maps-to::ux.view.architecture-view
+  layerName: navigation
+  after:
+    source: navigation.route.architecture-section-route
+    target: ux.view.architecture-view
+    predicate: maps-to
+    layer: navigation
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 23
+#
+- type: relationship-add
+  elementId: navigation.route.model-section-route::navigates-to::navigation.route.schema-section-route
+  layerName: navigation
+  after:
+    source: navigation.route.model-section-route
+    target: navigation.route.schema-section-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 24
+#
+- type: relationship-add
+  elementId: navigation.route.changesets-section-route::navigates-to::navigation.route.architecture-section-route
+  layerName: navigation
+  after:
+    source: navigation.route.changesets-section-route
+    target: navigation.route.architecture-section-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 25
+#
+- type: relationship-add
+  elementId: navigation.route.architecture-section-route::navigates-to::navigation.route.changesets-section-route
+  layerName: navigation
+  after:
+    source: navigation.route.architecture-section-route
+    target: navigation.route.changesets-section-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 26
+#
+- type: relationship-add
+  elementId: navigation.route.architecture-section-route::navigates-to::navigation.route.model-section-route
+  layerName: navigation
+  after:
+    source: navigation.route.architecture-section-route
+    target: navigation.route.model-section-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 27
+#
+- type: relationship-add
+  elementId: navigation.route.changesets-section-route::navigates-to::navigation.route.model-section-route
+  layerName: navigation
+  after:
+    source: navigation.route.changesets-section-route
+    target: navigation.route.model-section-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 28
+#
+- type: relationship-add
+  elementId: navigation.route.checkout-shell-route::navigates-to::navigation.route.index-route
+  layerName: navigation
+  after:
+    source: navigation.route.checkout-shell-route
+    target: navigation.route.index-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 29
+#
+- type: relationship-add
+  elementId: navigation.route.checkout-index-route::navigates-to::navigation.route.model-section-route
+  layerName: navigation
+  after:
+    source: navigation.route.checkout-index-route
+    target: navigation.route.model-section-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 30
+#
+- type: relationship-add
+  elementId: ux.uxspec.architecture-exploration-spec::aggregates::ux.view.checkout-shell-view
+  layerName: ux
+  after:
+    source: ux.uxspec.architecture-exploration-spec
+    target: ux.view.checkout-shell-view
+    predicate: aggregates
+    layer: ux
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 31
+#
+- type: relationship-add
+  elementId: ux.view.checkout-shell-view::composes::ux.subview.checkout-switcher
+  layerName: ux
+  after:
+    source: ux.view.checkout-shell-view
+    target: ux.subview.checkout-switcher
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 32
+#
+- type: relationship-add
+  elementId: ux.view.checkout-shell-view::composes::ux.librarycomponent.app-shell
+  layerName: ux
+  after:
+    source: ux.view.checkout-shell-view
+    target: ux.librarycomponent.app-shell
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 33
+#
+- type: relationship-add
+  elementId: ux.view.model-view::composes::ux.subview.annotations-section
+  layerName: ux
+  after:
+    source: ux.view.model-view
+    target: ux.subview.annotations-section
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 34
+#
+- type: relationship-add
+  elementId: ux.view.model-view::composes::ux.subview.edge-inspector
+  layerName: ux
+  after:
+    source: ux.view.model-view
+    target: ux.subview.edge-inspector
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 35
+#
+- type: relationship-add
+  elementId: ux.view.model-view::composes::ux.subview.relationships-with-tooltips
+  layerName: ux
+  after:
+    source: ux.view.model-view
+    target: ux.subview.relationships-with-tooltips
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 36
+#
+- type: relationship-add
+  elementId: ux.view.schema-view::composes::ux.subview.edge-inspector
+  layerName: ux
+  after:
+    source: ux.view.schema-view
+    target: ux.subview.edge-inspector
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 37
+#
+- type: relationship-add
+  elementId: ux.view.schema-view::composes::ux.subview.relationships-with-tooltips
+  layerName: ux
+  after:
+    source: ux.view.schema-view
+    target: ux.subview.relationships-with-tooltips
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 38
+#
+- type: relationship-add
+  elementId: ux.view.changesets-view::composes::ux.subview.changeset-inspector
+  layerName: ux
+  after:
+    source: ux.view.changesets-view
+    target: ux.subview.changeset-inspector
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-12T17:08:05.003Z
+  sequenceNumber: 39
+#
+- type: relationship-delete
+  elementId: navigation.route.checkout-shell-route::maps-to::ux.view.architecture-view
+  layerName: navigation
+  before:
+    source: navigation.route.checkout-shell-route
+    target: ux.view.architecture-view
+    predicate: maps-to
+    layer: navigation
+    targetLayer: ux
+  timestamp: 2026-12-12T17:08:07.416Z
+  sequenceNumber: 40
+#
+- type: relationship-delete
+  elementId: navigation.route.checkout-shell-route::maps-to::ux.view.changesets-view
+  layerName: navigation
+  before:
+    source: navigation.route.checkout-shell-route
+    target: ux.view.changesets-view
+    predicate: maps-to
+    layer: navigation
+    targetLayer: ux
+  timestamp: 2026-12-12T17:08:07.416Z
+  sequenceNumber: 41
+#
+- type: relationship-delete
+  elementId: navigation.route.checkout-shell-route::maps-to::ux.view.model-view
+  layerName: navigation
+  before:
+    source: navigation.route.checkout-shell-route
+    target: ux.view.model-view
+    predicate: maps-to
+    layer: navigation
+    targetLayer: ux
+  timestamp: 2026-12-12T17:08:07.416Z
+  sequenceNumber: 42
+#
+- type: relationship-delete
+  elementId: navigation.route.checkout-shell-route::maps-to::ux.view.schema-view
+  layerName: navigation
+  before:
+    source: navigation.route.checkout-shell-route
+    target: ux.view.schema-view
+    predicate: maps-to
+    layer: navigation
+    targetLayer: ux
+  timestamp: 2026-12-12T17:08:07.416Z
+  sequenceNumber: 43
+#
+- type: relationship-delete
+  elementId: navigation.route.index-route::navigates-to::navigation.route.app-shell-sectionview-route
+  layerName: navigation
+  before:
+    source: navigation.route.index-route
+    target: navigation.route.app-shell-sectionview-route
+    predicate: navigates-to
+    layer: navigation
+  timestamp: 2026-12-12T17:08:07.416Z
+  sequenceNumber: 44
+#
+- type: relationship-delete
+  elementId: ux.view.architecture-view::composes::ux.subview.checkout-switcher
+  layerName: ux
+  before:
+    source: ux.view.architecture-view
+    target: ux.subview.checkout-switcher
+    predicate: composes
+    layer: ux
+  timestamp: 2026-12-12T17:08:07.416Z
+  sequenceNumber: 45
+#
+- type: relationship-delete
+  elementId: ux.view.changesets-view::composes::ux.subview.checkout-switcher
+  layerName: ux
+  before:
+    source: ux.view.changesets-view
+    target: ux.subview.checkout-switcher
+    predicate: composes
+    layer: ux
+  timestamp: 2026-12-12T17:08:07.416Z
+  sequenceNumber: 46
+#
+- type: relationship-delete
+  elementId: ux.view.model-view::composes::ux.subview.checkout-switcher
+  layerName: ux
+  before:
+    source: ux.view.model-view
+    target: ux.subview.checkout-switcher
+    predicate: composes
+    layer: ux
+  timestamp: 2026-12-12T17:08:07.416Z
+  sequenceNumber: 47
+#
+- type: relationship-delete
+  elementId: ux.view.schema-view::composes::ux.subview.checkout-switcher
+  layerName: ux
+  before:
+    source: ux.view.schema-view
+    target: ux.subview.checkout-switcher
+    predicate: composes
+    layer: ux
+  timestamp: 2026-12-12T17:08:07.416Z
+  sequenceNumber: 48
+#

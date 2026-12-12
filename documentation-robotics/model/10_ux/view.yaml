@@ -198,3 +198,25 @@ ux.view.apply-review:
     created_at: 2026-11-29T11:29:51.358Z
     updated_at: 2026-11-29T11:29:51.358Z
     version: 1
+ux.view.checkout-shell-view:
+  id: 550c391b-f82d-42ce-903c-eb64e7f678a1
+  path: ux.view.checkout-shell-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Checkout Shell View
+  description: "The frame every section of a checkout is drawn in: topbar (with the project and checkout switcher and the search box), nav tree, the section's canvas, the DrBot drawer and the status bar. Rendered by the checkout shell route around the Model, Schema, Changesets and Architecture sections."
+  attributes:
+    type: page
+    title: Checkout
+    routable: true
+    layout: app-shell
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/AppShell.tsx
+        symbol: AppShell
+  metadata:
+    created_at: 2026-12-12T17:08:04.989Z
+    updated_at: 2026-12-12T17:08:04.989Z
+    version: 1
