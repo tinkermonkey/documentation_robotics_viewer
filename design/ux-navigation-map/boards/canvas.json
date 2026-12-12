@@ -13,30 +13,44 @@
   "Main.dc.html": {
    "x": 0,
    "y": 0,
-   "w": 2950,
-   "h": 880,
-   "title": "1 \u00b7 Default: top-down page tree, views fanned to the right, routes hidden"
+   "w": 2400,
+   "h": 1006,
+   "title": "1 \u00b7 Default: page cards, views in one column, routes hidden"
+  },
+  "Search.dc.html": {
+   "x": 0,
+   "y": 1126,
+   "w": 2400,
+   "h": 1006,
+   "title": "2 \u00b7 Search expands pages to the match"
   },
   "Focus.dc.html": {
    "x": 0,
-   "y": 1000,
-   "w": 2950,
-   "h": 880,
-   "title": "2 \u00b7 A page in focus: its routes appear, nothing moves"
+   "y": 2252,
+   "w": 2400,
+   "h": 1006,
+   "title": "3 \u00b7 A page in focus: its routes appear, nothing moves"
+  },
+  "Edge.dc.html": {
+   "x": 0,
+   "y": 3378,
+   "w": 2400,
+   "h": 1122,
+   "title": "4 \u00b7 Click an edge: what triggers the navigation"
   },
   "AllRoutes.dc.html": {
    "x": 0,
-   "y": 2000,
-   "w": 2950,
-   "h": 880,
-   "title": "3 \u00b7 All routes on: numbered, same positions"
+   "y": 4620,
+   "w": 2400,
+   "h": 1006,
+   "title": "5 \u00b7 All routes on"
   },
   "Degenerate.dc.html": {
    "x": 0,
-   "y": 3000,
-   "w": 1900,
-   "h": 820,
-   "title": "4 \u00b7 Thin data stays visibly thin"
+   "y": 5746,
+   "w": 1700,
+   "h": 850,
+   "title": "6 \u00b7 Thin data stays visibly thin"
   }
  },
  "order": [
@@ -54,16 +68,16 @@
    "maxW": 2950
   },
   "n1": {
-   "x": 3030,
+   "x": 2520,
    "y": 0,
    "w": 400,
    "size": "m",
    "fill": "orange",
-   "text": "Structure and presentation (as defined for ux-navigation)\n\n\u2022 Top-down tree: depth is a row, the parent is centred over its children, trees keep a trunk gap.\n\u2022 A page's views fan to its right on the same row, 40px after the page, wrapping to lines in the row band.\n\u2022 Fan edges are short grid stubs, no labels.\n\u2022 Routes are orthogonal dashed lines on lanes, drawn only on demand; nodes never move.\n\u2022 Views with no route sit in a NOT IN TREE block.\n\u2022 P and V badges, root green, pages blue, views slate."
+   "text": "What changed in this round\n\n\u2022 Pages are cards with a few lines of their description.\n\u2022 Views sit in ONE column to the right of their page; no 'no views' placeholders.\n\u2022 Each page expands and collapses its own views.\n\u2022 Search auto-expands to the matches and highlights them.\n\u2022 Click an edge to see what triggers it, if a flow step is modelled; else it says so.\n\u2022 Architecture is first in the nav."
   },
   "n2": {
-   "x": 3030,
-   "y": 420,
+   "x": 2520,
+   "y": 520,
    "w": 400,
    "size": "m",
    "fill": "teal",

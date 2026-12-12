@@ -10,11 +10,13 @@ Four boards in `boards/` (Claude Design canvas, HTML prototypes, not code to lif
 
 - a top-down tree: depth is a row, the parent is centred over its children on a bus line, independent trees keep a trunk gap;
 - a page's views fan to its right on the same row, 40px after the page, wrapping to lines inside the row band; fan edges are short grid stubs with no labels;
-- pages and views are pills with a swatch bar and a P or V badge (root green, pages blue, views slate); a collapse control sits on a page with children;
+- pages are cards (colour bar on top, name, a few lines of description, a view count and an expand control); views are pills in one column to the right of their page, and a page with no views shows nothing there; each page expands and collapses on its own, and search expands the pages holding a match;
+- selecting an edge (page to page, page to view, route) shows what triggers it, from the modelled flow step, or says nothing is modelled;
+- in the nav, Architecture comes first and Navigation sits under it;
 - routes are orthogonal dashed lines on lanes above the target row, leaving a view's right side and entering a page from its top, drawn only on demand, and nothing moves when they appear;
 - views with no route sit in a "Not in tree" block, and the summary strip counts pages, roots, views and routes.
 
-The boards are: default, a page in focus, all routes on, and thin data. The UX layer swatches are placeholders until the build takes them from `domain.ts`.
+The boards are: default, search, a page in focus, an edge selected, all routes on, and thin data. The UX layer swatches are placeholders until the build takes them from `domain.ts`.
 
 ## Where the work stopped
 
