@@ -8,7 +8,7 @@
     type: feature
     layer_id: product
     name: Navigation Map View
-    description: "The Architecture view's Navigation level: the application's screens as a map. Pages (UX views bound to routes) form a top-down tree on the route hierarchy, each page's sub-views fan out to its right on the same row, and the navigation routes between them are drawn as orthogonal traces that appear for the hovered or selected page and stay out of the way otherwise. Planned; design only."
+    description: "A Navigation level in the Architecture view: the page tree with each page's sub-views fanned beside it, routes shown on demand. Ships in viewer 0.24.0."
     attributes:
       priority: medium
       status: planned
@@ -16,7 +16,7 @@
       created_at: 2026-12-12T13:33:19.059Z
       updated_at: 2026-12-12T13:33:19.059Z
       version: 1
-  timestamp: 2026-12-12T13:33:19.092Z
+  timestamp: 2026-12-12T13:49:08.784Z
   sequenceNumber: 0
 #
 - type: add
@@ -49,14 +49,14 @@
     type: applicationservice
     layer_id: application
     name: Navigation Map Layout
-    description: The viewer's subclass of Heimdall's orthogonal layout class. It tells the engine which nodes are pages (the grid tree) and which are sub-views (cells fanned right of their page), prices a page's fan into its column, wraps long fans, and routes navigation routes last with a higher crossing penalty. All page, view and route vocabulary lives here; Heimdall's class exposes only domain-free hooks. Returns positions and routes for the canvas. Pure, deterministic and synchronous.
+    description: "NavMapLayout: a subclass of Heimdall's OrthogonalLayout that classifies pages (UX views), tree edges (route aggregates route) and navigation routes (route navigates-to route) and sets the fan numbers. Drawn through a GraphCanvas layout engine in viewer 0.24.0."
     attributes:
       serviceType: synchronous
     metadata:
       created_at: 2026-12-12T13:33:19.061Z
       updated_at: 2026-12-12T13:33:19.061Z
       version: 1
-  timestamp: 2026-12-12T13:33:19.092Z
+  timestamp: 2026-12-12T13:49:08.766Z
   sequenceNumber: 2
 #
 - type: add
@@ -157,26 +157,6 @@
       version: 1
   timestamp: 2026-12-12T13:33:19.092Z
   sequenceNumber: 7
-#
-- type: add
-  elementId: motivation.constraint.heimdall-layout-stays-free-of-viewer-terms
-  layerName: motivation
-  after:
-    id: b005ef87-7abe-45f8-9679-81f85c362969
-    path: motivation.constraint.heimdall-layout-stays-free-of-viewer-terms
-    spec_node_id: motivation.constraint
-    type: constraint
-    layer_id: motivation
-    name: Heimdall Layout Stays Free of Viewer Terms
-    description: Heimdall is a general-purpose graph layout library. Its orthogonal layout names no page, view, route, C4 or DR term; a domain specializes it by subclassing and overriding generic hooks (which nodes are grid anchors, which attach beside an anchor, which edges route late), in the app that owns the domain.
-    attributes:
-      constraintType: technical
-    metadata:
-      created_at: 2026-12-12T13:33:25.408Z
-      updated_at: 2026-12-12T13:33:25.408Z
-      version: 1
-  timestamp: 2026-12-12T13:33:26.340Z
-  sequenceNumber: 8
 #
 - type: relationship-add
   elementId: product.feature.navigation-map-view::realizes::product.softwarecapability.model-visualization
@@ -355,19 +335,6 @@
   sequenceNumber: 22
 #
 - type: relationship-add
-  elementId: application.applicationservice.navigation-map-layout::satisfies::motivation.constraint.heimdall-layout-stays-free-of-viewer-terms
-  layerName: application
-  after:
-    source: application.applicationservice.navigation-map-layout
-    target: motivation.constraint.heimdall-layout-stays-free-of-viewer-terms
-    predicate: satisfies
-    layer: application
-    targetLayer: motivation
-    category: structural
-  timestamp: 2026-12-12T13:33:40.899Z
-  sequenceNumber: 23
-#
-- type: relationship-add
   elementId: motivation.requirement.pages-form-a-tree-and-sub-views-fan-beside-their-page::realizes::motivation.goal.visualize-multi-layer-architecture-models
   layerName: motivation
   after:
@@ -428,4 +395,37 @@
     category: structural
   timestamp: 2026-12-12T13:33:51.597Z
   sequenceNumber: 28
+#
+- type: add
+  elementId: motivation.constraint.heimdall-layout-semantics-stay-as-defined
+  layerName: motivation
+  after:
+    id: 6a5ced6d-0a93-4fbf-956c-97435583340b
+    path: motivation.constraint.heimdall-layout-semantics-stay-as-defined
+    spec_node_id: motivation.constraint
+    type: constraint
+    layer_id: motivation
+    name: Heimdall layout semantics stay as defined
+    description: The navigation map uses the semantics Heimdall's orthogonal layout already defines (page nodes, structural tree edges, navigation routes routed last, the view fan) without renaming or reinterpreting them. The viewer specialises by subclassing; the old ux-navigation layout is removed from Heimdall.
+    attributes:
+      constraintType: technical
+    metadata:
+      created_at: 2026-12-12T13:33:25.408Z
+      updated_at: 2026-12-12T13:49:08.730Z
+      version: 1
+  timestamp: 2026-12-12T13:49:08.735Z
+  sequenceNumber: 31
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-layout::satisfies::motivation.constraint.heimdall-layout-semantics-stay-as-defined
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-layout
+    target: motivation.constraint.heimdall-layout-semantics-stay-as-defined
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-12T13:49:08.735Z
+  sequenceNumber: 32
 #
