@@ -6,7 +6,15 @@ Design only. The plan is the DR changeset `ux-navigation-map` (a feature, two se
 
 ## Visual design
 
-Four boards in `boards/` (Claude Design canvas, HTML prototypes, not code to lift; `boards/gen.js` generates them): default, a page in focus with its routes, all routes on, and thin data. Published for review at https://claude.ai/artifact/9JVbAaVjnu5bvjpeYZTqWf. They show Heimdall tokens and the layout semantics below, with a placeholder UX layer swatch until the build takes it from `domain.ts`.
+Four boards in `boards/` (Claude Design canvas, HTML prototypes, not code to lift; `boards/gen.js` generates them), published for review at https://claude.ai/artifact/9JVbAaVjnu5bvjpeYZTqWf. They follow the structure and presentation ux-navigation already defines (vision-statement.md, rebase-requirements.md and the reference sitemaps in `heimdall-layout-loop/design-material/ux-navigation/`):
+
+- a top-down tree: depth is a row, the parent is centred over its children on a bus line, independent trees keep a trunk gap;
+- a page's views fan to its right on the same row, 40px after the page, wrapping to lines inside the row band; fan edges are short grid stubs with no labels;
+- pages and views are pills with a swatch bar and a P or V badge (root green, pages blue, views slate); a collapse control sits on a page with children;
+- routes are orthogonal dashed lines on lanes above the target row, leaving a view's right side and entering a page from its top, drawn only on demand, and nothing moves when they appear;
+- views with no route sit in a "Not in tree" block, and the summary strip counts pages, roots, views and routes.
+
+The boards are: default, a page in focus, all routes on, and thin data. The UX layer swatches are placeholders until the build takes them from `domain.ts`.
 
 ## Where the work stopped
 
