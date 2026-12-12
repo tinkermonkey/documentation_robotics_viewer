@@ -138,6 +138,23 @@ export interface paths {
                                     created_by?: string;
                                     version?: number;
                                 };
+                                /** @description Connections the catalog allows for this type that are deliberately absent (well-formed entries only) */
+                                accepted_gaps?: {
+                                    /** @enum {string} */
+                                    direction: "outgoing" | "incoming";
+                                    predicate: string;
+                                    /** @description Spec node type of the other end, layer.type */
+                                    other_spec_node_id: string;
+                                    reason: string;
+                                    decided_by: string;
+                                    decided_at: string;
+                                    changeset: string;
+                                    /**
+                                     * @description Absent means not-applicable; flagged is a real, open gap
+                                     * @enum {string}
+                                     */
+                                    disposition?: "not-applicable" | "flagged";
+                                }[];
                                 /** @description Legacy property bag (deprecated — prefer attributes) */
                                 properties?: {
                                     [key: string]: unknown;
