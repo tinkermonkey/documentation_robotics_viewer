@@ -1,8 +1,12 @@
 # Navigation map: design
 
-The Architecture view gets a Navigation level: the application's screens drawn as a map. It is laid out by a **viewer-side subclass of Heimdall's orthogonal layout**, so Heimdall stays a general graph layout library and every page, view and route term lives here.
+The Architecture view gets a Navigation level: the application's screens drawn as a map. It is laid out by a **viewer-side subclass of Heimdall's orthogonal layout**, specialising semantics Heimdall's orthogonal layout already defines (pages, their views, navigation routes). The viewer owns the classification and the numbers.
 
 Design only. The plan is the DR changeset `ux-navigation-map` (a feature, two services, two sub-views, three requirements and one constraint). Dated 2026-12-12; written while Heimdall 0.23.0 (orthogonal grid and bus trunks) is still being built, so it targets where that work is heading.
+
+## Visual design
+
+Four boards in `boards/` (Claude Design canvas, HTML prototypes, not code to lift; `boards/gen.js` generates them): default, a page in focus with its routes, all routes on, and thin data. Published for review at https://claude.ai/artifact/9JVbAaVjnu5bvjpeYZTqWf. They show Heimdall tokens and the layout semantics below, with a placeholder UX layer swatch until the build takes it from `domain.ts`.
 
 ## Where the work stopped
 
@@ -18,7 +22,7 @@ So "left off" is two places: Heimdall's rebuild is queued behind #444, and the v
 
 Two things the requirements did not say, found while reading:
 
-1. **The engine already breaks the new rule.** `isPageNode`, `navigationRoute` and "views" are in `orthogonalLayout.ts` and in `GraphCanvas` (`isPageNode`, `isNavigationRoute`, `layout="ux-navigation"`, `uxNavEdgeVisibility.ts`). Rebuilding #419 as written would deepen that. It should become generic seams instead.
+1. **The engine already carries the semantics.** `isPageNode`, `navigationRoute` and the view fan are in `orthogonalLayout.ts`, but `GraphCanvas` still runs a second layout beside it (`layout="ux-navigation"`, `uxNavLayout`, `uxNavEdgeVisibility.ts`). Austin's call (2026-12-12): use the defined semantics, subclass the engine, and remove the old layout now.
 2. **The viewer's own model is a poor test of the layout.** It has 9 UX views, 25 sub-views and 4 routes; only 6 `maps-to` links join a view to a route, and the 29 `navigates-to` links run flow step to route, not route to route. Drawn faithfully, almost everything is an orphan. See "Data fit".
 
 ## Requirements carried over
@@ -29,16 +33,16 @@ From `rebase-requirements.md`, grouped as the changeset states them. "Open" item
 |---|---|
 | Caller classifies pages, structural edges and routes; never inferred (§1) | Kept: the subclass decides, Heimdall never guesses |
 | Pages top-down, parent centred, trunk gap between trees, rows wrap toward 16:10 (§2) | Kept: engine does it, the cell pitch carries the fan |
-| Views on the page's row, fixed gap right of it, in edge order; fan priced into the column (§3) | Kept: generic "attachments" |
-| Long fans wrap (§3) | **Open**: new `attachmentWrap` hook |
+| Views on the page's row, fixed gap right of it, in edge order; fan priced into the column (§3) | Kept: the existing view fan (`isPageNode`) |
+| Long fans wrap (§3) | **Open**: new `viewWrap` option |
 | No bezier fan edges, no labels on fan edges (§3) | Kept: fan edges are grid stubs, labels only in focus |
 | Orphan views as one compact block (§4) | Kept: engine's isolate block |
 | A shared view appears once per parent, routes attach to an instance (§4) | **Open**, decided below: the viewer materialises instances |
 | Routes orthogonal, clear of every non-endpoint node, never sharing a segment, ports on the node boundary, cheapest clear path (§5) | Kept: orthogonal router, already beats the old numbers |
 | Ports shared across edge kinds (§5) | **Open**: engine reserves port slots for all edge classes |
-| Hover reveals routes, collapsed page also its views' routes (§5) | Kept, becomes a generic reveal hook |
+| Hover reveals routes, collapsed page also its views' routes (§5) | Kept, becomes a `revealEdges` hook |
 | Fit-to-view includes route extents (§5) | **Open**: Heimdall framework fix |
-| Route labels only in focus (§5, §6) | Kept, generic `labelOnlyInFocus` |
+| Route labels only in focus (§5, §6) | Kept, as `labelOnlyInFocus` |
 | Deterministic; degenerate input visibly degenerate (§1, §2) | Kept; the summary strip makes it visible |
 
 ## Boundaries
@@ -51,32 +55,30 @@ heimdall  OrthogonalLayout             class, domain-free hooks
           GraphCanvas                  accepts a layout engine instance; edge reveal; label focus
 ```
 
-### What Heimdall gains (generic, no viewer terms)
+### What Heimdall already defines, and what it gains
 
-`orthogonalLayout()` becomes a thin wrapper over an exported class, so existing callers are untouched. Its hooks are protected methods with defaults that reproduce today's behaviour:
+The layout's semantics are already defined in Heimdall and the design uses them as they are: `isPageNode` (a page is an anchor that takes a grid cell and forms the layered tree; its non-page structural children fan to its right), `structural` edges (the tree), `navigationRoute` edges (routed last, with a higher crossing penalty) and the `scope` and `busTreeEdges` options. Nothing is renamed or generalised. The subclass supplies the classification and the numbers; the engine keeps the semantics.
 
-| Hook | Meaning | Replaces |
-|---|---|---|
-| `isAnchor(node)` | An anchor takes a grid cell and forms the layered tree. Default: every node. | `isPageNode` |
-| attachments | A non-anchor with an anchor structural parent takes cells beside it on its row. Options: `attachmentSide` (default right), `attachmentGap`, `attachmentSpacing`, `attachmentWrap` (cells per line, default unbounded). | the fan, `viewFanGap`, `viewSpacing` |
-| `routeClass(edge)` | `tree`, `cross` or `late`. `late` routes after the rest with a higher crossing penalty. | `structural`, `navigationRoute` |
-| `orderChildren(parent, ids)` | Deterministic order of a parent's children and attachments. | edge order |
+`orthogonalLayout()` becomes a thin wrapper over an exported `OrthogonalLayout` class, so existing callers are untouched. What is new:
 
-`GraphCanvas` gains three generic props, so the viewer's layout can drive it with no `layout` name of its own:
+| Change | Why |
+|---|---|
+| `OrthogonalLayout` class; options and the node and edge classification become overridable members with today's defaults | so the viewer specialises by subclassing |
+| `viewWrap` option: a long fan wraps after N cells | the open requirement in §3 |
+| Port slots reserved across edge classes (tree, fan, route) | the open requirement in §5 |
+| `GraphCanvas` `layoutEngine` prop: an `OrthogonalLayout` instance the canvas calls with its measured sizes, keeping the busy state, hover and fit | decision 2 |
+| Fit-to-view includes route extents | the open requirement in §5 |
+| The edge reveal in `uxNavEdgeVisibility.ts` (hover or selection shows a page's routes, a collapsed page also its views') becomes a `revealEdges` hook, and route labels in focus become `labelOnlyInFocus` | one reveal rule for the engine instead of branches on `layout` |
 
-- `layoutEngine`: an `OrthogonalLayout` instance; the canvas calls it with its measured sizes, keeping the busy indicator and fit-to-view.
-- `revealEdges(ctx)`: returns the edge ids to show for the hovered, selected and collapsed state. Replaces `visibleNavigationEdgeIds` and the `layout === "ux-navigation"` branches.
-- `labelOnlyInFocus(edge)`: replaces the same branches for labels.
-
-`layout="ux-navigation"`, `isPageNode`, `isNavigationRoute` and `uxNavLayout` stay as a deprecated shim in 0.23.x so nothing shipped breaks, and go once the viewer has moved. This amends #419: its done-when ("uxNavLayout places and routes through the engine") is met by the shim calling the class; the new work is the seams.
+**Removed now (decision 1).** `layout="ux-navigation"`, `uxNavLayout.ts` (the d3-hierarchy tree), its channel router branch and `isNavigationRoute` go in Heimdall 0.23.0. The viewer never used them, and keeping them would leave two ways to place the same graph. What is kept is what helps: the reveal rule above and the layout-loop survey (Stage 1 and Stage 3) as the acceptance test for the new engine. This amends #419: its done-when becomes "the orthogonal engine, subclassed, places and routes the ux-navigation survey graphs, and the old layout is gone".
 
 ### What the viewer owns
 
 ```ts
 class NavMapLayout extends OrthogonalLayout<NavMapNode, NavMapEdge> {
-  isAnchor(n)      { return n.kind === 'page' }
-  routeClass(e)    { return e.kind === 'route-link' ? 'late' : 'tree' }   // containment is tree, navigation is late
-  // attachmentSide 'right', attachmentGap 40, attachmentSpacing 20, attachmentWrap 4
+  // pages are UX views: isPageNode = n.kind === 'page'
+  // containment (route aggregates route) is structural; route links are navigationRoute
+  // fan: viewFanGap 40, viewSpacing 20, viewWrap 4
 }
 ```
 
@@ -93,7 +95,7 @@ All of `page`, `sub-view`, `route-link` and the numbers live in `NavMapLayout` a
 
 Never inferred. A view with no route binding, or a route with no parent, shows as what it is.
 
-**Shared sub-views.** The viewer materialises one node per parent page (`subview@page`), as Heimdall discussion #238 chose ("approach B"). Heimdall stays 1:1 with node ids, and the old half-working synthetic ids go away. A route to a shared sub-view attaches to the instance in the nearest page (same page, then fewest tree steps, then first by id): deterministic.
+**Shared sub-views.** The viewer materialises one node per parent page (`subview@page`), as Heimdall discussion #238 chose ("approach B"). Heimdall stays 1:1 with node ids, and the old half-working synthetic ids go away with the old layout. A route to a shared sub-view attaches to the instance in the nearest page (same page, then fewest tree steps, then first by id): deterministic.
 
 **Data fit.** The viewer's model is thin: 9 pages at best, 25 sub-views, no route-to-route `navigates-to`. The build includes modelling the viewer's own pages and navigation so the map has something worth drawing (target from `data-fit-scoring.md`: under 20% orphan sub-views). No spec change is needed: `route navigates-to route` and `route aggregates route` already exist in the catalog.
 
@@ -110,13 +112,13 @@ Never inferred. A view with no route binding, or a route with no parent, shows a
 
 ## Build order
 
-1. **Heimdall seams** (amends #419): the class and hooks, `layoutEngine`, `revealEdges`, `labelOnlyInFocus`, the open items above, shim for `ux-navigation`. After #444, same file as #443/#444, so it cannot start before they merge. Layout-loop survey must still pass ux-navigation Stage 1 and Stage 3.
-2. **Viewer** on the Heimdall release that carries them: `navMapGraph`, `NavMapLayout`, canvas, summary, nav row, tests. Model the viewer's own navigation in the same PR.
+1. **Heimdall** (amends #419, in 0.23.0, after #443, #398 and #444): the class, `viewWrap`, port slots, fit extents, `layoutEngine`, `revealEdges`, `labelOnlyInFocus`; the ux-navigation layout removed. The layout-loop survey must still pass Stage 1 and Stage 3.
+2. **Viewer 0.24.0** on that Heimdall: `navMapGraph`, `NavMapLayout`, canvas, summary, Navigation row under Architecture, tests, and the viewer's own navigation modelled in the same PR.
 
-## Open decisions
+## Decisions (Austin, 2026-12-12)
 
-1. Keep the `ux-navigation` shim through 0.23.x and remove it after the viewer migrates (recommended), or remove it in the same release.
-2. Draw through a new `GraphCanvas` `layoutEngine` prop (recommended: busy state, fit, hover reuse), or draw our own SVG as the C4 diagrams do.
-3. Navigation row under Architecture (recommended, as Coverage was decided), or under Model.
-4. Pages are UX views, with routes giving the tree (recommended: what users see), or pages are routes.
-5. Which viewer milestone carries it. It needs the Heimdall release with the seams, so it follows 0.24.0 (Heimdall 0.23.0) and 0.25.0 (Dynamic diagram).
+1. Remove `ux-navigation` now, unless something helps build the right solution. Done above: the reveal rule and the survey are kept, the layout is removed.
+2. Draw through a `GraphCanvas` layout engine (`layoutEngine`).
+3. Navigation row under Architecture.
+4. Pages are UX views, with routes forming the tree, using the semantics the layout already defines.
+5. Ships in viewer 0.24.0.
