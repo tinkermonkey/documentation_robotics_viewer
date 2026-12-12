@@ -112,9 +112,10 @@ Never inferred. A view with no route binding, or a route with no parent, shows a
 ## What the reader sees and does
 
 - **Where:** Architecture, a Navigation row beside Deployment and Coverage.
-- **At rest:** the page tree, each page's sub-views in a fan on its row, no routes.
+- **At rest:** the page tree as cards (name and a few lines of description), each page's sub-views in one column on its row, no routes.
 - **Hover or select** a page or sub-view: its routes appear as traces; a collapsed page also shows its sub-views' routes. Nothing moves. Selection works from the keyboard (arrow keys step through pages, Enter selects), because hover alone is not enough for WCAG 2.1 AA.
-- **Collapse** a page to hide its subtree; the badge counts what is hidden.
+- **Expand and collapse** each page to show or hide its sub-views one page at a time; the card says how many are hidden. **Search** expands the pages that hold a match and highlights it.
+- **Click an edge** (page to page, page to view, or a route) to see what triggers the navigation, from the modelled flow step; if none is modelled it says so.
 - **Show all routes** toggle for a first overview.
 - **Click** opens the Inspector; a second action opens the element in Model.
 - **Summary strip** over the map: pages, roots, sub-views, orphans, shared, routes. A model with no route hierarchy reads as the flat row it is.
