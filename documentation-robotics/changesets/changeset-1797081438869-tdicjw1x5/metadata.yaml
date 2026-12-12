@@ -1,0 +1,15 @@
+id: changeset-1797081438869-tdicjw1x5
+name: flagged-gaps-red-flags
+description: |-
+  Show an element's flagged accepted gaps as red flags with their reason, in the Model inspector and the changeset review's change inspector, clearing when the link appears (#694). `not-applicable` gaps stay unshown.
+
+  **In scope:** `ux.subview.flagged-gaps` (new), composed into `ux.view.inspector-drawer` and `ux.subview.change-inspector-panel`.
+
+  **Done when:** a flagged gap with no matching link shows as a red flag with its reason, and clears once the link exists.
+created: 2026-12-12T13:17:18.894Z
+modified: 2026-12-12T13:18:57.750Z
+status: committed
+baseSnapshot: v2:sha256:4c7bdfa1be3fd4396560c08e48877bf2080beb6e2cb69d4af9235c093aa2afef
+origin:
+  kind: plan
+purpose: plan

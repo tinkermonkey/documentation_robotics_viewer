@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+The Model inspector's flags need a dr CLI that sends `accepted_gaps` on the `/api/model` nodes (today it leaves them out); changeset review reads them from the changes themselves.
+
+### Added
+- **Flagged gaps show as red flags** (#694): an element whose `accepted_gaps` has an entry with `disposition: flagged` (spec 0.21.0, dr #1713: a connection that applies and is missing) shows a red flag with the missing connection and the reason, in the Model inspector and in the change inspector of a changeset review (read from the model as the changeset leaves it). The flag clears once a matching link exists. `not-applicable` gaps, the default, are not shown.
+
 ## [0.23.0] - 2026-12-10
 
 Built on heimdall-ui 0.19.1; no dr CLI change needed.

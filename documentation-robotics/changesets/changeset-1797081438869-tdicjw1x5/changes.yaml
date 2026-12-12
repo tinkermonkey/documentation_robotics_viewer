@@ -1,0 +1,155 @@
+- type: add
+  elementId: ux.subview.flagged-gaps
+  layerName: ux
+  after:
+    id: f5a16854-37c4-4162-a09a-52e0b0961a21
+    path: ux.subview.flagged-gaps
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Flagged Gaps
+    description: "Red flags on an element (#694): each flagged accepted gap still open (no matching link), with what connection is missing and the reason. Shown in the Model inspector and the change inspector; nothing for not-applicable gaps or once the link exists."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/FlaggedGaps.tsx
+          symbol: FlaggedGaps
+    metadata:
+      created_at: 2026-12-12T13:17:23.607Z
+      updated_at: 2026-12-12T13:17:23.607Z
+      version: 1
+  timestamp: 2026-12-12T13:17:23.614Z
+  sequenceNumber: 0
+#
+- type: relationship-add
+  elementId: ux.view.inspector-drawer::composes::ux.subview.flagged-gaps
+  layerName: ux
+  after:
+    source: ux.view.inspector-drawer
+    target: ux.subview.flagged-gaps
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-12T13:17:25.452Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: ux.view.changesets-view::composes::ux.subview.flagged-gaps
+  layerName: ux
+  after:
+    source: ux.view.changesets-view
+    target: ux.subview.flagged-gaps
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-12T13:17:29.462Z
+  sequenceNumber: 2
+#
+- type: add
+  elementId: application.applicationservice.flagged-gap-reader
+  layerName: application
+  after:
+    id: cd73bb3d-ef2d-4c8b-a9d5-b58c111d6cad
+    path: application.applicationservice.flagged-gap-reader
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Flagged Gap Reader
+    description: "Reads an element's flagged accepted gaps (accepted_gaps entries with disposition flagged; not-applicable ones are ignored) and keeps those no model link satisfies yet: a link of the gap's predicate in its direction to an element of its other spec node type clears the flag. Over the model, or the model as a staged changeset leaves it."
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/flaggedGaps.ts
+          symbol: openFlaggedGaps
+    metadata:
+      created_at: 2026-12-12T13:17:44.908Z
+      updated_at: 2026-12-12T13:17:44.908Z
+      version: 1
+  timestamp: 2026-12-12T13:17:44.929Z
+  sequenceNumber: 3
+#
+- type: add
+  elementId: product.feature.flagged-gap-red-flags
+  layerName: product
+  after:
+    id: 9c9afa60-4abf-4c1d-a0f7-a3867800c256
+    path: product.feature.flagged-gap-red-flags
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Flagged Gap Red Flags
+    description: "A known open gap, an accepted gap the model flags (spec 0.21.0, DR #1713), shows as a red flag with its reason on the element in the Model inspector and in changeset review, and clears when the link appears. Not-applicable gaps are not shown."
+    attributes:
+      priority: medium
+      status: delivered
+    metadata:
+      created_at: 2026-12-12T13:17:44.908Z
+      updated_at: 2026-12-12T13:17:44.908Z
+      version: 1
+  timestamp: 2026-12-12T13:17:44.929Z
+  sequenceNumber: 4
+#
+- type: relationship-add
+  elementId: application.applicationservice.flagged-gap-reader::serves::ux.subview.flagged-gaps
+  layerName: application
+  after:
+    source: application.applicationservice.flagged-gap-reader
+    target: ux.subview.flagged-gaps
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-12T13:17:44.929Z
+  sequenceNumber: 5
+#
+- type: relationship-add
+  elementId: application.applicationservice.flagged-gap-reader::realizes::product.feature.flagged-gap-red-flags
+  layerName: application
+  after:
+    source: application.applicationservice.flagged-gap-reader
+    target: product.feature.flagged-gap-red-flags
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-12T13:17:44.929Z
+  sequenceNumber: 6
+#
+- type: relationship-add
+  elementId: product.feature.flagged-gap-red-flags::realizes::product.softwarecapability.model-visualization
+  layerName: product
+  after:
+    source: product.feature.flagged-gap-red-flags
+    target: product.softwarecapability.model-visualization
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-12T13:17:44.929Z
+  sequenceNumber: 7
+#
+- type: relationship-add
+  elementId: product.feature.flagged-gap-red-flags::serves::product.persona.architecture-reviewer
+  layerName: product
+  after:
+    source: product.feature.flagged-gap-red-flags
+    target: product.persona.architecture-reviewer
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-12T13:17:44.929Z
+  sequenceNumber: 8
+#
+- type: relationship-add
+  elementId: product.feature.flagged-gap-red-flags::serves::product.persona.model-author
+  layerName: product
+  after:
+    source: product.feature.flagged-gap-red-flags
+    target: product.persona.model-author
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-12T13:17:44.929Z
+  sequenceNumber: 9
+#

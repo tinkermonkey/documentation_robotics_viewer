@@ -426,3 +426,20 @@ ux.subview.coverage-rules:
     created_at: 2026-12-10T18:36:11.326Z
     updated_at: 2026-12-10T18:36:11.326Z
     version: 1
+ux.subview.flagged-gaps:
+  id: f5a16854-37c4-4162-a09a-52e0b0961a21
+  path: ux.subview.flagged-gaps
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Flagged Gaps
+  description: "Red flags on an element (#694): each flagged accepted gap still open (no matching link), with what connection is missing and the reason. Shown in the Model inspector and the change inspector; nothing for not-applicable gaps or once the link exists."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/FlaggedGaps.tsx
+        symbol: FlaggedGaps
+  metadata:
+    created_at: 2026-12-12T13:17:23.607Z
+    updated_at: 2026-12-12T13:17:23.607Z
+    version: 1
