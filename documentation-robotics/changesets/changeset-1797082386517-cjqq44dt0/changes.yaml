@@ -1,0 +1,431 @@
+- type: add
+  elementId: product.feature.navigation-map-view
+  layerName: product
+  after:
+    id: 5c1e1158-6288-4024-85cb-2a156da1a5d4
+    path: product.feature.navigation-map-view
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Navigation Map View
+    description: "A Navigation level in the Architecture view: the page tree with each page's sub-views fanned beside it, routes shown on demand. Ships in viewer 0.24.0."
+    attributes:
+      priority: medium
+      status: planned
+    metadata:
+      created_at: 2026-12-12T13:33:19.059Z
+      updated_at: 2026-12-12T13:33:19.059Z
+      version: 1
+  timestamp: 2026-12-12T13:49:08.784Z
+  sequenceNumber: 0
+#
+- type: add
+  elementId: application.applicationservice.navigation-map-graph
+  layerName: application
+  after:
+    id: 9c86bffe-edaa-41de-9585-9771240f5a9b
+    path: application.applicationservice.navigation-map-graph
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Navigation Map Graph
+    description: "Reads the model's UX and Navigation layers into the navigation map's graph: a page per UX view bound to a route (maps-to), the page tree from route aggregation, a node per sub-view composed by a page (one instance per parent page, so a shared sub-view appears under each), and a navigation route per navigates-to link between pages or sub-views. Also returns the structural summary (pages, roots, orphan sub-views, routes, shared sub-views) the legend shows so a degenerate model reads as degenerate. Pure; viewer-side."
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-12T13:33:19.061Z
+      updated_at: 2026-12-12T13:33:19.061Z
+      version: 1
+  timestamp: 2026-12-12T13:33:19.092Z
+  sequenceNumber: 1
+#
+- type: add
+  elementId: application.applicationservice.navigation-map-layout
+  layerName: application
+  after:
+    id: 038704cc-5081-4600-903f-82fa224b9722
+    path: application.applicationservice.navigation-map-layout
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Navigation Map Layout
+    description: "NavMapLayout: a subclass of Heimdall's OrthogonalLayout that classifies pages (UX views), tree edges (route aggregates route) and navigation routes (route navigates-to route) and sets the fan numbers. Drawn through a GraphCanvas layout engine in viewer 0.24.0."
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-12T13:33:19.061Z
+      updated_at: 2026-12-12T13:33:19.061Z
+      version: 1
+  timestamp: 2026-12-12T13:49:08.766Z
+  sequenceNumber: 2
+#
+- type: add
+  elementId: ux.subview.navigation-map-canvas
+  layerName: ux
+  after:
+    id: 931ea12e-a69f-4ec5-bf50-4546a0c3a52a
+    path: ux.subview.navigation-map-canvas
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Navigation Map Canvas
+    description: "The Navigation level's shell: the page header, the level control and the Heimdall graph drawing the map, with the loading, error and no-navigation-data states. Hovering or selecting a page or sub-view reveals its navigation routes; a collapsed page reveals its sub-views' routes too."
+    metadata:
+      created_at: 2026-12-12T13:33:19.061Z
+      updated_at: 2026-12-12T13:33:19.061Z
+      version: 1
+  timestamp: 2026-12-12T13:33:19.092Z
+  sequenceNumber: 3
+#
+- type: add
+  elementId: ux.subview.navigation-map-summary
+  layerName: ux
+  after:
+    id: d4d6c6f1-322a-45ad-8056-743d02226f22
+    path: ux.subview.navigation-map-summary
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Navigation Map Summary
+    description: "A strip over the map stating what was drawn: pages, root pages, sub-views, orphan sub-views, shared sub-views and navigation routes. It is what stops a model with no route hierarchy from passing as a working layout."
+    metadata:
+      created_at: 2026-12-12T13:33:19.061Z
+      updated_at: 2026-12-12T13:33:19.061Z
+      version: 1
+  timestamp: 2026-12-12T13:33:19.092Z
+  sequenceNumber: 4
+#
+- type: add
+  elementId: motivation.requirement.pages-form-a-tree-and-sub-views-fan-beside-their-page
+  layerName: motivation
+  after:
+    id: b61ddde6-5086-42bb-ad68-49f143c558f8
+    path: motivation.requirement.pages-form-a-tree-and-sub-views-fan-beside-their-page
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Pages Form a Tree and Sub-views Fan Beside Their Page
+    description: Pages sit top-down with depth as the row and a parent centred over its children; independent trees keep a trunk gap in both directions and wrap toward 16:10 once wider than a row; a page's sub-views sit on its row to its right a fixed gap apart, in edge order, and the fan is priced into the page's column. A shared sub-view appears once per parent page. Orphan sub-views form one compact block.
+    attributes:
+      requirementType: functional
+      priority: high
+    metadata:
+      created_at: 2026-12-12T13:33:19.061Z
+      updated_at: 2026-12-12T13:33:19.061Z
+      version: 1
+  timestamp: 2026-12-12T13:33:19.092Z
+  sequenceNumber: 5
+#
+- type: add
+  elementId: motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes
+  layerName: motivation
+  after:
+    id: d540c08d-7fdd-496e-9b61-83110acc7fd4
+    path: motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Navigation Routes Show on Demand Without Moving Nodes
+    description: Navigation routes are orthogonal traces from a port on the source box to a port on the target box, clear of every other node, never sharing a segment, drawn as few bends as possible. They are hidden until a page or sub-view is hovered or selected, revealing that node's routes (a collapsed page also its sub-views' routes) without moving any node. A route's label shows only in focus.
+    attributes:
+      requirementType: functional
+      priority: high
+    metadata:
+      created_at: 2026-12-12T13:33:19.062Z
+      updated_at: 2026-12-12T13:33:19.062Z
+      version: 1
+  timestamp: 2026-12-12T13:33:19.092Z
+  sequenceNumber: 6
+#
+- type: add
+  elementId: motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate
+  layerName: motivation
+  after:
+    id: d6d456a2-617e-4375-9c08-569a2f92e0e6
+    path: motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Degenerate Navigation Data Stays Visibly Degenerate
+    description: A model with no route hierarchy, no page-to-route bindings or no navigation links is drawn as the flat row or orphan block it is, with the summary naming why. The map never infers pages, parents or routes the model does not state.
+    attributes:
+      requirementType: non-functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-12T13:33:19.062Z
+      updated_at: 2026-12-12T13:33:19.062Z
+      version: 1
+  timestamp: 2026-12-12T13:33:19.092Z
+  sequenceNumber: 7
+#
+- type: relationship-add
+  elementId: product.feature.navigation-map-view::realizes::product.softwarecapability.model-visualization
+  layerName: product
+  after:
+    source: product.feature.navigation-map-view
+    target: product.softwarecapability.model-visualization
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-12T13:33:35.709Z
+  sequenceNumber: 9
+#
+- type: relationship-add
+  elementId: product.feature.navigation-map-view::serves::product.persona.architecture-reviewer
+  layerName: product
+  after:
+    source: product.feature.navigation-map-view
+    target: product.persona.architecture-reviewer
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-12T13:33:35.709Z
+  sequenceNumber: 10
+#
+- type: relationship-add
+  elementId: product.feature.navigation-map-view::serves::product.persona.model-author
+  layerName: product
+  after:
+    source: product.feature.navigation-map-view
+    target: product.persona.model-author
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-12T13:33:35.709Z
+  sequenceNumber: 11
+#
+- type: relationship-add
+  elementId: ux.view.architecture-view::realizes::product.feature.navigation-map-view
+  layerName: ux
+  after:
+    source: ux.view.architecture-view
+    target: product.feature.navigation-map-view
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-12T13:33:35.709Z
+  sequenceNumber: 12
+#
+- type: relationship-add
+  elementId: ux.view.architecture-view::composes::ux.subview.navigation-map-canvas
+  layerName: ux
+  after:
+    source: ux.view.architecture-view
+    target: ux.subview.navigation-map-canvas
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-12T13:33:35.709Z
+  sequenceNumber: 13
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-graph::realizes::product.feature.navigation-map-view
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-graph
+    target: product.feature.navigation-map-view
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-12T13:33:35.709Z
+  sequenceNumber: 14
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-layout::realizes::product.feature.navigation-map-view
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-layout
+    target: product.feature.navigation-map-view
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-12T13:33:35.709Z
+  sequenceNumber: 15
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-graph::serves::ux.subview.navigation-map-summary
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-graph
+    target: ux.subview.navigation-map-summary
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-12T13:33:35.709Z
+  sequenceNumber: 16
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-layout::serves::ux.subview.navigation-map-canvas
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-layout
+    target: ux.subview.navigation-map-canvas
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-12T13:33:35.709Z
+  sequenceNumber: 17
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-layout::depends-on::application.applicationservice.navigation-map-graph
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-layout
+    target: application.applicationservice.navigation-map-graph
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T13:33:35.709Z
+  sequenceNumber: 18
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-layout::satisfies::motivation.requirement.pages-form-a-tree-and-sub-views-fan-beside-their-page
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-layout
+    target: motivation.requirement.pages-form-a-tree-and-sub-views-fan-beside-their-page
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-12T13:33:35.709Z
+  sequenceNumber: 19
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-layout::satisfies::motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-layout
+    target: motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-12T13:33:35.709Z
+  sequenceNumber: 20
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-graph::satisfies::motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-graph
+    target: motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-12T13:33:35.709Z
+  sequenceNumber: 21
+#
+- type: relationship-add
+  elementId: ux.view.architecture-view::composes::ux.subview.navigation-map-summary
+  layerName: ux
+  after:
+    source: ux.view.architecture-view
+    target: ux.subview.navigation-map-summary
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-12T13:33:40.899Z
+  sequenceNumber: 22
+#
+- type: relationship-add
+  elementId: motivation.requirement.pages-form-a-tree-and-sub-views-fan-beside-their-page::realizes::motivation.goal.visualize-multi-layer-architecture-models
+  layerName: motivation
+  after:
+    source: motivation.requirement.pages-form-a-tree-and-sub-views-fan-beside-their-page
+    target: motivation.goal.visualize-multi-layer-architecture-models
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-12T13:33:51.597Z
+  sequenceNumber: 24
+#
+- type: relationship-add
+  elementId: motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes::realizes::motivation.goal.visualize-multi-layer-architecture-models
+  layerName: motivation
+  after:
+    source: motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes
+    target: motivation.goal.visualize-multi-layer-architecture-models
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-12T13:33:51.597Z
+  sequenceNumber: 25
+#
+- type: relationship-add
+  elementId: motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate::realizes::motivation.goal.visualize-multi-layer-architecture-models
+  layerName: motivation
+  after:
+    source: motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate
+    target: motivation.goal.visualize-multi-layer-architecture-models
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-12T13:33:51.597Z
+  sequenceNumber: 26
+#
+- type: relationship-add
+  elementId: product.feature.navigation-map-view::satisfies::motivation.requirement.pages-form-a-tree-and-sub-views-fan-beside-their-page
+  layerName: product
+  after:
+    source: product.feature.navigation-map-view
+    target: motivation.requirement.pages-form-a-tree-and-sub-views-fan-beside-their-page
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-12T13:33:51.597Z
+  sequenceNumber: 27
+#
+- type: relationship-add
+  elementId: product.feature.navigation-map-view::satisfies::motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes
+  layerName: product
+  after:
+    source: product.feature.navigation-map-view
+    target: motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-12T13:33:51.597Z
+  sequenceNumber: 28
+#
+- type: add
+  elementId: motivation.constraint.heimdall-layout-semantics-stay-as-defined
+  layerName: motivation
+  after:
+    id: 6a5ced6d-0a93-4fbf-956c-97435583340b
+    path: motivation.constraint.heimdall-layout-semantics-stay-as-defined
+    spec_node_id: motivation.constraint
+    type: constraint
+    layer_id: motivation
+    name: Heimdall layout semantics stay as defined
+    description: The navigation map uses the semantics Heimdall's orthogonal layout already defines (page nodes, structural tree edges, navigation routes routed last, the view fan) without renaming or reinterpreting them. The viewer specialises by subclassing; the old ux-navigation layout is removed from Heimdall.
+    attributes:
+      constraintType: technical
+    metadata:
+      created_at: 2026-12-12T13:33:25.408Z
+      updated_at: 2026-12-12T13:49:08.730Z
+      version: 1
+  timestamp: 2026-12-12T13:49:08.735Z
+  sequenceNumber: 31
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-layout::satisfies::motivation.constraint.heimdall-layout-semantics-stay-as-defined
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-layout
+    target: motivation.constraint.heimdall-layout-semantics-stay-as-defined
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-12T13:49:08.735Z
+  sequenceNumber: 32
+#

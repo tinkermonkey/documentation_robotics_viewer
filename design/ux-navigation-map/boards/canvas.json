@@ -1,0 +1,88 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-12T13:50:00Z"
+ },
+ "title": "Navigation map: visual design",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2400,
+   "h": 1006,
+   "title": "1 \u00b7 Default: page cards, views in one column, routes hidden"
+  },
+  "Search.dc.html": {
+   "x": 0,
+   "y": 1126,
+   "w": 2400,
+   "h": 1006,
+   "title": "2 \u00b7 Search expands pages to the match"
+  },
+  "Focus.dc.html": {
+   "x": 0,
+   "y": 2252,
+   "w": 2600,
+   "h": 1006,
+   "title": "3 \u00b7 A page in focus: its routes appear, nothing moves"
+  },
+  "Edge.dc.html": {
+   "x": 0,
+   "y": 3378,
+   "w": 2400,
+   "h": 1122,
+   "title": "4 \u00b7 Click an edge: what triggers the navigation"
+  },
+  "AllRoutes.dc.html": {
+   "x": 0,
+   "y": 4620,
+   "w": 2600,
+   "h": 1006,
+   "title": "5 \u00b7 All routes on"
+  },
+  "Degenerate.dc.html": {
+   "x": 0,
+   "y": 5746,
+   "w": 1700,
+   "h": 850,
+   "title": "6 \u00b7 Thin data stays visibly thin"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Focus.dc.html",
+  "AllRoutes.dc.html",
+  "Degenerate.dc.html"
+ ],
+ "notes": {
+  "title": {
+   "x": 0,
+   "y": -300,
+   "text": "Navigation map: where it sits in Architecture and what it draws",
+   "kind": "title1",
+   "maxW": 2950
+  },
+  "n1": {
+   "x": 2720,
+   "y": 0,
+   "w": 400,
+   "size": "m",
+   "fill": "orange",
+   "text": "What changed in this round\n\n\u2022 Pages are cards with a few lines of their description.\n\u2022 Views sit in ONE column to the right of their page; no 'no views' placeholders.\n\u2022 Each page expands and collapses its own views.\n\u2022 Search auto-expands to the matches and highlights them.\n\u2022 Click an edge to see what triggers it, if a flow step is modelled; else it says so.\n\u2022 Architecture is first in the nav."
+  },
+  "n2": {
+   "x": 2720,
+   "y": 520,
+   "w": 400,
+   "size": "m",
+   "fill": "teal",
+   "text": "What to check\n\n\u2022 Is the tree + fan the right first read of the app?\n\u2022 Are routes on demand (board 2) the right default, with All (board 3) as the toggle?\n\u2022 Is the thin-data board (4) honest enough, with unbound views kept outside the tree?\n\nColours are Heimdall tokens; the UX layer swatch is a placeholder until the build takes it from domain.ts."
+  }
+ },
+ "designSystems": []
+}

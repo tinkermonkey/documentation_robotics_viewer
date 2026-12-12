@@ -1,0 +1,16 @@
+id: changeset-1797082386517-cjqq44dt0
+name: ux-navigation-map
+description: |-
+  The Architecture view gets a Navigation level: the application's pages drawn as a map, laid out by a viewer-side subclass (`NavMapLayout`) of Heimdall's orthogonal layout. Ships in viewer 0.24.0.
+
+  Decided 2026-12-12: pages are UX views with routes forming the tree; the layout uses the semantics Heimdall already defines (`isPageNode`, `navigationRoute`, the view fan) unchanged; the old `ux-navigation` layout is removed from Heimdall now; the map draws through a `GraphCanvas` layout engine; the row sits under Architecture.
+
+  **In scope:** `product.feature.navigation-map-view`, `application.applicationservice.navigation-map-graph`, `application.applicationservice.navigation-map-layout`, the canvas and summary sub-views, and three requirements and one constraint.
+
+  **Done when:** the Navigation level draws the page tree with sub-view fans, shows routes on hover or selection without moving anything, and keeps thin data visibly thin.
+created: 2026-12-12T13:33:06.574Z
+status: staged
+baseSnapshot: v2:sha256:9a832b72a2fea71afb22cee7100bfb0a05657a2e20463a52b086585e98631c7c
+origin:
+  kind: plan
+purpose: plan
