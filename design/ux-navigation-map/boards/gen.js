@@ -50,11 +50,13 @@ function build(o){
    tp+=`M ${p.cx} ${pb} V ${bY} `; if(ks.length>1||ks[0].cx!==p.cx) tp+=`M ${Math.min(...ks.map(k=>k.cx),p.cx)} ${bY} H ${Math.max(...ks.map(k=>k.cx),p.cx)} `; ks.forEach(k=>{tp+=`M ${k.cx} ${bY} V ${k.y} `;}); p._bus=bY;}
  for(const p of pages){ if(!p.ex) continue; const n=p.views.length; const sx=p.fanX-FAN_GAP/2; const cy=i=>p.vpos[i].y+VH/2; const py=p.y+PH/2; ap+=`M ${p.x+PW} ${py} H ${sx} M ${sx} ${Math.min(py,cy(0))} V ${Math.max(py,cy(n-1))} `; for(let i=0;i<n;i++) ap+=`M ${sx} ${cy(i)} H ${p.fanX} `; }
  const lane0=y1-62;
- vis.forEach((r,i)=>{
+ const rank=[...vis].sort((a,b)=>(by[a.to].x+a.entry)-(by[b.to].x+b.entry)||a.n-b.n);
+ vis.forEach((r)=>{
+  const i=rank.indexOf(r);
   const s=by[r.from[0]],t=by[r.to]; let sx,sy;
   if(s.ex){const v=s.vpos[r.from[1]];sx=v.x+VW;sy=v.y+VH/2;} else {sx=s.x+PW;sy=s.y+PH/2+10;}
-  const gx=(s.ex?s.fanX+VW:s.x+PW)+r.gx; const ly=lane0+i*14; const tx=t.x+r.entry; const ty=t.y; const dir=tx>gx?1:-1,rr=6;
-  rt+=`<path d="M ${sx} ${sy} H ${gx-rr} Q ${gx} ${sy} ${gx} ${sy-rr} V ${ly+rr} Q ${gx} ${ly} ${gx+dir*rr} ${ly} H ${tx-dir*rr} Q ${tx} ${ly} ${tx} ${ly+rr} V ${ty-2}" fill="none" stroke="${C.route}" stroke-width="1.75" stroke-dasharray="7 5" marker-end="url(#rt-head)"/>`;
+  const gx=(s.ex?s.fanX+VW:s.x+PW)+r.gx+(r.n===2?0:i*12); const ly=lane0+i*14; const tx=t.x+r.entry; const ty=t.y; const dir=tx>gx?1:-1,rr=6; const vs=ly>sy?1:-1;
+  rt+=`<path d="M ${sx} ${sy} H ${gx-rr} Q ${gx} ${sy} ${gx} ${sy+vs*rr} V ${ly-vs*rr} Q ${gx} ${ly} ${gx+dir*rr} ${ly} H ${tx-dir*rr} Q ${tx} ${ly} ${tx} ${ly+rr} V ${ty-2}" fill="none" stroke="${C.route}" stroke-width="1.75" stroke-dasharray="7 5" marker-end="url(#rt-head)"/>`;
   badges+=`<div style="position:absolute;left:${gx-8}px;top:${(sy+ly)/2-8}px;width:16px;height:16px;border-radius:999px;background:${C.route};color:#06222B;font:700 10px 'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center">${r.n}</div>`;
   if(o.hoverRoute===r.n) badges+=`<div style="position:absolute;left:${(gx+tx)/2-60}px;top:${ly-34}px;height:22px;padding:0 9px;display:flex;align-items:center;border-radius:6px;background:${C.surf2};border:1px solid ${C.route};color:${C.fg1};font:600 11.5px Inter,sans-serif;white-space:nowrap">${esc(r.label)}</div>`;
  });
