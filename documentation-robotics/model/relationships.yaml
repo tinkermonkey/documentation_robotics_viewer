@@ -1981,6 +1981,59 @@
   layer: application
   targetLayer: product
   category: structural
+- source: application.applicationservice.navigation-map-graph
+  target: product.feature.navigation-map-view
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.navigation-map-graph
+  target: motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.navigation-map-graph
+  target: ux.subview.navigation-map-summary
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
+- source: application.applicationservice.navigation-map-layout
+  target: application.applicationservice.navigation-map-graph
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.navigation-map-layout
+  target: product.feature.navigation-map-view
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.navigation-map-layout
+  target: motivation.constraint.heimdall-layout-semantics-stay-as-defined
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.navigation-map-layout
+  target: motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.navigation-map-layout
+  target: motivation.requirement.pages-form-a-tree-and-sub-views-fan-beside-their-page
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.navigation-map-layout
+  target: ux.subview.navigation-map-canvas
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
 - source: application.applicationservice.neighborhood-graph
   target: application.applicationservice.node-type-label
   predicate: depends-on
@@ -3441,6 +3494,11 @@
   predicate: realizes
   layer: motivation
   category: structural
+- source: motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate
+  target: motivation.goal.visualize-multi-layer-architecture-models
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.diagrams-travel-outside-the-viewer
   target: motivation.goal.visualize-multi-layer-architecture-models
   predicate: realizes
@@ -3487,12 +3545,22 @@
   predicate: realizes
   layer: motivation
   category: structural
+- source: motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes
+  target: motivation.goal.visualize-multi-layer-architecture-models
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.only-the-servers-allowed-moves-are-offered
   target: motivation.goal.visualize-multi-layer-architecture-models
   predicate: realizes
   layer: motivation
   category: structural
 - source: motivation.requirement.open-the-checkout-a-link-names
+  target: motivation.goal.visualize-multi-layer-architecture-models
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.pages-form-a-tree-and-sub-views-fan-beside-their-page
   target: motivation.goal.visualize-multi-layer-architecture-models
   predicate: realizes
   layer: motivation
@@ -4638,6 +4706,33 @@
   layer: product
   category: structural
 - source: product.feature.nav-tree-type-groups
+  target: product.persona.model-author
+  predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.navigation-map-view
+  target: product.softwarecapability.model-visualization
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.navigation-map-view
+  target: motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.feature.navigation-map-view
+  target: motivation.requirement.pages-form-a-tree-and-sub-views-fan-beside-their-page
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.feature.navigation-map-view
+  target: product.persona.architecture-reviewer
+  predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.navigation-map-view
   target: product.persona.model-author
   predicate: serves
   layer: product
@@ -14729,6 +14824,16 @@
   layer: ux
   category: structural
 - source: ux.view.architecture-view
+  target: ux.subview.navigation-map-canvas
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.architecture-view
+  target: ux.subview.navigation-map-summary
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.architecture-view
   target: product.feature.c4-architecture-diagrams
   predicate: realizes
   layer: ux
@@ -14772,6 +14877,12 @@
   category: structural
 - source: ux.view.architecture-view
   target: product.feature.links-by-element-id
+  predicate: realizes
+  layer: ux
+  targetLayer: product
+  category: structural
+- source: ux.view.architecture-view
+  target: product.feature.navigation-map-view
   predicate: realizes
   layer: ux
   targetLayer: product
