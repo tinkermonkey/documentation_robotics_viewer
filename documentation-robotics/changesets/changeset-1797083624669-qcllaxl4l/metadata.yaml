@@ -1,0 +1,24 @@
+id: changeset-1797083624669-qcllaxl4l
+name: dynamic-diagram
+description: |-
+  The Architecture view gains a **Dynamic** level (#659): one C4 Dynamic diagram per scenario (a navigation flow), drawn from the dr CLI's `c4-dynamic` spec mapping as numbered interactions between a person, the containers and the external systems they call, with the mapping's issues shown as a notice. It mirrors the Deployment level: a second reading of the model with a scope of its own (`?level=dynamic&scope=<scenario id>`).
+
+  **Depends on another model (cross-model, stated in prose).** This plan reads what the DR CLI serves, so it builds on a change in the `documentation-robotics` model that has already landed: changeset `c4-dynamic-external-systems` (tinkermonkey/documentation_robotics#1943, PR #1961), whose `sequences` let `participants` be a container or an external system and read an unowned service as inside its caller. The viewer reads it through `GET /api/projects/{project}/checkouts/{checkout}/mappings/c4-dynamic`, which the DR model has as `@documentation-robotics/api.operation.get-model-through-a-mapping`. The planning tools can't stage that reference (tinkermonkey/documentation_robotics#1962), so it is written here; after the build, `codebase_extract` with the cross-repo pass is expected to write it on the elements that call it.
+
+  **In scope:**
+  - `product.feature.c4-dynamic-diagram` (new), realized by `ux.view.architecture-view`
+  - `application.applicationservice.dynamic-view` (new): adapts the c4-dynamic mapped graph into scenarios, participants and numbered steps, reusing the Container diagram's ids
+  - `data-model.objectschema.dynamic-scenario` (new): the wire shape of one `sequences` entry
+  - `ux.subview.dynamic-canvas` (new), composed by `ux.view.architecture-view`: scenario selector, the numbered diagram, the issues notice, and an empty state for a model with no flows
+  - `navigation.flowstep.dynamic-reading-step` (new, sequence 4 in `navigation.navigationflow.read-the-architecture-flow`; the overlay and export steps move to 5 and 6)
+  - Test sketches for the adapter and the canvas
+
+  **Not in scope:** modelling the DR server as an external system in this model (#717). That comes from extraction after the build (tinkermonkey/documentation_robotics#1945), not from this plan. Call cascades beyond the first container (Austin, 2026-12-07).
+
+  **Done when:** the Dynamic level lists the model's scenarios and draws the chosen one with numbered arrows (person → container, container → container or external system), shows the mapping's issues, and handles a CLI without the mapping and a model with no flows with a message rather than an error. Extraction and `changeset_verify` account for every element above.
+created: 2026-12-12T13:53:44.681Z
+status: staged
+baseSnapshot: v2:sha256:9a832b72a2fea71afb22cee7100bfb0a05657a2e20463a52b086585e98631c7c
+origin:
+  kind: plan
+purpose: plan

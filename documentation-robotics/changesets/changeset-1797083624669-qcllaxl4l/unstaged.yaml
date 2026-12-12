@@ -1,0 +1,23 @@
+- sequence: 10
+  removedAt: 42
+  change:
+    type: add
+    elementId: application.applicationservice.dynamic-view
+    layerName: application
+    after:
+      id: c227da36-ef10-403d-863e-89357ad1971b
+      path: application.applicationservice.dynamic-view
+      spec_node_id: application.applicationservice
+      type: applicationservice
+      layer_id: application
+      name: Dynamic View
+      description: "data/c4/dynamicModel.ts and dynamicViews.ts: adapt the c4-dynamic mapped graph (elements plus sequences) into scenarios, each with its participants in order of first appearance and its numbered steps (sourceId, targetId, label, the gap-free sequence number), and build the view for one scenario. Element ids are the ones the c4 mapping gives, so a participant joins the Container diagram's element by id. Read through the Mapped Graph Client from the dr CLI (GET .../mappings/c4-dynamic, @documentation-robotics/api.operation.get-model-through-a-mapping)."
+      attributes:
+        serviceType: synchronous
+      metadata:
+        created_at: 2026-12-12T13:54:10.235Z
+        updated_at: 2026-12-12T13:54:10.235Z
+        version: 1
+    timestamp: 2026-12-12T13:54:10.250Z
+  rewritten: true
+#
