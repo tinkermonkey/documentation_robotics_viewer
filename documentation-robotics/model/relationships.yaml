@@ -1682,6 +1682,18 @@
   predicate: depends-on
   layer: application
   category: structural
+- source: application.applicationservice.flagged-gap-reader
+  target: product.feature.flagged-gap-red-flags
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.flagged-gap-reader
+  target: ux.subview.flagged-gaps
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
 - source: application.applicationservice.generated-api-client
   target: application.applicationservice.checkout-scope
   predicate: depends-on
@@ -4530,6 +4542,21 @@
   category: structural
 - source: product.feature.element-annotations
   target: product.persona.architecture-reviewer
+  predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.flagged-gap-red-flags
+  target: product.softwarecapability.model-visualization
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.flagged-gap-red-flags
+  target: product.persona.architecture-reviewer
+  predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.flagged-gap-red-flags
+  target: product.persona.model-author
   predicate: serves
   layer: product
   category: structural
@@ -14834,6 +14861,11 @@
   layer: ux
   category: structural
 - source: ux.view.changesets-view
+  target: ux.subview.flagged-gaps
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.changesets-view
   target: ux.subview.tier1-panel
   predicate: composes
   layer: ux
@@ -14923,6 +14955,11 @@
   category: structural
 - source: ux.view.inspector-drawer
   target: ux.subview.edge-inspector
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.inspector-drawer
+  target: ux.subview.flagged-gaps
   predicate: composes
   layer: ux
   category: structural

@@ -1324,3 +1324,22 @@ application.applicationservice.link-coverage:
     created_at: 2026-12-10T15:56:45.609Z
     updated_at: 2026-12-10T15:56:45.609Z
     version: 1
+application.applicationservice.flagged-gap-reader:
+  id: cd73bb3d-ef2d-4c8b-a9d5-b58c111d6cad
+  path: application.applicationservice.flagged-gap-reader
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Flagged Gap Reader
+  description: "Reads an element's flagged accepted gaps (accepted_gaps entries with disposition flagged; not-applicable ones are ignored) and keeps those no model link satisfies yet: a link of the gap's predicate in its direction to an element of its other spec node type clears the flag. Over the model, or the model as a staged changeset leaves it."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/flaggedGaps.ts
+        symbol: openFlaggedGaps
+  metadata:
+    created_at: 2026-12-12T13:17:44.908Z
+    updated_at: 2026-12-12T13:17:44.908Z
+    version: 1

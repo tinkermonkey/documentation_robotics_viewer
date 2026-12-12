@@ -447,3 +447,18 @@ product.feature.coverage-view:
     created_at: 2026-12-10T15:56:45.608Z
     updated_at: 2026-12-10T15:56:45.608Z
     version: 1
+product.feature.flagged-gap-red-flags:
+  id: 9c9afa60-4abf-4c1d-a0f7-a3867800c256
+  path: product.feature.flagged-gap-red-flags
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Flagged Gap Red Flags
+  description: "A known open gap, an accepted gap the model flags (spec 0.21.0, DR #1713), shows as a red flag with its reason on the element in the Model inspector and in changeset review, and clears when the link appears. Not-applicable gaps are not shown."
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-12-12T13:17:44.908Z
+    updated_at: 2026-12-12T13:17:44.908Z
+    version: 1
