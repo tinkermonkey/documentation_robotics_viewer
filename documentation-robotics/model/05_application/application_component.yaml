@@ -1,0 +1,30 @@
+application.applicationcomponent.dr-cli-server:
+  id: 0b5b1598-12e5-4f6b-a776-76ae9a791d9f
+  path: application.applicationcomponent.dr-cli-server
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: DR CLI Server
+  description: The central DR process (dr serve / dr visualize) that holds the models of the farm's checkouts and serves the viewer's REST and WebSocket API. Owned by another project; for the viewer it is an external system it consumes.
+  attributes:
+    type: external
+    documentation: "The Documentation Robotics CLI's server process, owned by the documentation_robotics repository. The viewer does not own or ship it: it consumes the server's REST (/api/projects/...) and WebSocket (/ws) API, and the bundle is served by it. It reads each checkout's model, spec, changesets and annotations from disk. Modeled as an external component that realizes the services the viewer consumes."
+  metadata:
+    created_at: 2026-12-12T10:41:53.964Z
+    updated_at: 2026-12-12T10:41:53.964Z
+    version: 1
+application.applicationcomponent.viewer-client:
+  id: bdd997c2-9393-422a-a8ce-f639d864d0dc
+  path: application.applicationcomponent.viewer-client
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Viewer Client
+  description: "The viewer's own in-browser code: the hooks, transforms and stores the Embedded Architecture Viewer's views call. They run in the same browser container as the views, so a step that uses one of them stays inside the Embedded Architecture Viewer and is not drawn as a call."
+  attributes:
+    type: internal
+    documentation: Groups the viewer's client-side application services (hooks such as useModel, graph and C4 transforms, the checkout and history stores). Calls to the DR CLI Server go through its API client and are modeled on the server's own services.
+  metadata:
+    created_at: 2026-12-12T10:43:47.762Z
+    updated_at: 2026-12-12T10:43:47.762Z
+    version: 1

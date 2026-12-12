@@ -1,0 +1,1786 @@
+- type: add
+  elementId: application.applicationcomponent.dr-cli-server
+  layerName: application
+  after:
+    id: 0b5b1598-12e5-4f6b-a776-76ae9a791d9f
+    path: application.applicationcomponent.dr-cli-server
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: DR CLI Server
+    description: The central DR process (dr serve / dr visualize) that holds the models of the farm's checkouts and serves the viewer's REST and WebSocket API. Owned by another project; for the viewer it is an external system it consumes.
+    attributes:
+      type: external
+      documentation: "The Documentation Robotics CLI's server process, owned by the documentation_robotics repository. The viewer does not own or ship it: it consumes the server's REST (/api/projects/...) and WebSocket (/ws) API, and the bundle is served by it. It reads each checkout's model, spec, changesets and annotations from disk. Modeled as an external component that realizes the services the viewer consumes."
+    metadata:
+      created_at: 2026-12-12T10:41:53.964Z
+      updated_at: 2026-12-12T10:41:53.964Z
+      version: 1
+  timestamp: 2026-12-12T10:52:02.146Z
+  sequenceNumber: 0
+#
+- type: add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-mappings-id
+  layerName: api
+  after:
+    id: 20e90626-8d98-4bcc-8f73-33e00192ce67
+    path: api.operation.get-api-projects-project-checkouts-checkout-mappings-id
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: GET /api/projects/{project}/checkouts/{checkout}/mappings/{id}
+    description: "The model read through a spec mapping (c4, c4-deployment, c4-dynamic): the mapped graph the Architecture view draws."
+    attributes:
+      operationId: getMappedModel
+      summary: Get the model read through a spec mapping
+      tags: Model
+      http_method: GET
+      http_path: /api/projects/{project}/checkouts/{checkout}/mappings/{id}
+    source_reference:
+      provenance: manual
+      locations:
+        - file: docs/api-spec.yaml
+    metadata:
+      created_at: 2026-12-12T10:41:53.965Z
+      updated_at: 2026-12-12T10:41:53.965Z
+      version: 1
+  timestamp: 2026-12-12T10:41:53.977Z
+  sequenceNumber: 1
+#
+- type: add
+  elementId: application.applicationservice.project-registry-server
+  layerName: application
+  after:
+    id: b6a336cc-80b8-4dd6-aa76-a83ab5e01722
+    path: application.applicationservice.project-registry-server
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Project Registry (server)
+    description: Lists the projects and checkouts the DR process serves, so the viewer can offer a picker and switch checkouts. Server side of GET /api/projects and /api/projects/{project}/checkouts; the client's Use Projects hook reads it.
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-12T10:42:12.620Z
+      updated_at: 2026-12-12T10:42:12.620Z
+      version: 1
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 2
+#
+- type: add
+  elementId: application.applicationservice.model-reader-server
+  layerName: application
+  after:
+    id: 103f5a03-73d4-4bc0-ba60-c9658465e7a8
+    path: application.applicationservice.model-reader-server
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Model Reader (server)
+    description: Reads a checkout's model (elements and relationships) and a layer's elements for the viewer. Server side of GET .../model and GET .../layers/{layerName}.
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-12T10:42:12.620Z
+      updated_at: 2026-12-12T10:42:12.620Z
+      version: 1
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 3
+#
+- type: add
+  elementId: application.applicationservice.spec-reader-server
+  layerName: application
+  after:
+    id: 6248c283-5c11-44f1-bf89-8e9ab6977749
+    path: application.applicationservice.spec-reader-server
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Spec Reader (server)
+    description: "Serves the DR spec the checkout is on: node types, predicates and layers. Server side of GET /api/spec."
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-12T10:42:12.620Z
+      updated_at: 2026-12-12T10:42:12.620Z
+      version: 1
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 4
+#
+- type: add
+  elementId: application.applicationservice.changeset-store-server
+  layerName: application
+  after:
+    id: d09ff96f-9c83-45dc-83b7-0c9782a75d82
+    path: application.applicationservice.changeset-store-server
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Changeset Store (server)
+    description: Lists, reads, verifies, reviews, commits and discards a checkout's changesets. Server side of the changesets routes.
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-12T10:42:12.620Z
+      updated_at: 2026-12-12T10:42:12.620Z
+      version: 1
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 5
+#
+- type: add
+  elementId: application.applicationservice.annotation-store-server
+  layerName: application
+  after:
+    id: f68c5007-7e69-4c60-b1b5-e22240011686
+    path: application.applicationservice.annotation-store-server
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Annotation Store (server)
+    description: Keeps reviewers' annotations and replies on model elements and changeset changes. Server side of the annotations routes.
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-12T10:42:12.620Z
+      updated_at: 2026-12-12T10:42:12.620Z
+      version: 1
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 6
+#
+- type: add
+  elementId: application.applicationservice.mapped-graph-reader-server
+  layerName: application
+  after:
+    id: 4884f87b-7a57-4637-bf71-66d56ae5ed04
+    path: application.applicationservice.mapped-graph-reader-server
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Mapped Graph Reader (server)
+    description: Reads the model through a spec mapping (c4, c4-deployment, c4-dynamic) and returns the mapped graph the Architecture view draws. Server side of GET .../mappings/{id}.
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-12T10:42:12.620Z
+      updated_at: 2026-12-12T10:42:12.620Z
+      version: 1
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 7
+#
+- type: add
+  elementId: application.applicationservice.chat-gateway-server
+  layerName: application
+  after:
+    id: f6a67f07-dd2f-4302-9240-6d45c46ccba5
+    path: application.applicationservice.chat-gateway-server
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Chat Gateway (server)
+    description: Carries DrBot questions and answers over the WebSocket, scoped to a checkout. Server side of GET /ws.
+    attributes:
+      serviceType: asynchronous
+    metadata:
+      created_at: 2026-12-12T10:42:12.620Z
+      updated_at: 2026-12-12T10:42:12.620Z
+      version: 1
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 8
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-cli-server::realizes::application.applicationservice.project-registry-server
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-cli-server
+    target: application.applicationservice.project-registry-server
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 9
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects::references::application.applicationservice.project-registry-server
+  layerName: api
+  after:
+    source: api.operation.get-api-projects
+    target: application.applicationservice.project-registry-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 10
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project::references::application.applicationservice.project-registry-server
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project
+    target: application.applicationservice.project-registry-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 11
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts::references::application.applicationservice.project-registry-server
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts
+    target: application.applicationservice.project-registry-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 12
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-cli-server::realizes::application.applicationservice.model-reader-server
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-cli-server
+    target: application.applicationservice.model-reader-server
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 13
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-model::references::application.applicationservice.model-reader-server
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-model
+    target: application.applicationservice.model-reader-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 14
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name::references::application.applicationservice.model-reader-server
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name
+    target: application.applicationservice.model-reader-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 15
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-cli-server::realizes::application.applicationservice.spec-reader-server
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-cli-server
+    target: application.applicationservice.spec-reader-server
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 16
+#
+- type: relationship-add
+  elementId: api.operation.get-schema-specifications::references::application.applicationservice.spec-reader-server
+  layerName: api
+  after:
+    source: api.operation.get-schema-specifications
+    target: application.applicationservice.spec-reader-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 17
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-cli-server::realizes::application.applicationservice.changeset-store-server
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-cli-server
+    target: application.applicationservice.changeset-store-server
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 18
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-changesets::references::application.applicationservice.changeset-store-server
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-changesets
+    target: application.applicationservice.changeset-store-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 19
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id::references::application.applicationservice.changeset-store-server
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id
+    target: application.applicationservice.changeset-store-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 20
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification::references::application.applicationservice.changeset-store-server
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification
+    target: application.applicationservice.changeset-store-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 21
+#
+- type: relationship-add
+  elementId: api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit::references::application.applicationservice.changeset-store-server
+  layerName: api
+  after:
+    source: api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit
+    target: application.applicationservice.changeset-store-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 22
+#
+- type: relationship-add
+  elementId: api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-discard::references::application.applicationservice.changeset-store-server
+  layerName: api
+  after:
+    source: api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-discard
+    target: application.applicationservice.changeset-store-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 23
+#
+- type: relationship-add
+  elementId: api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review::references::application.applicationservice.changeset-store-server
+  layerName: api
+  after:
+    source: api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review
+    target: application.applicationservice.changeset-store-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 24
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-cli-server::realizes::application.applicationservice.annotation-store-server
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-cli-server
+    target: application.applicationservice.annotation-store-server
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 25
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-annotations::references::application.applicationservice.annotation-store-server
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-annotations
+    target: application.applicationservice.annotation-store-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 26
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id::references::application.applicationservice.annotation-store-server
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id
+    target: application.applicationservice.annotation-store-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 27
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id-replies::references::application.applicationservice.annotation-store-server
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id-replies
+    target: application.applicationservice.annotation-store-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 28
+#
+- type: relationship-add
+  elementId: api.operation.post-api-projects-project-checkouts-checkout-annotations::references::application.applicationservice.annotation-store-server
+  layerName: api
+  after:
+    source: api.operation.post-api-projects-project-checkouts-checkout-annotations
+    target: application.applicationservice.annotation-store-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 29
+#
+- type: relationship-add
+  elementId: api.operation.patch-api-projects-project-checkouts-checkout-annotations-annotation-id::references::application.applicationservice.annotation-store-server
+  layerName: api
+  after:
+    source: api.operation.patch-api-projects-project-checkouts-checkout-annotations-annotation-id
+    target: application.applicationservice.annotation-store-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 30
+#
+- type: relationship-add
+  elementId: api.operation.put-api-projects-project-checkouts-checkout-annotations-annotation-id::references::application.applicationservice.annotation-store-server
+  layerName: api
+  after:
+    source: api.operation.put-api-projects-project-checkouts-checkout-annotations-annotation-id
+    target: application.applicationservice.annotation-store-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 31
+#
+- type: relationship-add
+  elementId: api.operation.delete-api-projects-project-checkouts-checkout-annotations-annotation-id::references::application.applicationservice.annotation-store-server
+  layerName: api
+  after:
+    source: api.operation.delete-api-projects-project-checkouts-checkout-annotations-annotation-id
+    target: application.applicationservice.annotation-store-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 32
+#
+- type: relationship-add
+  elementId: api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies::references::application.applicationservice.annotation-store-server
+  layerName: api
+  after:
+    source: api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies
+    target: application.applicationservice.annotation-store-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 33
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-cli-server::realizes::application.applicationservice.mapped-graph-reader-server
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-cli-server
+    target: application.applicationservice.mapped-graph-reader-server
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 34
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-mappings-id::references::application.applicationservice.mapped-graph-reader-server
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-mappings-id
+    target: application.applicationservice.mapped-graph-reader-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 35
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-cli-server::realizes::application.applicationservice.chat-gateway-server
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-cli-server
+    target: application.applicationservice.chat-gateway-server
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 36
+#
+- type: relationship-add
+  elementId: api.operation.get-ws::references::application.applicationservice.chat-gateway-server
+  layerName: api
+  after:
+    source: api.operation.get-ws
+    target: application.applicationservice.chat-gateway-server
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 37
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-cli-server::provides::application.applicationinterface.dr-cli-rest-interface
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-cli-server
+    target: application.applicationinterface.dr-cli-rest-interface
+    predicate: provides
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 38
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-cli-server::provides::application.applicationinterface.dr-cli-web-socket-interface
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-cli-server
+    target: application.applicationinterface.dr-cli-web-socket-interface
+    predicate: provides
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 39
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects::serves::navigation.flowstep.picker-entry-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects
+    target: navigation.flowstep.picker-entry-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 40
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts::serves::navigation.flowstep.checkout-choice-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts
+    target: navigation.flowstep.checkout-choice-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 41
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project::serves::navigation.flowstep.checkout-choice-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project
+    target: navigation.flowstep.checkout-choice-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 42
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts::serves::navigation.flowstep.checkout-switch-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts
+    target: navigation.flowstep.checkout-switch-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 43
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-model::serves::navigation.flowstep.model-entry-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-model
+    target: navigation.flowstep.model-entry-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 44
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-model::serves::navigation.flowstep.element-selection-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-model
+    target: navigation.flowstep.element-selection-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 45
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name::serves::navigation.flowstep.inspector-reading-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name
+    target: navigation.flowstep.inspector-reading-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 46
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-annotations::serves::navigation.flowstep.inspector-reading-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-annotations
+    target: navigation.flowstep.inspector-reading-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 47
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name::serves::navigation.flowstep.element-page-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name
+    target: navigation.flowstep.element-page-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 48
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-model::serves::navigation.flowstep.element-page-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-model
+    target: navigation.flowstep.element-page-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 49
+#
+- type: relationship-add
+  elementId: api.operation.get-schema-specifications::serves::navigation.flowstep.schema-lookup-step
+  layerName: api
+  after:
+    source: api.operation.get-schema-specifications
+    target: navigation.flowstep.schema-lookup-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 50
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-model::serves::navigation.flowstep.post-auth-model-entry-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-model
+    target: navigation.flowstep.post-auth-model-entry-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 51
+#
+- type: relationship-add
+  elementId: api.operation.get-schema-specifications::serves::navigation.flowstep.post-auth-model-entry-step
+  layerName: api
+  after:
+    source: api.operation.get-schema-specifications
+    target: navigation.flowstep.post-auth-model-entry-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 52
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id::serves::navigation.flowstep.cli-link-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id
+    target: navigation.flowstep.cli-link-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 53
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-model::serves::navigation.flowstep.cli-link-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-model
+    target: navigation.flowstep.cli-link-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 54
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-changesets::serves::navigation.flowstep.changeset-inbox-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-changesets
+    target: navigation.flowstep.changeset-inbox-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 55
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id::serves::navigation.flowstep.change-review-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id
+    target: navigation.flowstep.change-review-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 56
+#
+- type: relationship-add
+  elementId: api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review::serves::navigation.flowstep.change-review-step
+  layerName: api
+  after:
+    source: api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review
+    target: navigation.flowstep.change-review-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 57
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-annotations::serves::navigation.flowstep.change-review-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-annotations
+    target: navigation.flowstep.change-review-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 58
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id::serves::navigation.flowstep.impact-check-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id
+    target: navigation.flowstep.impact-check-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 59
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-model::serves::navigation.flowstep.impact-check-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-model
+    target: navigation.flowstep.impact-check-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 60
+#
+- type: relationship-add
+  elementId: api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit::serves::navigation.flowstep.changeset-apply-step
+  layerName: api
+  after:
+    source: api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit
+    target: navigation.flowstep.changeset-apply-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 61
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-mappings-id::serves::navigation.flowstep.architecture-entry-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-mappings-id
+    target: navigation.flowstep.architecture-entry-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 62
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-mappings-id::serves::navigation.flowstep.level-drill-down-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-mappings-id
+    target: navigation.flowstep.level-drill-down-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 63
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-mappings-id::serves::navigation.flowstep.deployment-reading-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-mappings-id
+    target: navigation.flowstep.deployment-reading-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 64
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id::serves::navigation.flowstep.changeset-overlay-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id
+    target: navigation.flowstep.changeset-overlay-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 65
+#
+- type: relationship-add
+  elementId: api.operation.get-api-projects-project-checkouts-checkout-mappings-id::serves::navigation.flowstep.changeset-overlay-step
+  layerName: api
+  after:
+    source: api.operation.get-api-projects-project-checkouts-checkout-mappings-id
+    target: navigation.flowstep.changeset-overlay-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 66
+#
+- type: relationship-add
+  elementId: api.operation.get-ws::serves::navigation.flowstep.dr-bot-open-step
+  layerName: api
+  after:
+    source: api.operation.get-ws
+    target: navigation.flowstep.dr-bot-open-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 67
+#
+- type: relationship-add
+  elementId: api.operation.get-ws::serves::navigation.flowstep.dr-bot-question-step
+  layerName: api
+  after:
+    source: api.operation.get-ws
+    target: navigation.flowstep.dr-bot-question-step
+    predicate: serves
+    layer: api
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-12T10:42:12.635Z
+  sequenceNumber: 68
+#
+- type: add
+  elementId: application.applicationcomponent.viewer-client
+  layerName: application
+  after:
+    id: bdd997c2-9393-422a-a8ce-f639d864d0dc
+    path: application.applicationcomponent.viewer-client
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Viewer Client
+    description: "The viewer's own in-browser code: the hooks, transforms and stores the Embedded Architecture Viewer's views call. They run in the same browser container as the views, so a step that uses one of them stays inside the Embedded Architecture Viewer and is not drawn as a call."
+    attributes:
+      type: internal
+      documentation: Groups the viewer's client-side application services (hooks such as useModel, graph and C4 transforms, the checkout and history stores). Calls to the DR CLI Server go through its API client and are modeled on the server's own services.
+    metadata:
+      created_at: 2026-12-12T10:43:47.762Z
+      updated_at: 2026-12-12T10:43:47.762Z
+      version: 1
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 69
+#
+- type: relationship-add
+  elementId: ux.uxapplication.embedded-architecture-viewer::aggregates::application.applicationcomponent.viewer-client
+  layerName: ux
+  after:
+    source: ux.uxapplication.embedded-architecture-viewer
+    target: application.applicationcomponent.viewer-client
+    predicate: aggregates
+    layer: ux
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 70
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.c4-changeset-diff
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.c4-changeset-diff
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 71
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.c4-diagram-export
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.c4-diagram-export
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 72
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.c4-diagram-layout
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.c4-diagram-layout
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 73
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.c4-diagram-marks
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.c4-diagram-marks
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 74
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.c4-link-resolution
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.c4-link-resolution
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 75
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.c4-model-transform
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.c4-model-transform
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 76
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.c4-plan-comparison
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.c4-plan-comparison
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 77
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.c4-view-scoping
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.c4-view-scoping
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 78
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.change-origin-helpers
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.change-origin-helpers
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 79
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.changeset-drift
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.changeset-drift
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 80
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.changeset-impact-analysis
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.changeset-impact-analysis
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 81
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.changeset-model-overlay
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.changeset-model-overlay
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 82
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.changeset-op-rows
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.changeset-op-rows
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 83
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.changeset-purpose
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.changeset-purpose
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 84
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.changeset-review-model
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.changeset-review-model
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 85
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.chat-adapter
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.chat-adapter
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 86
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.chat-anchor
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.chat-anchor
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 87
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.chat-context-builder
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.chat-context-builder
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 88
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.chat-panel-layout
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.chat-panel-layout
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 89
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.chat-service
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.chat-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 90
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.chat-validation
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.chat-validation
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 91
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.checkout-scope
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.checkout-scope
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 92
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.commit-progress
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.commit-progress
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 93
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.deployment-view
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.deployment-view
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 94
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.error-tracker
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.error-tracker
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 95
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.exception-classifier
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.exception-classifier
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 96
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.generated-api-client
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.generated-api-client
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 97
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.graph-viewport-key
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.graph-viewport-key
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 98
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.history-policy
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.history-policy
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 99
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.json-rpc-handler
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.json-rpc-handler
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 100
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.layer-domain-palette
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.layer-domain-palette
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 101
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.layered-reach
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.layered-reach
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 102
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.link-coverage
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.link-coverage
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 103
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.load-state
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.load-state
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 104
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.mapped-graph-client
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.mapped-graph-client
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 105
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.markdown-excerpt
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.markdown-excerpt
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 106
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.model-graph-transform
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.model-graph-transform
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 107
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.nav-tree-changeset-groups
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.nav-tree-changeset-groups
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 108
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.nav-tree-groups
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.nav-tree-groups
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 109
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.neighborhood-graph
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.neighborhood-graph
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 110
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.node-type-label
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.node-type-label
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 111
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.page-data-builder
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.page-data-builder
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 112
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.plan-verification
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.plan-verification
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 113
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.predicate-definitions
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.predicate-definitions
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 114
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.relationship-derivation
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.relationship-derivation
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 115
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.search-index
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.search-index
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 116
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.shell-params
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.shell-params
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 117
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.spec-graph-transform
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.spec-graph-transform
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 118
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.structural-predicate-classifier
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.structural-predicate-classifier
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 119
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.trace-lanes
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.trace-lanes
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 120
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.type-bands
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.type-bands
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 121
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.use-annotations
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.use-annotations
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 122
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.use-c4model
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.use-c4model
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 123
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.use-changeset-review
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.use-changeset-review
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 124
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.use-changesets
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.use-changesets
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 125
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.use-cli-version
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.use-cli-version
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 126
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.use-edge-interaction
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.use-edge-interaction
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 127
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.use-hover-dwell
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.use-hover-dwell
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 128
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.use-model
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.use-model
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 129
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.use-projects
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.use-projects
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 130
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.use-spec
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.use-spec
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 131
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.use-tier1
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.use-tier1
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 132
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.use-type-name
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.use-type-name
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 133
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.use-viewport-history
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.use-viewport-history
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 134
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.verdict-styles
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.verdict-styles
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 135
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.viewer-client::realizes::application.applicationservice.web-socket-client
+  layerName: application
+  after:
+    source: application.applicationcomponent.viewer-client
+    target: application.applicationservice.web-socket-client
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-12T10:43:47.783Z
+  sequenceNumber: 136
+#

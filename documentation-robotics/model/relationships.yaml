@@ -174,9 +174,21 @@
   layer: api
   category: structural
 - source: api.operation.delete-api-projects-project-checkouts-checkout-annotations-annotation-id
+  target: application.applicationservice.annotation-store-server
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.delete-api-projects-project-checkouts-checkout-annotations-annotation-id
   target: api.securityscheme.bearer-auth-scheme
   predicate: uses
   layer: api
+  category: structural
+- source: api.operation.get-api-projects
+  target: application.applicationservice.project-registry-server
+  predicate: references
+  layer: api
+  targetLayer: application
   category: structural
 - source: api.operation.get-api-projects
   target: application.applicationservice.use-projects
@@ -191,9 +203,21 @@
   targetLayer: security
   category: structural
 - source: api.operation.get-api-projects
+  target: navigation.flowstep.picker-entry-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects
   target: api.securityscheme.bearer-auth-scheme
   predicate: uses
   layer: api
+  category: structural
+- source: api.operation.get-api-projects-project
+  target: application.applicationservice.project-registry-server
+  predicate: references
+  layer: api
+  targetLayer: application
   category: structural
 - source: api.operation.get-api-projects-project
   target: security.securitypolicy.bearer-token-policy
@@ -202,9 +226,21 @@
   targetLayer: security
   category: structural
 - source: api.operation.get-api-projects-project
+  target: navigation.flowstep.checkout-choice-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project
   target: api.securityscheme.bearer-auth-scheme
   predicate: uses
   layer: api
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts
+  target: application.applicationservice.project-registry-server
+  predicate: references
+  layer: api
+  targetLayer: application
   category: structural
 - source: api.operation.get-api-projects-project-checkouts
   target: application.applicationservice.use-projects
@@ -217,6 +253,18 @@
   predicate: requires
   layer: api
   targetLayer: security
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts
+  target: navigation.flowstep.checkout-choice-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts
+  target: navigation.flowstep.checkout-switch-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
   category: structural
 - source: api.operation.get-api-projects-project-checkouts
   target: api.securityscheme.bearer-auth-scheme
@@ -224,10 +272,28 @@
   layer: api
   category: structural
 - source: api.operation.get-api-projects-project-checkouts-checkout-annotations
+  target: application.applicationservice.annotation-store-server
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-annotations
   target: application.applicationservice.use-annotations
   predicate: references
   layer: api
   targetLayer: application
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-annotations
+  target: navigation.flowstep.change-review-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-annotations
+  target: navigation.flowstep.inspector-reading-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
   category: structural
 - source: api.operation.get-api-projects-project-checkouts-checkout-annotations
   target: api.securityscheme.bearer-auth-scheme
@@ -238,6 +304,12 @@
     source_provenance: inferred
     confidence: high
 - source: api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id
+  target: application.applicationservice.annotation-store-server
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id
   target: application.applicationservice.generated-api-client
   predicate: references
   layer: api
@@ -253,6 +325,12 @@
   target: api.securityscheme.bearer-auth-scheme
   predicate: uses
   layer: api
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id-replies
+  target: application.applicationservice.annotation-store-server
+  predicate: references
+  layer: api
+  targetLayer: application
   category: structural
 - source: api.operation.get-api-projects-project-checkouts-checkout-annotations-annotation-id-replies
   target: application.applicationservice.generated-api-client
@@ -276,6 +354,12 @@
   target: api.securityscheme.bearer-auth-scheme
   predicate: uses
   layer: api
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-changesets
+  target: application.applicationservice.changeset-store-server
+  predicate: references
+  layer: api
+  targetLayer: application
   category: structural
 - source: api.operation.get-api-projects-project-checkouts-checkout-changesets
   target: application.applicationservice.use-changesets
@@ -284,6 +368,12 @@
   targetLayer: application
   category: structural
 - source: api.operation.get-api-projects-project-checkouts-checkout-changesets
+  target: navigation.flowstep.changeset-inbox-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-changesets
   target: api.securityscheme.bearer-auth-scheme
   predicate: uses
   layer: api
@@ -291,11 +381,47 @@
   properties:
     source_provenance: inferred
     confidence: high
+- source: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id
+  target: application.applicationservice.changeset-store-server
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id
+  target: navigation.flowstep.change-review-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id
+  target: navigation.flowstep.changeset-overlay-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id
+  target: navigation.flowstep.cli-link-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id
+  target: navigation.flowstep.impact-check-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
 - source: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification
   target: product.feature.c4-plan-vs-as-built
   predicate: exposes
   layer: api
   targetLayer: product
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification
+  target: application.applicationservice.changeset-store-server
+  predicate: references
+  layer: api
+  targetLayer: application
   category: structural
 - source: api.operation.get-api-projects-project-checkouts-checkout-changesets-changeset-id-verification
   target: application.applicationservice.plan-verification
@@ -327,21 +453,111 @@
   targetLayer: application
   category: structural
 - source: api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name
+  target: application.applicationservice.model-reader-server
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name
   target: security.securitypolicy.bearer-token-policy
   predicate: requires
   layer: api
   targetLayer: security
   category: structural
 - source: api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name
+  target: navigation.flowstep.element-page-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name
+  target: navigation.flowstep.inspector-reading-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-layers-layer-name
   target: api.securityscheme.bearer-auth-scheme
   predicate: uses
   layer: api
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-mappings-id
+  target: application.applicationservice.mapped-graph-reader-server
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-mappings-id
+  target: navigation.flowstep.architecture-entry-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-mappings-id
+  target: navigation.flowstep.changeset-overlay-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-mappings-id
+  target: navigation.flowstep.deployment-reading-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-mappings-id
+  target: navigation.flowstep.level-drill-down-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-model
+  target: application.applicationservice.model-reader-server
+  predicate: references
+  layer: api
+  targetLayer: application
   category: structural
 - source: api.operation.get-api-projects-project-checkouts-checkout-model
   target: application.applicationservice.use-model
   predicate: references
   layer: api
   targetLayer: application
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-model
+  target: navigation.flowstep.cli-link-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-model
+  target: navigation.flowstep.element-page-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-model
+  target: navigation.flowstep.element-selection-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-model
+  target: navigation.flowstep.impact-check-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-model
+  target: navigation.flowstep.model-entry-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-api-projects-project-checkouts-checkout-model
+  target: navigation.flowstep.post-auth-model-entry-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
   category: structural
 - source: api.operation.get-api-projects-project-checkouts-checkout-model
   target: api.securityscheme.bearer-auth-scheme
@@ -386,6 +602,30 @@
   predicate: uses
   layer: api
   category: structural
+- source: api.operation.get-schema-specifications
+  target: application.applicationservice.spec-reader-server
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.get-schema-specifications
+  target: navigation.flowstep.post-auth-model-entry-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-schema-specifications
+  target: navigation.flowstep.schema-lookup-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-ws
+  target: application.applicationservice.chat-gateway-server
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
 - source: api.operation.get-ws
   target: application.applicationservice.web-socket-client
   predicate: references
@@ -405,6 +645,18 @@
   targetLayer: motivation
   category: structural
 - source: api.operation.get-ws
+  target: navigation.flowstep.dr-bot-open-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-ws
+  target: navigation.flowstep.dr-bot-question-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.get-ws
   target: api.securityscheme.bearer-auth-scheme
   predicate: uses
   layer: api
@@ -413,6 +665,18 @@
   target: api.securityscheme.query-auth-scheme
   predicate: uses
   layer: api
+  category: structural
+- source: api.operation.patch-api-projects-project-checkouts-checkout-annotations-annotation-id
+  target: application.applicationservice.annotation-store-server
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.post-api-projects-project-checkouts-checkout-annotations
+  target: application.applicationservice.annotation-store-server
+  predicate: references
+  layer: api
+  targetLayer: application
   category: structural
 - source: api.operation.post-api-projects-project-checkouts-checkout-annotations
   target: application.applicationservice.use-annotations
@@ -429,6 +693,12 @@
     source_provenance: inferred
     confidence: high
 - source: api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies
+  target: application.applicationservice.annotation-store-server
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.post-api-projects-project-checkouts-checkout-annotations-annotation-id-replies
   target: application.applicationservice.generated-api-client
   predicate: references
   layer: api
@@ -452,6 +722,12 @@
   layer: api
   category: structural
 - source: api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit
+  target: application.applicationservice.changeset-store-server
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit
   target: application.applicationservice.generated-api-client
   predicate: references
   layer: api
@@ -470,9 +746,21 @@
   targetLayer: security
   category: structural
 - source: api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit
+  target: navigation.flowstep.changeset-apply-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
+  category: structural
+- source: api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-commit
   target: api.securityscheme.bearer-auth-scheme
   predicate: uses
   layer: api
+  category: structural
+- source: api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-discard
+  target: application.applicationservice.changeset-store-server
+  predicate: references
+  layer: api
+  targetLayer: application
   category: structural
 - source: api.operation.post-api-projects-project-checkouts-checkout-changesets-changeset-id-discard
   target: application.applicationservice.generated-api-client
@@ -496,6 +784,12 @@
   target: api.securityscheme.bearer-auth-scheme
   predicate: uses
   layer: api
+  category: structural
+- source: api.operation.put-api-projects-project-checkouts-checkout-annotations-annotation-id
+  target: application.applicationservice.annotation-store-server
+  predicate: references
+  layer: api
+  targetLayer: application
   category: structural
 - source: api.operation.put-api-projects-project-checkouts-checkout-annotations-annotation-id
   target: application.applicationservice.generated-api-client
@@ -521,6 +815,12 @@
   targetLayer: product
   category: structural
 - source: api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review
+  target: application.applicationservice.changeset-store-server
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review
   target: application.applicationservice.use-changeset-review
   predicate: references
   layer: api
@@ -531,6 +831,12 @@
   predicate: requires
   layer: api
   targetLayer: security
+  category: structural
+- source: api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review
+  target: navigation.flowstep.change-review-step
+  predicate: serves
+  layer: api
+  targetLayer: navigation
   category: structural
 - source: api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-id-review
   target: api.securityscheme.bearer-auth-scheme
@@ -709,6 +1015,381 @@
   properties:
     source_provenance: inferred
     confidence: high
+- source: application.applicationcomponent.dr-cli-server
+  target: application.applicationinterface.dr-cli-rest-interface
+  predicate: provides
+  layer: application
+  category: structural
+- source: application.applicationcomponent.dr-cli-server
+  target: application.applicationinterface.dr-cli-web-socket-interface
+  predicate: provides
+  layer: application
+  category: structural
+- source: application.applicationcomponent.dr-cli-server
+  target: application.applicationservice.annotation-store-server
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.dr-cli-server
+  target: application.applicationservice.changeset-store-server
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.dr-cli-server
+  target: application.applicationservice.chat-gateway-server
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.dr-cli-server
+  target: application.applicationservice.mapped-graph-reader-server
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.dr-cli-server
+  target: application.applicationservice.model-reader-server
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.dr-cli-server
+  target: application.applicationservice.project-registry-server
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.dr-cli-server
+  target: application.applicationservice.spec-reader-server
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.c4-changeset-diff
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.c4-diagram-export
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.c4-diagram-layout
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.c4-diagram-marks
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.c4-link-resolution
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.c4-model-transform
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.c4-plan-comparison
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.c4-view-scoping
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.change-origin-helpers
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.changeset-drift
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.changeset-impact-analysis
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.changeset-model-overlay
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.changeset-op-rows
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.changeset-purpose
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.changeset-review-model
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.chat-adapter
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.chat-anchor
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.chat-context-builder
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.chat-panel-layout
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.chat-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.chat-validation
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.checkout-scope
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.commit-progress
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.deployment-view
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.error-tracker
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.exception-classifier
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.generated-api-client
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.graph-viewport-key
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.history-policy
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.json-rpc-handler
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.layer-domain-palette
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.layered-reach
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.link-coverage
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.load-state
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.mapped-graph-client
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.markdown-excerpt
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.model-graph-transform
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.nav-tree-changeset-groups
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.nav-tree-groups
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.neighborhood-graph
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.node-type-label
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.page-data-builder
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.plan-verification
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.predicate-definitions
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.relationship-derivation
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.search-index
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.shell-params
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.spec-graph-transform
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.structural-predicate-classifier
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.trace-lanes
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.type-bands
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.use-annotations
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.use-c4model
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.use-changeset-review
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.use-changesets
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.use-cli-version
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.use-edge-interaction
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.use-hover-dwell
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.use-model
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.use-projects
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.use-spec
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.use-tier1
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.use-type-name
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.use-viewport-history
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.verdict-styles
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.viewer-client
+  target: application.applicationservice.web-socket-client
+  predicate: realizes
+  layer: application
+  category: structural
 - source: application.applicationevent.chat-turn-queued
   target: application.applicationfunction.chat-frame-routing
   predicate: triggers
@@ -14593,6 +15274,12 @@
   predicate: satisfies
   layer: ux
   targetLayer: motivation
+  category: structural
+- source: ux.uxapplication.embedded-architecture-viewer
+  target: application.applicationcomponent.viewer-client
+  predicate: aggregates
+  layer: ux
+  targetLayer: application
   category: structural
 - source: ux.uxapplication.embedded-architecture-viewer
   target: ux.uxspec.architecture-exploration-spec

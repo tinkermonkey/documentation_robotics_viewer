@@ -1,0 +1,15 @@
+id: changeset-1797072097249-ik1ksvfqf
+name: dr-server-container-for-dynamic
+description: |-
+  Model the DR CLI server as the external system the viewer's navigation-flow steps call, so the c4-dynamic mapping can draw real viewer → server calls (#717, for the Dynamic diagram #659).
+
+  **In scope:** `application.applicationcomponent.dr-cli-server` (type external: another project's server the viewer consumes), the server-side application services it realizes (project registry, model reader, spec reader, changeset store, annotation store, mapped-graph reader, chat gateway), the `api.operation` elements that `serve` each flow step and `reference` those services, one new operation for the mapped graph, and `application.applicationcomponent.viewer-client` (internal, aggregated by the Embedded Architecture Viewer) realizing the viewer's client-side services so they read as inside the viewer.
+
+  **Done when:** the model validates and every server-backed flow step reaches the server through a service it realizes. The Dynamic diagram draws those calls once c4-dynamic accepts external systems as participants (documentation_robotics#1943).
+created: 2026-12-12T10:41:37.258Z
+modified: 2026-12-12T10:52:43.212Z
+status: committed
+baseSnapshot: v2:sha256:b429ccfeacbe7684da180b15b5c6ccb9f19486a37867cab64cfdbe8a0669f9dd
+origin:
+  kind: plan
+purpose: plan

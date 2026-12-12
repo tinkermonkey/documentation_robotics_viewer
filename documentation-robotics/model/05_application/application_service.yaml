@@ -1324,3 +1324,101 @@ application.applicationservice.link-coverage:
     created_at: 2026-12-10T15:56:45.609Z
     updated_at: 2026-12-10T15:56:45.609Z
     version: 1
+application.applicationservice.project-registry-server:
+  id: b6a336cc-80b8-4dd6-aa76-a83ab5e01722
+  path: application.applicationservice.project-registry-server
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Project Registry (server)
+  description: Lists the projects and checkouts the DR process serves, so the viewer can offer a picker and switch checkouts. Server side of GET /api/projects and /api/projects/{project}/checkouts; the client's Use Projects hook reads it.
+  attributes:
+    serviceType: synchronous
+  metadata:
+    created_at: 2026-12-12T10:42:12.620Z
+    updated_at: 2026-12-12T10:42:12.620Z
+    version: 1
+application.applicationservice.model-reader-server:
+  id: 103f5a03-73d4-4bc0-ba60-c9658465e7a8
+  path: application.applicationservice.model-reader-server
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Model Reader (server)
+  description: Reads a checkout's model (elements and relationships) and a layer's elements for the viewer. Server side of GET .../model and GET .../layers/{layerName}.
+  attributes:
+    serviceType: synchronous
+  metadata:
+    created_at: 2026-12-12T10:42:12.620Z
+    updated_at: 2026-12-12T10:42:12.620Z
+    version: 1
+application.applicationservice.spec-reader-server:
+  id: 6248c283-5c11-44f1-bf89-8e9ab6977749
+  path: application.applicationservice.spec-reader-server
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Spec Reader (server)
+  description: "Serves the DR spec the checkout is on: node types, predicates and layers. Server side of GET /api/spec."
+  attributes:
+    serviceType: synchronous
+  metadata:
+    created_at: 2026-12-12T10:42:12.620Z
+    updated_at: 2026-12-12T10:42:12.620Z
+    version: 1
+application.applicationservice.changeset-store-server:
+  id: d09ff96f-9c83-45dc-83b7-0c9782a75d82
+  path: application.applicationservice.changeset-store-server
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Changeset Store (server)
+  description: Lists, reads, verifies, reviews, commits and discards a checkout's changesets. Server side of the changesets routes.
+  attributes:
+    serviceType: synchronous
+  metadata:
+    created_at: 2026-12-12T10:42:12.620Z
+    updated_at: 2026-12-12T10:42:12.620Z
+    version: 1
+application.applicationservice.annotation-store-server:
+  id: f68c5007-7e69-4c60-b1b5-e22240011686
+  path: application.applicationservice.annotation-store-server
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Annotation Store (server)
+  description: Keeps reviewers' annotations and replies on model elements and changeset changes. Server side of the annotations routes.
+  attributes:
+    serviceType: synchronous
+  metadata:
+    created_at: 2026-12-12T10:42:12.620Z
+    updated_at: 2026-12-12T10:42:12.620Z
+    version: 1
+application.applicationservice.mapped-graph-reader-server:
+  id: 4884f87b-7a57-4637-bf71-66d56ae5ed04
+  path: application.applicationservice.mapped-graph-reader-server
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Mapped Graph Reader (server)
+  description: Reads the model through a spec mapping (c4, c4-deployment, c4-dynamic) and returns the mapped graph the Architecture view draws. Server side of GET .../mappings/{id}.
+  attributes:
+    serviceType: synchronous
+  metadata:
+    created_at: 2026-12-12T10:42:12.620Z
+    updated_at: 2026-12-12T10:42:12.620Z
+    version: 1
+application.applicationservice.chat-gateway-server:
+  id: f6a67f07-dd2f-4302-9240-6d45c46ccba5
+  path: application.applicationservice.chat-gateway-server
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Chat Gateway (server)
+  description: Carries DrBot questions and answers over the WebSocket, scoped to a checkout. Server side of GET /ws.
+  attributes:
+    serviceType: asynchronous
+  metadata:
+    created_at: 2026-12-12T10:42:12.620Z
+    updated_at: 2026-12-12T10:42:12.620Z
+    version: 1

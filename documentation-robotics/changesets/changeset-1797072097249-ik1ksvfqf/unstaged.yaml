@@ -1,0 +1,24 @@
+- sequence: 0
+  removedAt: 137
+  change:
+    type: add
+    elementId: application.applicationcomponent.dr-cli-server
+    layerName: application
+    after:
+      id: 0b5b1598-12e5-4f6b-a776-76ae9a791d9f
+      path: application.applicationcomponent.dr-cli-server
+      spec_node_id: application.applicationcomponent
+      type: applicationcomponent
+      layer_id: application
+      name: DR CLI Server
+      description: The central DR process (dr serve / dr visualize) that holds the models of the farm's checkouts and serves the viewer's REST and WebSocket API. It is started and run as a unit of its own, apart from the viewer bundle it serves, so it is a container the viewer's flow steps call.
+      attributes:
+        type: runnable-unit
+        documentation: The Documentation Robotics CLI's server process. It reads each checkout's model, spec, changesets and annotations from disk and answers the viewer over REST (/api/projects/...) and WebSocket (/ws). Owned by the documentation_robotics repository; the viewer depends on it and is served by it.
+      metadata:
+        created_at: 2026-12-12T10:41:53.964Z
+        updated_at: 2026-12-12T10:41:53.964Z
+        version: 1
+    timestamp: 2026-12-12T10:41:53.977Z
+  rewritten: true
+#

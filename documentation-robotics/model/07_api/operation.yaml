@@ -616,3 +616,25 @@ api.operation.put-api-projects-project-checkouts-checkout-changesets-changeset-i
     created_at: 2026-11-25T14:10:18.593Z
     updated_at: 2026-11-25T14:10:18.593Z
     version: 1
+api.operation.get-api-projects-project-checkouts-checkout-mappings-id:
+  id: 20e90626-8d98-4bcc-8f73-33e00192ce67
+  path: api.operation.get-api-projects-project-checkouts-checkout-mappings-id
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: GET /api/projects/{project}/checkouts/{checkout}/mappings/{id}
+  description: "The model read through a spec mapping (c4, c4-deployment, c4-dynamic): the mapped graph the Architecture view draws."
+  attributes:
+    operationId: getMappedModel
+    summary: Get the model read through a spec mapping
+    tags: Model
+    http_method: GET
+    http_path: /api/projects/{project}/checkouts/{checkout}/mappings/{id}
+  source_reference:
+    provenance: manual
+    locations:
+      - file: docs/api-spec.yaml
+  metadata:
+    created_at: 2026-12-12T10:41:53.965Z
+    updated_at: 2026-12-12T10:41:53.965Z
+    version: 1
