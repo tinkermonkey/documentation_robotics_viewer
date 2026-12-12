@@ -17,7 +17,7 @@
  *   full JSON diff on demand, and the element's comments.
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Button, Chip, SideBySideDiff, TextArea } from '@tinkermonkey/heimdall-ui';
 import { useUiStore } from './uiStore';
 import { layerColor, layerLabel } from './domain';
@@ -25,6 +25,11 @@ import { ChangeLinkCard } from './ChangeLinkCard';
 import { ChangeNeighbourhood } from './ChangeNeighbourhood';
 import { ErrorBoundary } from './ErrorBoundary';
 import { AnnotationsSection } from './AnnotationsSection';
+import { FlaggedGaps } from './FlaggedGaps';
+import { useModel } from '../data/useModel';
+import { openFlaggedGaps } from '../data/flaggedGaps';
+import { buildModelIndex, resolveEndpoint } from '../data/modelGraph';
+import { overlayModel } from '../data/modelOverlay';
 import { OpChip, OriginBadge, OriginDetails, OutcomeChip, VerdictChip, plural } from './reviewParts';
 import { buildDiffLines } from '../data/changesets';
 import { originOf, originTitle } from '../data/tier1';
@@ -377,6 +382,18 @@ export function ChangeInspector({
   const origin = originOf(item.record);
   const diffLines = showJson ? buildDiffLines(item.record) : [];
 
+  // Red flags (#694): the element's flagged gaps still open in the model as this changeset leaves it
+  // (a staged one laid over the model; an applied one is in the model already).
+  const { derived: baseModel } = useModel();
+  const items = model.items;
+  const redFlags = useMemo(() => {
+    if (item.link || item.kind === 'delete') return [];
+    const left = staged ? overlayModel(baseModel, items.map((i) => i.record), 'apply').model : baseModel;
+    const index = buildModelIndex(left);
+    const node = resolveEndpoint(index, item.elementId);
+    return node ? openFlaggedGaps(node, left, index) : [];
+  }, [item, items, staged, baseModel]);
+
   const saveNote = () => {
     if (!decision || (decision.note ?? '') === note.trim()) return;
     review.decide([{ sequence: item.seq, verdict: decision.verdict, ...(note.trim() ? { note: note.trim() } : {}) }]);
@@ -497,6 +514,12 @@ export function ChangeInspector({
             ))}
           </div>
         </Section>
+      )}
+
+      {redFlags.length > 0 && (
+        <div className="drv-ci-section">
+          <FlaggedGaps gaps={redFlags} />
+        </div>
       )}
 
       {!item.link && (

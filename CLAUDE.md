@@ -193,6 +193,12 @@ past slice 4B (not used).
 - `GET /health` → `{ status, version }` (no auth)
 - `GET /api/model` → `{ nodes:[{id(UUID), spec_node_id, type, layer_id, name, description, attributes,
   source_reference, metadata}], links:[{id, source, target, type, source_layer_id?, target_layer_id?}] }`
+- Flagged accepted gaps (#694, spec 0.21.0): a node may carry `accepted_gaps: [{ direction, predicate, other_spec_node_id,
+  reason, decided_by, decided_at, changeset, disposition? }]`; `data/flaggedGaps.ts` reads only `disposition: 'flagged'` (a
+  malformed entry is skipped) and keeps those no link satisfies (`openFlaggedGaps`: the predicate in the gap's direction to
+  an element of `other_spec_node_id`), drawn by `ui/FlaggedGaps.tsx` in the Inspector and the `ChangeInspector` (the latter over
+  `overlayModel`, so a link the changeset adds clears it). A dr CLI that leaves `accepted_gaps` out of `/api/model` (today's) shows
+  no flags in the Inspector; changeset snapshots carry it.
 - `GET /api/layers/:name`, `GET /api/spec` (per-layer `nodeSchemas` + `relationshipSchemas`),
   `GET /api/changesets`, `GET /api/changesets/:id` (+ `revision`, `origin`, `unstaged` tombstones, `review`,
   delete `blockers`), `PUT /api/changesets/:id/review` (`{ decisions: [{ sequence, verdict|null, note? }] }`),

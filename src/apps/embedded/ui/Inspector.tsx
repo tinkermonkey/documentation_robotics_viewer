@@ -69,6 +69,8 @@ import { GraphInspector, DetailDrawer } from '@tinkermonkey/heimdall-ui';
 import { useUiStore } from './uiStore';
 import { layerLabel } from './domain';
 import { AnnotationsSection } from './AnnotationsSection';
+import { FlaggedGaps } from './FlaggedGaps';
+import { openFlaggedGaps } from '../data/flaggedGaps';
 import { EdgeInspector } from './EdgeInspector';
 import { NodeTypeBadge } from './NodeTypeBadge';
 import { FollowedRelationships, RelationshipsWithTooltips } from './RelationshipsWithTooltips';
@@ -151,6 +153,10 @@ export function Inspector() {
           { ...metadataForElement(modelNode, layerLabel(modelNode.layer_id)), kind: undefined }
         : null,
     [modelNode],
+  );
+  const modelFlags = useMemo(
+    () => (modelNode ? openFlaggedGaps(modelNode, model, index) : []),
+    [model, modelNode, index],
   );
   const modelRelationships = useMemo(
     () => (modelNode ? relationshipsForElement(model, modelNode.id, index) : []),
@@ -244,6 +250,7 @@ export function Inspector() {
               </NodeTypeBadge>
             </div>
           )}
+          {!isSpec && <FlaggedGaps gaps={modelFlags} />}
           {!isSpec ? (
             <div className="graph-inspector--custom-relationships">
               <GraphInspector
