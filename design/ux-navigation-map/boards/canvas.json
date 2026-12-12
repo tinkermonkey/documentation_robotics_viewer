@@ -27,7 +27,7 @@
   "Focus.dc.html": {
    "x": 0,
    "y": 2252,
-   "w": 2400,
+   "w": 2600,
    "h": 1006,
    "title": "3 \u00b7 A page in focus: its routes appear, nothing moves"
   },
@@ -41,7 +41,7 @@
   "AllRoutes.dc.html": {
    "x": 0,
    "y": 4620,
-   "w": 2400,
+   "w": 2600,
    "h": 1006,
    "title": "5 \u00b7 All routes on"
   },
@@ -68,7 +68,7 @@
    "maxW": 2950
   },
   "n1": {
-   "x": 2520,
+   "x": 2720,
    "y": 0,
    "w": 400,
    "size": "m",
@@ -76,7 +76,7 @@
    "text": "What changed in this round\n\n\u2022 Pages are cards with a few lines of their description.\n\u2022 Views sit in ONE column to the right of their page; no 'no views' placeholders.\n\u2022 Each page expands and collapses its own views.\n\u2022 Search auto-expands to the matches and highlights them.\n\u2022 Click an edge to see what triggers it, if a flow step is modelled; else it says so.\n\u2022 Architecture is first in the nav."
   },
   "n2": {
-   "x": 2520,
+   "x": 2720,
    "y": 520,
    "w": 400,
    "size": "m",

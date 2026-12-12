@@ -49,14 +49,14 @@ function build(o){
  for(const p of pages){const ks=kids(p.id); if(!ks.length) continue; const pb=p.y+PH; const top=Math.min(...ks.map(k=>k.y)); const bY=top-BUSUP;
    tp+=`M ${p.cx} ${pb} V ${bY} `; if(ks.length>1||ks[0].cx!==p.cx) tp+=`M ${Math.min(...ks.map(k=>k.cx),p.cx)} ${bY} H ${Math.max(...ks.map(k=>k.cx),p.cx)} `; ks.forEach(k=>{tp+=`M ${k.cx} ${bY} V ${k.y} `;}); p._bus=bY;}
  for(const p of pages){ if(!p.ex) continue; const n=p.views.length; const sx=p.fanX-FAN_GAP/2; const cy=i=>p.vpos[i].y+VH/2; const py=p.y+PH/2; ap+=`M ${p.x+PW} ${py} H ${sx} M ${sx} ${Math.min(py,cy(0))} V ${Math.max(py,cy(n-1))} `; for(let i=0;i<n;i++) ap+=`M ${sx} ${cy(i)} H ${p.fanX} `; }
- const lane0=y1-40;
+ const lane0=y1-62;
  vis.forEach((r,i)=>{
   const s=by[r.from[0]],t=by[r.to]; let sx,sy;
   if(s.ex){const v=s.vpos[r.from[1]];sx=v.x+VW;sy=v.y+VH/2;} else {sx=s.x+PW;sy=s.y+PH/2+10;}
-  const gx=(s.ex?s.fanX+VW:s.x+PW)+r.gx; const ly=lane0+i*8; const tx=t.x+r.entry; const ty=t.y; const dir=tx>gx?1:-1,rr=6;
+  const gx=(s.ex?s.fanX+VW:s.x+PW)+r.gx; const ly=lane0+i*14; const tx=t.x+r.entry; const ty=t.y; const dir=tx>gx?1:-1,rr=6;
   rt+=`<path d="M ${sx} ${sy} H ${gx-rr} Q ${gx} ${sy} ${gx} ${sy-rr} V ${ly+rr} Q ${gx} ${ly} ${gx+dir*rr} ${ly} H ${tx-dir*rr} Q ${tx} ${ly} ${tx} ${ly+rr} V ${ty-2}" fill="none" stroke="${C.route}" stroke-width="1.75" stroke-dasharray="7 5" marker-end="url(#rt-head)"/>`;
   badges+=`<div style="position:absolute;left:${gx-8}px;top:${(sy+ly)/2-8}px;width:16px;height:16px;border-radius:999px;background:${C.route};color:#06222B;font:700 10px 'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center">${r.n}</div>`;
-  if(o.hoverRoute===r.n) badges+=`<div style="position:absolute;left:${(gx+tx)/2-60}px;top:${ly-11}px;height:22px;padding:0 9px;display:flex;align-items:center;border-radius:6px;background:${C.surf2};border:1px solid ${C.route};color:${C.fg1};font:600 11.5px Inter,sans-serif;white-space:nowrap">${esc(r.label)}</div>`;
+  if(o.hoverRoute===r.n) badges+=`<div style="position:absolute;left:${(gx+tx)/2-60}px;top:${ly-34}px;height:22px;padding:0 9px;display:flex;align-items:center;border-radius:6px;background:${C.surf2};border:1px solid ${C.route};color:${C.fg1};font:600 11.5px Inter,sans-serif;white-space:nowrap">${esc(r.label)}</div>`;
  });
  if(o.selectEdge==='picker>model'){const a=by.picker,b=by.model; const bY=b.y-BUSUP; sel+=`<path d="M ${a.cx} ${a.y+PH} V ${bY} H ${b.cx} V ${b.y}" fill="none" stroke="${C.acc}" stroke-width="3.5"/>`; badges+=`<div style="position:absolute;left:${b.cx+10}px;top:${bY-30}px;height:22px;padding:0 9px;display:flex;align-items:center;border-radius:6px;background:${C.surf2};border:1px solid ${C.acc};color:${C.fg1};font:600 11.5px Inter,sans-serif;white-space:nowrap">Checkout Picker View to Model View</div>`;}
  const mk=(t)=>`<mark style="background:rgba(251,191,36,0.35);color:inherit;border-radius:2px;padding:0 1px">${t}</mark>`;
@@ -123,7 +123,7 @@ const kv=(k,v)=>`<div style="display:flex;justify-content:space-between;gap:12px
 const box=(x,y,w,body)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;box-sizing:border-box;padding:16px;border-radius:10px;background:rgba(27,41,73,0.95);border:1px solid ${C.bds}">${body}</div>`;
 function drawerFocus(by,y1,y2){
  const rt=(n,l,t,d)=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0"><span style="width:16px;height:16px;flex:none;border-radius:999px;background:${C.route};color:#06222B;font:700 10px 'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center">${n}</span><span style="font:400 12.5px Inter,sans-serif;color:${C.fg1}">${l}<br><span style="font:400 11.5px Inter,sans-serif;color:${C.fg3}">${d} ${t}</span></span></div>`;
- return box(by.schema.x,y2-20,320,`${eb('Page · ux.view')}<div style="font:700 17px Inter,sans-serif;color:${C.fg1};margin:2px 0 10px">Architecture View</div>${kv('Route','/architecture')}${kv('Views','7')}${kv('Parent','Checkout Picker View')}${eb('Routes out · 2',14)}${rt(3,'Review in Changesets','Changesets View','to')}${rt(5,'Open in Model','Model View','to')}${eb('Routes in · 1',10)}${rt(2,'Open in Architecture','Changesets View','from')}`);
+ return box(2230,420,320,`${eb('Page · ux.view')}<div style="font:700 17px Inter,sans-serif;color:${C.fg1};margin:2px 0 10px">Architecture View</div>${kv('Route','/architecture')}${kv('Views','7')}${kv('Parent','Checkout Picker View')}${eb('Routes out · 2',14)}${rt(3,'Review in Changesets','Changesets View','to')}${rt(5,'Open in Model','Model View','to')}${eb('Routes in · 1',10)}${rt(2,'Open in Architecture','Changesets View','from')}`);
 }
 function drawerEdge(by,y1,y2){
  const c1=`${eb('Page to page · route aggregates route')}<div style="font:700 15px Inter,sans-serif;color:${C.fg1};margin:2px 0 8px">Checkout Picker View to Model View</div>${kv('Triggered by','Checkout Choice Step')}${kv('Modeled as','navigation.flowstep')}${kv('Reads','Choosing a checkout opens it')}${kv('Guard','none')}<div style="margin-top:10px;font:500 12px Inter,sans-serif;color:${C.acc}">Open the step in Model</div>`;
@@ -140,8 +140,8 @@ function withUb(o){return o;}
 const files={};
 // main: model + arch expanded, others collapsed
 files['Main.dc.html']=build({...base,title:'Navigation map: default',routes:'ondemand',focus:null,expanded:['picker','model','arch'],unboundX:2020,unboundY:400});
-files['Focus.dc.html']=build({...base,title:'Navigation map: a page in focus',routes:'ondemand',focus:'arch',hoverRoute:3,expanded:['picker','model','cs','arch'],drawer:drawerFocus,unboundX:2020,unboundY:400});
-files['AllRoutes.dc.html']=build({...base,title:'Navigation map: all routes shown',routes:'all',focus:null,routeList:true,expanded:['picker','model','cs','arch'],unboundX:2020,unboundY:400});
+files['Focus.dc.html']=build({...base,W:2600,title:'Navigation map: a page in focus',routes:'ondemand',focus:'arch',hoverRoute:3,expanded:['picker','cs','arch'],drawer:drawerFocus,unboundX:2260,unboundY:150});
+files['AllRoutes.dc.html']=build({...base,W:2600,title:'Navigation map: all routes shown',routes:'all',focus:null,routeList:true,expanded:['picker','model','cs','arch'],unboundX:2260,unboundY:150});
 files['Search.dc.html']=build({...base,title:'Navigation map: search expands to the match',routes:'ondemand',focus:null,expanded:['picker','arch'],search:'coverage',highlight:['Coverage Canvas','Coverage Heat Map'],unboundX:2020,unboundY:400});
 files['Edge.dc.html']=build({...base,title:'Navigation map: an edge selected',routes:'ondemand',focus:null,expanded:['picker'],selectEdge:'picker>model',drawer:drawerEdge,extraH:260,unboundX:2020,unboundY:400});
 const P3=[P('picker','Checkout Picker View',PAGES[0].desc,[],null),P('model','Model View',PAGES[1].desc,PAGES[1].views.map(s=>s.replace('|2','')),'picker'),P('schema','Schema View',PAGES[2].desc,['Edge Inspector','Relationships With Tooltips'],'picker')];
