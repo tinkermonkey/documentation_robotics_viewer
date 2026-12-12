@@ -443,3 +443,27 @@ ux.subview.flagged-gaps:
     created_at: 2026-12-12T13:17:23.607Z
     updated_at: 2026-12-12T13:17:23.607Z
     version: 1
+ux.subview.navigation-map-canvas:
+  id: 931ea12e-a69f-4ec5-bf50-4546a0c3a52a
+  path: ux.subview.navigation-map-canvas
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Navigation Map Canvas
+  description: "The Navigation level's shell: the page header, the level control and the Heimdall graph drawing the map, with the loading, error and no-navigation-data states. Hovering or selecting a page or sub-view reveals its navigation routes; a collapsed page reveals its sub-views' routes too."
+  metadata:
+    created_at: 2026-12-12T13:33:19.061Z
+    updated_at: 2026-12-12T13:33:19.061Z
+    version: 1
+ux.subview.navigation-map-summary:
+  id: d4d6c6f1-322a-45ad-8056-743d02226f22
+  path: ux.subview.navigation-map-summary
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Navigation Map Summary
+  description: "A strip over the map stating what was drawn: pages, root pages, sub-views, orphan sub-views, shared sub-views and navigation routes. It is what stops a model with no route hierarchy from passing as a working layout."
+  metadata:
+    created_at: 2026-12-12T13:33:19.061Z
+    updated_at: 2026-12-12T13:33:19.061Z
+    version: 1

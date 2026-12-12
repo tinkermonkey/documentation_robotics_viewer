@@ -1343,3 +1343,31 @@ application.applicationservice.flagged-gap-reader:
     created_at: 2026-12-12T13:17:44.908Z
     updated_at: 2026-12-12T13:17:44.908Z
     version: 1
+application.applicationservice.navigation-map-graph:
+  id: 9c86bffe-edaa-41de-9585-9771240f5a9b
+  path: application.applicationservice.navigation-map-graph
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Navigation Map Graph
+  description: "Reads the model's UX and Navigation layers into the navigation map's graph: a page per UX view bound to a route (maps-to), the page tree from route aggregation, a node per sub-view composed by a page (one instance per parent page, so a shared sub-view appears under each), and a navigation route per navigates-to link between pages or sub-views. Also returns the structural summary (pages, roots, orphan sub-views, routes, shared sub-views) the legend shows so a degenerate model reads as degenerate. Pure; viewer-side."
+  attributes:
+    serviceType: synchronous
+  metadata:
+    created_at: 2026-12-12T13:33:19.061Z
+    updated_at: 2026-12-12T13:33:19.061Z
+    version: 1
+application.applicationservice.navigation-map-layout:
+  id: 038704cc-5081-4600-903f-82fa224b9722
+  path: application.applicationservice.navigation-map-layout
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Navigation Map Layout
+  description: "NavMapLayout: a subclass of Heimdall's OrthogonalLayout that classifies pages (UX views), tree edges (route aggregates route) and navigation routes (route navigates-to route) and sets the fan numbers. Drawn through a GraphCanvas layout engine in viewer 0.24.0."
+  attributes:
+    serviceType: synchronous
+  metadata:
+    created_at: 2026-12-12T13:33:19.061Z
+    updated_at: 2026-12-12T13:33:19.061Z
+    version: 1
