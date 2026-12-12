@@ -1,0 +1,107 @@
+- sequence: 8
+  removedAt: 29
+  change:
+    type: add
+    elementId: motivation.constraint.heimdall-layout-stays-free-of-viewer-terms
+    layerName: motivation
+    after:
+      id: b005ef87-7abe-45f8-9679-81f85c362969
+      path: motivation.constraint.heimdall-layout-stays-free-of-viewer-terms
+      spec_node_id: motivation.constraint
+      type: constraint
+      layer_id: motivation
+      name: Heimdall Layout Stays Free of Viewer Terms
+      description: Heimdall is a general-purpose graph layout library. Its orthogonal layout names no page, view, route, C4 or DR term; a domain specializes it by subclassing and overriding generic hooks (which nodes are grid anchors, which attach beside an anchor, which edges route late), in the app that owns the domain.
+      attributes:
+        constraintType: technical
+      metadata:
+        created_at: 2026-12-12T13:33:25.408Z
+        updated_at: 2026-12-12T13:33:25.408Z
+        version: 1
+    timestamp: 2026-12-12T13:33:26.340Z
+  rewritten: true
+#
+- sequence: 8
+  removedAt: 30
+  change:
+    type: add
+    elementId: motivation.constraint.heimdall-layout-stays-free-of-viewer-terms
+    layerName: motivation
+    after:
+      id: b005ef87-7abe-45f8-9679-81f85c362969
+      path: motivation.constraint.heimdall-layout-stays-free-of-viewer-terms
+      spec_node_id: motivation.constraint
+      type: constraint
+      layer_id: motivation
+      name: Heimdall layout semantics stay as defined
+      description: The navigation map uses the semantics Heimdall's orthogonal layout already defines (page nodes, structural tree edges, navigation routes routed last, the view fan) without renaming or reinterpreting them. The viewer specialises by subclassing; the old ux-navigation layout is removed from Heimdall.
+      attributes:
+        constraintType: technical
+      metadata:
+        created_at: 2026-12-12T13:33:25.408Z
+        updated_at: 2026-12-12T13:33:25.408Z
+        version: 1
+    timestamp: 2026-12-12T13:49:08.704Z
+#
+- sequence: 23
+  removedAt: 30
+  change:
+    type: relationship-add
+    elementId: application.applicationservice.navigation-map-layout::satisfies::motivation.constraint.heimdall-layout-stays-free-of-viewer-terms
+    layerName: application
+    after:
+      source: application.applicationservice.navigation-map-layout
+      target: motivation.constraint.heimdall-layout-stays-free-of-viewer-terms
+      predicate: satisfies
+      layer: application
+      targetLayer: motivation
+      category: structural
+    timestamp: 2026-12-12T13:33:40.899Z
+#
+- sequence: 2
+  removedAt: 33
+  change:
+    type: add
+    elementId: application.applicationservice.navigation-map-layout
+    layerName: application
+    after:
+      id: 038704cc-5081-4600-903f-82fa224b9722
+      path: application.applicationservice.navigation-map-layout
+      spec_node_id: application.applicationservice
+      type: applicationservice
+      layer_id: application
+      name: Navigation Map Layout
+      description: The viewer's subclass of Heimdall's orthogonal layout class. It tells the engine which nodes are pages (the grid tree) and which are sub-views (cells fanned right of their page), prices a page's fan into its column, wraps long fans, and routes navigation routes last with a higher crossing penalty. All page, view and route vocabulary lives here; Heimdall's class exposes only domain-free hooks. Returns positions and routes for the canvas. Pure, deterministic and synchronous.
+      attributes:
+        serviceType: synchronous
+      metadata:
+        created_at: 2026-12-12T13:33:19.061Z
+        updated_at: 2026-12-12T13:33:19.061Z
+        version: 1
+    timestamp: 2026-12-12T13:33:19.092Z
+  rewritten: true
+#
+- sequence: 0
+  removedAt: 34
+  change:
+    type: add
+    elementId: product.feature.navigation-map-view
+    layerName: product
+    after:
+      id: 5c1e1158-6288-4024-85cb-2a156da1a5d4
+      path: product.feature.navigation-map-view
+      spec_node_id: product.feature
+      type: feature
+      layer_id: product
+      name: Navigation Map View
+      description: "The Architecture view's Navigation level: the application's screens as a map. Pages (UX views bound to routes) form a top-down tree on the route hierarchy, each page's sub-views fan out to its right on the same row, and the navigation routes between them are drawn as orthogonal traces that appear for the hovered or selected page and stay out of the way otherwise. Planned; design only."
+      attributes:
+        priority: medium
+        status: planned
+      metadata:
+        created_at: 2026-12-12T13:33:19.059Z
+        updated_at: 2026-12-12T13:33:19.059Z
+        version: 1
+    timestamp: 2026-12-12T13:33:19.092Z
+  rewritten: true
+#

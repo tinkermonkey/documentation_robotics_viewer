@@ -1,0 +1,74 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-12T13:50:00Z"
+ },
+ "title": "Navigation map: visual design",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2950,
+   "h": 880,
+   "title": "1 \u00b7 Default: top-down page tree, views fanned to the right, routes hidden"
+  },
+  "Focus.dc.html": {
+   "x": 0,
+   "y": 1000,
+   "w": 2950,
+   "h": 880,
+   "title": "2 \u00b7 A page in focus: its routes appear, nothing moves"
+  },
+  "AllRoutes.dc.html": {
+   "x": 0,
+   "y": 2000,
+   "w": 2950,
+   "h": 880,
+   "title": "3 \u00b7 All routes on: numbered, same positions"
+  },
+  "Degenerate.dc.html": {
+   "x": 0,
+   "y": 3000,
+   "w": 1900,
+   "h": 820,
+   "title": "4 \u00b7 Thin data stays visibly thin"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Focus.dc.html",
+  "AllRoutes.dc.html",
+  "Degenerate.dc.html"
+ ],
+ "notes": {
+  "title": {
+   "x": 0,
+   "y": -300,
+   "text": "Navigation map: where it sits in Architecture and what it draws",
+   "kind": "title1",
+   "maxW": 2950
+  },
+  "n1": {
+   "x": 3030,
+   "y": 0,
+   "w": 400,
+   "size": "m",
+   "fill": "orange",
+   "text": "Structure and presentation (as defined for ux-navigation)\n\n\u2022 Top-down tree: depth is a row, the parent is centred over its children, trees keep a trunk gap.\n\u2022 A page's views fan to its right on the same row, 40px after the page, wrapping to lines in the row band.\n\u2022 Fan edges are short grid stubs, no labels.\n\u2022 Routes are orthogonal dashed lines on lanes, drawn only on demand; nodes never move.\n\u2022 Views with no route sit in a NOT IN TREE block.\n\u2022 P and V badges, root green, pages blue, views slate."
+  },
+  "n2": {
+   "x": 3030,
+   "y": 420,
+   "w": 400,
+   "size": "m",
+   "fill": "teal",
+   "text": "What to check\n\n\u2022 Is the tree + fan the right first read of the app?\n\u2022 Are routes on demand (board 2) the right default, with All (board 3) as the toggle?\n\u2022 Is the thin-data board (4) honest enough, with unbound views kept outside the tree?\n\nColours are Heimdall tokens; the UX layer swatch is a placeholder until the build takes it from domain.ts."
+  }
+ },
+ "designSystems": []
+}
