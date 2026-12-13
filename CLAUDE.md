@@ -119,7 +119,7 @@ src/
 
 ## Design System: Heimdall
 
-Package `@tinkermonkey/heimdall-ui`, published to npm and pinned to an exact version (0.19.1 today; no `^`/`~` range —
+Package `@tinkermonkey/heimdall-ui`, published to npm and pinned to an exact version (0.23.0 today; no `^`/`~` range —
 `npm view @tinkermonkey/heimdall-ui versions` before bumping, and confirm `package-lock.json` actually
 resolves it via `https://registry.npmjs.org/...` rather than reusing a stale git-resolved lockfile entry;
 `npm install` alone won't force that switch if the currently-locked version number already satisfies the
@@ -484,7 +484,7 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   link keeps only its text, so the card has no nested link), rendered as React text, clamped to two lines. The
   `ChangesetInspector` overview does NOT show the description: the canvas header beside it already does.
 - **Inspector selection drawer** (`Inspector.tsx`, both Model + Schema) — a Heimdall `DetailDrawer` overlay
-  floating over the graph area's right edge, not a permanent sidebar column: translucent/blurred, auto-hides
+  floating over the graph area's right edge, not a permanent sidebar column: translucent/blurred (0.9 opaque since heimdall-ui 0.22.0), auto-hides
   (`open={!!metadata}`) when nothing's selected, resizable via its own left-edge handle (local `width` state,
   default 320px). Rendered inside `Canvas.tsx`'s `position: relative` graph wrapper (must be — that's the
   ancestor `DetailDrawer` overlays), graph-mode only. Changesets keeps its own permanent
