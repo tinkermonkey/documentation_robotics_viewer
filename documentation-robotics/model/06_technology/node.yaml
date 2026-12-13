@@ -131,7 +131,7 @@ technology.node.dr-serve-e2e:
   type: node
   layer_id: technology
   name: dr serve (E2E)
-  description: "The dr serve that scripts/e2e-server.sh starts for the Playwright suite: port 8099, a scratch farm whose one project is a clone of the committed model, --state-dir and --token-file so it is isolated from any other dr process, serving dist/embedded/dr-viewer-bundle through --viewer-path. Stopped, and its scratch farm removed, when Playwright ends. A process on the GitHub Actions runner (runtime-host)."
+  description: "The dr serve that scripts/e2e-server.sh starts for the Playwright suite: port 8099, a scratch farm whose one project is a clone of the committed model, --state-dir and --token-file so it is isolated from any other dr process, serving dist/embedded/dr-viewer-bundle through --viewer-path. The script refuses to start on a dr CLI older than 0.18.0, which blocks dr serve for about 90 seconds on a layer report (#738). Stopped, and its scratch farm removed, when Playwright ends. A process on the GitHub Actions runner (runtime-host)."
   attributes:
     nodeType: runtime-host
     environment: ci

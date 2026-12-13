@@ -21825,8 +21825,6 @@ testing.testcasesketch.architecture-view-c4-diagrams-plan-vs-as-built-changeset-
     provenance: manual
     locations:
       - file: tests/e2e/architecture.spec.ts
-        symbol: "Architecture view — C4 diagrams > plan vs as built: ?changeset= + ?built= > a viewport report landing while Back is in flight leaves the comparison Back reached"
-      - file: tests/e2e/architecture.spec.ts
         symbol: "Architecture view — C4 diagrams > plan vs as built: ?changeset= + ?built= > a viewport report landing while Back is in flight leaves the comparison Back reached (#749)"
   metadata:
     created_at: 2026-12-13T15:15:48.812Z
@@ -21907,4 +21905,194 @@ testing.testcasesketch.dynamic-diagram-export-downloads-an-svg-that-matches-the-
   metadata:
     created_at: 2026-12-13T14:37:44.330Z
     updated_at: 2026-12-13T14:37:44.330Z
+    version: 1
+testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-is-7a750657:
+  id: 114a3a1a-75a4-49ac-b0a8-64678549dc5b
+  path: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-is-7a750657
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a viewport report landing while Back or Forward is in flight (#749) > isBrowserAheadOfRender > is false when the URL holds what the render holds, whatever the viewport
+  description: "tests/unit/historyPolicy.spec.ts: isBrowserAheadOfRender is false when the URL holds what the render holds, whatever the viewport."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/unit/historyPolicy.spec.ts
+        symbol: a viewport report landing while Back or Forward is in flight (#749) > isBrowserAheadOfRender > is false when the URL holds what the render holds, whatever the viewport
+  metadata:
+    created_at: 2026-12-13T16:24:23.336Z
+    updated_at: 2026-12-13T16:24:23.336Z
+    version: 1
+testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-is-true-8bfe6b4c:
+  id: 7ff433d0-5836-40c4-b4ac-916f288c0410
+  path: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-is-true-8bfe6b4c
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a viewport report landing while Back or Forward is in flight (#749) > isBrowserAheadOfRender > is true when Back moved the URL to an entry the render has not read (a param it lacks)
+  description: "tests/unit/historyPolicy.spec.ts: isBrowserAheadOfRender is true when Back moved the URL to an entry the render has not read (a param it lacks)."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/unit/historyPolicy.spec.ts
+        symbol: a viewport report landing while Back or Forward is in flight (#749) > isBrowserAheadOfRender > is true when Back moved the URL to an entry the render has not read (a param it lacks)
+  metadata:
+    created_at: 2026-12-13T16:24:23.337Z
+    updated_at: 2026-12-13T16:24:23.337Z
+    version: 1
+testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-is-true-abc6d1f9:
+  id: a3b8ea74-f092-4ce4-9aad-f19db9f48eaf
+  path: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-is-true-abc6d1f9
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a viewport report landing while Back or Forward is in flight (#749) > isBrowserAheadOfRender > is true when a param the render holds is gone from the URL, or differs
+  description: "tests/unit/historyPolicy.spec.ts: isBrowserAheadOfRender is true when a param the render holds is gone from the URL, or differs."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/unit/historyPolicy.spec.ts
+        symbol: a viewport report landing while Back or Forward is in flight (#749) > isBrowserAheadOfRender > is true when a param the render holds is gone from the URL, or differs
+  metadata:
+    created_at: 2026-12-13T16:24:23.337Z
+    updated_at: 2026-12-13T16:24:23.337Z
+    version: 1
+testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-reads-a-44638f35:
+  id: 0e4d90f2-dc2f-4341-ac36-c3eb2d0c0ae4
+  path: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-reads-a-44638f35
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a viewport report landing while Back or Forward is in flight (#749) > isBrowserAheadOfRender > reads a hash with no query, and a missing or empty param alike
+  description: "tests/unit/historyPolicy.spec.ts: isBrowserAheadOfRender reads a hash with no query, and a missing or empty param alike."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/unit/historyPolicy.spec.ts
+        symbol: a viewport report landing while Back or Forward is in flight (#749) > isBrowserAheadOfRender > reads a hash with no query, and a missing or empty param alike
+  metadata:
+    created_at: 2026-12-13T16:24:23.337Z
+    updated_at: 2026-12-13T16:24:23.337Z
+    version: 1
+testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-ignores-dad1d90a:
+  id: ca1c1489-6336-4094-b64c-8b24bf1f9e36
+  path: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-ignores-dad1d90a
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a viewport report landing while Back or Forward is in flight (#749) > isBrowserAheadOfRender > ignores params outside the keys (the viewport, an element link)
+  description: "tests/unit/historyPolicy.spec.ts: isBrowserAheadOfRender ignores params outside the keys (the viewport, an element link)."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/unit/historyPolicy.spec.ts
+        symbol: a viewport report landing while Back or Forward is in flight (#749) > isBrowserAheadOfRender > ignores params outside the keys (the viewport, an element link)
+  metadata:
+    created_at: 2026-12-13T16:24:23.337Z
+    updated_at: 2026-12-13T16:24:23.337Z
+    version: 1
+testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-is-true-5fb92124:
+  id: dbb71969-daac-48e2-bddd-4370b3006624
+  path: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-is-true-5fb92124
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a viewport report landing while Back or Forward is in flight (#749) > isBrowserAheadOfRender > is true when only the path differs (Back from the Model page to its graph, params equal)
+  description: "tests/unit/historyPolicy.spec.ts: isBrowserAheadOfRender is true when only the path differs (Back from the Model page to its graph, params equal)."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/unit/historyPolicy.spec.ts
+        symbol: a viewport report landing while Back or Forward is in flight (#749) > isBrowserAheadOfRender > is true when only the path differs (Back from the Model page to its graph, params equal)
+  metadata:
+    created_at: 2026-12-13T16:24:23.337Z
+    updated_at: 2026-12-13T16:24:23.337Z
+    version: 1
+testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-b53791c6:
+  id: acf0e041-ba2c-42f6-acbe-a9512f208cdf
+  path: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-b53791c6
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a viewport report landing while Back or Forward is in flight (#749) > isBrowserAheadOfRender > compares a numeric param by its text
+  description: "tests/unit/historyPolicy.spec.ts: isBrowserAheadOfRender compares a numeric param by its text."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/unit/historyPolicy.spec.ts
+        symbol: a viewport report landing while Back or Forward is in flight (#749) > isBrowserAheadOfRender > compares a numeric param by its text
+  metadata:
+    created_at: 2026-12-13T16:24:23.337Z
+    updated_at: 2026-12-13T16:24:23.337Z
+    version: 1
+testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-stale-viewport-write-drops-a-91be1344:
+  id: 8678551d-92aa-44fe-88cd-3b66867b00b7
+  path: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-stale-viewport-write-drops-a-91be1344
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a viewport report landing while Back or Forward is in flight (#749) > isStaleViewportWrite > drops a viewport-only write while the URL or the store is ahead of the render
+  description: "tests/unit/historyPolicy.spec.ts: isStaleViewportWrite drops a viewport-only write while the URL or the store is ahead of the render."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/unit/historyPolicy.spec.ts
+        symbol: a viewport report landing while Back or Forward is in flight (#749) > isStaleViewportWrite > drops a viewport-only write while the URL or the store is ahead of the render
+  metadata:
+    created_at: 2026-12-13T16:24:23.337Z
+    updated_at: 2026-12-13T16:24:23.337Z
+    version: 1
+testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-stale-viewport-write-writes-a-79379aff:
+  id: 4005747a-8571-4945-b9e1-f9fa86afa83b
+  path: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-stale-viewport-write-writes-a-79379aff
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a viewport report landing while Back or Forward is in flight (#749) > isStaleViewportWrite > writes a viewport-only report when nothing is ahead
+  description: "tests/unit/historyPolicy.spec.ts: isStaleViewportWrite writes a viewport-only report when nothing is ahead."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/unit/historyPolicy.spec.ts
+        symbol: a viewport report landing while Back or Forward is in flight (#749) > isStaleViewportWrite > writes a viewport-only report when nothing is ahead
+  metadata:
+    created_at: 2026-12-13T16:24:23.337Z
+    updated_at: 2026-12-13T16:24:23.337Z
+    version: 1
+testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-stale-viewport-write-never-5d6ff734:
+  id: 7eca8dfd-def8-4729-a3fa-66010a9b577b
+  path: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-stale-viewport-write-never-5d6ff734
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: a viewport report landing while Back or Forward is in flight (#749) > isStaleViewportWrite > never drops a write that carries a real state change
+  description: "tests/unit/historyPolicy.spec.ts: isStaleViewportWrite never drops a write that carries a real state change."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: tests/unit/historyPolicy.spec.ts
+        symbol: a viewport report landing while Back or Forward is in flight (#749) > isStaleViewportWrite > never drops a write that carries a real state change
+  metadata:
+    created_at: 2026-12-13T16:24:23.338Z
+    updated_at: 2026-12-13T16:24:23.338Z
     version: 1
