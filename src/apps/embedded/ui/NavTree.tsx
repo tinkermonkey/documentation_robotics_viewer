@@ -86,6 +86,7 @@ const c4RowId = (id: string) => `c4row:${id}`;
 const C4_CONTEXT_ROW = 'c4:context';
 const C4_CONTAINERS_ROW = 'c4:containers';
 const C4_DEPLOYMENT_ROW = 'c4:deployment';
+const C4_DYNAMIC_ROW = 'c4:dynamic';
 const C4_COVERAGE_ROW = 'c4:coverage';
 const C4_NAVIGATION_ROW = 'c4:navigation';
 
@@ -284,6 +285,11 @@ export function NavTree() {
         attributes: { 'data-testid': 'nav-c4-deployment' },
       },
       {
+        id: C4_DYNAMIC_ROW,
+        label: 'Dynamic',
+        attributes: { 'data-testid': 'nav-c4-dynamic' },
+      },
+      {
         id: C4_COVERAGE_ROW,
         label: 'Coverage',
         attributes: { 'data-testid': 'nav-c4-coverage' },
@@ -297,6 +303,7 @@ export function NavTree() {
     select.set(C4_CONTEXT_ROW, () => showC4('context'));
     select.set(C4_CONTAINERS_ROW, () => showC4('container'));
     select.set(C4_DEPLOYMENT_ROW, () => showC4('deployment'));
+    select.set(C4_DYNAMIC_ROW, () => showC4('dynamic'));
     select.set(C4_COVERAGE_ROW, () => showC4('coverage'));
     select.set(C4_NAVIGATION_ROW, () => showC4('navigation'));
     const architectureStatus = loadStatusItem(
@@ -511,6 +518,7 @@ export function NavTree() {
       if (c4Level === 'context') candidates.push(C4_CONTEXT_ROW);
       else if (c4Level === 'container') candidates.push(C4_CONTAINERS_ROW);
       else if (c4Level === 'deployment') candidates.push(C4_DEPLOYMENT_ROW);
+      else if (c4Level === 'dynamic') candidates.push(C4_DYNAMIC_ROW);
       else if (c4Level === 'coverage') candidates.push(C4_COVERAGE_ROW);
       else if (c4Level === 'navigation') candidates.push(C4_NAVIGATION_ROW);
       else if (drawn) candidates.push(c4RowId(drawn));

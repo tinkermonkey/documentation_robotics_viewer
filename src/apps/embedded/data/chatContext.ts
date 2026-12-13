@@ -66,6 +66,7 @@ const C4_LEVEL_NAMES: Record<ArchitectureLevel, string> = {
   container: 'Containers',
   component: 'Components',
   deployment: 'Deployment',
+  dynamic: 'Dynamic (one scenario, a navigation flow, as numbered interactions between a person, containers and external systems)',
   coverage: "Coverage (the spec's link types against the model's links, by layer pair)",
   navigation: "Navigation (the application's pages as a map: UX views bound to a route, their sub-views and the routes between them)",
 };

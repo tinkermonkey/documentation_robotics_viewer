@@ -21,3 +21,42 @@
     timestamp: 2026-12-12T13:54:10.250Z
   rewritten: true
 #
+- sequence: 9
+  removedAt: 43
+  change:
+    type: relationship-add
+    elementId: navigation.flowstep.dynamic-reading-step::navigates-to::navigation.route.checkout-shell-route
+    layerName: navigation
+    after:
+      source: navigation.flowstep.dynamic-reading-step
+      target: navigation.route.checkout-shell-route
+      predicate: navigates-to
+      layer: navigation
+      category: structural
+    timestamp: 2026-12-12T13:54:03.672Z
+#
+- sequence: 3
+  removedAt: 44
+  change:
+    type: add
+    elementId: navigation.flowstep.dynamic-reading-step
+    layerName: navigation
+    after:
+      id: a2551da3-212f-43ff-8153-eff4c2d57d2e
+      path: navigation.flowstep.dynamic-reading-step
+      spec_node_id: navigation.flowstep
+      type: flowstep
+      layer_id: navigation
+      name: Dynamic Reading Step
+      description: "Fourth step: the Dynamic level draws one scenario at a time (chosen with the selector; ?level=dynamic&scope=<flow id>), numbered interactions between the person, containers and external systems, with the mapping's issues above the diagram."
+      attributes:
+        sequence: 4
+        route: checkout-shell-route
+        required: false
+      metadata:
+        created_at: 2026-12-12T13:54:03.660Z
+        updated_at: 2026-12-12T13:54:03.660Z
+        version: 1
+    timestamp: 2026-12-12T13:54:03.672Z
+  rewritten: true
+#

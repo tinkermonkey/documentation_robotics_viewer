@@ -1,0 +1,578 @@
+{
+  "recordedWith": {
+    "cli": "0.17.0",
+    "specVersion": "0.21.0"
+  },
+  "model": {
+    "nodes": [
+      {
+        "id": "e346087f-72f5-4d98-993f-a830357b81e2",
+        "spec_node_id": "ux.uxapplication",
+        "type": "uxapplication",
+        "layer_id": "ux",
+        "name": "Embedded Architecture Viewer",
+        "description": "The Documentation Robotics Viewer: a React app built on the Heimdall design system and served by `dr visualize`. Dark shell around a light/dark canvas with a sidebar nav tree, Architecture (C4 diagrams) / Model / Schema / Changesets views (Model and Schema in graph or page mode), an inspector drawer, and the DrBot chat drawer.",
+        "attributes": {
+          "channel": "web"
+        },
+        "source_reference": {
+          "provenance": "extracted",
+          "locations": [
+            {
+              "file": "src/apps/embedded/ui/AppShell.tsx",
+              "symbol": "AppShell"
+            }
+          ]
+        },
+        "metadata": {
+          "created_at": "2026-03-20T13:22:20.438Z",
+          "updated_at": "2026-03-20T13:22:20.438Z",
+          "version": 1
+        }
+      },
+      {
+        "id": "4db77603-ed88-4195-b593-d109a29f6905",
+        "spec_node_id": "navigation.navigationflow",
+        "type": "navigationflow",
+        "layer_id": "navigation",
+        "name": "Pick a Checkout Flow",
+        "description": "From no checkout to one: a bare /#/ (or an old unscoped /#/:section/:view link) opens the checkout picker, which lists the farm's projects and checkouts and carries the old link's page over to the one chosen; the topbar's checkout switcher changes checkout from inside the shell. A farm with one checkout opens it directly.",
+        "source_reference": {
+          "provenance": "manual",
+          "locations": [
+            {
+              "file": "src/apps/embedded/ui/CheckoutPicker.tsx",
+              "symbol": "CheckoutPickerPage"
+            }
+          ]
+        },
+        "metadata": {
+          "created_at": "2026-12-07T20:32:02.943Z",
+          "updated_at": "2026-12-07T20:32:02.943Z",
+          "version": 1
+        }
+      },
+      {
+        "id": "879241f7-15a5-4d9a-9b1e-b9d4e71b294d",
+        "spec_node_id": "navigation.navigationflow",
+        "type": "navigationflow",
+        "layer_id": "navigation",
+        "name": "Explore the Model Flow",
+        "description": "Reading the model: open the Model view, choose an element (nav tree layer, node type, element; or topbar search), read it in the Inspector, open its page and follow its neighbours, and look its type up in the Schema view. Each move writes the URL (?layer, ?node, ?edge), so a link, reload or Back restores it.",
+        "source_reference": {
+          "provenance": "manual",
+          "locations": [
+            {
+              "file": "src/apps/embedded/ui/AppShell.tsx",
+              "symbol": "AppShell"
+            }
+          ]
+        },
+        "metadata": {
+          "created_at": "2026-12-07T20:32:09.766Z",
+          "updated_at": "2026-12-07T20:32:09.766Z",
+          "version": 1
+        }
+      },
+      {
+        "id": "d727d068-6fff-48fc-a602-8e2178cde992",
+        "spec_node_id": "navigation.navigationflow",
+        "type": "navigationflow",
+        "layer_id": "navigation",
+        "name": "Ask DrBot Flow",
+        "description": "Asking DrBot, the model's chat agent, from any view of a checkout: open the panel from the topbar, then ask. The panel is a drawer over the view (not a route); its thread lives in the chat store, so it survives closing and a change of view.",
+        "source_reference": {
+          "provenance": "manual",
+          "locations": [
+            {
+              "file": "src/apps/embedded/ui/ChatDrawer.tsx",
+              "symbol": "ChatDrawer"
+            }
+          ]
+        },
+        "metadata": {
+          "created_at": "2026-12-07T20:32:53.039Z",
+          "updated_at": "2026-12-07T20:32:53.039Z",
+          "version": 1
+        }
+      },
+      {
+        "id": "89189007-6d4d-4bc5-9b71-0fa6ddbc5e6c",
+        "spec_node_id": "navigation.flowstep",
+        "type": "flowstep",
+        "layer_id": "navigation",
+        "name": "Picker Entry Step",
+        "description": "First step: the index route (or an old unscoped link, which redirects to it) renders the Checkout Picker View, listing the projects and checkouts the central process serves (GET /api/projects). The old link's section, view and search are held to carry over.",
+        "attributes": {
+          "sequence": 1,
+          "route": "index-route"
+        },
+        "source_reference": {
+          "provenance": "manual",
+          "locations": [
+            {
+              "file": "src/apps/embedded/ui/CheckoutPicker.tsx",
+              "symbol": "CheckoutPickerPage"
+            }
+          ]
+        },
+        "metadata": {
+          "created_at": "2026-12-07T20:32:03.268Z",
+          "updated_at": "2026-12-07T20:32:03.268Z",
+          "version": 1
+        }
+      },
+      {
+        "id": "83178473-8a56-4723-9697-aae3db38e563",
+        "spec_node_id": "navigation.flowstep",
+        "type": "flowstep",
+        "layer_id": "navigation",
+        "name": "Checkout Choice Step",
+        "description": "Second step: choosing a checkout opens its shell at /p/<project>/c/<checkout>/<section>/<view>, with the carried section, view and search (the Model view when none), and sets the checkout every later call is scoped to. Choosing is skipped when the farm has one checkout.",
+        "attributes": {
+          "sequence": 2,
+          "route": "checkout-shell-route"
+        },
+        "source_reference": {
+          "provenance": "manual",
+          "locations": [
+            {
+              "file": "src/apps/embedded/ui/CheckoutPicker.tsx",
+              "symbol": "CheckoutPickerPage"
+            }
+          ]
+        },
+        "metadata": {
+          "created_at": "2026-12-07T20:32:03.595Z",
+          "updated_at": "2026-12-07T20:32:03.595Z",
+          "version": 1
+        }
+      },
+      {
+        "id": "8b501e7f-9d05-4b32-aefa-4a23094bc111",
+        "spec_node_id": "navigation.flowstep",
+        "type": "flowstep",
+        "layer_id": "navigation",
+        "name": "Checkout Switch Step",
+        "description": "Third step, from inside the shell: the topbar's checkout switcher lists the project's checkouts (GET /api/projects/{project}/checkouts) and sets the hash to the one chosen, on the same section; a removed checkout or a stopping process shows the checkout-unavailable page with a way back to the picker.",
+        "attributes": {
+          "sequence": 3,
+          "route": "checkout-shell-route"
+        },
+        "source_reference": {
+          "provenance": "manual",
+          "locations": [
+            {
+              "file": "src/apps/embedded/ui/CheckoutPicker.tsx",
+              "symbol": "CheckoutSwitcher"
+            }
+          ]
+        },
+        "metadata": {
+          "created_at": "2026-12-07T20:32:03.921Z",
+          "updated_at": "2026-12-07T20:32:03.921Z",
+          "version": 1
+        }
+      },
+      {
+        "id": "a60d728e-f76a-4755-8b12-bfbdec25cb59",
+        "spec_node_id": "navigation.flowstep",
+        "type": "flowstep",
+        "layer_id": "navigation",
+        "name": "Model Entry Step",
+        "description": "First step: the checkout shell opens the Model view (model/graph), the whole model as a graph, with the model and the spec read for the checkout.",
+        "attributes": {
+          "sequence": 1,
+          "route": "checkout-shell-route"
+        },
+        "source_reference": {
+          "provenance": "manual",
+          "locations": [
+            {
+              "file": "src/apps/embedded/ui/Canvas.tsx"
+            }
+          ]
+        },
+        "metadata": {
+          "created_at": "2026-12-07T20:32:10.105Z",
+          "updated_at": "2026-12-07T20:32:10.105Z",
+          "version": 1
+        }
+      },
+      {
+        "id": "54b118b6-bc49-490e-87cc-264650d37159",
+        "spec_node_id": "navigation.flowstep",
+        "type": "flowstep",
+        "layer_id": "navigation",
+        "name": "Element Selection Step",
+        "description": "Second step: an element is chosen in the nav tree (layer, node type, element) or found with the topbar's type-ahead search over elements and node types; the choice writes ?layer and ?node and centres the graph on it.",
+        "attributes": {
+          "sequence": 2,
+          "route": "checkout-shell-route"
+        },
+        "source_reference": {
+          "provenance": "manual",
+          "locations": [
+            {
+              "file": "src/apps/embedded/ui/NavTree.tsx",
+              "symbol": "NavTree"
+            }
+          ]
+        },
+        "metadata": {
+          "created_at": "2026-12-07T20:32:10.445Z",
+          "updated_at": "2026-12-07T20:32:10.445Z",
+          "version": 1
+        }
+      },
+      {
+        "id": "a4e3bd29-a331-4761-b5b7-6d6cdc0d9c7e",
+        "spec_node_id": "navigation.flowstep",
+        "type": "flowstep",
+        "layer_id": "navigation",
+        "name": "Inspector Reading Step",
+        "description": "Third step: the Inspector opens beside the graph on the chosen element: its attributes and source reference, its relationships in, out and across layers, the layers its links reach (the followed-across-layers reach), and its annotations.",
+        "attributes": {
+          "sequence": 3,
+          "route": "checkout-shell-route"
+        },
+        "source_reference": {
+          "provenance": "manual",
+          "locations": [
+            {
+              "file": "src/apps/embedded/ui/Inspector.tsx",
+              "symbol": "Inspector"
+            }
+          ]
+        },
+        "metadata": {
+          "created_at": "2026-12-07T20:32:10.787Z",
+          "updated_at": "2026-12-07T20:32:10.787Z",
+          "version": 1
+        }
+      },
+      {
+        "id": "8dc4adb8-e4e6-424c-a443-10ef77097091",
+        "spec_node_id": "navigation.flowstep",
+        "type": "flowstep",
+        "layer_id": "navigation",
+        "name": "Element Page Step",
+        "description": "Fourth step: the element's page (model/page) in place of the graph, with its neighbourhood; a neighbour clicked pushes a history entry, so Back steps back through the pages read.",
+        "attributes": {
+          "sequence": 4,
+          "route": "checkout-shell-route"
+        },
+        "source_reference": {
+          "provenance": "manual",
+          "locations": [
+            {
+              "file": "src/apps/embedded/data/pageData.ts"
+            }
+          ]
+        },
+        "metadata": {
+          "created_at": "2026-12-07T20:32:11.130Z",
+          "updated_at": "2026-12-07T20:32:11.130Z",
+          "version": 1
+        }
+      },
+      {
+        "id": "7101fe52-d0f6-4e53-82bd-c5e52c2c9ed9",
+        "spec_node_id": "navigation.flowstep",
+        "type": "flowstep",
+        "layer_id": "navigation",
+        "name": "Schema Lookup Step",
+        "description": "Fifth step: the Schema section (spec/graph) shows the same node type in the spec: its attributes and the relationships the spec allows; the selection is kept in the same ?layer and ?node params.",
+        "attributes": {
+          "sequence": 5,
+          "route": "checkout-shell-route"
+        },
+        "source_reference": {
+          "provenance": "manual",
+          "locations": [
+            {
+              "file": "src/apps/embedded/data/specGraph.ts"
+            }
+          ]
+        },
+        "metadata": {
+          "created_at": "2026-12-07T20:32:11.475Z",
+          "updated_at": "2026-12-07T20:32:11.475Z",
+          "version": 1
+        }
+      }
+    ],
+    "links": []
+  },
+  "answer": {
+    "mapping": "c4-dynamic",
+    "rootId": "system",
+    "rootIds": [
+      "system"
+    ],
+    "elements": [
+      {
+        "id": "ux.uxapplication.embedded-architecture-viewer",
+        "kind": "container",
+        "name": "Embedded Architecture Viewer",
+        "description": "The Documentation Robotics Viewer: a React app built on the Heimdall design system and served by `dr visualize`. Dark shell around a light/dark canvas with a sidebar nav tree, Architecture (C4 diagrams) / Model / Schema / Changesets views (Model and Schema in graph or page mode), an inspector drawer, and the DrBot chat drawer.",
+        "technology": "web app",
+        "parentId": "system",
+        "sources": [
+          "e346087f-72f5-4d98-993f-a830357b81e2"
+        ],
+        "folded": {},
+        "rule": "element.ux-uxapplication"
+      },
+      {
+        "id": "person:user",
+        "kind": "person",
+        "name": "User",
+        "parentId": null,
+        "sources": [],
+        "folded": {},
+        "synthetic": true
+      }
+    ],
+    "relationships": [],
+    "elementOf": {
+      "e346087f-72f5-4d98-993f-a830357b81e2": "ux.uxapplication.embedded-architecture-viewer"
+    },
+    "anchorsOf": {},
+    "unplaced": {
+      "total": 0,
+      "byType": {}
+    },
+    "unresolvedLinks": [],
+    "fired": {
+      "element.product-persona": 2,
+      "element.business-businessrole": 2,
+      "element.business-businessactor": 0,
+      "element.security-actor-human": 1,
+      "element.security-actor-not-human": 1,
+      "element.motivation-stakeholder-system-external": 1,
+      "element.application-applicationcomponent-external": 0,
+      "element.application-applicationcomponent-runnable-unit": 0,
+      "element.ux-uxapplication": 1,
+      "element.data-store-database": 2,
+      "element.application-applicationcomponent": 0,
+      "element.application-applicationservice": 72,
+      "element.application-applicationfunction": 8,
+      "element.application-applicationprocess": 0,
+      "element.ux-view": 10,
+      "element.ux-subview": 29,
+      "element.ux-librarycomponent": 22,
+      "element.technology-systemsoftware-product": 7,
+      "identity.references-person": 0,
+      "identity.assigned-to-person": 0,
+      "containment.application-applicationcomponent-composes-application-applicationcomponent": 0,
+      "containment.ux-librarycomponent-composes-ux-librarycomponent": 6,
+      "containment.application-applicationcomponent-assigned-to-application-applicationfunction": 0,
+      "containment.application-applicationcomponent-assigned-to-application-applicationprocess": 0,
+      "containment.application-applicationcomponent-realizes-application-applicationservice": 0,
+      "containment.ux-view-composes-ux-subview": 24,
+      "containment.application-applicationfunction-realizes-application-applicationservice": 5,
+      "containment.application-applicationprocess-realizes-application-applicationservice": 0,
+      "containment.ux-uxapplication-aggregates-ux-uxspec-aggregates-ux-view": 9,
+      "containment.ux-uxapplication-aggregates-application-applicationcomponent": 0,
+      "containment.runnable-unit-composes-application-applicationcomponent": 0,
+      "containment.runnable-unit-assigned-to-application-applicationfunction": 0,
+      "containment.runnable-unit-assigned-to-application-applicationprocess": 0,
+      "containment.runnable-unit-realizes-application-applicationservice": 0,
+      "sequence.navigation-flow": 6,
+      "interaction.opens-view": 21
+    },
+    "issues": [],
+    "sequences": [
+      {
+        "id": "navigation.navigationflow.explore-the-model-flow",
+        "name": "Explore the Model Flow",
+        "description": "Reading the model: open the Model view, choose an element (nav tree layer, node type, element; or topbar search), read it in the Inspector, open its page and follow its neighbours, and look its type up in the Schema view. Each move writes the URL (?layer, ?node, ?edge), so a link, reload or Back restores it.",
+        "rule": "sequence.navigation-flow",
+        "sources": [
+          "879241f7-15a5-4d9a-9b1e-b9d4e71b294d"
+        ],
+        "participants": [
+          "person:user",
+          "ux.uxapplication.embedded-architecture-viewer"
+        ],
+        "steps": [
+          {
+            "sequence": 1,
+            "sourceId": "person:user",
+            "targetId": "ux.uxapplication.embedded-architecture-viewer",
+            "label": "First step: the checkout shell opens the Model view (model/graph), the whole model as a graph, with the model and the spec read for the checkout.",
+            "stepId": "navigation.flowstep.model-entry-step",
+            "stepSequence": 1,
+            "rule": "interaction.opens-view",
+            "linkIds": [
+              "rel-673-c57ce09e",
+              "rel-750-2f94465c"
+            ]
+          },
+          {
+            "sequence": 2,
+            "sourceId": "person:user",
+            "targetId": "ux.uxapplication.embedded-architecture-viewer",
+            "label": "Second step: an element is chosen in the nav tree (layer, node type, element) or found with the topbar's type-ahead search over elements and node types; the choice writes ?layer and ?node and centres the graph on it.",
+            "stepId": "navigation.flowstep.element-selection-step",
+            "stepSequence": 2,
+            "rule": "interaction.opens-view",
+            "linkIds": [
+              "rel-659-e781ab6a",
+              "rel-750-2f94465c"
+            ]
+          },
+          {
+            "sequence": 3,
+            "sourceId": "person:user",
+            "targetId": "ux.uxapplication.embedded-architecture-viewer",
+            "label": "Third step: the Inspector opens beside the graph on the chosen element: its attributes and source reference, its relationships in, out and across layers, the layers its links reach (the followed-across-layers reach), and its annotations.",
+            "stepId": "navigation.flowstep.inspector-reading-step",
+            "stepSequence": 3,
+            "rule": "interaction.opens-view",
+            "linkIds": [
+              "rel-666-373e7312",
+              "rel-750-2f94465c"
+            ]
+          },
+          {
+            "sequence": 4,
+            "sourceId": "person:user",
+            "targetId": "ux.uxapplication.embedded-architecture-viewer",
+            "label": "Fourth step: the element's page (model/page) in place of the graph, with its neighbourhood; a neighbour clicked pushes a history entry, so Back steps back through the pages read.",
+            "stepId": "navigation.flowstep.element-page-step",
+            "stepSequence": 4,
+            "rule": "interaction.opens-view",
+            "linkIds": [
+              "rel-655-8d7b56b1",
+              "rel-750-2f94465c"
+            ]
+          },
+          {
+            "sequence": 5,
+            "sourceId": "person:user",
+            "targetId": "ux.uxapplication.embedded-architecture-viewer",
+            "label": "Fifth step: the Schema section (spec/graph) shows the same node type in the spec: its attributes and the relationships the spec allows; the selection is kept in the same ?layer and ?node params.",
+            "stepId": "navigation.flowstep.schema-lookup-step",
+            "stepSequence": 5,
+            "rule": "interaction.opens-view",
+            "linkIds": [
+              "rel-683-237bd2c3",
+              "rel-750-2f94465c"
+            ]
+          }
+        ],
+        "issues": [
+          "no person acts in this scenario, so a stand-in User does",
+          "22 interaction(s) stay inside one container and are not drawn"
+        ]
+      },
+      {
+        "id": "navigation.navigationflow.pick-a-checkout-flow",
+        "name": "Pick a Checkout Flow",
+        "description": "From no checkout to one: a bare /#/ (or an old unscoped /#/:section/:view link) opens the checkout picker, which lists the farm's projects and checkouts and carries the old link's page over to the one chosen; the topbar's checkout switcher changes checkout from inside the shell. A farm with one checkout opens it directly.",
+        "rule": "sequence.navigation-flow",
+        "sources": [
+          "4db77603-ed88-4195-b593-d109a29f6905"
+        ],
+        "participants": [
+          "person:user",
+          "ux.uxapplication.embedded-architecture-viewer"
+        ],
+        "steps": [
+          {
+            "sequence": 1,
+            "sourceId": "person:user",
+            "targetId": "ux.uxapplication.embedded-architecture-viewer",
+            "label": "First step: the index route (or an old unscoped link, which redirects to it) renders the Checkout Picker View, listing the projects and checkouts the central process serves (GET /api/projects). The old link's section, view and search are held to carry over.",
+            "stepId": "navigation.flowstep.picker-entry-step",
+            "stepSequence": 1,
+            "rule": "interaction.opens-view",
+            "linkIds": [
+              "rel-678-2001481a",
+              "rel-757-945a65e1"
+            ]
+          },
+          {
+            "sequence": 2,
+            "sourceId": "person:user",
+            "targetId": "ux.uxapplication.embedded-architecture-viewer",
+            "label": "Second step: choosing a checkout opens its shell at /p/<project>/c/<checkout>/<section>/<view>, with the carried section, view and search (the Model view when none), and sets the checkout every later call is scoped to. Choosing is skipped when the farm has one checkout.",
+            "stepId": "navigation.flowstep.checkout-choice-step",
+            "stepSequence": 2,
+            "rule": "interaction.opens-view",
+            "linkIds": [
+              "rel-634-33736e9f",
+              "rel-750-2f94465c"
+            ]
+          },
+          {
+            "sequence": 3,
+            "sourceId": "person:user",
+            "targetId": "ux.uxapplication.embedded-architecture-viewer",
+            "label": "Third step, from inside the shell: the topbar's checkout switcher lists the project's checkouts (GET /api/projects/{project}/checkouts) and sets the hash to the one chosen, on the same section; a removed checkout or a stopping process shows the checkout-unavailable page with a way back to the picker.",
+            "stepId": "navigation.flowstep.checkout-switch-step",
+            "stepSequence": 3,
+            "rule": "interaction.opens-view",
+            "linkIds": [
+              "rel-638-6065e3c7",
+              "rel-750-2f94465c"
+            ]
+          }
+        ],
+        "issues": [
+          "no person acts in this scenario, so a stand-in User does",
+          "6 interaction(s) stay inside one container and are not drawn"
+        ]
+      },
+      {
+        "id": "navigation.navigationflow.ask-dr-bot-flow",
+        "name": "Ask DrBot Flow",
+        "description": "Asking DrBot, the model's chat agent, from any view of a checkout: open the panel from the topbar, then ask. The panel is a drawer over the view (not a route); its thread lives in the chat store, so it survives closing and a change of view.",
+        "rule": "sequence.navigation-flow",
+        "sources": [
+          "d727d068-6fff-48fc-a602-8e2178cde992"
+        ],
+        "participants": [
+          "person:user",
+          "ux.uxapplication.embedded-architecture-viewer"
+        ],
+        "steps": [
+          {
+            "sequence": 1,
+            "sourceId": "person:user",
+            "targetId": "ux.uxapplication.embedded-architecture-viewer",
+            "label": "First step: the topbar's DrBot launcher opens the floating panel, anchored to the current view's area and placed clear of the Inspector (docked as a column on request); the composer takes focus, and Escape closes it and returns focus to the launcher.",
+            "stepId": "navigation.flowstep.dr-bot-open-step",
+            "stepSequence": 1,
+            "rule": "interaction.opens-view",
+            "linkIds": [
+              "rel-649-844a26f1",
+              "rel-750-2f94465c"
+            ]
+          },
+          {
+            "sequence": 2,
+            "sourceId": "person:user",
+            "targetId": "ux.uxapplication.embedded-architecture-viewer",
+            "label": "Second step: submitting the composer (or a suggestion) sends the question over the WebSocket, scoped to the current checkout, with the context of what the user is looking at; the answer streams into the thread, with its tool calls, and a second question waits its turn.",
+            "stepId": "navigation.flowstep.dr-bot-question-step",
+            "stepSequence": 2,
+            "rule": "interaction.opens-view",
+            "linkIds": [
+              "rel-652-d5e62a84",
+              "rel-750-2f94465c"
+            ]
+          }
+        ],
+        "issues": [
+          "no person acts in this scenario, so a stand-in User does",
+          "8 interaction(s) stay inside one container and are not drawn"
+        ]
+      }
+    ],
+    "specVersion": "0.21.0",
+    "sourceIssues": []
+  }
+}

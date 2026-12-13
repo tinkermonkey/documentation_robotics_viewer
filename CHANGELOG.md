@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Dynamic diagram** (#659): the Architecture view gains a Dynamic level (a nav row under Deployment and a control option; `?level=dynamic&scope=<flow id>`). Each navigation flow is a scenario: the person, containers and external systems taking part, and the flow's steps as numbered arrows in order, two steps on one pair as two arrows. A selector switches scenario; the mapping's notes (a stand-in User, interactions inside one container that are not drawn) show as a notice; a card or a step opens a details drawer. Cards are one Tab stop with arrow keys, and a Steps list reaches every arrow from the keyboard. It reads the dr CLI's `c4-dynamic` mapping (dr CLI 0.17.0 and later); an older CLI gets a message naming the mapping, never an error. There is no export for this level yet.
+
 ## [0.24.0] - 2026-12-13
 
 Built on heimdall-ui 0.24.0 (up from 0.19.1). The red flags in the Model inspector need a dr CLI that sends `accepted_gaps` on the `/api/model` nodes (today it leaves them out); changeset review reads them from the changes themselves. Everything else works with the CLI as before.

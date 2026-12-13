@@ -626,3 +626,79 @@
   font-size: 12.5px;
   font-weight: 500;
 }
+
+/* ---- Dynamic diagram (#659) ------------------------------------------------- */
+
+/* The scenario's own text: two lines, the rest a click away (Open the flow in Model). */
+.dynamic-about .drv-markdown {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* What the mapping left open: a notice above the diagram, never an error. */
+.dynamic-notice {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: rgb(var(--canvas-fg-1));
+}
+
+.dynamic-notice li {
+  display: flex;
+  gap: 8px;
+}
+
+.dynamic-notice li::before {
+  content: 'ℹ';
+  flex: none;
+  color: rgb(var(--status-cyan));
+}
+
+/* The arrows are drawn along their lanes: a step reads as a line with a head, labelled with its number. */
+.dynamic-edge .graph-edge__line {
+  stroke-width: 1.75;
+}
+
+.dynamic-edge .graph-edge__label-text {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The Steps list under the diagram: every step, by keyboard. */
+.dynamic-steps {
+  flex: none;
+  padding: 4px 22px;
+  border-top: 1px solid rgb(var(--canvas-border));
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12px;
+  color: rgb(var(--canvas-fg-2));
+}
+
+.dynamic-steps summary {
+  cursor: pointer;
+  padding: 2px 0;
+  color: rgb(var(--canvas-fg-1));
+  font-weight: 600;
+}
+
+.dynamic-steps summary:focus-visible {
+  outline: 2px solid rgb(var(--accent-primary));
+  outline-offset: 2px;
+}
+
+.dynamic-steps ol {
+  max-height: 148px;
+  margin: 4px 0 6px;
+  padding-left: 22px;
+  overflow: auto;
+}
+
+.dynamic-steps li {
+  padding: 1px 0;
+}

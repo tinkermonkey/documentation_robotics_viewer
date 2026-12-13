@@ -126,6 +126,15 @@ export async function deploymentMappingAvailable(request: APIRequestContext): Pr
 }
 
 /**
+ * Whether the dr CLI in use has the `c4-dynamic` spec mapping (GET .../mappings/c4-dynamic): the Dynamic diagram's
+ * reading. It is in dr CLI 0.17.0 and later; an older CLI answers 404 and the real-CLI tests skip with the reason.
+ */
+export async function dynamicMappingAvailable(request: APIRequestContext): Promise<boolean> {
+  const res = await request.get(scopedApi('/mappings/c4-dynamic'));
+  return res.ok();
+}
+
+/**
  * Chat SDK availability gate, read over the WebSocket JSON-RPC `chat.status`
  * method (there is no REST equivalent). Returns `false` if the SDK is
  * unavailable or the probe times out, so the chat spec can skip cleanly.
