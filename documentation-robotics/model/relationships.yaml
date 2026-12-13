@@ -2005,6 +2005,24 @@
   layer: application
   targetLayer: ux
   category: structural
+- source: application.applicationservice.navigation-map-keyboard
+  target: product.feature.navigation-map-view
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.navigation-map-keyboard
+  target: motivation.requirement.the-navigation-map-can-be-used-from-the-keyboard
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.navigation-map-keyboard
+  target: ux.subview.navigation-map-canvas
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
 - source: application.applicationservice.navigation-map-layout
   target: data-model.objectschema.nav-map-graph
   predicate: accesses
@@ -2042,6 +2060,35 @@
   category: structural
 - source: application.applicationservice.navigation-map-layout
   target: ux.subview.navigation-map-canvas
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
+- source: application.applicationservice.navigation-map-search
+  target: data-model.objectschema.nav-map-graph
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.navigation-map-search
+  target: application.applicationservice.navigation-map-graph
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.navigation-map-search
+  target: product.feature.navigation-map-view
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.navigation-map-search
+  target: motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.navigation-map-search
+  target: ux.subview.navigation-map-controls
   predicate: serves
   layer: application
   targetLayer: ux
@@ -3611,7 +3658,22 @@
   predicate: realizes
   layer: motivation
   category: structural
+- source: motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match
+  target: motivation.goal.visualize-multi-layer-architecture-models
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.selecting-a-navigation-edge-shows-what-triggers-it
+  target: motivation.goal.visualize-multi-layer-architecture-models
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.the-navigation-map-can-be-used-from-the-keyboard
+  target: motivation.goal.ensure-accessible-architecture-views
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.the-navigation-maps-selection-and-level-are-in-the-url
   target: motivation.goal.visualize-multi-layer-architecture-models
   predicate: realizes
   layer: motivation
@@ -4863,6 +4925,12 @@
   layer: product
   category: structural
 - source: product.feature.navigation-map-view
+  target: motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.feature.navigation-map-view
   target: motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes
   predicate: satisfies
   layer: product
@@ -4875,7 +4943,25 @@
   targetLayer: motivation
   category: structural
 - source: product.feature.navigation-map-view
+  target: motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.feature.navigation-map-view
   target: motivation.requirement.selecting-a-navigation-edge-shows-what-triggers-it
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.feature.navigation-map-view
+  target: motivation.requirement.the-navigation-map-can-be-used-from-the-keyboard
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.feature.navigation-map-view
+  target: motivation.requirement.the-navigation-maps-selection-and-level-are-in-the-url
   predicate: satisfies
   layer: product
   targetLayer: motivation
@@ -14978,6 +15064,11 @@
   category: structural
 - source: ux.view.architecture-view
   target: ux.subview.navigation-map-canvas
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.architecture-view
+  target: ux.subview.navigation-map-controls
   predicate: composes
   layer: ux
   category: structural

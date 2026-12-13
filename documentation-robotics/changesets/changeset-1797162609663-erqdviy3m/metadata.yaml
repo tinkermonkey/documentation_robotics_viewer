@@ -1,0 +1,14 @@
+id: changeset-1797162609663-erqdviy3m
+name: nav-map-summary-keyboard-as-built
+description: "As built: Navigation map summary strip, keyboard selection, Routes control, Find and URL history (#736)"
+created: 2026-12-13T11:50:09.678Z
+modified: 2026-12-13T11:50:57.555Z
+status: recorded
+baseSnapshot: v2:sha256:b1f6a54f8e33e3caf0b1a88ef87fff631b5c95a87d974a3d5f130c1f7d71c959
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797161850399-eelgfrpn4
+scope:
+  since: origin/main
+  codeCommit: 65420741c91dfa2ae5061b974df6b11da15dda3f

@@ -1,0 +1,15 @@
+id: changeset-1797161850399-eelgfrpn4
+name: nav-map-summary-keyboard
+description: |-
+  Finishes the Navigation map (#736, part of #732): the summary strip over the map (pages, roots, sub-views, orphans, shared, routes; a model with no route hierarchy reads as the flat row it is), keyboard selection (arrows step through the cards, Enter selects, visible focus, WCAG 2.1 AA), a Routes control (on demand / all / off) that never moves a node, Find (search expands the pages holding a match and highlights it, with the viewer's search tiers), Expand all / Collapse all, and the Architecture URL and history behaviour (selection and level in the URL, Back/Forward).
+
+  **In scope:** `ux.subview.navigation-map-summary`, new `ux.subview.navigation-map-controls`, new services `application.applicationservice.navigation-map-search` and `application.applicationservice.navigation-map-keyboard`, three requirements (keyboard, URL and history, search expands).
+
+  **Done when:** the Navigation level shows the strip and controls, a keyboard user can reach and select every page, sub-view and unbound view, a selection and the level survive reload and Back/Forward, Find expands and highlights matches, and Vitest, Playwright and axe (both tones) pass.
+created: 2026-12-13T11:37:30.407Z
+modified: 2026-12-13T11:50:57.543Z
+status: committed
+baseSnapshot: v2:sha256:b1f6a54f8e33e3caf0b1a88ef87fff631b5c95a87d974a3d5f130c1f7d71c959
+origin:
+  kind: plan
+purpose: plan

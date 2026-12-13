@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797162609663-erqdviy3m",
+  "changesetName": "nav-map-summary-keyboard-as-built",
+  "gitHead": "65420741c91dfa2ae5061b974df6b11da15dda3f",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-13T11:50:34.228Z",
+  "staged": [
+    {
+      "id": "application.applicationservice.next-in-direction",
+      "file": "src/apps/embedded/data/navMap/navMapKeyboard.ts",
+      "symbol": "nextInDirection",
+      "name": "nextInDirection",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationservice.nav-map-search",
+      "file": "src/apps/embedded/data/navMap/navMapSearch.ts",
+      "symbol": "navMapSearch",
+      "name": "navMapSearch",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationservice.chat-anchor::serves::ux.subview.navigation-map-canvas",
+    "application.applicationservice.graph-viewport-key::serves::ux.subview.navigation-map-canvas",
+    "application.applicationservice.load-state::serves::ux.subview.navigation-map-canvas",
+    "application.applicationservice.nav-map-search::accesses::data-model.objectschema.nav-map-graph",
+    "application.applicationservice.nav-map-search::depends-on::application.applicationservice.search-index",
+    "application.applicationservice.nav-map-search::serves::ux.subview.navigation-map-canvas",
+    "application.applicationservice.navigation-map-graph::serves::ux.subview.navigation-map-canvas",
+    "application.applicationservice.navigation-trigger::serves::ux.subview.navigation-map-canvas",
+    "application.applicationservice.next-in-direction::serves::ux.subview.navigation-map-canvas",
+    "application.applicationservice.search-index::serves::ux.subview.navigation-map-canvas",
+    "application.applicationservice.use-model::serves::ux.subview.navigation-map-canvas",
+    "application.applicationservice.use-viewport-history::serves::ux.subview.navigation-map-canvas",
+    "ux.subview.navigation-map-canvas::composes::ux.librarycomponent.load-status"
+  ],
+  "suggestedDeletes": []
+}

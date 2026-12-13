@@ -467,7 +467,12 @@ ux.subview.navigation-map-summary:
   type: subview
   layer_id: ux
   name: Navigation Map Summary
-  description: "A strip over the map stating what was drawn: pages, root pages, sub-views, orphan sub-views, shared sub-views and navigation routes. It is what stops a model with no route hierarchy from passing as a working layout."
+  description: "A strip under the map stating what was drawn: pages, roots, sub-views, orphans (not in tree), shared sub-views and navigation routes, with a legend. A model with no route hierarchy, no page bindings or no navigation links says so in words (from buildNavMapGraph's degenerate list): it is what stops a flat row of roots from passing as a working layout."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/NavMapSummary.tsx
+        symbol: NavMapSummary
   metadata:
     created_at: 2026-12-12T13:33:19.061Z
     updated_at: 2026-12-12T13:33:19.061Z
@@ -488,4 +493,21 @@ ux.subview.navigation-map-trigger-panel:
   metadata:
     created_at: 2026-12-13T11:09:09.197Z
     updated_at: 2026-12-13T11:09:09.197Z
+    version: 1
+ux.subview.navigation-map-controls:
+  id: 9875cb67-47a9-48a8-aeec-fb47a275f1b5
+  path: ux.subview.navigation-map-controls
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Navigation Map Controls
+  description: "The Navigation level's header controls: a Routes control (on demand, all, off), Find (a text box; the pages holding a match expand and the match is highlighted) and Expand all / Collapse all. None of them moves a node: they change what is drawn, never where."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/NavMapCanvas.tsx
+        symbol: NavMapCanvas
+  metadata:
+    created_at: 2026-12-13T11:37:41.686Z
+    updated_at: 2026-12-13T11:37:41.686Z
     version: 1

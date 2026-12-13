@@ -226,22 +226,161 @@
   height: 28px;
 }
 
-/* ---- footnote -------------------------------------------------------------------- */
+/* ---- summary strip ----------------------------------------------------------------- */
 
-.navmap-footnote {
+.navmap-summary {
   flex: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 16px;
-  padding: 6px 22px 8px;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 6px 22px;
   border-top: 1px solid rgb(var(--canvas-border));
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
+  background: rgb(var(--canvas-surface));
+  color: rgb(var(--canvas-fg-2));
+  font-size: 11.5px;
+}
+
+.navmap-summary__chips,
+.navmap-summary__legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.navmap-summary__legend {
+  margin-left: auto;
+  gap: 14px;
+}
+
+.navmap-summary__legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navmap-summary__chip {
+  height: 24px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 6px;
+  border: 1px solid rgb(var(--canvas-border-strong, var(--canvas-border)));
+  background: rgb(var(--canvas-bg));
+  color: rgb(var(--canvas-fg-1));
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* A zero reads as zero: still fully legible, only the count is quieter. */
+.navmap-summary__chip--none b {
   color: rgb(var(--canvas-fg-2));
 }
 
-.navmap-footnote__issue {
+.navmap-summary__state {
+  color: rgb(var(--canvas-fg-2));
+}
+
+.navmap-summary__notes {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 6px 10px;
+  border-left: 3px solid rgb(var(--status-amber));
+  background: rgb(var(--canvas-bg));
   color: rgb(var(--canvas-fg-1));
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.navmap-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid rgb(var(--canvas-border-strong, var(--canvas-border)));
+  background: rgb(var(--canvas-card));
+}
+
+.navmap-swatch--root {
+  border-top: 3px solid rgb(var(--status-emerald));
+}
+
+.navmap-swatch--page {
+  border-top: 3px solid rgb(var(--status-violet));
+}
+
+.navmap-swatch--view {
+  border-left: 3px solid rgb(var(--status-neutral, var(--canvas-fg-3)));
+}
+
+.navmap-swatch--route {
+  width: 18px;
+  height: 0;
+  border-radius: 0;
+  border: 0;
+  border-top: 2px dashed rgb(var(--status-cyan));
+  background: none;
+}
+
+/* ---- controls (header) ---------------------------------------------------------------- */
+
+.navmap-controls {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 6px 22px;
+  border-top: 1px solid rgb(var(--canvas-border));
+  border-bottom: 1px solid rgb(var(--canvas-border));
+}
+
+.navmap-controls__group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navmap-controls__label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--canvas-fg-2));
+}
+
+.navmap-controls__find {
+  width: 220px;
+}
+
+.navmap-controls__status {
+  font-size: 11.5px;
+  color: rgb(var(--canvas-fg-2));
+}
+
+/* Routes off: the lines stay laid out (nothing moves) but are not drawn. */
+.navmap--routes-off .navmap-edge--route {
+  display: none;
+}
+
+/* ---- Find: a match is marked by weight and underline as well as colour -------------------- */
+
+.navmap-hit {
+  background: rgb(var(--accent-primary) / 0.3);
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  border-radius: 2px;
+}
+
+.navmap-page--match,
+.navmap-pill--match {
+  border-color: rgb(var(--accent-primary));
 }
 
 /* ---- details drawer ---------------------------------------------------------------- */

@@ -481,10 +481,17 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   details drawer's "What triggers it": the modelled flow steps that `navigates-to` the route it arrives at (`navMapTrigger.ts`;
   steps that happen on the route it leaves from win), or a line saying the model has none. The drawer is the canvas's own
   `DetailDrawer` (the Inspector is tied to the Model/Schema selection), with "Open in Model". Heimdall has no blue token, so the page
-  band is `--status-violet`, a root `--status-emerald`, a route `--status-cyan`. Not here (#736): the summary strip, keyboard
-  selection, show-all-routes, search expansion, URL and history polish, Expand all / Collapse all. Test ids `navmap`,
+  band is `--status-violet`, a root `--status-emerald`, a route `--status-cyan`. A summary strip under the map (`ui/NavMapSummary.tsx`, `data/navMap/navMapSummary.ts`) counts pages, roots, sub-views, views not in the
+  tree, shared and routes, carries the legend, and for a thin model says so (`degenerate`: a model whose routes aggregate nothing reads as the flat row it is). A
+  controls row above the map holds Find (Heimdall `FilterBar`, `data/navMap/navMapSearch.ts` over `data/search.ts`'s tiers: a match
+  expands the page holding it and is marked, clearing it puts the reader's collapse back), Routes (On demand / All / Off: All is `showAllRelations`, Off hides route lines in CSS, so
+  nothing re-lays-out either way) and Expand all / Collapse all. Keyboard (`data/navMap/navMapKeyboard.ts`): every card (page, sub-view, view not in the tree) is one roving Tab stop;
+  arrows move to the nearest card (Up/Down stay among pages or among views first), Home/End, Enter/Space select, Escape clears, focus pans the card into view. Selection is
+  `uiStore.c4SelectedId` (a node or a route edge id) in `?node=`, via `selectC4`, so Back and Forward replay it; the viewport is `?vp=` (`c4CanvasKey`). The Inspector is not reused
+  (it is tied to the Model/Schema selection); the DetailDrawer stays. `NAV_MAP_VIEW_WRAP` (`navMapLayout.ts`, 4) is the one constant for how many views a row holds. Test ids `navmap`,
   `navmap-page(-node|-toggle|-count)`, `navmap-subview`, `navmap-orphan(s)`, `navmap-edge` (`data-role`), `navmap-details(-name|-open|-route)`,
-  `navmap-trigger(-panel|-none|-anywhere|-more)`, `navmap-footnote`, `navmap-empty`.
+  `navmap-trigger(-panel|-none|-anywhere|-more)`, `navmap-summary(-pages|-roots|-sub-views|-orphans|-shared|-routes|-notes)`, `navmap-controls`, `navmap-find(-status)`,
+  `navmap-routes-control`, `navmap-expand-all`, `navmap-collapse-all`, `navmap-empty`.
 - **Node page descriptions** (#593) — `PageView` shows the record's own `description` in a "Description"
   section above the stats and facts, as markdown via `ui/MarkdownText.tsx` (Heimdall `ChatMarkdownContent`:
   react-markdown, no raw HTML, `javascript:` links stripped; `.drv-markdown` sets it as 14px `--canvas-fg-2` page
