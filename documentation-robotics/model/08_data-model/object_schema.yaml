@@ -727,7 +727,7 @@ data-model.objectschema.nav-map-graph:
   type: objectschema
   layer_id: data-model
   name: Nav Map Graph
-  description: "The Navigation map's graph as the viewer reads it from the model: nodes (pages as kind page, sub-view instances as kind sub-view), edges (containment: tree and fan, structural; navigation routes), the orphan ids ('Not in tree') and the summary counts (pages, roots, sub-views, orphans, shared, routes). Ids are stable and deterministic; sub-view instances are subview@page."
+  description: "The Navigation map's graph as the viewer reads it from the model: nodes (pages as kind page, sub-view instances as kind sub-view, and the nodes not in the tree: views with no route and sub-views no page composes, marked orphan), edges (containment, tree and fan, structural; navigation routes), and the summary: counts (pages, roots, sub-views, instances, orphans, shared, routes) and a degenerate list naming why a model reads flat (no page bindings, no route hierarchy, no navigation links). Ids are deterministic; sub-view instances are subview@page."
   attributes:
     type: object
   source_reference:
