@@ -1,785 +1,86 @@
-- type: add
-  elementId: product.feature.c4-dynamic-diagram
-  layerName: product
-  after:
-    id: e178da03-6f5f-4e52-8b8f-d49a767d35dc
-    path: product.feature.c4-dynamic-diagram
-    spec_node_id: product.feature
-    type: feature
-    layer_id: product
-    name: C4 Dynamic Diagram
-    description: "The Architecture view draws how the system behaves in a scenario: one C4 Dynamic diagram per navigation flow, a selector of the model's scenarios, numbered arrows in step order from the person to the container that holds the view and from that container to the container or external system it calls, and the mapping's issues as a notice. The reading is the dr CLI's c4-dynamic spec mapping; a CLI without it, or a model with no flows, shows a message, not an error."
-    attributes:
-      priority: medium
-      status: planned
-      size: m
-    metadata:
-      created_at: 2026-12-12T13:54:03.658Z
-      updated_at: 2026-12-12T13:54:03.658Z
-      version: 1
-  timestamp: 2026-12-12T13:54:03.672Z
-  sequenceNumber: 0
+- {"type":"add","elementId":"product.feature.c4-dynamic-diagram","layerName":"product","after":{"id":"e178da03-6f5f-4e52-8b8f-d49a767d35dc","path":"product.feature.c4-dynamic-diagram","spec_node_id":"product.feature","type":"feature","layer_id":"product","name":"C4 Dynamic Diagram","description":"The Architecture view draws how the system behaves in a scenario: one C4 Dynamic diagram per navigation flow, a selector of the model's scenarios, numbered arrows in step order from the person to the container that holds the view and from that container to the container or external system it calls, and the mapping's issues as a notice. The reading is the dr CLI's c4-dynamic spec mapping; a CLI without it, or a model with no flows, shows a message, not an error.","attributes":{"priority":"medium","status":"planned","size":"m"},"metadata":{"created_at":"2026-12-12T13:54:03.658Z","updated_at":"2026-12-12T13:54:03.658Z","version":1}},"timestamp":"2026-12-12T13:54:03.672Z","sequenceNumber":0}
 #
-- type: add
-  elementId: data-model.objectschema.dynamic-scenario
-  layerName: data-model
-  after:
-    id: d2ef1e62-3d8d-4b05-9192-3a9925f951a7
-    path: data-model.objectschema.dynamic-scenario
-    spec_node_id: data-model.objectschema
-    type: objectschema
-    layer_id: data-model
-    name: Dynamic Scenario
-    description: "One entry of the c4-dynamic mapped graph's sequences: id (the navigation flow's dotted id), name, description, rule, sources, participants (element ids in order of first appearance), steps (sequence, sourceId, targetId, label, stepId, stepSequence, rule, linkIds) and issues."
-    attributes:
-      type: object
-      required:
-        - id
-        - name
-        - participants
-        - steps
-        - issues
-    metadata:
-      created_at: 2026-12-12T13:54:03.660Z
-      updated_at: 2026-12-12T13:54:03.660Z
-      version: 1
-  timestamp: 2026-12-12T13:54:03.672Z
-  sequenceNumber: 1
+- {"type":"add","elementId":"data-model.objectschema.dynamic-scenario","layerName":"data-model","after":{"id":"d2ef1e62-3d8d-4b05-9192-3a9925f951a7","path":"data-model.objectschema.dynamic-scenario","spec_node_id":"data-model.objectschema","type":"objectschema","layer_id":"data-model","name":"Dynamic Scenario","description":"One entry of the c4-dynamic mapped graph's sequences: id (the navigation flow's dotted id), name, description, rule, sources, participants (element ids in order of first appearance), steps (sequence, sourceId, targetId, label, stepId, stepSequence, rule, linkIds) and issues.","attributes":{"type":"object","required":["id","name","participants","steps","issues"]},"metadata":{"created_at":"2026-12-12T13:54:03.660Z","updated_at":"2026-12-12T13:54:03.660Z","version":1},"source_reference":{"provenance":"extracted","locations":[{"file":"src/apps/embedded/data/c4/dynamicModel.ts","symbol":"DynamicScenario"}]}},"timestamp":"2026-12-12T13:54:03.672Z","sequenceNumber":1}
 #
-- type: add
-  elementId: ux.subview.dynamic-canvas
-  layerName: ux
-  after:
-    id: 572d6d8a-d2be-42ed-8149-9276f2e414f5
-    path: ux.subview.dynamic-canvas
-    spec_node_id: ux.subview
-    type: subview
-    layer_id: ux
-    name: Dynamic Canvas
-    description: "The Architecture view's Dynamic level: a scenario selector (?scope=<scenario id>), the scenario drawn on Heimdall's GraphCanvas with the person, containers and external systems as cards and each step a numbered, labelled arrow, the scenario's issues as a notice above it, and an empty state when the model has no navigation flows or the CLI has no c4-dynamic mapping."
-    metadata:
-      created_at: 2026-12-12T13:54:03.660Z
-      updated_at: 2026-12-12T13:54:03.660Z
-      version: 1
-  timestamp: 2026-12-12T13:54:03.672Z
-  sequenceNumber: 2
+- {"type":"add","elementId":"ux.subview.dynamic-canvas","layerName":"ux","after":{"id":"572d6d8a-d2be-42ed-8149-9276f2e414f5","path":"ux.subview.dynamic-canvas","spec_node_id":"ux.subview","type":"subview","layer_id":"ux","name":"Dynamic Canvas","description":"The Architecture view's Dynamic level: a scenario selector (?scope=<scenario id>), the scenario drawn on Heimdall's GraphCanvas with the person, containers and external systems as cards and each step a numbered, labelled arrow, the scenario's issues as a notice above it, and an empty state when the model has no navigation flows or the CLI has no c4-dynamic mapping.","metadata":{"created_at":"2026-12-12T13:54:03.660Z","updated_at":"2026-12-12T13:54:03.660Z","version":1},"source_reference":{"provenance":"extracted","locations":[{"file":"src/apps/embedded/ui/DynamicCanvas.tsx","symbol":"DynamicCanvas"}]}},"timestamp":"2026-12-12T13:54:03.672Z","sequenceNumber":2}
 #
-- type: add
-  elementId: navigation.flowstep.dynamic-reading-step
-  layerName: navigation
-  after:
-    id: a2551da3-212f-43ff-8153-eff4c2d57d2e
-    path: navigation.flowstep.dynamic-reading-step
-    spec_node_id: navigation.flowstep
-    type: flowstep
-    layer_id: navigation
-    name: Dynamic Reading Step
-    description: "Fourth step: the Dynamic level draws one scenario at a time (chosen with the selector; ?level=dynamic&scope=<flow id>), numbered interactions between the person, containers and external systems, with the mapping's issues above the diagram."
-    attributes:
-      sequence: 4
-      route: architecture-section-route
-      required: false
-    metadata:
-      created_at: 2026-12-12T13:54:03.660Z
-      updated_at: 2026-12-12T13:54:03.660Z
-      version: 1
-  timestamp: 2026-12-13T13:35:40.728Z
-  sequenceNumber: 3
+- {"type":"add","elementId":"navigation.flowstep.dynamic-reading-step","layerName":"navigation","after":{"id":"a2551da3-212f-43ff-8153-eff4c2d57d2e","path":"navigation.flowstep.dynamic-reading-step","spec_node_id":"navigation.flowstep","type":"flowstep","layer_id":"navigation","name":"Dynamic Reading Step","description":"Fourth step: the Dynamic level draws one scenario at a time (chosen with the selector; ?level=dynamic&scope=<flow id>), numbered interactions between the person, containers and external systems, with the mapping's issues above the diagram.","attributes":{"sequence":4,"route":"architecture-section-route","required":false},"metadata":{"created_at":"2026-12-12T13:54:03.660Z","updated_at":"2026-12-12T13:54:03.660Z","version":1},"source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/ui/DynamicCanvas.tsx","symbol":"DynamicCanvas"}]}},"timestamp":"2026-12-13T13:35:40.728Z","sequenceNumber":3}
 #
-- type: relationship-add
-  elementId: data-model.objectschema.mapped-graph::references::data-model.objectschema.dynamic-scenario
-  layerName: data-model
-  after:
-    source: data-model.objectschema.mapped-graph
-    target: data-model.objectschema.dynamic-scenario
-    predicate: references
-    layer: data-model
-    category: structural
-  timestamp: 2026-12-12T13:54:03.672Z
-  sequenceNumber: 4
+- {"type":"relationship-add","elementId":"data-model.objectschema.mapped-graph::references::data-model.objectschema.dynamic-scenario","layerName":"data-model","after":{"source":"data-model.objectschema.mapped-graph","target":"data-model.objectschema.dynamic-scenario","predicate":"references","layer":"data-model","category":"structural"},"timestamp":"2026-12-12T13:54:03.672Z","sequenceNumber":4}
 #
-- type: relationship-add
-  elementId: ux.view.architecture-view::composes::ux.subview.dynamic-canvas
-  layerName: ux
-  after:
-    source: ux.view.architecture-view
-    target: ux.subview.dynamic-canvas
-    predicate: composes
-    layer: ux
-    category: structural
-  timestamp: 2026-12-12T13:54:03.672Z
-  sequenceNumber: 5
+- {"type":"relationship-add","elementId":"ux.view.architecture-view::composes::ux.subview.dynamic-canvas","layerName":"ux","after":{"source":"ux.view.architecture-view","target":"ux.subview.dynamic-canvas","predicate":"composes","layer":"ux","category":"structural"},"timestamp":"2026-12-12T13:54:03.672Z","sequenceNumber":5}
 #
-- type: relationship-add
-  elementId: ux.view.architecture-view::realizes::product.feature.c4-dynamic-diagram
-  layerName: ux
-  after:
-    source: ux.view.architecture-view
-    target: product.feature.c4-dynamic-diagram
-    predicate: realizes
-    layer: ux
-    targetLayer: product
-    category: structural
-  timestamp: 2026-12-12T13:54:03.672Z
-  sequenceNumber: 6
+- {"type":"relationship-add","elementId":"ux.view.architecture-view::realizes::product.feature.c4-dynamic-diagram","layerName":"ux","after":{"source":"ux.view.architecture-view","target":"product.feature.c4-dynamic-diagram","predicate":"realizes","layer":"ux","targetLayer":"product","category":"structural"},"timestamp":"2026-12-12T13:54:03.672Z","sequenceNumber":6}
 #
-- type: relationship-add
-  elementId: product.feature.c4-dynamic-diagram::satisfies::motivation.requirement.architecture-reads-as-c4-diagrams
-  layerName: product
-  after:
-    source: product.feature.c4-dynamic-diagram
-    target: motivation.requirement.architecture-reads-as-c4-diagrams
-    predicate: satisfies
-    layer: product
-    targetLayer: motivation
-    category: structural
-  timestamp: 2026-12-12T13:54:03.672Z
-  sequenceNumber: 7
+- {"type":"relationship-add","elementId":"product.feature.c4-dynamic-diagram::satisfies::motivation.requirement.architecture-reads-as-c4-diagrams","layerName":"product","after":{"source":"product.feature.c4-dynamic-diagram","target":"motivation.requirement.architecture-reads-as-c4-diagrams","predicate":"satisfies","layer":"product","targetLayer":"motivation","category":"structural"},"timestamp":"2026-12-12T13:54:03.672Z","sequenceNumber":7}
 #
-- type: relationship-add
-  elementId: navigation.navigationflow.read-the-architecture-flow::composes::navigation.flowstep.dynamic-reading-step
-  layerName: navigation
-  after:
-    source: navigation.navigationflow.read-the-architecture-flow
-    target: navigation.flowstep.dynamic-reading-step
-    predicate: composes
-    layer: navigation
-    category: structural
-  timestamp: 2026-12-12T13:54:03.672Z
-  sequenceNumber: 8
+- {"type":"relationship-add","elementId":"navigation.navigationflow.read-the-architecture-flow::composes::navigation.flowstep.dynamic-reading-step","layerName":"navigation","after":{"source":"navigation.navigationflow.read-the-architecture-flow","target":"navigation.flowstep.dynamic-reading-step","predicate":"composes","layer":"navigation","category":"structural"},"timestamp":"2026-12-12T13:54:03.672Z","sequenceNumber":8}
 #
-- type: add
-  elementId: application.applicationservice.dynamic-view
-  layerName: application
-  after:
-    id: c227da36-ef10-403d-863e-89357ad1971b
-    path: application.applicationservice.dynamic-view
-    spec_node_id: application.applicationservice
-    type: applicationservice
-    layer_id: application
-    name: Dynamic View
-    description: "data/c4/dynamicModel.ts and dynamicViews.ts: adapt the c4-dynamic mapped graph (elements plus sequences) into scenarios, each with its participants in order of first appearance and its numbered steps (sourceId, targetId, label, the gap-free sequence number), and build the view for one scenario. Element ids are the ones the c4 mapping gives, so a participant joins the Container diagram's element by id. Read through the Mapped Graph Client from the dr CLI (GET .../mappings/c4-dynamic, @documentation-robotics/api.operation.get-model-through-a-mapping)."
-    attributes:
-      serviceType: synchronous
-    metadata:
-      created_at: 2026-12-12T13:54:10.235Z
-      updated_at: 2026-12-12T13:54:10.235Z
-      version: 1
-    accepted_gaps:
-      - direction: incoming
-        predicate: references
-        other_spec_node_id: api.operation
-        reason: The operation this service calls (GET .../mappings/c4-dynamic) is the DR server's, modelled in the documentation-robotics model as api.operation.get-model-through-a-mapping, not in this model. The link is a cross-model reference (@documentation-robotics/api.operation.get-model-through-a-mapping) that the planning tools can't stage (documentation_robotics#1962); extraction with the cross-repo pass is expected to write it after the build.
-        decided_by: agent
-        decided_at: 2026-12-12T13:54:45.771Z
-        changeset: changeset-1797083624669-qcllaxl4l
-        disposition: flagged
-  timestamp: 2026-12-12T13:54:45.777Z
-  sequenceNumber: 10
+- {"type":"add","elementId":"application.applicationservice.dynamic-view","layerName":"application","after":{"id":"c227da36-ef10-403d-863e-89357ad1971b","path":"application.applicationservice.dynamic-view","spec_node_id":"application.applicationservice","type":"applicationservice","layer_id":"application","name":"Dynamic View","description":"data/c4/dynamicModel.ts and dynamicViews.ts: adapt the c4-dynamic mapped graph (elements plus sequences) into scenarios, each with its participants in order of first appearance and its numbered steps (sourceId, targetId, label, the gap-free sequence number), and build the view for one scenario. Element ids are the ones the c4 mapping gives, so a participant joins the Container diagram's element by id. Read through the Mapped Graph Client from the dr CLI (GET .../mappings/c4-dynamic, @documentation-robotics/api.operation.get-model-through-a-mapping).","attributes":{"serviceType":"synchronous"},"metadata":{"created_at":"2026-12-12T13:54:10.235Z","updated_at":"2026-12-12T13:54:10.235Z","version":1},"accepted_gaps":[{"direction":"incoming","predicate":"references","other_spec_node_id":"api.operation","reason":"The operation this service calls (GET .../mappings/c4-dynamic) is the DR server's, modelled in the documentation-robotics model as api.operation.get-model-through-a-mapping, not in this model. The link is a cross-model reference (@documentation-robotics/api.operation.get-model-through-a-mapping) that the planning tools can't stage (documentation_robotics#1962); extraction with the cross-repo pass is expected to write it after the build.","decided_by":"agent","decided_at":"2026-12-12T13:54:45.771Z","changeset":"changeset-1797083624669-qcllaxl4l","disposition":"flagged"}],"source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/data/c4/dynamicViews.ts","symbol":"buildDynamicView"},{"file":"src/apps/embedded/data/c4/dynamicModel.ts","symbol":"dynamicFromMapped"},{"file":"src/apps/embedded/data/c4/useDynamicModel.ts","symbol":"useDynamicModel"}]}},"timestamp":"2026-12-13T14:00:43.951Z","sequenceNumber":10}
 #
-- type: relationship-add
-  elementId: application.applicationservice.dynamic-view::realizes::product.feature.c4-dynamic-diagram
-  layerName: application
-  after:
-    source: application.applicationservice.dynamic-view
-    target: product.feature.c4-dynamic-diagram
-    predicate: realizes
-    layer: application
-    targetLayer: product
-    category: structural
-  timestamp: 2026-12-12T13:54:10.250Z
-  sequenceNumber: 11
+- {"type":"relationship-add","elementId":"application.applicationservice.dynamic-view::realizes::product.feature.c4-dynamic-diagram","layerName":"application","after":{"source":"application.applicationservice.dynamic-view","target":"product.feature.c4-dynamic-diagram","predicate":"realizes","layer":"application","targetLayer":"product","category":"structural"},"timestamp":"2026-12-12T13:54:10.250Z","sequenceNumber":11}
 #
-- type: relationship-add
-  elementId: application.applicationservice.dynamic-view::serves::ux.view.architecture-view
-  layerName: application
-  after:
-    source: application.applicationservice.dynamic-view
-    target: ux.view.architecture-view
-    predicate: serves
-    layer: application
-    targetLayer: ux
-    category: structural
-  timestamp: 2026-12-12T13:54:10.250Z
-  sequenceNumber: 12
+- {"type":"relationship-add","elementId":"application.applicationservice.dynamic-view::serves::ux.view.architecture-view","layerName":"application","after":{"source":"application.applicationservice.dynamic-view","target":"ux.view.architecture-view","predicate":"serves","layer":"application","targetLayer":"ux","category":"structural"},"timestamp":"2026-12-12T13:54:10.250Z","sequenceNumber":12}
 #
-- type: relationship-add
-  elementId: application.applicationservice.dynamic-view::accesses::data-model.objectschema.dynamic-scenario
-  layerName: application
-  after:
-    source: application.applicationservice.dynamic-view
-    target: data-model.objectschema.dynamic-scenario
-    predicate: accesses
-    layer: application
-    targetLayer: data-model
-    category: structural
-  timestamp: 2026-12-12T13:54:10.250Z
-  sequenceNumber: 13
+- {"type":"relationship-add","elementId":"application.applicationservice.dynamic-view::accesses::data-model.objectschema.dynamic-scenario","layerName":"application","after":{"source":"application.applicationservice.dynamic-view","target":"data-model.objectschema.dynamic-scenario","predicate":"accesses","layer":"application","targetLayer":"data-model","category":"structural"},"timestamp":"2026-12-12T13:54:10.250Z","sequenceNumber":13}
 #
-- type: relationship-add
-  elementId: application.applicationservice.dynamic-view::accesses::data-model.objectschema.mapped-graph
-  layerName: application
-  after:
-    source: application.applicationservice.dynamic-view
-    target: data-model.objectschema.mapped-graph
-    predicate: accesses
-    layer: application
-    targetLayer: data-model
-    category: structural
-  timestamp: 2026-12-12T13:54:10.250Z
-  sequenceNumber: 14
+- {"type":"relationship-add","elementId":"application.applicationservice.dynamic-view::accesses::data-model.objectschema.mapped-graph","layerName":"application","after":{"source":"application.applicationservice.dynamic-view","target":"data-model.objectschema.mapped-graph","predicate":"accesses","layer":"application","targetLayer":"data-model","category":"structural"},"timestamp":"2026-12-12T13:54:10.250Z","sequenceNumber":14}
 #
-- type: relationship-add
-  elementId: application.applicationservice.dynamic-view::depends-on::application.applicationservice.mapped-graph-client
-  layerName: application
-  after:
-    source: application.applicationservice.dynamic-view
-    target: application.applicationservice.mapped-graph-client
-    predicate: depends-on
-    layer: application
-    category: structural
-  timestamp: 2026-12-12T13:54:10.250Z
-  sequenceNumber: 15
+- {"type":"relationship-add","elementId":"application.applicationservice.dynamic-view::depends-on::application.applicationservice.mapped-graph-client","layerName":"application","after":{"source":"application.applicationservice.dynamic-view","target":"application.applicationservice.mapped-graph-client","predicate":"depends-on","layer":"application","category":"structural"},"timestamp":"2026-12-12T13:54:10.250Z","sequenceNumber":15}
 #
-- type: relationship-add
-  elementId: application.applicationservice.dynamic-view::satisfies::motivation.requirement.architecture-reads-as-c4-diagrams
-  layerName: application
-  after:
-    source: application.applicationservice.dynamic-view
-    target: motivation.requirement.architecture-reads-as-c4-diagrams
-    predicate: satisfies
-    layer: application
-    targetLayer: motivation
-    category: structural
-  timestamp: 2026-12-12T13:54:10.250Z
-  sequenceNumber: 16
+- {"type":"relationship-add","elementId":"application.applicationservice.dynamic-view::satisfies::motivation.requirement.architecture-reads-as-c4-diagrams","layerName":"application","after":{"source":"application.applicationservice.dynamic-view","target":"motivation.requirement.architecture-reads-as-c4-diagrams","predicate":"satisfies","layer":"application","targetLayer":"motivation","category":"structural"},"timestamp":"2026-12-12T13:54:10.250Z","sequenceNumber":16}
 #
-- type: relationship-add
-  elementId: navigation.flowstep.dynamic-reading-step::uses::application.applicationservice.dynamic-view
-  layerName: navigation
-  after:
-    source: navigation.flowstep.dynamic-reading-step
-    target: application.applicationservice.dynamic-view
-    predicate: uses
-    layer: navigation
-    targetLayer: application
-    category: structural
-  timestamp: 2026-12-12T13:54:10.250Z
-  sequenceNumber: 17
+- {"type":"relationship-add","elementId":"navigation.flowstep.dynamic-reading-step::uses::application.applicationservice.dynamic-view","layerName":"navigation","after":{"source":"navigation.flowstep.dynamic-reading-step","target":"application.applicationservice.dynamic-view","predicate":"uses","layer":"navigation","targetLayer":"application","category":"structural"},"timestamp":"2026-12-12T13:54:10.250Z","sequenceNumber":17}
 #
-- type: update
-  elementId: navigation.flowstep.changeset-overlay-step
-  layerName: navigation
-  before:
-    id: 475255f7-2253-4e8e-adeb-141514f75e06
-    path: navigation.flowstep.changeset-overlay-step
-    spec_node_id: navigation.flowstep
-    type: flowstep
-    layer_id: navigation
-    name: Changeset Overlay Step
-    description: "Fourth step: a changeset is laid over the diagrams (the picker, or Open in Architecture on a changeset), marking what it adds, changes and removes; with an as-built changeset it compares plan and as-built (?changeset, ?built)."
-    attributes:
-      sequence: 4
-      route: checkout-shell-route
-    source_reference: &a1
-      provenance: manual
-      locations:
-        - file: src/apps/embedded/ui/C4ChangesetPicker.tsx
-          symbol: C4ChangesetPicker
-    metadata: &a2
-      created_at: 2026-12-07T20:32:40.029Z
-      updated_at: 2026-12-07T20:32:40.029Z
-      version: 1
-  after:
-    id: 475255f7-2253-4e8e-adeb-141514f75e06
-    path: navigation.flowstep.changeset-overlay-step
-    spec_node_id: navigation.flowstep
-    type: flowstep
-    layer_id: navigation
-    name: Changeset Overlay Step
-    description: "Fourth step: a changeset is laid over the diagrams (the picker, or Open in Architecture on a changeset), marking what it adds, changes and removes; with an as-built changeset it compares plan and as-built (?changeset, ?built)."
-    attributes:
-      sequence: 5
-      route: checkout-shell-route
-    source_reference: *a1
-    metadata: *a2
-  timestamp: 2026-12-12T13:54:15.504Z
-  sequenceNumber: 18
+- {"type":"update","elementId":"navigation.flowstep.changeset-overlay-step","layerName":"navigation","before":{"id":"475255f7-2253-4e8e-adeb-141514f75e06","path":"navigation.flowstep.changeset-overlay-step","spec_node_id":"navigation.flowstep","type":"flowstep","layer_id":"navigation","name":"Changeset Overlay Step","description":"Fourth step: a changeset is laid over the diagrams (the picker, or Open in Architecture on a changeset), marking what it adds, changes and removes; with an as-built changeset it compares plan and as-built (?changeset, ?built).","attributes":{"sequence":4,"route":"checkout-shell-route"},"source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/ui/C4ChangesetPicker.tsx","symbol":"C4ChangesetPicker"}]},"metadata":{"created_at":"2026-12-07T20:32:40.029Z","updated_at":"2026-12-07T20:32:40.029Z","version":1}},"after":{"id":"475255f7-2253-4e8e-adeb-141514f75e06","path":"navigation.flowstep.changeset-overlay-step","spec_node_id":"navigation.flowstep","type":"flowstep","layer_id":"navigation","name":"Changeset Overlay Step","description":"Fourth step: a changeset is laid over the diagrams (the picker, or Open in Architecture on a changeset), marking what it adds, changes and removes; with an as-built changeset it compares plan and as-built (?changeset, ?built).","attributes":{"sequence":5,"route":"checkout-shell-route"},"source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/ui/C4ChangesetPicker.tsx","symbol":"C4ChangesetPicker"}]},"metadata":{"created_at":"2026-12-07T20:32:40.029Z","updated_at":"2026-12-07T20:32:40.029Z","version":1}},"timestamp":"2026-12-12T13:54:15.504Z","sequenceNumber":18}
 #
-- type: update
-  elementId: navigation.flowstep.diagram-export-step
-  layerName: navigation
-  before:
-    id: 8b039dd2-6a25-4359-854f-ddfd746eab31
-    path: navigation.flowstep.diagram-export-step
-    spec_node_id: navigation.flowstep
-    type: flowstep
-    layer_id: navigation
-    name: Diagram Export Step
-    description: "Fifth step: the Export menu saves the drawn view as SVG, PNG, Structurizr DSL or C4-PlantUML."
-    attributes:
-      sequence: 5
-      route: checkout-shell-route
-    source_reference: &a1
-      provenance: manual
-      locations:
-        - file: src/apps/embedded/ui/C4ExportMenu.tsx
-          symbol: C4ExportMenu
-    metadata: &a2
-      created_at: 2026-12-07T20:32:40.422Z
-      updated_at: 2026-12-07T20:32:40.422Z
-      version: 1
-  after:
-    id: 8b039dd2-6a25-4359-854f-ddfd746eab31
-    path: navigation.flowstep.diagram-export-step
-    spec_node_id: navigation.flowstep
-    type: flowstep
-    layer_id: navigation
-    name: Diagram Export Step
-    description: "Fifth step: the Export menu saves the drawn view as SVG, PNG, Structurizr DSL or C4-PlantUML."
-    attributes:
-      sequence: 6
-      route: checkout-shell-route
-    source_reference: *a1
-    metadata: *a2
-  timestamp: 2026-12-12T13:54:15.520Z
-  sequenceNumber: 19
+- {"type":"update","elementId":"navigation.flowstep.diagram-export-step","layerName":"navigation","before":{"id":"8b039dd2-6a25-4359-854f-ddfd746eab31","path":"navigation.flowstep.diagram-export-step","spec_node_id":"navigation.flowstep","type":"flowstep","layer_id":"navigation","name":"Diagram Export Step","description":"Fifth step: the Export menu saves the drawn view as SVG, PNG, Structurizr DSL or C4-PlantUML.","attributes":{"sequence":5,"route":"checkout-shell-route"},"source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/ui/C4ExportMenu.tsx","symbol":"C4ExportMenu"}]},"metadata":{"created_at":"2026-12-07T20:32:40.422Z","updated_at":"2026-12-07T20:32:40.422Z","version":1}},"after":{"id":"8b039dd2-6a25-4359-854f-ddfd746eab31","path":"navigation.flowstep.diagram-export-step","spec_node_id":"navigation.flowstep","type":"flowstep","layer_id":"navigation","name":"Diagram Export Step","description":"Fifth step: the Export menu saves the drawn view as SVG, PNG, Structurizr DSL or C4-PlantUML.","attributes":{"sequence":6,"route":"checkout-shell-route"},"source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/ui/C4ExportMenu.tsx","symbol":"C4ExportMenu"}]},"metadata":{"created_at":"2026-12-07T20:32:40.422Z","updated_at":"2026-12-07T20:32:40.422Z","version":1}},"timestamp":"2026-12-12T13:54:15.520Z","sequenceNumber":19}
 #
-- type: update
-  elementId: navigation.navigationflow.read-the-architecture-flow
-  layerName: navigation
-  before:
-    id: b7cd8bfd-e1fd-403f-bc29-a697ec0173d2
-    path: navigation.navigationflow.read-the-architecture-flow
-    spec_node_id: navigation.navigationflow
-    type: navigationflow
-    layer_id: navigation
-    name: Read the Architecture Flow
-    description: "Reading the model as C4: open the Architecture view at System Context, drill down through Container and Component, read the Deployment level one environment at a time, lay a changeset over the diagrams, and export what is drawn. The level, scope and selected box are in the URL (?level, ?scope, ?node)."
-    source_reference: &a1
-      provenance: manual
-      locations:
-        - file: src/apps/embedded/ui/ArchitectureCanvas.tsx
-          symbol: ArchitectureCanvas
-    metadata: &a2
-      created_at: 2026-12-07T20:32:38.531Z
-      updated_at: 2026-12-07T20:32:38.531Z
-      version: 1
-  after:
-    id: b7cd8bfd-e1fd-403f-bc29-a697ec0173d2
-    path: navigation.navigationflow.read-the-architecture-flow
-    spec_node_id: navigation.navigationflow
-    type: navigationflow
-    layer_id: navigation
-    name: Read the Architecture Flow
-    description: "Reading the model as C4: open the Architecture view at System Context, drill down through Container and Component, read the Deployment level one environment at a time, read the Dynamic level one scenario at a time, lay a changeset over the diagrams, and export what is drawn. The level, scope and selected box are in the URL (?level, ?scope, ?node)."
-    source_reference: *a1
-    metadata: *a2
-  timestamp: 2026-12-12T13:54:15.535Z
-  sequenceNumber: 20
+- {"type":"update","elementId":"navigation.navigationflow.read-the-architecture-flow","layerName":"navigation","before":{"id":"b7cd8bfd-e1fd-403f-bc29-a697ec0173d2","path":"navigation.navigationflow.read-the-architecture-flow","spec_node_id":"navigation.navigationflow","type":"navigationflow","layer_id":"navigation","name":"Read the Architecture Flow","description":"Reading the model as C4: open the Architecture view at System Context, drill down through Container and Component, read the Deployment level one environment at a time, lay a changeset over the diagrams, and export what is drawn. The level, scope and selected box are in the URL (?level, ?scope, ?node).","source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/ui/ArchitectureCanvas.tsx","symbol":"ArchitectureCanvas"}]},"metadata":{"created_at":"2026-12-07T20:32:38.531Z","updated_at":"2026-12-07T20:32:38.531Z","version":1}},"after":{"id":"b7cd8bfd-e1fd-403f-bc29-a697ec0173d2","path":"navigation.navigationflow.read-the-architecture-flow","spec_node_id":"navigation.navigationflow","type":"navigationflow","layer_id":"navigation","name":"Read the Architecture Flow","description":"Reading the model as C4: open the Architecture view at System Context, drill down through Container and Component, read the Deployment level one environment at a time, read the Dynamic level one scenario at a time, lay a changeset over the diagrams, and export what is drawn. The level, scope and selected box are in the URL (?level, ?scope, ?node).","source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/ui/ArchitectureCanvas.tsx","symbol":"ArchitectureCanvas"}]},"metadata":{"created_at":"2026-12-07T20:32:38.531Z","updated_at":"2026-12-07T20:32:38.531Z","version":1}},"timestamp":"2026-12-12T13:54:15.535Z","sequenceNumber":20}
 #
-- type: add
-  elementId: testing.testcasesketch.dynamic-view-reads-each-sequence-as-a-scenario-with-numbered-steps-in-order
-  layerName: testing
-  after:
-    id: af7b832f-5949-41e3-96dc-f8617304f13d
-    path: testing.testcasesketch.dynamic-view-reads-each-sequence-as-a-scenario-with-numbered-steps-in-order
-    spec_node_id: testing.testcasesketch
-    type: testcasesketch
-    layer_id: testing
-    name: Dynamic view reads each sequence as a scenario with numbered steps in order
-    description: A c4-dynamic mapped graph with two sequences gives two scenarios; each keeps its participants in order of first appearance and its steps in the order given, numbered by sequence, with sourceId and targetId resolved to the graph's elements.
-    attributes:
-      status: draft
-      implementationFormat: automated
-    metadata:
-      created_at: 2026-12-12T13:54:41.184Z
-      updated_at: 2026-12-12T13:54:41.184Z
-      version: 1
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 21
+- {"type":"add","elementId":"testing.testcasesketch.dynamic-view-reads-each-sequence-as-a-scenario-with-numbered-steps-in-order","layerName":"testing","after":{"id":"af7b832f-5949-41e3-96dc-f8617304f13d","path":"testing.testcasesketch.dynamic-view-reads-each-sequence-as-a-scenario-with-numbered-steps-in-order","spec_node_id":"testing.testcasesketch","type":"testcasesketch","layer_id":"testing","name":"Dynamic view reads each sequence as a scenario with numbered steps in order","description":"A c4-dynamic mapped graph with two sequences gives two scenarios; each keeps its participants in order of first appearance and its steps in the order given, numbered by sequence, with sourceId and targetId resolved to the graph's elements.","attributes":{"status":"draft","implementationFormat":"automated"},"metadata":{"created_at":"2026-12-12T13:54:41.184Z","updated_at":"2026-12-12T13:54:41.184Z","version":1},"source_reference":{"provenance":"manual","locations":[{"file":"tests/unit/c4/dynamic.spec.ts"}]}},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":21}
 #
-- type: add
-  elementId: testing.testcasesketch.dynamic-view-draws-a-call-that-ends-at-an-external-system
-  layerName: testing
-  after:
-    id: 6dd8e187-baf1-4ca8-bd2d-de9d1b17f6dd
-    path: testing.testcasesketch.dynamic-view-draws-a-call-that-ends-at-an-external-system
-    spec_node_id: testing.testcasesketch
-    type: testcasesketch
-    layer_id: testing
-    name: Dynamic view draws a call that ends at an external system
-    description: "A step whose service an external component realizes ends at that external-system element: the arrow is container to external system, labelled with the service's name."
-    attributes:
-      status: draft
-      implementationFormat: automated
-    metadata:
-      created_at: 2026-12-12T13:54:41.184Z
-      updated_at: 2026-12-12T13:54:41.184Z
-      version: 1
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 22
+- {"type":"add","elementId":"testing.testcasesketch.dynamic-view-draws-a-call-that-ends-at-an-external-system","layerName":"testing","after":{"id":"6dd8e187-baf1-4ca8-bd2d-de9d1b17f6dd","path":"testing.testcasesketch.dynamic-view-draws-a-call-that-ends-at-an-external-system","spec_node_id":"testing.testcasesketch","type":"testcasesketch","layer_id":"testing","name":"Dynamic view draws a call that ends at an external system","description":"A step whose service an external component realizes ends at that external-system element: the arrow is container to external system, labelled with the service's name.","attributes":{"status":"draft","implementationFormat":"automated"},"metadata":{"created_at":"2026-12-12T13:54:41.184Z","updated_at":"2026-12-12T13:54:41.184Z","version":1},"source_reference":{"provenance":"manual","locations":[{"file":"tests/unit/c4/dynamic.spec.ts"}]}},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":22}
 #
-- type: add
-  elementId: testing.testcasesketch.dynamic-view-keeps-a-scenarios-issues-and-a-scenario-with-no-steps
-  layerName: testing
-  after:
-    id: 5ffdb32b-d614-4f49-bb5e-1c0c761d83c5
-    path: testing.testcasesketch.dynamic-view-keeps-a-scenarios-issues-and-a-scenario-with-no-steps
-    spec_node_id: testing.testcasesketch
-    type: testcasesketch
-    layer_id: testing
-    name: Dynamic view keeps a scenario's issues and a scenario with no steps
-    description: Issues on a sequence (stand-in User, Unassigned container, calls inside one container not drawn) are kept for the notice; a flow with empty steps is still a scenario and draws only its notice.
-    attributes:
-      status: draft
-      implementationFormat: automated
-    metadata:
-      created_at: 2026-12-12T13:54:41.184Z
-      updated_at: 2026-12-12T13:54:41.184Z
-      version: 1
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 23
+- {"type":"add","elementId":"testing.testcasesketch.dynamic-view-keeps-a-scenarios-issues-and-a-scenario-with-no-steps","layerName":"testing","after":{"id":"5ffdb32b-d614-4f49-bb5e-1c0c761d83c5","path":"testing.testcasesketch.dynamic-view-keeps-a-scenarios-issues-and-a-scenario-with-no-steps","spec_node_id":"testing.testcasesketch","type":"testcasesketch","layer_id":"testing","name":"Dynamic view keeps a scenario's issues and a scenario with no steps","description":"Issues on a sequence (stand-in User, Unassigned container, calls inside one container not drawn) are kept for the notice; a flow with empty steps is still a scenario and draws only its notice.","attributes":{"status":"draft","implementationFormat":"automated"},"metadata":{"created_at":"2026-12-12T13:54:41.184Z","updated_at":"2026-12-12T13:54:41.184Z","version":1},"source_reference":{"provenance":"manual","locations":[{"file":"tests/unit/c4/dynamic.spec.ts"}]}},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":23}
 #
-- type: add
-  elementId: testing.testcasesketch.dynamic-canvas-lists-scenarios-and-draws-the-one-in-the-url-scope
-  layerName: testing
-  after:
-    id: a24034b8-6fae-4cfb-9d01-43765b4cbe01
-    path: testing.testcasesketch.dynamic-canvas-lists-scenarios-and-draws-the-one-in-the-url-scope
-    spec_node_id: testing.testcasesketch
-    type: testcasesketch
-    layer_id: testing
-    name: Dynamic canvas lists scenarios and draws the one in the URL scope
-    description: With ?level=dynamic&scope=<flow id> the canvas selects that scenario and draws numbered arrows; choosing another in the selector updates ?scope; with no scope it draws the first scenario.
-    attributes:
-      status: draft
-      implementationFormat: automated
-    metadata:
-      created_at: 2026-12-12T13:54:41.185Z
-      updated_at: 2026-12-12T13:54:41.185Z
-      version: 1
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 24
+- {"type":"add","elementId":"testing.testcasesketch.dynamic-canvas-lists-scenarios-and-draws-the-one-in-the-url-scope","layerName":"testing","after":{"id":"a24034b8-6fae-4cfb-9d01-43765b4cbe01","path":"testing.testcasesketch.dynamic-canvas-lists-scenarios-and-draws-the-one-in-the-url-scope","spec_node_id":"testing.testcasesketch","type":"testcasesketch","layer_id":"testing","name":"Dynamic canvas lists scenarios and draws the one in the URL scope","description":"With ?level=dynamic&scope=<flow id> the canvas selects that scenario and draws numbered arrows; choosing another in the selector updates ?scope; with no scope it draws the first scenario.","attributes":{"status":"draft","implementationFormat":"automated"},"metadata":{"created_at":"2026-12-12T13:54:41.185Z","updated_at":"2026-12-12T13:54:41.185Z","version":1},"source_reference":{"provenance":"manual","locations":[{"file":"tests/components/DynamicCanvas.spec.tsx"}]}},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":24}
 #
-- type: add
-  elementId: testing.testcasesketch.dynamic-canvas-shows-a-message-when-the-cli-has-no-c4-dynamic-mapping-or-the-model-has-no-flows
-  layerName: testing
-  after:
-    id: a4f4f81a-de5c-4cbc-8a3c-d7498f763371
-    path: testing.testcasesketch.dynamic-canvas-shows-a-message-when-the-cli-has-no-c4-dynamic-mapping-or-the-model-has-no-flows
-    spec_node_id: testing.testcasesketch
-    type: testcasesketch
-    layer_id: testing
-    name: Dynamic canvas shows a message when the CLI has no c4-dynamic mapping or the model has no flows
-    description: A 404 for the mapping, or a mapped graph with no sequences, shows an explanatory empty state rather than an error.
-    attributes:
-      status: draft
-      implementationFormat: automated
-    metadata:
-      created_at: 2026-12-12T13:54:41.185Z
-      updated_at: 2026-12-12T13:54:41.185Z
-      version: 1
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 25
+- {"type":"add","elementId":"testing.testcasesketch.dynamic-canvas-shows-a-message-when-the-cli-has-no-c4-dynamic-mapping-or-the-model-has-no-flows","layerName":"testing","after":{"id":"a4f4f81a-de5c-4cbc-8a3c-d7498f763371","path":"testing.testcasesketch.dynamic-canvas-shows-a-message-when-the-cli-has-no-c4-dynamic-mapping-or-the-model-has-no-flows","spec_node_id":"testing.testcasesketch","type":"testcasesketch","layer_id":"testing","name":"Dynamic canvas shows a message when the CLI has no c4-dynamic mapping or the model has no flows","description":"A 404 for the mapping, or a mapped graph with no sequences, shows an explanatory empty state rather than an error.","attributes":{"status":"draft","implementationFormat":"automated"},"metadata":{"created_at":"2026-12-12T13:54:41.185Z","updated_at":"2026-12-12T13:54:41.185Z","version":1},"source_reference":{"provenance":"manual","locations":[{"file":"tests/components/DynamicCanvas.spec.tsx"}]}},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":25}
 #
-- type: relationship-add
-  elementId: testing.testcasesketch.dynamic-view-reads-each-sequence-as-a-scenario-with-numbered-steps-in-order::tests::application.applicationservice.dynamic-view
-  layerName: testing
-  after:
-    source: testing.testcasesketch.dynamic-view-reads-each-sequence-as-a-scenario-with-numbered-steps-in-order
-    target: application.applicationservice.dynamic-view
-    predicate: tests
-    layer: testing
-    targetLayer: application
-    category: structural
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 26
+- {"type":"relationship-add","elementId":"testing.testcasesketch.dynamic-view-reads-each-sequence-as-a-scenario-with-numbered-steps-in-order::tests::application.applicationservice.dynamic-view","layerName":"testing","after":{"source":"testing.testcasesketch.dynamic-view-reads-each-sequence-as-a-scenario-with-numbered-steps-in-order","target":"application.applicationservice.dynamic-view","predicate":"tests","layer":"testing","targetLayer":"application","category":"structural"},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":26}
 #
-- type: relationship-add
-  elementId: testing.testcasesketch.dynamic-view-reads-each-sequence-as-a-scenario-with-numbered-steps-in-order::tests::data-model.objectschema.dynamic-scenario
-  layerName: testing
-  after:
-    source: testing.testcasesketch.dynamic-view-reads-each-sequence-as-a-scenario-with-numbered-steps-in-order
-    target: data-model.objectschema.dynamic-scenario
-    predicate: tests
-    layer: testing
-    targetLayer: data-model
-    category: structural
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 27
+- {"type":"relationship-add","elementId":"testing.testcasesketch.dynamic-view-reads-each-sequence-as-a-scenario-with-numbered-steps-in-order::tests::data-model.objectschema.dynamic-scenario","layerName":"testing","after":{"source":"testing.testcasesketch.dynamic-view-reads-each-sequence-as-a-scenario-with-numbered-steps-in-order","target":"data-model.objectschema.dynamic-scenario","predicate":"tests","layer":"testing","targetLayer":"data-model","category":"structural"},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":27}
 #
-- type: relationship-add
-  elementId: testing.testcasesketch.dynamic-view-draws-a-call-that-ends-at-an-external-system::tests::application.applicationservice.dynamic-view
-  layerName: testing
-  after:
-    source: testing.testcasesketch.dynamic-view-draws-a-call-that-ends-at-an-external-system
-    target: application.applicationservice.dynamic-view
-    predicate: tests
-    layer: testing
-    targetLayer: application
-    category: structural
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 28
+- {"type":"relationship-add","elementId":"testing.testcasesketch.dynamic-view-draws-a-call-that-ends-at-an-external-system::tests::application.applicationservice.dynamic-view","layerName":"testing","after":{"source":"testing.testcasesketch.dynamic-view-draws-a-call-that-ends-at-an-external-system","target":"application.applicationservice.dynamic-view","predicate":"tests","layer":"testing","targetLayer":"application","category":"structural"},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":28}
 #
-- type: relationship-add
-  elementId: testing.testcasesketch.dynamic-view-draws-a-call-that-ends-at-an-external-system::tests::product.feature.c4-dynamic-diagram
-  layerName: testing
-  after:
-    source: testing.testcasesketch.dynamic-view-draws-a-call-that-ends-at-an-external-system
-    target: product.feature.c4-dynamic-diagram
-    predicate: tests
-    layer: testing
-    targetLayer: product
-    category: structural
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 29
+- {"type":"relationship-add","elementId":"testing.testcasesketch.dynamic-view-draws-a-call-that-ends-at-an-external-system::tests::product.feature.c4-dynamic-diagram","layerName":"testing","after":{"source":"testing.testcasesketch.dynamic-view-draws-a-call-that-ends-at-an-external-system","target":"product.feature.c4-dynamic-diagram","predicate":"tests","layer":"testing","targetLayer":"product","category":"structural"},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":29}
 #
-- type: relationship-add
-  elementId: testing.testcasesketch.dynamic-view-keeps-a-scenarios-issues-and-a-scenario-with-no-steps::tests::application.applicationservice.dynamic-view
-  layerName: testing
-  after:
-    source: testing.testcasesketch.dynamic-view-keeps-a-scenarios-issues-and-a-scenario-with-no-steps
-    target: application.applicationservice.dynamic-view
-    predicate: tests
-    layer: testing
-    targetLayer: application
-    category: structural
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 30
+- {"type":"relationship-add","elementId":"testing.testcasesketch.dynamic-view-keeps-a-scenarios-issues-and-a-scenario-with-no-steps::tests::application.applicationservice.dynamic-view","layerName":"testing","after":{"source":"testing.testcasesketch.dynamic-view-keeps-a-scenarios-issues-and-a-scenario-with-no-steps","target":"application.applicationservice.dynamic-view","predicate":"tests","layer":"testing","targetLayer":"application","category":"structural"},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":30}
 #
-- type: relationship-add
-  elementId: testing.testcasesketch.dynamic-canvas-lists-scenarios-and-draws-the-one-in-the-url-scope::tests::ux.subview.dynamic-canvas
-  layerName: testing
-  after:
-    source: testing.testcasesketch.dynamic-canvas-lists-scenarios-and-draws-the-one-in-the-url-scope
-    target: ux.subview.dynamic-canvas
-    predicate: tests
-    layer: testing
-    targetLayer: ux
-    category: structural
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 31
+- {"type":"relationship-add","elementId":"testing.testcasesketch.dynamic-canvas-lists-scenarios-and-draws-the-one-in-the-url-scope::tests::ux.subview.dynamic-canvas","layerName":"testing","after":{"source":"testing.testcasesketch.dynamic-canvas-lists-scenarios-and-draws-the-one-in-the-url-scope","target":"ux.subview.dynamic-canvas","predicate":"tests","layer":"testing","targetLayer":"ux","category":"structural"},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":31}
 #
-- type: relationship-add
-  elementId: testing.testcasesketch.dynamic-canvas-shows-a-message-when-the-cli-has-no-c4-dynamic-mapping-or-the-model-has-no-flows::tests::ux.subview.dynamic-canvas
-  layerName: testing
-  after:
-    source: testing.testcasesketch.dynamic-canvas-shows-a-message-when-the-cli-has-no-c4-dynamic-mapping-or-the-model-has-no-flows
-    target: ux.subview.dynamic-canvas
-    predicate: tests
-    layer: testing
-    targetLayer: ux
-    category: structural
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 32
+- {"type":"relationship-add","elementId":"testing.testcasesketch.dynamic-canvas-shows-a-message-when-the-cli-has-no-c4-dynamic-mapping-or-the-model-has-no-flows::tests::ux.subview.dynamic-canvas","layerName":"testing","after":{"source":"testing.testcasesketch.dynamic-canvas-shows-a-message-when-the-cli-has-no-c4-dynamic-mapping-or-the-model-has-no-flows","target":"ux.subview.dynamic-canvas","predicate":"tests","layer":"testing","targetLayer":"ux","category":"structural"},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":32}
 #
-- type: relationship-add
-  elementId: product.feature.c4-dynamic-diagram::realizes::product.softwarecapability.model-visualization
-  layerName: product
-  after:
-    source: product.feature.c4-dynamic-diagram
-    target: product.softwarecapability.model-visualization
-    predicate: realizes
-    layer: product
-    category: structural
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 33
+- {"type":"relationship-add","elementId":"product.feature.c4-dynamic-diagram::realizes::product.softwarecapability.model-visualization","layerName":"product","after":{"source":"product.feature.c4-dynamic-diagram","target":"product.softwarecapability.model-visualization","predicate":"realizes","layer":"product","category":"structural"},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":33}
 #
-- type: relationship-add
-  elementId: product.feature.c4-dynamic-diagram::serves::product.persona.architecture-reviewer
-  layerName: product
-  after:
-    source: product.feature.c4-dynamic-diagram
-    target: product.persona.architecture-reviewer
-    predicate: serves
-    layer: product
-    category: structural
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 34
+- {"type":"relationship-add","elementId":"product.feature.c4-dynamic-diagram::serves::product.persona.architecture-reviewer","layerName":"product","after":{"source":"product.feature.c4-dynamic-diagram","target":"product.persona.architecture-reviewer","predicate":"serves","layer":"product","category":"structural"},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":34}
 #
-- type: relationship-add
-  elementId: product.feature.c4-dynamic-diagram::serves::product.persona.model-author
-  layerName: product
-  after:
-    source: product.feature.c4-dynamic-diagram
-    target: product.persona.model-author
-    predicate: serves
-    layer: product
-    category: structural
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 35
+- {"type":"relationship-add","elementId":"product.feature.c4-dynamic-diagram::serves::product.persona.model-author","layerName":"product","after":{"source":"product.feature.c4-dynamic-diagram","target":"product.persona.model-author","predicate":"serves","layer":"product","category":"structural"},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":35}
 #
-- type: relationship-add
-  elementId: product.feature.c4-dynamic-diagram::depends-on::product.feature.c4-architecture-diagrams
-  layerName: product
-  after:
-    source: product.feature.c4-dynamic-diagram
-    target: product.feature.c4-architecture-diagrams
-    predicate: depends-on
-    layer: product
-    category: structural
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 36
+- {"type":"relationship-add","elementId":"product.feature.c4-dynamic-diagram::depends-on::product.feature.c4-architecture-diagrams","layerName":"product","after":{"source":"product.feature.c4-dynamic-diagram","target":"product.feature.c4-architecture-diagrams","predicate":"depends-on","layer":"product","category":"structural"},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":36}
 #
-- type: relationship-add
-  elementId: application.applicationservice.dynamic-view::realizes::business.businessservice.architecture-model-visualization
-  layerName: application
-  after:
-    source: application.applicationservice.dynamic-view
-    target: business.businessservice.architecture-model-visualization
-    predicate: realizes
-    layer: application
-    targetLayer: business
-    category: structural
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 37
+- {"type":"relationship-add","elementId":"application.applicationservice.dynamic-view::realizes::business.businessservice.architecture-model-visualization","layerName":"application","after":{"source":"application.applicationservice.dynamic-view","target":"business.businessservice.architecture-model-visualization","predicate":"realizes","layer":"application","targetLayer":"business","category":"structural"},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":37}
 #
-- type: relationship-add
-  elementId: application.applicationservice.dynamic-view::serves::ux.subview.dynamic-canvas
-  layerName: application
-  after:
-    source: application.applicationservice.dynamic-view
-    target: ux.subview.dynamic-canvas
-    predicate: serves
-    layer: application
-    targetLayer: ux
-    category: structural
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 38
+- {"type":"relationship-add","elementId":"application.applicationservice.dynamic-view::serves::ux.subview.dynamic-canvas","layerName":"application","after":{"source":"application.applicationservice.dynamic-view","target":"ux.subview.dynamic-canvas","predicate":"serves","layer":"application","targetLayer":"ux","category":"structural"},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":38}
 #
-- type: relationship-add
-  elementId: application.applicationservice.dynamic-view::depends-on::application.applicationservice.c4-model-transform
-  layerName: application
-  after:
-    source: application.applicationservice.dynamic-view
-    target: application.applicationservice.c4-model-transform
-    predicate: depends-on
-    layer: application
-    category: structural
-  timestamp: 2026-12-12T13:54:41.202Z
-  sequenceNumber: 39
+- {"type":"relationship-add","elementId":"application.applicationservice.dynamic-view::depends-on::application.applicationservice.c4-model-transform","layerName":"application","after":{"source":"application.applicationservice.dynamic-view","target":"application.applicationservice.c4-model-transform","predicate":"depends-on","layer":"application","category":"structural"},"timestamp":"2026-12-12T13:54:41.202Z","sequenceNumber":39}
 #
-- type: update
-  elementId: navigation.flowstep.changeset-overlay-step
-  layerName: navigation
-  before:
-    id: 475255f7-2253-4e8e-adeb-141514f75e06
-    path: navigation.flowstep.changeset-overlay-step
-    spec_node_id: navigation.flowstep
-    type: flowstep
-    layer_id: navigation
-    name: Changeset Overlay Step
-    description: "Fourth step: a changeset is laid over the diagrams (the picker, or Open in Architecture on a changeset), marking what it adds, changes and removes; with an as-built changeset it compares plan and as-built (?changeset, ?built)."
-    attributes: &a1
-      sequence: 5
-      route: checkout-shell-route
-    source_reference: &a2
-      provenance: manual
-      locations:
-        - file: src/apps/embedded/ui/C4ChangesetPicker.tsx
-          symbol: C4ChangesetPicker
-    metadata: &a3
-      created_at: 2026-12-07T20:32:40.029Z
-      updated_at: 2026-12-07T20:32:40.029Z
-      version: 1
-  after:
-    id: 475255f7-2253-4e8e-adeb-141514f75e06
-    path: navigation.flowstep.changeset-overlay-step
-    spec_node_id: navigation.flowstep
-    type: flowstep
-    layer_id: navigation
-    name: Changeset Overlay Step
-    description: "Fifth step: a changeset is laid over the diagrams (the picker, or Open in Architecture on a changeset), marking what it adds, changes and removes; with an as-built verification record, the plan is compared with what was built."
-    attributes: *a1
-    source_reference: *a2
-    metadata: *a3
-  timestamp: 2026-12-12T13:54:43.225Z
-  sequenceNumber: 40
+- {"type":"update","elementId":"navigation.flowstep.changeset-overlay-step","layerName":"navigation","before":{"id":"475255f7-2253-4e8e-adeb-141514f75e06","path":"navigation.flowstep.changeset-overlay-step","spec_node_id":"navigation.flowstep","type":"flowstep","layer_id":"navigation","name":"Changeset Overlay Step","description":"Fourth step: a changeset is laid over the diagrams (the picker, or Open in Architecture on a changeset), marking what it adds, changes and removes; with an as-built changeset it compares plan and as-built (?changeset, ?built).","attributes":{"sequence":5,"route":"checkout-shell-route"},"source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/ui/C4ChangesetPicker.tsx","symbol":"C4ChangesetPicker"}]},"metadata":{"created_at":"2026-12-07T20:32:40.029Z","updated_at":"2026-12-07T20:32:40.029Z","version":1}},"after":{"id":"475255f7-2253-4e8e-adeb-141514f75e06","path":"navigation.flowstep.changeset-overlay-step","spec_node_id":"navigation.flowstep","type":"flowstep","layer_id":"navigation","name":"Changeset Overlay Step","description":"Fifth step: a changeset is laid over the diagrams (the picker, or Open in Architecture on a changeset), marking what it adds, changes and removes; with an as-built verification record, the plan is compared with what was built.","attributes":{"sequence":5,"route":"checkout-shell-route"},"source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/ui/C4ChangesetPicker.tsx","symbol":"C4ChangesetPicker"}]},"metadata":{"created_at":"2026-12-07T20:32:40.029Z","updated_at":"2026-12-07T20:32:40.029Z","version":1}},"timestamp":"2026-12-12T13:54:43.225Z","sequenceNumber":40}
 #
-- type: update
-  elementId: navigation.flowstep.diagram-export-step
-  layerName: navigation
-  before:
-    id: 8b039dd2-6a25-4359-854f-ddfd746eab31
-    path: navigation.flowstep.diagram-export-step
-    spec_node_id: navigation.flowstep
-    type: flowstep
-    layer_id: navigation
-    name: Diagram Export Step
-    description: "Fifth step: the Export menu saves the drawn view as SVG, PNG, Structurizr DSL or C4-PlantUML."
-    attributes: &a1
-      sequence: 6
-      route: checkout-shell-route
-    source_reference: &a2
-      provenance: manual
-      locations:
-        - file: src/apps/embedded/ui/C4ExportMenu.tsx
-          symbol: C4ExportMenu
-    metadata: &a3
-      created_at: 2026-12-07T20:32:40.422Z
-      updated_at: 2026-12-07T20:32:40.422Z
-      version: 1
-  after:
-    id: 8b039dd2-6a25-4359-854f-ddfd746eab31
-    path: navigation.flowstep.diagram-export-step
-    spec_node_id: navigation.flowstep
-    type: flowstep
-    layer_id: navigation
-    name: Diagram Export Step
-    description: "Sixth step: the Export menu saves the drawn view as SVG, PNG, Structurizr DSL or C4-PlantUML."
-    attributes: *a1
-    source_reference: *a2
-    metadata: *a3
-  timestamp: 2026-12-12T13:54:43.245Z
-  sequenceNumber: 41
+- {"type":"update","elementId":"navigation.flowstep.diagram-export-step","layerName":"navigation","before":{"id":"8b039dd2-6a25-4359-854f-ddfd746eab31","path":"navigation.flowstep.diagram-export-step","spec_node_id":"navigation.flowstep","type":"flowstep","layer_id":"navigation","name":"Diagram Export Step","description":"Fifth step: the Export menu saves the drawn view as SVG, PNG, Structurizr DSL or C4-PlantUML.","attributes":{"sequence":6,"route":"checkout-shell-route"},"source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/ui/C4ExportMenu.tsx","symbol":"C4ExportMenu"}]},"metadata":{"created_at":"2026-12-07T20:32:40.422Z","updated_at":"2026-12-07T20:32:40.422Z","version":1}},"after":{"id":"8b039dd2-6a25-4359-854f-ddfd746eab31","path":"navigation.flowstep.diagram-export-step","spec_node_id":"navigation.flowstep","type":"flowstep","layer_id":"navigation","name":"Diagram Export Step","description":"Sixth step: the Export menu saves the drawn view as SVG, PNG, Structurizr DSL or C4-PlantUML.","attributes":{"sequence":6,"route":"checkout-shell-route"},"source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/ui/C4ExportMenu.tsx","symbol":"C4ExportMenu"}]},"metadata":{"created_at":"2026-12-07T20:32:40.422Z","updated_at":"2026-12-07T20:32:40.422Z","version":1}},"timestamp":"2026-12-12T13:54:43.245Z","sequenceNumber":41}
 #
-- type: update
-  elementId: navigation.route.architecture-section-route
-  layerName: navigation
-  before:
-    id: 60f61ea4-5bd1-4509-b4f8-75d4e745baea
-    path: navigation.route.architecture-section-route
-    spec_node_id: navigation.route
-    type: route
-    layer_id: navigation
-    name: Architecture Section Route
-    description: "The Architecture section of a checkout: /#/p/:project/c/:checkout/architecture/:view, the shell route with :section = architecture (SECTION_TO_VIEW), default view diagram; ?level picks the C4 level, Deployment or Coverage. Not a separate entry in the route table: the shell route serves it."
-    attributes: &a1
-      type: protected
-      path: /p/$project/c/$checkout/architecture/$view
-    source_reference: &a2
-      provenance: manual
-      locations:
-        - file: src/apps/embedded/router.tsx
-          symbol: SECTION_TO_VIEW
-    metadata: &a3
-      created_at: 2026-12-12T17:08:04.988Z
-      updated_at: 2026-12-12T17:08:04.988Z
-      version: 1
-  after:
-    id: 60f61ea4-5bd1-4509-b4f8-75d4e745baea
-    path: navigation.route.architecture-section-route
-    spec_node_id: navigation.route
-    type: route
-    layer_id: navigation
-    name: Architecture Section Route
-    description: "The Architecture section of a checkout: /#/p/:project/c/:checkout/architecture/:view, the shell route with :section = architecture (SECTION_TO_VIEW), default view diagram; ?level picks the C4 level, Deployment, Dynamic or Coverage (Dynamic with ?scope=<flow id>). Not a separate entry in the route table: the shell route serves it."
-    attributes: *a1
-    source_reference: *a2
-    metadata: *a3
-  timestamp: 2026-12-13T13:35:40.869Z
-  sequenceNumber: 45
+- {"type":"update","elementId":"navigation.route.architecture-section-route","layerName":"navigation","before":{"id":"60f61ea4-5bd1-4509-b4f8-75d4e745baea","path":"navigation.route.architecture-section-route","spec_node_id":"navigation.route","type":"route","layer_id":"navigation","name":"Architecture Section Route","description":"The Architecture section of a checkout: /#/p/:project/c/:checkout/architecture/:view, the shell route with :section = architecture (SECTION_TO_VIEW), default view diagram; ?level picks the C4 level, Deployment or Coverage. Not a separate entry in the route table: the shell route serves it.","attributes":{"type":"protected","path":"/p/$project/c/$checkout/architecture/$view"},"source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/router.tsx","symbol":"SECTION_TO_VIEW"}]},"metadata":{"created_at":"2026-12-12T17:08:04.988Z","updated_at":"2026-12-12T17:08:04.988Z","version":1}},"after":{"id":"60f61ea4-5bd1-4509-b4f8-75d4e745baea","path":"navigation.route.architecture-section-route","spec_node_id":"navigation.route","type":"route","layer_id":"navigation","name":"Architecture Section Route","description":"The Architecture section of a checkout: /#/p/:project/c/:checkout/architecture/:view, the shell route with :section = architecture (SECTION_TO_VIEW), default view diagram; ?level picks the C4 level, Deployment, Dynamic or Coverage (Dynamic with ?scope=<flow id>). Not a separate entry in the route table: the shell route serves it.","attributes":{"type":"protected","path":"/p/$project/c/$checkout/architecture/$view"},"source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/router.tsx","symbol":"SECTION_TO_VIEW"}]},"metadata":{"created_at":"2026-12-12T17:08:04.988Z","updated_at":"2026-12-12T17:08:04.988Z","version":1}},"timestamp":"2026-12-13T13:35:40.869Z","sequenceNumber":45}
 #
-- type: relationship-add
-  elementId: navigation.flowstep.dynamic-reading-step::navigates-to::navigation.route.architecture-section-route
-  layerName: navigation
-  after:
-    source: navigation.flowstep.dynamic-reading-step
-    target: navigation.route.architecture-section-route
-    predicate: navigates-to
-    layer: navigation
-    category: structural
-  timestamp: 2026-12-13T13:35:43.265Z
-  sequenceNumber: 46
+- {"type":"relationship-add","elementId":"navigation.flowstep.dynamic-reading-step::navigates-to::navigation.route.architecture-section-route","layerName":"navigation","after":{"source":"navigation.flowstep.dynamic-reading-step","target":"navigation.route.architecture-section-route","predicate":"navigates-to","layer":"navigation","category":"structural"},"timestamp":"2026-12-13T13:35:43.265Z","sequenceNumber":46}
 #

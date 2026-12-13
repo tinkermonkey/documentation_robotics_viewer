@@ -739,3 +739,28 @@ data-model.objectschema.nav-map-graph:
     created_at: 2026-12-13T03:21:26.789Z
     updated_at: 2026-12-13T03:21:26.789Z
     version: 1
+data-model.objectschema.dynamic-scenario:
+  id: d2ef1e62-3d8d-4b05-9192-3a9925f951a7
+  path: data-model.objectschema.dynamic-scenario
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Dynamic Scenario
+  description: "One entry of the c4-dynamic mapped graph's sequences: id (the navigation flow's dotted id), name, description, rule, sources, participants (element ids in order of first appearance), steps (sequence, sourceId, targetId, label, stepId, stepSequence, rule, linkIds) and issues."
+  attributes:
+    type: object
+    required:
+      - id
+      - name
+      - participants
+      - steps
+      - issues
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/c4/dynamicModel.ts
+        symbol: DynamicScenario
+  metadata:
+    created_at: 2026-12-12T13:54:03.660Z
+    updated_at: 2026-12-12T13:54:03.660Z
+    version: 1

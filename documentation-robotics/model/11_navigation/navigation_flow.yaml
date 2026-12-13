@@ -72,7 +72,7 @@ navigation.navigationflow.read-the-architecture-flow:
   type: navigationflow
   layer_id: navigation
   name: Read the Architecture Flow
-  description: "Reading the model as C4: open the Architecture view at System Context, drill down through Container and Component, read the Deployment level one environment at a time, lay a changeset over the diagrams, and export what is drawn. The level, scope and selected box are in the URL (?level, ?scope, ?node)."
+  description: "Reading the model as C4: open the Architecture view at System Context, drill down through Container and Component, read the Deployment level one environment at a time, read the Dynamic level one scenario at a time, lay a changeset over the diagrams, and export what is drawn. The level, scope and selected box are in the URL (?level, ?scope, ?node)."
   source_reference:
     provenance: manual
     locations:

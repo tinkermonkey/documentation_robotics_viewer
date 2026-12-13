@@ -477,3 +477,19 @@ product.feature.navigation-map-view:
     created_at: 2026-12-12T13:33:19.059Z
     updated_at: 2026-12-12T13:33:19.059Z
     version: 1
+product.feature.c4-dynamic-diagram:
+  id: e178da03-6f5f-4e52-8b8f-d49a767d35dc
+  path: product.feature.c4-dynamic-diagram
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: C4 Dynamic Diagram
+  description: "The Architecture view draws how the system behaves in a scenario: one C4 Dynamic diagram per navigation flow, a selector of the model's scenarios, numbered arrows in step order from the person to the container that holds the view and from that container to the container or external system it calls, and the mapping's issues as a notice. The reading is the dr CLI's c4-dynamic spec mapping; a CLI without it, or a model with no flows, shows a message, not an error."
+  attributes:
+    priority: medium
+    status: planned
+    size: m
+  metadata:
+    created_at: 2026-12-12T13:54:03.658Z
+    updated_at: 2026-12-12T13:54:03.658Z
+    version: 1

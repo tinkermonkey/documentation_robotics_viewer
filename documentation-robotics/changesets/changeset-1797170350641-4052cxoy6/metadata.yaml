@@ -1,0 +1,14 @@
+id: changeset-1797170350641-4052cxoy6
+name: extract-466eca1..c70e8a7
+description: "As-built extraction of the Dynamic diagram (#659): what the code reads as since origin/main, verifying the dynamic-diagram plan."
+created: 2026-12-13T13:59:10.651Z
+modified: 2026-12-13T14:01:14.419Z
+status: recorded
+baseSnapshot: v2:sha256:1f8c70dd44c5cf40a034b34706e2e600298d7202690d20892f9ad9ea0caabc79
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797083624669-qcllaxl4l
+scope:
+  since: origin/main
+  codeCommit: c70e8a7a80cd56c71e9bea4bb7672d3bf8c21635

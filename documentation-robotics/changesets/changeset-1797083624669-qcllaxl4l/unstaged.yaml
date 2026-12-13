@@ -1,62 +1,10 @@
-- sequence: 10
-  removedAt: 42
-  change:
-    type: add
-    elementId: application.applicationservice.dynamic-view
-    layerName: application
-    after:
-      id: c227da36-ef10-403d-863e-89357ad1971b
-      path: application.applicationservice.dynamic-view
-      spec_node_id: application.applicationservice
-      type: applicationservice
-      layer_id: application
-      name: Dynamic View
-      description: "data/c4/dynamicModel.ts and dynamicViews.ts: adapt the c4-dynamic mapped graph (elements plus sequences) into scenarios, each with its participants in order of first appearance and its numbered steps (sourceId, targetId, label, the gap-free sequence number), and build the view for one scenario. Element ids are the ones the c4 mapping gives, so a participant joins the Container diagram's element by id. Read through the Mapped Graph Client from the dr CLI (GET .../mappings/c4-dynamic, @documentation-robotics/api.operation.get-model-through-a-mapping)."
-      attributes:
-        serviceType: synchronous
-      metadata:
-        created_at: 2026-12-12T13:54:10.235Z
-        updated_at: 2026-12-12T13:54:10.235Z
-        version: 1
-    timestamp: 2026-12-12T13:54:10.250Z
-  rewritten: true
+- {"sequence":10,"removedAt":42,"change":{"type":"add","elementId":"application.applicationservice.dynamic-view","layerName":"application","after":{"id":"c227da36-ef10-403d-863e-89357ad1971b","path":"application.applicationservice.dynamic-view","spec_node_id":"application.applicationservice","type":"applicationservice","layer_id":"application","name":"Dynamic View","description":"data/c4/dynamicModel.ts and dynamicViews.ts: adapt the c4-dynamic mapped graph (elements plus sequences) into scenarios, each with its participants in order of first appearance and its numbered steps (sourceId, targetId, label, the gap-free sequence number), and build the view for one scenario. Element ids are the ones the c4 mapping gives, so a participant joins the Container diagram's element by id. Read through the Mapped Graph Client from the dr CLI (GET .../mappings/c4-dynamic, @documentation-robotics/api.operation.get-model-through-a-mapping).","attributes":{"serviceType":"synchronous"},"metadata":{"created_at":"2026-12-12T13:54:10.235Z","updated_at":"2026-12-12T13:54:10.235Z","version":1}},"timestamp":"2026-12-12T13:54:10.250Z"},"rewritten":true}
 #
-- sequence: 9
-  removedAt: 43
-  change:
-    type: relationship-add
-    elementId: navigation.flowstep.dynamic-reading-step::navigates-to::navigation.route.checkout-shell-route
-    layerName: navigation
-    after:
-      source: navigation.flowstep.dynamic-reading-step
-      target: navigation.route.checkout-shell-route
-      predicate: navigates-to
-      layer: navigation
-      category: structural
-    timestamp: 2026-12-12T13:54:03.672Z
+- {"sequence":9,"removedAt":43,"change":{"type":"relationship-add","elementId":"navigation.flowstep.dynamic-reading-step::navigates-to::navigation.route.checkout-shell-route","layerName":"navigation","after":{"source":"navigation.flowstep.dynamic-reading-step","target":"navigation.route.checkout-shell-route","predicate":"navigates-to","layer":"navigation","category":"structural"},"timestamp":"2026-12-12T13:54:03.672Z"}}
 #
-- sequence: 3
-  removedAt: 44
-  change:
-    type: add
-    elementId: navigation.flowstep.dynamic-reading-step
-    layerName: navigation
-    after:
-      id: a2551da3-212f-43ff-8153-eff4c2d57d2e
-      path: navigation.flowstep.dynamic-reading-step
-      spec_node_id: navigation.flowstep
-      type: flowstep
-      layer_id: navigation
-      name: Dynamic Reading Step
-      description: "Fourth step: the Dynamic level draws one scenario at a time (chosen with the selector; ?level=dynamic&scope=<flow id>), numbered interactions between the person, containers and external systems, with the mapping's issues above the diagram."
-      attributes:
-        sequence: 4
-        route: checkout-shell-route
-        required: false
-      metadata:
-        created_at: 2026-12-12T13:54:03.660Z
-        updated_at: 2026-12-12T13:54:03.660Z
-        version: 1
-    timestamp: 2026-12-12T13:54:03.672Z
-  rewritten: true
+- {"sequence":3,"removedAt":44,"change":{"type":"add","elementId":"navigation.flowstep.dynamic-reading-step","layerName":"navigation","after":{"id":"a2551da3-212f-43ff-8153-eff4c2d57d2e","path":"navigation.flowstep.dynamic-reading-step","spec_node_id":"navigation.flowstep","type":"flowstep","layer_id":"navigation","name":"Dynamic Reading Step","description":"Fourth step: the Dynamic level draws one scenario at a time (chosen with the selector; ?level=dynamic&scope=<flow id>), numbered interactions between the person, containers and external systems, with the mapping's issues above the diagram.","attributes":{"sequence":4,"route":"checkout-shell-route","required":false},"metadata":{"created_at":"2026-12-12T13:54:03.660Z","updated_at":"2026-12-12T13:54:03.660Z","version":1}},"timestamp":"2026-12-12T13:54:03.672Z"},"rewritten":true}
+#
+- {"sequence":10,"removedAt":47,"change":{"type":"add","elementId":"application.applicationservice.dynamic-view","layerName":"application","after":{"id":"c227da36-ef10-403d-863e-89357ad1971b","path":"application.applicationservice.dynamic-view","spec_node_id":"application.applicationservice","type":"applicationservice","layer_id":"application","name":"Dynamic View","description":"data/c4/dynamicModel.ts and dynamicViews.ts: adapt the c4-dynamic mapped graph (elements plus sequences) into scenarios, each with its participants in order of first appearance and its numbered steps (sourceId, targetId, label, the gap-free sequence number), and build the view for one scenario. Element ids are the ones the c4 mapping gives, so a participant joins the Container diagram's element by id. Read through the Mapped Graph Client from the dr CLI (GET .../mappings/c4-dynamic, @documentation-robotics/api.operation.get-model-through-a-mapping).","attributes":{"serviceType":"synchronous"},"metadata":{"created_at":"2026-12-12T13:54:10.235Z","updated_at":"2026-12-12T13:54:10.235Z","version":1},"accepted_gaps":[{"direction":"incoming","predicate":"references","other_spec_node_id":"api.operation","reason":"The operation this service calls (GET .../mappings/c4-dynamic) is the DR server's, modelled in the documentation-robotics model as api.operation.get-model-through-a-mapping, not in this model. The link is a cross-model reference (@documentation-robotics/api.operation.get-model-through-a-mapping) that the planning tools can't stage (documentation_robotics#1962); extraction with the cross-repo pass is expected to write it after the build.","decided_by":"agent","decided_at":"2026-12-12T13:54:45.771Z","changeset":"changeset-1797083624669-qcllaxl4l","disposition":"flagged"}],"source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/data/c4/dynamicViews.ts","symbol":"buildDynamicView"}]}},"timestamp":"2026-12-12T13:54:45.777Z"},"rewritten":true}
+#
+- {"sequence":10,"removedAt":48,"change":{"type":"add","elementId":"application.applicationservice.dynamic-view","layerName":"application","after":{"id":"c227da36-ef10-403d-863e-89357ad1971b","path":"application.applicationservice.dynamic-view","spec_node_id":"application.applicationservice","type":"applicationservice","layer_id":"application","name":"Dynamic View","description":"data/c4/dynamicModel.ts and dynamicViews.ts: adapt the c4-dynamic mapped graph (elements plus sequences) into scenarios, each with its participants in order of first appearance and its numbered steps (sourceId, targetId, label, the gap-free sequence number), and build the view for one scenario. Element ids are the ones the c4 mapping gives, so a participant joins the Container diagram's element by id. Read through the Mapped Graph Client from the dr CLI (GET .../mappings/c4-dynamic, @documentation-robotics/api.operation.get-model-through-a-mapping).","attributes":{"serviceType":"synchronous"},"metadata":{"created_at":"2026-12-12T13:54:10.235Z","updated_at":"2026-12-12T13:54:10.235Z","version":1},"accepted_gaps":[{"direction":"incoming","predicate":"references","other_spec_node_id":"api.operation","reason":"The operation this service calls (GET .../mappings/c4-dynamic) is the DR server's, modelled in the documentation-robotics model as api.operation.get-model-through-a-mapping, not in this model. The link is a cross-model reference (@documentation-robotics/api.operation.get-model-through-a-mapping) that the planning tools can't stage (documentation_robotics#1962); extraction with the cross-repo pass is expected to write it after the build.","decided_by":"agent","decided_at":"2026-12-12T13:54:45.771Z","changeset":"changeset-1797083624669-qcllaxl4l","disposition":"flagged"}],"source_reference":{"provenance":"manual","locations":[{"file":"src/apps/embedded/data/c4/dynamicViews.ts","symbol":"buildDynamicView"},{"file":"src/apps/embedded/data/c4/dynamicModel.ts","symbol":"dynamicFromMapped"}]}},"timestamp":"2026-12-13T14:00:42.968Z"},"rewritten":true}
 #

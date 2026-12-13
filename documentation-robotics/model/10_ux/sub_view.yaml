@@ -511,3 +511,20 @@ ux.subview.navigation-map-controls:
     created_at: 2026-12-13T11:37:41.686Z
     updated_at: 2026-12-13T11:37:41.686Z
     version: 1
+ux.subview.dynamic-canvas:
+  id: 572d6d8a-d2be-42ed-8149-9276f2e414f5
+  path: ux.subview.dynamic-canvas
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Dynamic Canvas
+  description: "The Architecture view's Dynamic level: a scenario selector (?scope=<scenario id>), the scenario drawn on Heimdall's GraphCanvas with the person, containers and external systems as cards and each step a numbered, labelled arrow, the scenario's issues as a notice above it, and an empty state when the model has no navigation flows or the CLI has no c4-dynamic mapping."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/DynamicCanvas.tsx
+        symbol: DynamicCanvas
+  metadata:
+    created_at: 2026-12-12T13:54:03.660Z
+    updated_at: 2026-12-12T13:54:03.660Z
+    version: 1

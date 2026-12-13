@@ -161,7 +161,7 @@ navigation.route.architecture-section-route:
   type: route
   layer_id: navigation
   name: Architecture Section Route
-  description: "The Architecture section of a checkout: /#/p/:project/c/:checkout/architecture/:view, the shell route with :section = architecture (SECTION_TO_VIEW), default view diagram; ?level picks the C4 level, Deployment or Coverage. Not a separate entry in the route table: the shell route serves it."
+  description: "The Architecture section of a checkout: /#/p/:project/c/:checkout/architecture/:view, the shell route with :section = architecture (SECTION_TO_VIEW), default view diagram; ?level picks the C4 level, Deployment, Dynamic or Coverage (Dynamic with ?scope=<flow id>). Not a separate entry in the route table: the shell route serves it."
   attributes:
     type: protected
     path: /p/$project/c/$checkout/architecture/$view

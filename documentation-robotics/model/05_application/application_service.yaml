@@ -1438,3 +1438,35 @@ application.applicationservice.navigation-map-keyboard:
     created_at: 2026-12-13T11:37:41.686Z
     updated_at: 2026-12-13T11:37:41.686Z
     version: 1
+application.applicationservice.dynamic-view:
+  id: c227da36-ef10-403d-863e-89357ad1971b
+  path: application.applicationservice.dynamic-view
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Dynamic View
+  description: "data/c4/dynamicModel.ts and dynamicViews.ts: adapt the c4-dynamic mapped graph (elements plus sequences) into scenarios, each with its participants in order of first appearance and its numbered steps (sourceId, targetId, label, the gap-free sequence number), and build the view for one scenario. Element ids are the ones the c4 mapping gives, so a participant joins the Container diagram's element by id. Read through the Mapped Graph Client from the dr CLI (GET .../mappings/c4-dynamic, @documentation-robotics/api.operation.get-model-through-a-mapping)."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/c4/dynamicViews.ts
+        symbol: buildDynamicView
+      - file: src/apps/embedded/data/c4/dynamicModel.ts
+        symbol: dynamicFromMapped
+      - file: src/apps/embedded/data/c4/useDynamicModel.ts
+        symbol: useDynamicModel
+  accepted_gaps:
+    - direction: incoming
+      predicate: references
+      other_spec_node_id: api.operation
+      reason: The operation this service calls (GET .../mappings/c4-dynamic) is the DR server's, modelled in the documentation-robotics model as api.operation.get-model-through-a-mapping, not in this model. The link is a cross-model reference (@documentation-robotics/api.operation.get-model-through-a-mapping) that the planning tools can't stage (documentation_robotics#1962); extraction with the cross-repo pass is expected to write it after the build.
+      decided_by: agent
+      decided_at: 2026-12-12T13:54:45.771Z
+      changeset: changeset-1797083624669-qcllaxl4l
+      disposition: flagged
+  metadata:
+    created_at: 2026-12-12T13:54:10.235Z
+    updated_at: 2026-12-12T13:54:10.235Z
+    version: 1
