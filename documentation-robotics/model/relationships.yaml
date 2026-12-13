@@ -1982,6 +1982,12 @@
   targetLayer: product
   category: structural
 - source: application.applicationservice.navigation-map-graph
+  target: data-model.objectschema.nav-map-graph
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.navigation-map-graph
   target: product.feature.navigation-map-view
   predicate: realizes
   layer: application
@@ -1998,6 +2004,12 @@
   predicate: serves
   layer: application
   targetLayer: ux
+  category: structural
+- source: application.applicationservice.navigation-map-layout
+  target: data-model.objectschema.nav-map-graph
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
   category: structural
 - source: application.applicationservice.navigation-map-layout
   target: application.applicationservice.navigation-map-graph

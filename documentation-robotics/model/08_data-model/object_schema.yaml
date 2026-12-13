@@ -720,3 +720,22 @@ data-model.objectschema.mapped-graph:
     created_at: 2026-12-04T14:46:31.335Z
     updated_at: 2026-12-04T14:46:31.335Z
     version: 1
+data-model.objectschema.nav-map-graph:
+  id: bfad98b2-6f19-4d33-b0dd-870bebc6afdd
+  path: data-model.objectschema.nav-map-graph
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Nav Map Graph
+  description: "The Navigation map's graph as the viewer reads it from the model: nodes (pages as kind page, sub-view instances as kind sub-view), edges (containment: tree and fan, structural; navigation routes), the orphan ids ('Not in tree') and the summary counts (pages, roots, sub-views, orphans, shared, routes). Ids are stable and deterministic; sub-view instances are subview@page."
+  attributes:
+    type: object
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/navMap/navMapGraph.ts
+        symbol: NavMapGraph
+  metadata:
+    created_at: 2026-12-13T03:21:26.789Z
+    updated_at: 2026-12-13T03:21:26.789Z
+    version: 1

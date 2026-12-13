@@ -1,0 +1,24 @@
+- type: add
+  elementId: data-model.objectschema.nav-map-graph
+  layerName: data-model
+  after:
+    id: 869d8de4-034d-42a6-9dcb-34ebac0738a5
+    path: data-model.objectschema.nav-map-graph
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Nav Map Graph
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/navMap/navMapGraph.ts
+          symbol: NavMapGraph
+    metadata:
+      created_at: 2026-12-13T03:28:39.269Z
+      updated_at: 2026-12-13T03:28:39.269Z
+      version: 1
+  timestamp: 2026-12-13T03:28:39.285Z
+  sequenceNumber: 2
+#
