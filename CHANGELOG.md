@@ -7,12 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-13
+
+Export for the Dynamic diagram and a steadier E2E suite. Built on heimdall-ui 0.24.1. Running the E2E suite now needs a dr CLI of 0.18.0 or later; the viewer itself needs no CLI change.
+
 ### Added
 - **Export the Dynamic diagram** (#747): the Dynamic level gets the Export menu the other levels have. The scenario on screen is saved as SVG, PNG, Structurizr DSL or C4-PlantUML, named `dynamic-<scenario>.<ext>`. The images are drawn from the diagram's own layout in the canvas's light or dark colours; the Structurizr file has a `dynamic` view with the steps ordered 1 to n, and the C4-PlantUML file includes `C4_Dynamic` with each step numbered.
 
 ### Fixed
 - **Back after "Show the plan only" lands on the comparison, every time** (#749): a diagram being left could report its mount fit or a dwell while the browser had already moved to the entry Back reached, and the router replaced that entry with the one being left (the comparison's `?built=` lost). Such a viewport report is now dropped while the browser's URL is ahead of what the page has rendered. Found as a test that passed only on its retry.
 - **E2E suite fails fast on a dr CLI older than 0.18.0** (#738): such a CLI blocks `dr serve` for about 90 seconds on a layer report, so tests timed out on `page.goto`. `scripts/e2e-server.sh` now says which CLI is needed. In CI a test that passes only on retry now fails the E2E job (`failOnFlakyTests`).
+
+### Changed
+- **Heimdall 0.24.1** (#756): the viewer takes @tinkermonkey/heimdall-ui 0.24.1, up from 0.24.0.
+- **The viewer's own DR model** (#754, #756): models the Dynamic export, the history policy's guards against a late viewport report and the E2E server's CLI floor, each landed with its code.
 
 ## [0.25.0] - 2026-12-13
 
