@@ -1,0 +1,18 @@
+id: changeset-1797170588230-kuwxr60km
+name: close-model-gaps-pr-746
+description: |-
+  Close model gaps found reviewing PR #746 (Dynamic diagram, #659).
+
+  **In scope:**
+  - `product.feature.c4-dynamic-diagram` is delivered, not planned
+  - `application.applicationservice.dynamic-view` also covers `dynamicLayout.ts`
+  - `ux.subview.dynamic-canvas` also covers `DynamicDiagram.tsx`
+
+  **Done when:** the landed model's source references name every file the Dynamic level built.
+created: 2026-12-13T14:03:08.254Z
+modified: 2026-12-13T14:03:23.961Z
+status: committed
+baseSnapshot: v2:sha256:124d356e1415a37973c1f21ac4dd492922affc140d84151a37d2f26766bb5cfd
+origin:
+  kind: plan
+purpose: plan

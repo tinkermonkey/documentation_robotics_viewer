@@ -1457,6 +1457,8 @@ application.applicationservice.dynamic-view:
         symbol: dynamicFromMapped
       - file: src/apps/embedded/data/c4/useDynamicModel.ts
         symbol: useDynamicModel
+      - file: src/apps/embedded/data/c4/dynamicLayout.ts
+        symbol: layoutDynamicView
   accepted_gaps:
     - direction: incoming
       predicate: references
