@@ -382,9 +382,9 @@ navigation.flowstep.changeset-overlay-step:
   type: flowstep
   layer_id: navigation
   name: Changeset Overlay Step
-  description: "Fourth step: a changeset is laid over the diagrams (the picker, or Open in Architecture on a changeset), marking what it adds, changes and removes; with an as-built changeset it compares plan and as-built (?changeset, ?built)."
+  description: "Fifth step: a changeset is laid over the diagrams (the picker, or Open in Architecture on a changeset), marking what it adds, changes and removes; with an as-built verification record, the plan is compared with what was built."
   attributes:
-    sequence: 4
+    sequence: 5
     route: checkout-shell-route
   source_reference:
     provenance: manual
@@ -402,9 +402,9 @@ navigation.flowstep.diagram-export-step:
   type: flowstep
   layer_id: navigation
   name: Diagram Export Step
-  description: "Fifth step: the Export menu saves the drawn view as SVG, PNG, Structurizr DSL or C4-PlantUML."
+  description: "Sixth step: the Export menu saves the drawn view as SVG, PNG, Structurizr DSL or C4-PlantUML."
   attributes:
-    sequence: 5
+    sequence: 6
     route: checkout-shell-route
   source_reference:
     provenance: manual
@@ -454,4 +454,25 @@ navigation.flowstep.dr-bot-question-step:
   metadata:
     created_at: 2026-12-07T20:32:53.828Z
     updated_at: 2026-12-07T20:32:53.828Z
+    version: 1
+navigation.flowstep.dynamic-reading-step:
+  id: a2551da3-212f-43ff-8153-eff4c2d57d2e
+  path: navigation.flowstep.dynamic-reading-step
+  spec_node_id: navigation.flowstep
+  type: flowstep
+  layer_id: navigation
+  name: Dynamic Reading Step
+  description: "Fourth step: the Dynamic level draws one scenario at a time (chosen with the selector; ?level=dynamic&scope=<flow id>), numbered interactions between the person, containers and external systems, with the mapping's issues above the diagram."
+  attributes:
+    sequence: 4
+    route: architecture-section-route
+    required: false
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/DynamicCanvas.tsx
+        symbol: DynamicCanvas
+  metadata:
+    created_at: 2026-12-12T13:54:03.660Z
+    updated_at: 2026-12-12T13:54:03.660Z
     version: 1

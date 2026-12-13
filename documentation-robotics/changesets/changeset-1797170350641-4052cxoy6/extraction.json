@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797170350641-4052cxoy6",
+  "changesetName": "extract-466eca1..c70e8a7",
+  "gitHead": "c70e8a7a80cd56c71e9bea4bb7672d3bf8c21635",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-13T13:59:11.032Z",
+  "staged": [
+    {
+      "id": "data-model.objectschema.dynamic-scenario",
+      "file": "src/apps/embedded/data/c4/dynamicModel.ts",
+      "symbol": "DynamicScenario",
+      "name": "DynamicScenario",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationservice.build-dynamic-view",
+      "file": "src/apps/embedded/data/c4/dynamicViews.ts",
+      "symbol": "buildDynamicView",
+      "name": "buildDynamicView",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.subview.dynamic-canvas",
+      "file": "src/apps/embedded/ui/DynamicCanvas.tsx",
+      "symbol": "DynamicCanvas",
+      "name": "DynamicCanvas",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationservice.build-dynamic-view::accesses::data-model.objectschema.dynamic-scenario",
+    "application.applicationservice.build-dynamic-view::serves::ux.subview.dynamic-canvas",
+    "application.applicationservice.c4-link-resolution::serves::ux.subview.dynamic-canvas",
+    "application.applicationservice.c4-view-scoping::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.changeset-purpose::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.chat-anchor::serves::ux.subview.dynamic-canvas",
+    "application.applicationservice.graph-viewport-key::serves::ux.subview.deployment-canvas",
+    "application.applicationservice.graph-viewport-key::serves::ux.subview.dynamic-canvas",
+    "application.applicationservice.graph-viewport-key::serves::ux.subview.navigation-map-canvas",
+    "application.applicationservice.layer-domain-palette::serves::ux.subview.dynamic-canvas",
+    "application.applicationservice.load-state::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.model-graph-transform::serves::ux.subview.dynamic-canvas",
+    "application.applicationservice.nav-tree-changeset-groups::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.nav-tree-groups::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.node-type-label::serves::ux.subview.dynamic-canvas",
+    "application.applicationservice.use-c4model::accesses::data-model.objectschema.mapped-graph",
+    "application.applicationservice.use-c4model::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.use-changesets::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.use-model::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.use-model::serves::ux.subview.dynamic-canvas",
+    "application.applicationservice.use-spec::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.use-spec::serves::ux.subview.dynamic-canvas",
+    "application.applicationservice.use-viewport-history::serves::ux.subview.dynamic-canvas",
+    "data-model.objectschema.dynamic-scenario::references::data-model.objectschema.mapped-graph",
+    "ux.subview.dynamic-canvas::composes::ux.librarycomponent.markdown-text",
+    "ux.view.architecture-view::composes::ux.subview.dynamic-canvas"
+  ],
+  "suggestedDeletes": []
+}

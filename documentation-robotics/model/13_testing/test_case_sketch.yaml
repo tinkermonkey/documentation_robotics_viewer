@@ -21716,3 +21716,98 @@ testing.testcasesketch.c4-layout-is-pure-the-same-view-lays-out-the-same:
     created_at: 2026-12-05T00:31:33.221Z
     updated_at: 2026-12-05T00:31:33.221Z
     version: 1
+testing.testcasesketch.dynamic-view-reads-each-sequence-as-a-scenario-with-numbered-steps-in-order:
+  id: af7b832f-5949-41e3-96dc-f8617304f13d
+  path: testing.testcasesketch.dynamic-view-reads-each-sequence-as-a-scenario-with-numbered-steps-in-order
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Dynamic view reads each sequence as a scenario with numbered steps in order
+  description: A c4-dynamic mapped graph with two sequences gives two scenarios; each keeps its participants in order of first appearance and its steps in the order given, numbered by sequence, with sourceId and targetId resolved to the graph's elements.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/unit/c4/dynamic.spec.ts
+  metadata:
+    created_at: 2026-12-12T13:54:41.184Z
+    updated_at: 2026-12-12T13:54:41.184Z
+    version: 1
+testing.testcasesketch.dynamic-view-draws-a-call-that-ends-at-an-external-system:
+  id: 6dd8e187-baf1-4ca8-bd2d-de9d1b17f6dd
+  path: testing.testcasesketch.dynamic-view-draws-a-call-that-ends-at-an-external-system
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Dynamic view draws a call that ends at an external system
+  description: "A step whose service an external component realizes ends at that external-system element: the arrow is container to external system, labelled with the service's name."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/unit/c4/dynamic.spec.ts
+  metadata:
+    created_at: 2026-12-12T13:54:41.184Z
+    updated_at: 2026-12-12T13:54:41.184Z
+    version: 1
+testing.testcasesketch.dynamic-view-keeps-a-scenarios-issues-and-a-scenario-with-no-steps:
+  id: 5ffdb32b-d614-4f49-bb5e-1c0c761d83c5
+  path: testing.testcasesketch.dynamic-view-keeps-a-scenarios-issues-and-a-scenario-with-no-steps
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Dynamic view keeps a scenario's issues and a scenario with no steps
+  description: Issues on a sequence (stand-in User, Unassigned container, calls inside one container not drawn) are kept for the notice; a flow with empty steps is still a scenario and draws only its notice.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/unit/c4/dynamic.spec.ts
+  metadata:
+    created_at: 2026-12-12T13:54:41.184Z
+    updated_at: 2026-12-12T13:54:41.184Z
+    version: 1
+testing.testcasesketch.dynamic-canvas-lists-scenarios-and-draws-the-one-in-the-url-scope:
+  id: a24034b8-6fae-4cfb-9d01-43765b4cbe01
+  path: testing.testcasesketch.dynamic-canvas-lists-scenarios-and-draws-the-one-in-the-url-scope
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Dynamic canvas lists scenarios and draws the one in the URL scope
+  description: With ?level=dynamic&scope=<flow id> the canvas selects that scenario and draws numbered arrows; choosing another in the selector updates ?scope; with no scope it draws the first scenario.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/components/DynamicCanvas.spec.tsx
+  metadata:
+    created_at: 2026-12-12T13:54:41.185Z
+    updated_at: 2026-12-12T13:54:41.185Z
+    version: 1
+testing.testcasesketch.dynamic-canvas-shows-a-message-when-the-cli-has-no-c4-dynamic-mapping-or-the-model-has-no-flows:
+  id: a4f4f81a-de5c-4cbc-8a3c-d7498f763371
+  path: testing.testcasesketch.dynamic-canvas-shows-a-message-when-the-cli-has-no-c4-dynamic-mapping-or-the-model-has-no-flows
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Dynamic canvas shows a message when the CLI has no c4-dynamic mapping or the model has no flows
+  description: A 404 for the mapping, or a mapped graph with no sequences, shows an explanatory empty state rather than an error.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/components/DynamicCanvas.spec.tsx
+  metadata:
+    created_at: 2026-12-12T13:54:41.185Z
+    updated_at: 2026-12-12T13:54:41.185Z
+    version: 1

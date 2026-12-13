@@ -59,6 +59,38 @@ export interface MappedRelationship {
   rules: string[];
 }
 
+/** One interaction of a scenario: an arrow from one mapped element to another, in order. */
+export interface MappedSequenceStep {
+  /** The gap-free number printed on the arrow (1, 2, 3 …). */
+  sequence: number;
+  /** Mapped element ids (`elements[].id`). */
+  sourceId: string;
+  targetId: string;
+  label: string;
+  /** The model element behind the step (a flow step's dotted id) and its own position in its flow. */
+  stepId?: string;
+  stepSequence?: number;
+  /** The interaction rule that made it (`interaction.opens-view`, `interaction.calls-service`). */
+  rule?: string;
+  linkIds?: string[];
+}
+
+/** A scenario a sequence rule made (the `c4-dynamic` mapping: one per navigation flow). */
+export interface MappedSequence {
+  id: string;
+  name: string;
+  description?: string;
+  rule?: string;
+  /** UUIDs of the model elements behind it. */
+  sources?: string[];
+  /** Mapped element ids in order of first appearance. */
+  participants: string[];
+  /** In diagram order. */
+  steps: MappedSequenceStep[];
+  /** What the mapping left open or did not draw, for a notice. */
+  issues?: string[];
+}
+
 export interface MappedGraph {
   /** The mapping's id. */
   mapping: string;
@@ -78,6 +110,8 @@ export interface MappedGraph {
   fired: Record<string, number>;
   /** Placements the model left open, and what the engine added to stand in. */
   issues: string[];
+  /** Scenarios, from a mapping with a sequence rule (`c4-dynamic`); absent from the others. Validated by the reader. */
+  sequences?: MappedSequence[];
   specVersion: string | null;
   /** What the CLI could not read from the model. */
   sourceIssues: string[];

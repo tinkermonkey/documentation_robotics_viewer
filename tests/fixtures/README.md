@@ -68,3 +68,11 @@ The Deployment level replays the same kind of recorded answer for the CLI's `c4-
 (`tests/helpers/deploymentMapped.ts`). It is recorded by `tests/helpers/recordDeploymentMapping.mjs` from a scratch
 `dr serve` of documentation_robotics main (the mapping is unreleased until CLI 0.13.0): a farm with an isolated
 `XDG_CONFIG_HOME` and a high port, never your own server. Re-record when the mapping changes and read the diff.
+
+## The dynamic mapping (`c4-dynamic-mapping.json`)
+
+The Dynamic level replays a recorded answer of the CLI's `c4-dynamic` mapping (`tests/helpers/dynamicMapped.ts`),
+read from a scratch `dr serve` (`E2E_PORT=8099 bash scripts/e2e-server.sh`, CLI 0.17.0) over this repo's model:
+`GET .../mappings/c4-dynamic`, cut to three navigation flows (Explore the Model, Pick a Checkout, Ask DrBot) with the
+elements they name and the model nodes those cite (`/api/model`, no links: the answer's `linkIds` are the CLI's own).
+Re-record when the mapping or those flows change and read the diff.

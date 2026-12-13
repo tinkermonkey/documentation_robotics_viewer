@@ -185,6 +185,30 @@ export function ChatPanel() {
           layerId: s.layerId,
         });
       }
+      if (s.c4Level === 'dynamic') {
+        // The scenario is the navigation flow's dotted id; a participant is named by the dotted id of the element behind
+        // it (what DrBot can look up in the model), a step by its number in the scenario.
+        const step = s.c4SelectedId?.startsWith('step:');
+        return buildChatContext({
+          c4: {
+            level: 'dynamic',
+            scopeName: s.c4Scope ?? undefined,
+            selected: s.c4SelectedId
+              ? step
+                ? { name: `Step ${s.c4SelectedId.slice('step:'.length)}`, kind: 'dynamic step', refs: s.c4Scope ? [s.c4Scope] : [] }
+                : {
+                    name: c4Drawn.byId.get(s.c4SelectedId)?.name ?? s.c4SelectedId,
+                    kind: 'dynamic participant',
+                    // The model elements behind the box (a stand-in has none): what DrBot can look up.
+                    refs: c4Drawn.byId.get(s.c4SelectedId)?.sources.map((src) => src.ref) ?? [],
+                  }
+              : undefined,
+          },
+          view: s.view,
+          mode: s.mode,
+          layerId: s.layerId,
+        });
+      }
       const c4View = buildC4View(c4Drawn, s.c4Level, s.c4Scope);
       const selected = s.c4SelectedId ? c4Drawn.byId.get(s.c4SelectedId) : undefined;
       const { overlay, detail } = c4Overlay;

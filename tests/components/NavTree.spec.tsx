@@ -456,6 +456,19 @@ describe('NavTree — Architecture section', () => {
     await waitFor(() => expect(rows[0]).toHaveAttribute('aria-current', 'page'));
   });
 
+  it('lists the Dynamic diagram after Deployment, and opens it from its row', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<NavTree />);
+    await user.click((await screen.findByText('Architecture')).closest('button')!);
+    const dynamic = await screen.findByTestId('nav-c4-dynamic');
+    expect(dynamic).toHaveTextContent('Dynamic');
+    const order = [...document.querySelectorAll('[data-testid^="nav-c4-"]')].map((r) => r.getAttribute('data-testid'));
+    expect(order.indexOf('nav-c4-dynamic')).toBe(order.indexOf('nav-c4-deployment') + 1);
+    await user.click(dynamic);
+    expect(useUiStore.getState()).toMatchObject({ c4Level: 'dynamic', c4Scope: null });
+    await waitFor(() => expect(screen.getByTestId('nav-c4-dynamic')).toHaveAttribute('aria-current', 'page'));
+  });
+
   it('counts the diagrams on the section row', async () => {
     renderWithProviders(<NavTree />);
     const row = (await screen.findByText('Architecture')).closest('button')!;
