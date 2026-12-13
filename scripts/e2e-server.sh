@@ -15,7 +15,7 @@
 #   - `--json`: the process prints one line on stdout once it serves, which is what the script waits for;
 #   - tests/e2e/.server.json = { baseURL, token, project, checkout }, read by tests/e2e/server.ts.
 #
-# Needs a dr CLI with that test mode (0.9.0 or later). DR_CLI overrides the command, e.g.
+# Needs a dr CLI with that test mode and a fast layer report (0.18.0 or later; checked below). DR_CLI overrides the command, e.g.
 #   DR_CLI="node ~/workspace/documentation_robotics/cli/dist/cli.js" npm run test:e2e
 set -euo pipefail
 
@@ -32,6 +32,17 @@ INFO="$ROOT/tests/e2e/.server.json"
 HELP="$($DR serve --help 2>&1 || true)"
 if ! grep -q 'Usage: dr serve' <<<"$HELP" || ! grep -q -- '--state-dir' <<<"$HELP"; then
   echo "e2e-server: '$DR' has no 'dr serve --state-dir' test mode (needs dr CLI 0.9.0 or later). Set DR_CLI." >&2
+  exit 1
+fi
+# A dr CLI before 0.18.0 answers GET .../layers/<layer>/report only after about 90 seconds, and blocks the whole
+# `dr serve` event loop meanwhile (fixed in 0.18.0, see viewer #715): the first node page the suite opens
+# stalls every request after it, and every later test times out on `page.goto` (viewer #738).
+MIN_CLI="0.18.0"
+CLI_VERSION="$( { $DR --version 2>&1 || true; } | sed -n 's/^CLI Version: *\([0-9][0-9.]*\).*/\1/p' | head -n 1)"
+if [ -z "$CLI_VERSION" ]; then
+  echo "e2e-server: could not read the version of '$DR' (expected a 'CLI Version:' line); needs dr CLI $MIN_CLI or later." >&2
+elif [ "$(printf '%s\n%s\n' "$MIN_CLI" "$CLI_VERSION" | sort -V | head -n 1)" != "$MIN_CLI" ]; then
+  echo "e2e-server: '$DR' is dr CLI $CLI_VERSION; the E2E suite needs $MIN_CLI or later (an older one blocks 'dr serve' for about 90 seconds on a layer report, so tests time out on page.goto, #738). Set DR_CLI or upgrade." >&2
   exit 1
 fi
 [ -f "$BUNDLE/index.html" ] || { echo "e2e-server: no bundle at $BUNDLE (run npm run build)" >&2; exit 1; }

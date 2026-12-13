@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797178526013-i1g2iijs7",
+  "changesetName": "extract-4638497..f333352",
+  "gitHead": "f33335235e6184ba666f7ffa6d4d86e9c975e5bc",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-13T16:15:26.411Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.architecture-view-c4-diagrams-plan-vs-as-built-changeset-built-a-viewport-report-landing-while-back-06d77a37",
+      "file": "tests/e2e/architecture.spec.ts",
+      "symbol": "Architecture view — C4 diagrams > plan vs as built: ?changeset= + ?built= > a viewport report landing while Back is in flight leaves the comparison Back reached (#749)",
+      "name": "Architecture view C4 diagrams plan vs as built changeset built a viewport report landing while Back is in flight leaves the comparison Back reached",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.architecture-view-c4-diagrams-the-container-diagram-shows-the-people-the-viewer-app-its-storage-and-2589fb8a"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": [
+    "testing.testcasesketch.architecture-view-c4-diagrams-the-container-diagram-shows-the-people-the-viewer-app-its-storage-and-2589fb8a"
+  ]
+}

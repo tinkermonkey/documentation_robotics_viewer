@@ -1126,7 +1126,7 @@ application.applicationservice.history-policy:
   type: applicationservice
   layer_id: application
   name: History Policy
-  description: "routes/historyPolicy.ts: pure decideHistoryStep({ destination, move, entrySelection, lastPush }) → push | replace | coalesce. Destination changes and deliberate graph moves (select, focus, expand, a recentre onto something the entry doesn't select) push; dwells and fits replace; a recentre onto the entry's own selection, or a repeat of the last pushed move on the same target within COALESCE_MS (a double-click), coalesces into the current entry."
+  description: "routes/historyPolicy.ts: pure decideHistoryStep({ destination, move, entrySelection, lastPush }) → push | replace | coalesce. Destination changes and deliberate graph moves (select, focus, expand, a recentre onto something the entry doesn't select) push; dwells and fits replace; a recentre onto the entry's own selection, or a repeat of the last pushed move on the same target within COALESCE_MS (a double-click), coalesces into the current entry. Also two pure guards for Back / Forward in flight (#749): isBrowserAheadOfRender(hash, rendered, keys, path) says whether the browser's URL params or path differ from what the page last rendered, and isStaleViewportWrite({ viewportOnly, urlAhead, storeAhead }) drops a dwell or fit report that would replace the entry Back reached with the view being left."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -1134,6 +1134,10 @@ application.applicationservice.history-policy:
     locations:
       - file: src/apps/embedded/routes/historyPolicy.ts
         symbol: decideHistoryStep
+      - file: src/apps/embedded/routes/historyPolicy.ts
+        symbol: isStaleViewportWrite
+      - file: src/apps/embedded/routes/historyPolicy.ts
+        symbol: isBrowserAheadOfRender
   accepted_gaps:
     - direction: outgoing
       predicate: serves

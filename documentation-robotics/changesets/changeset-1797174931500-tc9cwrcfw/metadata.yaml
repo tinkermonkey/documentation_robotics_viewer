@@ -1,0 +1,15 @@
+id: changeset-1797174931500-tc9cwrcfw
+name: steady-e2e-back-forward-in-flight
+description: |-
+  Steady the E2E suite (#738, #749). Back/Forward restores no longer lose to a late viewport report (the router's store → URL write is dropped when the browser's URL has moved past what the router last absorbed), and the suite needs a dr CLI that doesn't stall on a layer report.
+
+  **In scope:** `navigation.navigationtransition.layer-deep-link-transition` (description names the in-flight guard); one test case sketch for the new regression test in `tests/e2e/architecture.spec.ts`.
+
+  **Done when:** the plan-vs-as-built Back test passes 30 of 30 repeats, a viewport report landing while Back is in flight leaves the entry Back reached alone, and two full local E2E runs pass with no flaky test.
+created: 2026-12-13T15:15:31.515Z
+modified: 2026-12-13T16:16:07.654Z
+status: committed
+baseSnapshot: v2:sha256:6ce1ccc96517f1f719633b31533bf9e5224ec0496d47cd98dc47c5457f6d1e5e
+origin:
+  kind: plan
+purpose: plan

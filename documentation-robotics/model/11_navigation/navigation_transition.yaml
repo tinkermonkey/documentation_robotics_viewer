@@ -26,7 +26,7 @@ navigation.navigationtransition.layer-deep-link-transition:
   type: navigationtransition
   layer_id: navigation
   name: Layer Deep-Link Transition
-  description: "Deep links into a layer, element, changeset or C4 diagram: the router two-way syncs ?layer= / ?node= / ?edge= / ?changeset= (and ?vp= for the graph viewport), and ?level= / ?scope= in the Architecture view, with the UI store, so a shared link, reload or back/forward restores the selection. A drill-down in the Architecture view pushes a history entry; selecting a box replaces it."
+  description: "Deep links into a layer, element, changeset or C4 diagram: the router two-way syncs ?layer= / ?node= / ?edge= / ?changeset= (and ?vp= for the graph viewport), and ?level= / ?scope= in the Architecture view, with the UI store, so a shared link, reload or back/forward restores the selection. A drill-down in the Architecture view pushes a history entry; selecting a box replaces it. A viewport report (a dwell or fit) from a canvas the browser has just left is dropped, not written: while Back or Forward is in flight (the browser's URL params differ from the search the page last rendered, or the store moved under the render) it would replace the entry Back reached with the view being left (#749). The decision is the pure isBrowserAheadOfRender / isStaleViewportWrite in routes/historyPolicy.ts."
   attributes:
     from: model-graph-view
     to: model-graph-view
@@ -36,6 +36,8 @@ navigation.navigationtransition.layer-deep-link-transition:
     locations:
       - file: src/apps/embedded/router.tsx
         symbol: AppShellRoute
+      - file: src/apps/embedded/routes/historyPolicy.ts
+        symbol: isStaleViewportWrite
   metadata:
     created_at: 2026-03-20T13:26:31.679Z
     updated_at: 2026-03-20T13:26:31.679Z

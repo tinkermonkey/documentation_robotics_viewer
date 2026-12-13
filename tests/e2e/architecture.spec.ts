@@ -312,6 +312,42 @@ test.describe('Architecture view — C4 diagrams', () => {
       await expect(page.getByTestId('c4-changeset-bar')).toHaveCount(0);
     });
 
+    test('a viewport report landing while Back is in flight leaves the comparison Back reached (#749)', async ({ page }) => {
+      // A diagram's mount fit or settled zoom is reported a moment after Back has moved the browser to the
+      // entry before the router has read it, and used to REPLACE that entry with the plan-only URL: the Back
+      // undone. The page's popstate listeners are held back 2.5 s here, as a busy main thread would, so the
+      // settled zoom below (1.5 s after the wheel) lands inside the window every time instead of one run in two.
+      await page.addInitScript(() => {
+        const add = window.addEventListener.bind(window);
+        window.addEventListener = ((type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions) => {
+          if (type !== 'popstate') return add(type, listener, options);
+          const run = (e: Event) => (typeof listener === 'function' ? listener.call(window, e) : listener.handleEvent(e));
+          return add(type, (e: Event) => void setTimeout(() => run(e), 2_500), options);
+        }) as typeof window.addEventListener;
+      });
+      await gotoView(page, URL);
+      await compared(page);
+      await diagramAt(page, 'component');
+      await page.getByTestId('c4-compare-plan-only').click();
+      await expect.poll(() => hashSearchParams(page.url()).get('built')).toBeNull();
+      await expect(page.getByTestId('c4-changeset-bar')).toBeVisible();
+      await diagramAt(page, 'component');
+      await expect(page.getByTestId('c4-card').first()).toBeVisible();
+
+      const canvas = page.locator('.graph-canvas').first();
+      const box = (await canvas.boundingBox())!;
+      await page.mouse.move(box.x + box.width / 3, box.y + box.height / 2);
+      await page.mouse.wheel(0, -240);
+      await page.goBack(); // the browser's URL is the comparison now; the router reads it in 2.5 s
+
+      // The zoom settles (1.5 s) inside that window: it must not be written over the comparison's entry.
+      await page.waitForTimeout(2_000);
+      expect(hashSearchParams(await page.evaluate(() => location.hash)).get('built')).toBe(SLICE2_BUILT);
+      await expect(page.getByTestId('c4-compare-bar')).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByTestId('c4-changeset-bar')).toHaveCount(0);
+      expect(hashSearchParams(page.url()).get('built')).toBe(SLICE2_BUILT);
+    });
+
     for (const tone of ['light', 'dark'] as const) {
       test(`the compared Component diagram passes axe (WCAG 2.1 AA) on the ${tone} canvas`, async ({ page }) => {
         await gotoView(page, URL);

@@ -1,0 +1,14 @@
+id: changeset-1797178526013-i1g2iijs7
+name: extract-4638497..f333352
+description: "As-built record of the steady-e2e-back-forward-in-flight plan (#738, #749): the Back/Forward in-flight guard in router.tsx and historyPolicy.ts, the new regression tests, the e2e-server CLI check and failOnFlakyTests."
+created: 2026-12-13T16:15:26.025Z
+modified: 2026-12-13T16:16:07.685Z
+status: recorded
+baseSnapshot: v2:sha256:6ce1ccc96517f1f719633b31533bf9e5224ec0496d47cd98dc47c5457f6d1e5e
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797174931500-tc9cwrcfw
+scope:
+  since: origin/main
+  codeCommit: f33335235e6184ba666f7ffa6d4d86e9c975e5bc

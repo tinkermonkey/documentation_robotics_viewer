@@ -1,0 +1,15 @@
+id: changeset-1797179039713-127cyk0il
+name: close-model-gaps-reviewing-pr-756
+description: |-
+  Close model gaps found reviewing PR #756 (steady E2E): the history-policy service names its two new pure helpers and their unit tests, the Back-in-flight E2E sketch loses a duplicate source location and links to the service, and the dr-serve E2E node says it refuses a dr CLI older than 0.18.0.
+
+  **In scope:** `application.applicationservice.history-policy`, `testing.testcasesketch.architecture-view-c4-diagrams-plan-vs-as-built-changeset-built-a-viewport-report-landing-while-back-06d77a37`, `technology.node.dr-serve-e2e`, ten unit-test sketches for `tests/unit/historyPolicy.spec.ts`.
+
+  **Done when:** the model validates and the brief shows no unwired links for these.
+created: 2026-12-13T16:23:59.753Z
+modified: 2026-12-13T16:26:37.869Z
+status: committed
+baseSnapshot: v2:sha256:3949821e162b65e0c0a38e1223c95e59620e3b806579cc5b31e8066f07604782
+origin:
+  kind: plan
+purpose: plan

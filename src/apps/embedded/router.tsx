@@ -30,7 +30,7 @@ import {
   sameViewport,
   viewportParamFits,
 } from './ui/graphViewport';
-import { decideHistoryStep, type LastPush } from './routes/historyPolicy';
+import { decideHistoryStep, isBrowserAheadOfRender, isStaleViewportWrite, type LastPush } from './routes/historyPolicy';
 import { formatOpenParam, parseOpenParam, parseSeqParam, sameList } from './routes/shellParams';
 import { useAuthStore } from './stores/authStore';
 import { useConnectionStore } from './stores/connectionStore';
@@ -624,6 +624,7 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
     prevModeRef.current = mode;
     prevLayerRef.current = layerId;
     prevNavSeqRef.current = navSeq;
+    const prevVp = prevVpRef.current;
     prevVpRef.current = vp;
     prevTabRef.current = changesetTab;
     prevTraceRef.current = traceId;
@@ -638,6 +639,40 @@ function AppShellRoute({ checkout }: { checkout: CheckoutRef }) {
     const browserPath = window.location.hash.split('?')[0].split('/');
     const leavingSection = !!section && !browserPath.includes(section);
     if (leavingSection && !viewChanged && !selectionChanged && !modeChanged && !navigated && !tabChanged && !stateChanged) return;
+
+    // The same for a Back / Forward within one section (#749): a diagram's mount fit or dwell lands after the
+    // browser moved to the entry Back reached but before the router, or React, has read it (the rendered
+    // location and the `search` above are still the old entry's), and the write below would REPLACE that entry
+    // with the one being left: the Back undone. Such a viewport report belongs to a canvas that is going away:
+    // drop it; the restore that follows puts the entry's own viewport back.
+    if (
+      isStaleViewportWrite({
+        viewportOnly:
+          vpChanged &&
+          !viewChanged &&
+          !selectionChanged &&
+          !modeChanged &&
+          !navigated &&
+          !tabChanged &&
+          !traceChanged &&
+          !stateChanged &&
+          (!move || move.kind === 'dwell' || move.kind === 'fit'),
+        urlAhead: isBrowserAheadOfRender(window.location.hash, search, COMPARED_KEYS, { section, view: viewParam }),
+        storeAhead:
+          key !==
+          selectionKey(
+            live.layerId,
+            live.selectedId,
+            live.selectedEdgeId,
+            live.changesetId,
+            c4Key(live.c4Level, live.c4Scope, live.c4SelectedId, live.c4ChangesetId, live.c4BuiltId),
+          ),
+      })
+    ) {
+      // Not written, so not seen: a later run (the restore that follows, or the next report) writes it if it stands.
+      prevVpRef.current = prevVp;
+      return;
+    }
 
     // The store already matches the URL — this change came FROM the URL
     // (back/forward, a deep link). Navigating here would push a duplicate

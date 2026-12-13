@@ -5818,6 +5818,66 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-b53791c6
+  target: application.applicationservice.history-policy
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-ignores-dad1d90a
+  target: application.applicationservice.history-policy
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-is-7a750657
+  target: application.applicationservice.history-policy
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-is-true-5fb92124
+  target: application.applicationservice.history-policy
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-is-true-8bfe6b4c
+  target: application.applicationservice.history-policy
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-is-true-abc6d1f9
+  target: application.applicationservice.history-policy
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-browser-ahead-of-render-reads-a-44638f35
+  target: application.applicationservice.history-policy
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-stale-viewport-write-drops-a-91be1344
+  target: application.applicationservice.history-policy
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-stale-viewport-write-never-5d6ff734
+  target: application.applicationservice.history-policy
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.a-viewport-report-landing-while-back-or-forward-is-in-flight-749-is-stale-viewport-write-writes-a-79379aff
+  target: application.applicationservice.history-policy
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.accessibility-axe-wcag-2-1-aa-page-view-mode-view-name-view-page-mode-tone-canvas-zero-serious-80c4c060
   target: ux.librarycomponent.app-shell
   predicate: tests
@@ -6027,6 +6087,18 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.architecture-view-c4-diagrams-plan-vs-as-built-changeset-built-a-viewport-report-landing-while-back-06d77a37
+  target: application.applicationservice.history-policy
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.architecture-view-c4-diagrams-plan-vs-as-built-changeset-built-a-viewport-report-landing-while-back-06d77a37
+  target: navigation.navigationtransition.layer-deep-link-transition
+  predicate: tests
+  layer: testing
+  targetLayer: navigation
   category: structural
 - source: testing.testcasesketch.architecture-view-c4-diagrams-plan-vs-as-built-changeset-built-draws-the-plan-with-each-box-marked-2b95f6b0
   target: application.applicationservice.c4-plan-comparison
