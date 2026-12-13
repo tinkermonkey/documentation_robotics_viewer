@@ -1,0 +1,545 @@
+{
+ "nodes": [
+  {
+   "id": "5124a95d-6e9e-4d62-a725-f306ac7498f0",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Token Extraction Step",
+   "description": "First step of the auth flow: before the router starts (and on popstate / hashchange, for a link opened in a tab that already shows the viewer), main.tsx takes the magic link's token from the fragment (the dr CLI's /#/p/<project>/c/<checkout>/...?token=) or the query string, stores it for API and websocket calls and removes it from the address bar.",
+   "attributes": {
+    "sequence": 1,
+    "route": "index-route"
+   }
+  },
+  {
+   "id": "9bfba63a-1d09-40db-ba13-ac469fded305",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Post-Auth Model Entry Step",
+   "description": "Last step of the link flow: the checkout shell renders the section the link names (the Model view's graph for a plain checkout link, the Changesets view for changesets/<id>, the Model view on the element for elements/<id>); the checkout's model and the spec are read for the view.",
+   "attributes": {
+    "sequence": 4,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "cf2e9893-0b7c-41ea-bfe5-1eb5e626a1a0",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Checkout Link Step",
+   "description": "Second step: a checkout link /#/p/<project>/c/<checkout> (the dr CLI's own, with or without a trailing slash) is replaced with the checkout's Model view; the route's params set the current checkout (checkoutStore) that every API call, query key, WebSocket subscription and DrBot send is scoped to.",
+   "attributes": {
+    "sequence": 2,
+    "route": "checkout-index-route"
+   }
+  },
+  {
+   "id": "2cf9abe8-0628-4e29-a4ce-a3c64c408393",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "CLI Link Step",
+   "description": "Third step: the CLI's link forms on the shell route are read (routes/checkoutLinks.ts): changesets/<id> opens the Changesets view on that changeset, with ?element=<id> its change to that element selected; elements/<id> waits for the model, resolves the dotted id or UUID and opens the Model view on that element, or says the id is missing. The history entry is replaced, so Back never returns to the raw link.",
+   "attributes": {
+    "sequence": 3,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "89189007-6d4d-4bc5-9b71-0fa6ddbc5e6c",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Picker Entry Step",
+   "description": "First step: the index route (or an old unscoped link, which redirects to it) renders the Checkout Picker View, listing the projects and checkouts the central process serves (GET /api/projects). The old link's section, view and search are held to carry over.",
+   "attributes": {
+    "sequence": 1,
+    "route": "index-route"
+   }
+  },
+  {
+   "id": "83178473-8a56-4723-9697-aae3db38e563",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Checkout Choice Step",
+   "description": "Second step: choosing a checkout opens its shell at /p/<project>/c/<checkout>/<section>/<view>, with the carried section, view and search (the Model view when none), and sets the checkout every later call is scoped to. Choosing is skipped when the farm has one checkout.",
+   "attributes": {
+    "sequence": 2,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "8b501e7f-9d05-4b32-aefa-4a23094bc111",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Checkout Switch Step",
+   "description": "Third step, from inside the shell: the topbar's checkout switcher lists the project's checkouts (GET /api/projects/{project}/checkouts) and sets the hash to the one chosen, on the same section; a removed checkout or a stopping process shows the checkout-unavailable page with a way back to the picker.",
+   "attributes": {
+    "sequence": 3,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "a60d728e-f76a-4755-8b12-bfbdec25cb59",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Model Entry Step",
+   "description": "First step: the checkout shell opens the Model view (model/graph), the whole model as a graph, with the model and the spec read for the checkout.",
+   "attributes": {
+    "sequence": 1,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "54b118b6-bc49-490e-87cc-264650d37159",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Element Selection Step",
+   "description": "Second step: an element is chosen in the nav tree (layer, node type, element) or found with the topbar's type-ahead search over elements and node types; the choice writes ?layer and ?node and centres the graph on it.",
+   "attributes": {
+    "sequence": 2,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "a4e3bd29-a331-4761-b5b7-6d6cdc0d9c7e",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Inspector Reading Step",
+   "description": "Third step: the Inspector opens beside the graph on the chosen element: its attributes and source reference, its relationships in, out and across layers, the layers its links reach (the followed-across-layers reach), and its annotations.",
+   "attributes": {
+    "sequence": 3,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "8dc4adb8-e4e6-424c-a443-10ef77097091",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Element Page Step",
+   "description": "Fourth step: the element's page (model/page) in place of the graph, with its neighbourhood; a neighbour clicked pushes a history entry, so Back steps back through the pages read.",
+   "attributes": {
+    "sequence": 4,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "7101fe52-d0f6-4e53-82bd-c5e52c2c9ed9",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Schema Lookup Step",
+   "description": "Fifth step: the Schema section (spec/graph) shows the same node type in the spec: its attributes and the relationships the spec allows; the selection is kept in the same ?layer and ?node params.",
+   "attributes": {
+    "sequence": 5,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "aa54aa54-4fb8-463b-82ee-f7d31924177a",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Changeset Inbox Step",
+   "description": "First step: the Changesets view (changesets/list) lists the open and closed changesets by purpose, with their origin, drift and the reviewer's local progress; one is opened (changesets/<id>, the same page a dr CLI link opens).",
+   "attributes": {
+    "sequence": 1,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "97f44a0f-e810-4f11-be79-190ec34e970b",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Change Review Step",
+   "description": "Second step: each change is read on its own (before and after, its links, who made it) and kept, dropped or asked about; decisions are stored by the server (PUT /api/changesets/{id}/review) or, without it, in the browser (localStorage).",
+   "attributes": {
+    "sequence": 2,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "640d8740-2ce5-458a-95d3-bd6c04403d11",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Impact Check Step",
+   "description": "Third step: the Impact tab (?tab=impact) draws the existing elements the changes reach, in lanes by layer, with the focused element (?focus) and the opened type groups (?open) in the URL.",
+   "attributes": {
+    "sequence": 3,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "3ee60cf9-9d6b-4923-8fce-be24c02aefdc",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Changeset Apply Step",
+   "description": "Fourth step: the Apply review lists what lands and what is left out, with drift against the model and overlaps; confirming commits the kept changes (POST /api/changesets/{id}/commit) and shows the commit's progress.",
+   "attributes": {
+    "sequence": 4,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "182ae219-812b-479d-afff-dfd38ec4e1cd",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Architecture Entry Step",
+   "description": "First step: the Architecture section (architecture/diagram) opens at the System Context level, the model read through the dr CLI's c4 mapping; a dr architecture link (?level, ?scope, ?node by model element id) is resolved to the box it names.",
+   "attributes": {
+    "sequence": 1,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "e3d90c8d-365e-4b7c-8457-4bc86dc7e9f2",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Level Drill-Down Step",
+   "description": "Second step: the level control and the breadcrumb move from Context to Container to Component, scoped to a container; a drill-down pushes a history entry, selecting a box replaces it.",
+   "attributes": {
+    "sequence": 2,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "94804047-291c-481e-91d7-2dd09450d3d2",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Deployment Reading Step",
+   "description": "Third step: the Deployment level draws one environment at a time (chosen with the selector; ?scope=environment:<name>), its nodes nested, with the container instances each node serves and a footnote for containers no node serves.",
+   "attributes": {
+    "sequence": 3,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "475255f7-2253-4e8e-adeb-141514f75e06",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Changeset Overlay Step",
+   "description": "Fourth step: a changeset is laid over the diagrams (the picker, or Open in Architecture on a changeset), marking what it adds, changes and removes; with an as-built changeset it compares plan and as-built (?changeset, ?built).",
+   "attributes": {
+    "sequence": 4,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "8b039dd2-6a25-4359-854f-ddfd746eab31",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "Diagram Export Step",
+   "description": "Fifth step: the Export menu saves the drawn view as SVG, PNG, Structurizr DSL or C4-PlantUML.",
+   "attributes": {
+    "sequence": 5,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "bda1666b-c6a6-411a-a2c2-c2f2a9104286",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "DrBot Open Step",
+   "description": "First step: the topbar's DrBot launcher opens the floating panel, anchored to the current view's area and placed clear of the Inspector (docked as a column on request); the composer takes focus, and Escape closes it and returns focus to the launcher.",
+   "attributes": {
+    "sequence": 1,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "3d658994-ae3c-4e88-8426-ba8020d389fa",
+   "spec_node_id": "navigation.flowstep",
+   "type": "flowstep",
+   "layer_id": "navigation",
+   "name": "DrBot Question Step",
+   "description": "Second step: submitting the composer (or a suggestion) sends the question over the WebSocket, scoped to the current checkout, with the context of what the user is looking at; the answer streams into the thread, with its tool calls, and a second question waits its turn.",
+   "attributes": {
+    "sequence": 2,
+    "route": "checkout-shell-route"
+   }
+  },
+  {
+   "id": "6194b2d5-7baf-49ca-b7c3-8e96b5405e06",
+   "spec_node_id": "navigation.navigationtransition",
+   "type": "navigationtransition",
+   "layer_id": "navigation",
+   "name": "Tab Navigation Transition",
+   "description": "Switching between the Architecture, Model, Schema and Changesets sections in the sidebar nav tree (an accordion: opening a section collapses the others). The section is the route's :section segment.",
+   "attributes": {
+    "from": "any-route",
+    "to": "section-root",
+    "trigger": "user-click"
+   }
+  },
+  {
+   "id": "ff98ecbb-8bc5-4687-bcea-8d208c56496c",
+   "spec_node_id": "navigation.navigationtransition",
+   "type": "navigationtransition",
+   "layer_id": "navigation",
+   "name": "Layer Deep-Link Transition",
+   "description": "Deep links into a layer, element, changeset or C4 diagram: the router two-way syncs ?layer= / ?node= / ?edge= / ?changeset= (and ?vp= for the graph viewport), and ?level= / ?scope= in the Architecture view, with the UI store, so a shared link, reload or back/forward restores the selection. A drill-down in the Architecture view pushes a history entry; selecting a box replaces it.",
+   "attributes": {
+    "from": "model-graph-view",
+    "to": "model-graph-view",
+    "trigger": "programmatic"
+   }
+  },
+  {
+   "id": "dbaccd23-631b-4928-bdfa-e1b3dc437f33",
+   "spec_node_id": "navigation.navigationtransition",
+   "type": "navigationtransition",
+   "layer_id": "navigation",
+   "name": "CLI Deep-Link Transition",
+   "description": "Reads a dr CLI viewer link: changesets/<id> opens the Changesets view on that changeset (and with ?element=<id> selects its change to that element); elements/<id> waits for the model, resolves the dotted id (or UUID) and opens the Model view on that element's layer with it selected; an id the model lacks shows the layer with a notice. Replaces the history entry, so Back never returns to the raw link.",
+   "attributes": {
+    "from": "/p/:project/c/:checkout/changesets/:id | /p/:project/c/:checkout/elements/:id",
+    "to": "/p/:project/c/:checkout/:section/:view",
+    "trigger": "redirect"
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "rel:navigation.flowstep.architecture-entry-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.architecture-entry-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.architecture-entry-step:navigation.navigationtransition.tab-navigation-transition:triggers",
+   "source": "navigation.flowstep.architecture-entry-step",
+   "target": "navigation.navigationtransition.tab-navigation-transition",
+   "type": "triggers",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.change-review-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.change-review-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.changeset-apply-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.changeset-apply-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.changeset-inbox-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.changeset-inbox-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.changeset-inbox-step:navigation.navigationtransition.tab-navigation-transition:triggers",
+   "source": "navigation.flowstep.changeset-inbox-step",
+   "target": "navigation.navigationtransition.tab-navigation-transition",
+   "type": "triggers",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.changeset-overlay-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.changeset-overlay-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.checkout-choice-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.checkout-choice-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.checkout-link-step:navigation.route.checkout-index-route:navigates-to",
+   "source": "navigation.flowstep.checkout-link-step",
+   "target": "navigation.route.checkout-index-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.checkout-switch-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.checkout-switch-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.cli-link-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.cli-link-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.cli-link-step:navigation.navigationtransition.cli-deep-link-transition:triggers",
+   "source": "navigation.flowstep.cli-link-step",
+   "target": "navigation.navigationtransition.cli-deep-link-transition",
+   "type": "triggers",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.deployment-reading-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.deployment-reading-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.diagram-export-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.diagram-export-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.element-page-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.element-page-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.element-page-step:navigation.navigationtransition.layer-deep-link-transition:triggers",
+   "source": "navigation.flowstep.element-page-step",
+   "target": "navigation.navigationtransition.layer-deep-link-transition",
+   "type": "triggers",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.element-selection-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.element-selection-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.element-selection-step:navigation.navigationtransition.layer-deep-link-transition:triggers",
+   "source": "navigation.flowstep.element-selection-step",
+   "target": "navigation.navigationtransition.layer-deep-link-transition",
+   "type": "triggers",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.impact-check-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.impact-check-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.inspector-reading-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.inspector-reading-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.level-drill-down-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.level-drill-down-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.level-drill-down-step:navigation.navigationtransition.layer-deep-link-transition:triggers",
+   "source": "navigation.flowstep.level-drill-down-step",
+   "target": "navigation.navigationtransition.layer-deep-link-transition",
+   "type": "triggers",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.model-entry-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.model-entry-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.model-entry-step:navigation.navigationtransition.tab-navigation-transition:triggers",
+   "source": "navigation.flowstep.model-entry-step",
+   "target": "navigation.navigationtransition.tab-navigation-transition",
+   "type": "triggers",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.picker-entry-step:navigation.route.index-route:navigates-to",
+   "source": "navigation.flowstep.picker-entry-step",
+   "target": "navigation.route.index-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.post-auth-model-entry-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.post-auth-model-entry-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.schema-lookup-step:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.flowstep.schema-lookup-step",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.schema-lookup-step:navigation.navigationtransition.tab-navigation-transition:triggers",
+   "source": "navigation.flowstep.schema-lookup-step",
+   "target": "navigation.navigationtransition.tab-navigation-transition",
+   "type": "triggers",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.flowstep.token-extraction-step:navigation.navigationtransition.cli-deep-link-transition:triggers",
+   "source": "navigation.flowstep.token-extraction-step",
+   "target": "navigation.navigationtransition.cli-deep-link-transition",
+   "type": "triggers",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.navigationtransition.cli-deep-link-transition:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.navigationtransition.cli-deep-link-transition",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.navigationtransition.layer-deep-link-transition:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.navigationtransition.layer-deep-link-transition",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  },
+  {
+   "id": "rel:navigation.navigationtransition.tab-navigation-transition:navigation.route.checkout-shell-route:navigates-to",
+   "source": "navigation.navigationtransition.tab-navigation-transition",
+   "target": "navigation.route.checkout-shell-route",
+   "type": "navigates-to",
+   "layer_id": "navigation"
+  }
+ ]
+}

@@ -16,6 +16,7 @@ import './ui/changeset-review.css';
 import './ui/topbar-search.css';
 import './ui/c4-diagram.css';
 import './ui/coverage.css';
+import './ui/navmap.css';
 
 // Take a magic link's token BEFORE the router initializes. The dr CLI's
 // central process puts it in the fragment (/#/p/<project>/c/<checkout>/...?token=xyz);

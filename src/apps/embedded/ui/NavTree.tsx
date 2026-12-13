@@ -87,6 +87,7 @@ const C4_CONTEXT_ROW = 'c4:context';
 const C4_CONTAINERS_ROW = 'c4:containers';
 const C4_DEPLOYMENT_ROW = 'c4:deployment';
 const C4_COVERAGE_ROW = 'c4:coverage';
+const C4_NAVIGATION_ROW = 'c4:navigation';
 
 /** A status row (Loading…, a failed read) for a read that has not answered; null once it has. */
 function loadStatusItem(id: string, state: LoadState, error: string, testId: string): SidebarItem | null {
@@ -287,11 +288,17 @@ export function NavTree() {
         label: 'Coverage',
         attributes: { 'data-testid': 'nav-c4-coverage' },
       },
+      {
+        id: C4_NAVIGATION_ROW,
+        label: 'Navigation',
+        attributes: { 'data-testid': 'nav-c4-navigation' },
+      },
     ];
     select.set(C4_CONTEXT_ROW, () => showC4('context'));
     select.set(C4_CONTAINERS_ROW, () => showC4('container'));
     select.set(C4_DEPLOYMENT_ROW, () => showC4('deployment'));
     select.set(C4_COVERAGE_ROW, () => showC4('coverage'));
+    select.set(C4_NAVIGATION_ROW, () => showC4('navigation'));
     const architectureStatus = loadStatusItem(
       'status:architecture',
       architectureState,
@@ -400,7 +407,7 @@ export function NavTree() {
 
     // Sections are plain parents: a click opens one (and switches to its view), as `toggleSection` does.
     const counts: Record<SectionId, number | undefined> = {
-      architecture: architectureState === 'ready' ? 2 + c4Rows.length : undefined, // Context, Containers, one per element with parts (Deployment and Coverage are not counted)
+      architecture: architectureState === 'ready' ? 2 + c4Rows.length : undefined, // Context, Containers, one per element with parts (Deployment, Coverage and Navigation are not counted)
       model: specState === 'ready' ? Object.keys(spec.byLayer).length || LAYER_ORDER.length : undefined,
       spec: specState === 'ready' ? Object.keys(spec.byLayer).length || LAYER_ORDER.length : undefined,
       changesets: changesetsState === 'ready' ? changesetList.length : undefined,
@@ -505,6 +512,7 @@ export function NavTree() {
       else if (c4Level === 'container') candidates.push(C4_CONTAINERS_ROW);
       else if (c4Level === 'deployment') candidates.push(C4_DEPLOYMENT_ROW);
       else if (c4Level === 'coverage') candidates.push(C4_COVERAGE_ROW);
+      else if (c4Level === 'navigation') candidates.push(C4_NAVIGATION_ROW);
       else if (drawn) candidates.push(c4RowId(drawn));
     }
     candidates.push(sectionRowId(view));

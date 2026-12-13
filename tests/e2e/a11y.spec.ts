@@ -55,6 +55,8 @@ const CONTRAST_BASELINE: Record<string, number> = {
   'Changesets/dark': 0,
   'Architecture/light': 0,
   'Architecture/dark': 0,
+  'Navigation/light': 0,
+  'Navigation/dark': 0,
 };
 
 /** Run axe with the WCAG AA ruleset over the full page. */
@@ -85,6 +87,8 @@ const VIEWS: Array<{ name: string; route: string }> = [
   { name: 'Changesets', route: ROUTES.changesets },
   // The Container diagram: boundary, cards of every kind in and out of scope, arrows.
   { name: 'Architecture', route: `${ROUTES.architecture}?level=container` },
+  // The Navigation map: page cards, sub-view pills, the "Not in tree" block.
+  { name: 'Navigation', route: `${ROUTES.architecture}?level=navigation` },
 ];
 
 const TONES: Array<'light' | 'dark'> = ['light', 'dark'];
