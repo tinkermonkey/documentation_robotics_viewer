@@ -28,6 +28,15 @@ describe('architecture level', () => {
     expect(key('navigation.navigationflow.a')).not.toBe(key('navigation.navigationflow.b'));
   });
 
+  it('leaves a changeset laid over the C4 diagrams out of the key of a level that draws none', () => {
+    for (const c4Level of ['deployment', 'dynamic', 'coverage', 'navigation'] as const) {
+      const key = (c4ChangesetId: string | null, c4BuiltId: string | null) => c4CanvasKey({ c4Level, c4Scope: null, c4ChangesetId, c4BuiltId });
+      expect(key('cs-1', 'cs-2')).toBe(key(null, null));
+    }
+    const container = (c4ChangesetId: string | null) => c4CanvasKey({ c4Level: 'container', c4Scope: null, c4ChangesetId, c4BuiltId: null });
+    expect(container('cs-1')).not.toBe(container(null));
+  });
+
   it('keys each environment diagram apart, so a viewport never crosses environments', () => {
     const key = (scope: string) => c4CanvasKey({ c4Level: 'deployment', c4Scope: scope, c4ChangesetId: null, c4BuiltId: null });
     expect(key('environment:production')).not.toBe(key('environment:staging'));

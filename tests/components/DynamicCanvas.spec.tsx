@@ -26,8 +26,9 @@ function serve(answer: () => Response | Promise<Response> = () => HttpResponse.j
 }
 
 async function renderDynamic(scope: string | null = null) {
-  renderWithProviders(<ArchitectureCanvas />);
+  const { client } = renderWithProviders(<ArchitectureCanvas />);
   act(() => useUiStore.getState().showC4('dynamic', scope));
+  return client;
 }
 
 describe('DynamicCanvas', () => {
@@ -109,12 +110,43 @@ describe('DynamicCanvas', () => {
     expect(useUiStore.getState().c4SelectedId).toBe('step:2');
   });
 
-  it('opens the scenario that holds an element a link names, with the box selected (?node= by model element id)', async () => {
+  it('selects the box a link names by a model element’s UUID or dotted id (?node=), and lets go of one it does not draw', async () => {
     serve();
     await renderDynamic(FLOW.explore);
     await screen.findByTestId('dynamic-diagram');
-    act(() => useUiStore.getState().restoreC4('dynamic', FLOW.explore, VIEWER, null, null));
+    // The container's UUID, as `viewer_link` and the Model view give it.
+    act(() => useUiStore.getState().restoreC4('dynamic', FLOW.explore, 'e346087f-72f5-4d98-993f-a830357b81e2', null, null));
+    await waitFor(() => expect(useUiStore.getState().c4SelectedId).toBe(VIEWER));
     expect(await screen.findByTestId('dynamic-details')).toHaveTextContent('Embedded Architecture Viewer');
+    act(() => useUiStore.getState().selectC4(null));
+    // A model element the diagram does not draw is dropped, not shown as a stale selection.
+    act(() => useUiStore.getState().restoreC4('dynamic', FLOW.explore, 'navigation.navigationflow.explore-the-model-flow', null, null));
+    await waitFor(() => expect(useUiStore.getState().c4SelectedId).toBeNull());
+    expect(screen.queryByTestId('dynamic-details')).not.toBeInTheDocument();
+  });
+
+  it('selects the arrow a link names by its flow step (dotted id or UUID), the most natural way into this view', async () => {
+    serve();
+    await renderDynamic(FLOW.explore);
+    await screen.findByTestId('dynamic-diagram');
+    act(() => useUiStore.getState().restoreC4('dynamic', FLOW.explore, 'navigation.flowstep.element-selection-step', null, null));
+    await waitFor(() => expect(useUiStore.getState().c4SelectedId).toBe('step:2'));
+    expect(await screen.findByTestId('dynamic-details')).toHaveAttribute('data-kind', 'step');
+    act(() => useUiStore.getState().selectC4(null));
+    act(() => useUiStore.getState().restoreC4('dynamic', FLOW.explore, '54b118b6-bc49-490e-87cc-264650d37159', null, null));
+    await waitFor(() => expect(useUiStore.getState().c4SelectedId).toBe('step:2'));
+  });
+
+  it('keeps the diagram on screen when a refetch fails after the answer was in hand', async () => {
+    let calls = 0;
+    serve(() => (++calls === 1 ? HttpResponse.json(recordedAnswer()) : HttpResponse.json({ error: 'boom' }, { status: 500 })));
+    const client = await renderDynamic(FLOW.explore);
+    await screen.findByTestId('dynamic-diagram');
+    await act(async () => {
+      await client.refetchQueries({ queryKey: ['mapped-graph'] });
+    });
+    expect(screen.getByTestId('dynamic-diagram')).toBeInTheDocument();
+    expect(screen.queryByTestId('dynamic-error')).not.toBeInTheDocument();
   });
 
   it('says so, and offers the other diagrams, when the dr CLI answers 404 with its mappings', async () => {

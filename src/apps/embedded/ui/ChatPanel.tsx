@@ -195,8 +195,13 @@ export function ChatPanel() {
             scopeName: s.c4Scope ?? undefined,
             selected: s.c4SelectedId
               ? step
-                ? { name: `Step ${s.c4SelectedId.slice('step:'.length)}`, kind: 'dynamic step', refs: [] }
-                : { name: s.c4SelectedId, kind: 'dynamic participant', refs: s.c4SelectedId.startsWith('person:') ? [] : [s.c4SelectedId] }
+                ? { name: `Step ${s.c4SelectedId.slice('step:'.length)}`, kind: 'dynamic step', refs: s.c4Scope ? [s.c4Scope] : [] }
+                : {
+                    name: c4Drawn.byId.get(s.c4SelectedId)?.name ?? s.c4SelectedId,
+                    kind: 'dynamic participant',
+                    // The model elements behind the box (a stand-in has none): what DrBot can look up.
+                    refs: c4Drawn.byId.get(s.c4SelectedId)?.sources.map((src) => src.ref) ?? [],
+                  }
               : undefined,
           },
           view: s.view,

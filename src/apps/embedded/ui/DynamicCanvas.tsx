@@ -29,7 +29,8 @@ import { c4CanvasKey } from './graphViewport';
 import { useModel } from '../data/useModel';
 import { useSpec } from '../data/useSpec';
 import { specTypeLabel, withCount } from '../data/typeLabel';
-import { dottedId } from '../data/modelGraph';
+import { buildModelIndex, dottedId } from '../data/modelGraph';
+import { resolveC4Ref } from '../data/c4/c4Link';
 import { useDynamicLayout, useDynamicModel } from '../data/c4/useDynamicModel';
 import { buildDynamicView, stepCountLabel, type DynamicView } from '../data/c4/dynamicViews';
 import { isEmptyDynamic, type DynamicModel, type DynamicStep } from '../data/c4/dynamicModel';
@@ -104,7 +105,7 @@ function DynamicDetails({
           <ul className="c4-details__list">
             {[step.sourceId, step.targetId].map((id, i) => (
               <li key={`${id}:${i}`}>
-                <button type="button" className="drv-linkbtn" onClick={() => onSelect(id)}>
+                <button type="button" className="drv-linkbtn" onClick={() => onSelect(id)} data-testid="dynamic-step-end">
                   {nameOf(id)}
                 </button>
                 <span className="c4-details__muted">{i === 0 ? 'from' : 'to'}</span>
@@ -172,7 +173,7 @@ function DynamicDetails({
               const outgoing = a.sourceId === element.id;
               return (
                 <li key={a.id} data-testid="dynamic-details-step">
-                  <button type="button" className="drv-linkbtn" onClick={() => onSelect(a.id)}>
+                  <button type="button" className="drv-linkbtn" onClick={() => onSelect(a.id)} data-testid="dynamic-details-step-button">
                     {a.sequence}. {a.shortLabel || (outgoing ? 'to' : 'from')}
                   </button>
                   <span className="c4-details__muted">{outgoing ? `to ${nameOf(a.targetId)}` : `from ${nameOf(a.sourceId)}`}</span>
@@ -240,6 +241,9 @@ export function DynamicCanvas() {
   const navigateToElement = useUiStore((s) => s.navigateToElement);
 
   const { model, state } = useDynamicModel();
+  const { derived: raw } = useModel();
+  const rawIndex = useMemo(() => buildModelIndex(raw), [raw]);
+  const uuidOf = useCallback((id: string) => rawIndex.byEndpoint.get(id)?.id, [rawIndex]);
   const view = useMemo(() => buildDynamicView(model, c4Scope), [model, c4Scope]);
   const layout = useDynamicLayout(view);
   // The viewport is in `?vp=`, scoped to this scenario's diagram (#619).
@@ -260,10 +264,14 @@ export function DynamicCanvas() {
   // A link names a box (`?node=`, a model element's id or UUID): select the participant it is. Another is let go.
   useEffect(() => {
     if (state !== 'ready' || !view || !c4SelectedId || selected) return;
-    const id = model.c4.elementOf.get(c4SelectedId) ?? c4SelectedId;
-    if (view.participants.some((p) => p.id === id)) restoreC4('dynamic', view.scenario.id, id, undefined, undefined);
+    // A flow step (its dotted id or UUID) is the arrow it draws; any other model element is the participant it is, or is folded onto.
+    const node = rawIndex.byEndpoint.get(c4SelectedId);
+    const stepRef = node ? dottedId(node) : c4SelectedId;
+    const arrow = view.arrows.find((a) => a.stepId === stepRef);
+    const id = arrow?.id ?? resolveC4Ref(model.c4, c4SelectedId, uuidOf);
+    if (id && (arrow || view.participants.some((p) => p.id === id))) restoreC4('dynamic', view.scenario.id, id, undefined, undefined);
     else clearC4Selection();
-  }, [state, view, model, c4SelectedId, selected, restoreC4, clearC4Selection]);
+  }, [state, view, model, c4SelectedId, selected, rawIndex, uuidOf, restoreC4, clearC4Selection]);
 
   // A scope that names no scenario (a stale link) reads as the first one: say so in the URL.
   useEffect(() => {
@@ -350,8 +358,8 @@ export function DynamicCanvas() {
           )}
           {notices.length > 0 && (
             <ul className="dynamic-notice" data-testid="dynamic-notice" aria-label="What the mapping left open">
-              {notices.map((issue) => (
-                <li key={issue} data-testid="dynamic-issue">
+              {notices.map((issue, i) => (
+                <li key={`${i}:${issue}`} data-testid="dynamic-issue">
                   {issue}
                 </li>
               ))}
@@ -382,7 +390,7 @@ export function DynamicCanvas() {
             </span>
           </Message>
         ) : state === 'error' ? (
-          <Message testId="dynamic-error">The model could not be loaded.</Message>
+          <Message testId="dynamic-error">The Dynamic diagram could not be loaded: the model or the dr CLI’s c4-dynamic reading of it failed to load.</Message>
         ) : state === 'loading' ? (
           <Message>Loading the model…</Message>
         ) : isEmptyDynamic(model) || !view ? (
@@ -420,7 +428,7 @@ export function DynamicCanvas() {
 
       {drawn && view && (
         <details className="dynamic-steps" data-testid="dynamic-steps">
-          <summary>Steps ({view.arrows.length})</summary>
+          <summary data-testid="dynamic-steps-toggle">Steps ({view.arrows.length})</summary>
           <ol>
             {view.arrows.map((a) => (
               <li key={a.id} value={a.sequence}>

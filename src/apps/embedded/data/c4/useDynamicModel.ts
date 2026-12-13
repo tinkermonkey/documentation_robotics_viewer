@@ -36,7 +36,8 @@ export function useDynamicModel(): { model: DynamicModel; state: DynamicState } 
   const { derived, isLoading: modelLoading, isError: modelError } = useModel();
   const { graph, isLoading, error } = useMappedGraph(DYNAMIC_MAPPING_ID);
   const model = useMemo(() => (graph ? dynamicModelFor(graph, derived) : EMPTY_DYNAMIC_MODEL), [graph, derived]);
-  const state: DynamicState = error
+  // Data in hand is ready (#636): a refetch that fails after `model.updated` keeps the diagram on screen.
+  const state: DynamicState = error && !graph
     ? isMappingMissing(error)
       ? 'unavailable'
       : 'error'

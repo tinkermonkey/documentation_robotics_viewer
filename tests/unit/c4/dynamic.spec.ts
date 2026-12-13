@@ -76,6 +76,8 @@ describe('dynamic model', () => {
     );
     expect(shortStepLabel('Third step, from inside the shell: the Inspector opens beside the graph. Then more.')).toBe('The Inspector opens beside the graph');
     expect(shortStepLabel('Opens the checkout')).toBe('Opens the checkout');
+    // Only an ordinal prefix goes: a label that happens to name a step keeps its words.
+    expect(shortStepLabel('Open the step editor: then save')).toBe('Open the step editor');
     const long = shortStepLabel(`Last step: ${'word '.repeat(40)}`);
     expect(long.length).toBeLessThanOrEqual(STEP_LABEL_MAX);
     expect(long.endsWith('…')).toBe(true);
@@ -96,6 +98,15 @@ describe('dynamic model', () => {
     expect(read.scenarios.map((s) => s.id)).toEqual([good.id, 'bad-steps']);
     expect(read.scenarios[1].steps).toHaveLength(1);
     expect(read.unreadable).toEqual({ scenarios: 2, steps: 2 });
+  });
+
+  it('counts a repeated step number as unreadable: two arrows must never be drawn as one', () => {
+    const answer = recordedAnswer();
+    const good = answer.sequences![0];
+    answer.sequences = [{ ...good, steps: [good.steps[0], { ...good.steps[1], sequence: good.steps[0].sequence }, good.steps[2]] }];
+    const read = dynamicFromMapped(answer, recordedModel());
+    expect(read.scenarios[0].steps.map((s) => s.sequence)).toEqual([good.steps[0].sequence, good.steps[2].sequence]);
+    expect(read.unreadable.steps).toBe(1);
   });
 
   it('is empty for an answer with no sequences (a model with no flows), and for the loading placeholder', () => {

@@ -87,7 +87,7 @@ export const STEP_LABEL_MAX = 56;
 export function shortStepLabel(label: string): string {
   let text = label.replace(/\s+/g, ' ').trim();
   // "First step: …", "Third step, from inside the shell: …", "Last step of the link flow: …"
-  text = text.replace(/^[^:.]{0,48}\bstep\b[^:.]{0,48}:\s*/i, '');
+  text = text.replace(/^(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|next|last|final|\d+(?:st|nd|rd|th))\s+step\b[^:.]{0,48}:\s*/i, '');
   const clause = text.search(/[.;:](\s|$)/);
   if (clause > 0) text = text.slice(0, clause);
   if (text.length > STEP_LABEL_MAX) {
@@ -113,6 +113,7 @@ export function dynamicFromMapped(graph: MappedGraph, model: Pick<ModelDerived, 
     }
     seen.add(entry.id);
     const steps: DynamicStep[] = [];
+    const numbered = new Set<number>();
     for (const s of entry.steps) {
       if (
         !isObject(s) ||
@@ -121,11 +122,13 @@ export function dynamicFromMapped(graph: MappedGraph, model: Pick<ModelDerived, 
         typeof s.sourceId !== 'string' ||
         typeof s.targetId !== 'string' ||
         !c4.byId.has(s.sourceId) ||
-        !c4.byId.has(s.targetId)
+        !c4.byId.has(s.targetId) ||
+        numbered.has(s.sequence) // the CLI numbers steps gap-free: a repeat would draw two arrows as one
       ) {
         unreadable.steps += 1;
         continue;
       }
+      numbered.add(s.sequence);
       const label = typeof s.label === 'string' ? s.label : '';
       steps.push({
         id: `step:${s.sequence}`,

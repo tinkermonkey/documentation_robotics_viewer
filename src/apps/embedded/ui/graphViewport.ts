@@ -79,6 +79,8 @@ export function impactLanesKey(canvasKey: string, labels: ImpactLabels): string 
   return `${canvasKey}:${labels}`;
 }
 
+const LEVELS_WITHOUT_OVERLAY: ReadonlySet<ArchitectureLevel> = new Set<ArchitectureLevel>(['deployment', 'dynamic', 'coverage', 'navigation']);
+
 /** Identity of the Architecture view's C4 diagram: level, scope and what is laid over it. */
 export function c4CanvasKey(s: {
   c4Level: ArchitectureLevel;
@@ -86,7 +88,10 @@ export function c4CanvasKey(s: {
   c4ChangesetId: string | null;
   c4BuiltId: string | null;
 }): string {
-  return `c4:${s.c4Level}:${levelHasScope(s.c4Level) ? (s.c4Scope ?? '') : ''}:${s.c4ChangesetId ?? ''}:${s.c4BuiltId ?? ''}`;
+  // A changeset is laid over the C4 diagrams only: Deployment, Dynamic, Coverage and Navigation ignore one carried in the URL,
+  // so it is no part of their identity (a viewport recorded there must match the live key).
+  const overlay = !LEVELS_WITHOUT_OVERLAY.has(s.c4Level);
+  return `c4:${s.c4Level}:${levelHasScope(s.c4Level) ? (s.c4Scope ?? '') : ''}:${overlay ? (s.c4ChangesetId ?? '') : ''}:${overlay ? (s.c4BuiltId ?? '') : ''}`;
 }
 
 export interface LiveCanvasKeyInput extends GraphCanvasKeyInput {
