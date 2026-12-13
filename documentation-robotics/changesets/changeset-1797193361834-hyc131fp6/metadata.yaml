@@ -1,0 +1,16 @@
+id: changeset-1797193361834-hyc131fp6
+name: release-0-26-0-milestones
+description: |-
+  Release 0.26.0: bring the milestones in the DR model in step with House and GitHub.
+
+  **In scope:**
+  - `product.milestone.n-0-25-0-dynamic-diagram`: completed (0.25.0 was tagged and released on 2026-12-13).
+  - `product.milestone.n-0-26-0-dynamic-export-and-steady-e2e`: added, active until its tag is out.
+
+  **Done when:** 0.25.0 is completed and 0.26.0 is in the model as active.
+created: 2026-12-13T20:22:41.855Z
+status: committed
+baseSnapshot: v2:sha256:a40fd5d6bb8e1967c1f655127b7c6c95a12500a17fd070c321e55a63f40ca234
+origin:
+  kind: plan
+purpose: plan

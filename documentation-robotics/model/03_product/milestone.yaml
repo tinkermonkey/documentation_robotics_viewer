@@ -35,8 +35,22 @@ product.milestone.n-0-25-0-dynamic-diagram:
   name: 0.25.0 — Dynamic diagram
   description: "Viewer release 0.25.0: the Architecture view draws the C4 Dynamic diagram from navigation flows (c4-dynamic mapping), once models carry richer flows. Was 0.24.0 until 2026-12-11."
   attributes:
-    status: active
+    status: completed
   metadata:
     created_at: 2026-12-13T12:08:14.182Z
     updated_at: 2026-12-13T12:08:14.182Z
+    version: 1
+product.milestone.n-0-26-0-dynamic-export-and-steady-e2e:
+  id: 8acbf1ff-c6cd-44aa-a451-f81a7c2f558d
+  path: product.milestone.n-0-26-0-dynamic-export-and-steady-e2e
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: 0.26.0 — Dynamic export and steady E2E
+  description: "Viewer release 0.26.0: the Dynamic diagram gets the Export menu the other Architecture levels have (SVG, PNG, Structurizr DSL, C4-PlantUML), and the E2E suite is steadied (Back keeps the entry it reached; the suite fails fast on a dr CLI older than 0.18.0; a test that passes only on retry fails CI)."
+  attributes:
+    status: active
+  metadata:
+    created_at: 2026-12-13T20:22:47.164Z
+    updated_at: 2026-12-13T20:22:47.164Z
     version: 1
