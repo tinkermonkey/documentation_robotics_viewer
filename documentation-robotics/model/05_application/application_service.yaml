@@ -1350,9 +1350,14 @@ application.applicationservice.navigation-map-graph:
   type: applicationservice
   layer_id: application
   name: Navigation Map Graph
-  description: "Reads the model's UX and Navigation layers into the navigation map's graph: a page per UX view bound to a route (maps-to), the page tree from route aggregation, a node per sub-view composed by a page (one instance per parent page, so a shared sub-view appears under each), and a navigation route per navigates-to link between pages or sub-views. Also returns the structural summary (pages, roots, orphan sub-views, routes, shared sub-views) the legend shows so a degenerate model reads as degenerate. Pure; viewer-side."
+  description: "Reads the model's UX and Navigation layers into the navigation map's graph: a page per UX view bound to a route (maps-to), the page tree from route aggregation, a node per sub-view composed by a page (one instance per parent page, so a shared sub-view appears under each; a route to a shared sub-view attaches to the instance in the nearest page), a navigation route per navigates-to link between pages, and the nodes not in the tree. Also returns the structural summary (pages, roots, sub-views, orphans, shared, routes, and why the model reads as degenerate) the legend shows. Pure; viewer-side."
   attributes:
     serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/navMap/navMapGraph.ts
+        symbol: buildNavMapGraph
   metadata:
     created_at: 2026-12-12T13:33:19.061Z
     updated_at: 2026-12-12T13:33:19.061Z

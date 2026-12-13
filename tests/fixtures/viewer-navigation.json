@@ -1,0 +1,787 @@
+{
+  "nodes": [
+    {
+      "id": "f80be9c7-b219-41e8-874e-dafd31c26402",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Changeset Impact Tab",
+      "attributes": {}
+    },
+    {
+      "id": "bc016545-eff2-494c-b257-99682e2af843",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Changeset Review List",
+      "attributes": {}
+    },
+    {
+      "id": "0e6f6f52-4fd2-4b38-b817-a971f6a80329",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Change Inspector Panel",
+      "attributes": {}
+    },
+    {
+      "id": "abdbb642-4f0d-4f9e-a97f-02c6465ec7ab",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Changeset Inbox",
+      "attributes": {}
+    },
+    {
+      "id": "3983a04a-5230-4657-b188-c07d44b297f1",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Tier1 Panel",
+      "attributes": {}
+    },
+    {
+      "id": "95a478b2-a1c5-4c95-abaf-a0d7d44b3954",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Page View",
+      "attributes": {}
+    },
+    {
+      "id": "a813c832-b9af-4524-9fa4-46536b742936",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Lanes by Type",
+      "attributes": {}
+    },
+    {
+      "id": "4cf1a9f7-56a6-4550-bb30-94135890f544",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Hive by Type",
+      "attributes": {}
+    },
+    {
+      "id": "b543a98a-b9ab-4a68-aeef-b34f9d3de76c",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "C4 Diagram",
+      "attributes": {}
+    },
+    {
+      "id": "e2568d76-6a12-4221-92f6-a4d07b77b8df",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "C4 Changeset Bar",
+      "attributes": {}
+    },
+    {
+      "id": "00f8c9e0-225b-45d8-9c4c-e453865db3de",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "C4 Plan Comparison Bar",
+      "attributes": {}
+    },
+    {
+      "id": "cd8b3aeb-0500-4ebf-aacd-a192e98004b2",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "C4 Export Menu",
+      "attributes": {}
+    },
+    {
+      "id": "40c9deb2-f6fc-44cb-9a7a-7a0829d6b9c9",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Checkout Switcher",
+      "attributes": {}
+    },
+    {
+      "id": "1d94497e-d915-4f3b-905e-7593a870b248",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Changeset Inspector",
+      "attributes": {}
+    },
+    {
+      "id": "47e8d28a-7004-48ca-8f57-0cf200f70290",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Annotations Section",
+      "attributes": {}
+    },
+    {
+      "id": "37761c88-0a28-4efd-96cf-bcd1613e8d30",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Edge Inspector",
+      "attributes": {}
+    },
+    {
+      "id": "4465d9a4-0210-4793-b8a2-50a9c237f211",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Relationships With Tooltips",
+      "attributes": {}
+    },
+    {
+      "id": "55720ce5-686e-45c8-aa34-623413777d41",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Changeset Annotations",
+      "attributes": {}
+    },
+    {
+      "id": "c7b2d0a7-2696-4e74-bd4a-f5f626602d33",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Deployment Canvas",
+      "attributes": {}
+    },
+    {
+      "id": "9060e321-6eb4-4e96-8c0c-abfc014fb1c0",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Trace View",
+      "attributes": {}
+    },
+    {
+      "id": "57952b05-ea38-4839-88a2-1dc924b792df",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Coverage Canvas",
+      "attributes": {}
+    },
+    {
+      "id": "b6e51138-49c2-4706-9521-3200a1545265",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Coverage Heat Map",
+      "attributes": {}
+    },
+    {
+      "id": "d4821a4e-bb5c-4e55-8c34-51b9a606cfb7",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Coverage Pair Panel",
+      "attributes": {}
+    },
+    {
+      "id": "05672a29-6258-4009-8f1f-2beb8354f8d5",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Coverage Rules",
+      "attributes": {}
+    },
+    {
+      "id": "f5a16854-37c4-4162-a09a-52e0b0961a21",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Flagged Gaps",
+      "attributes": {}
+    },
+    {
+      "id": "931ea12e-a69f-4ec5-bf50-4546a0c3a52a",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Navigation Map Canvas",
+      "attributes": {}
+    },
+    {
+      "id": "d4d6c6f1-322a-45ad-8056-743d02226f22",
+      "spec_node_id": "ux.subview",
+      "type": "subview",
+      "layer_id": "ux",
+      "name": "Navigation Map Summary",
+      "attributes": {}
+    },
+    {
+      "id": "8d1770a7-b93e-49d0-afc7-ef0ebb5c16f8",
+      "spec_node_id": "ux.view",
+      "type": "view",
+      "layer_id": "ux",
+      "name": "Model View",
+      "attributes": {}
+    },
+    {
+      "id": "779c6767-e690-456f-a9f2-4a1f6e638154",
+      "spec_node_id": "ux.view",
+      "type": "view",
+      "layer_id": "ux",
+      "name": "Schema View",
+      "attributes": {}
+    },
+    {
+      "id": "51fcb9c1-f25b-48ae-a5fc-1fa7708e49fe",
+      "spec_node_id": "ux.view",
+      "type": "view",
+      "layer_id": "ux",
+      "name": "Changesets View",
+      "attributes": {}
+    },
+    {
+      "id": "a7b64ef4-e6e3-482f-980f-2f74d8d40606",
+      "spec_node_id": "ux.view",
+      "type": "view",
+      "layer_id": "ux",
+      "name": "Inspector Drawer",
+      "attributes": {}
+    },
+    {
+      "id": "60ebdaa7-e2d2-456f-981f-e7f6cc2d2b67",
+      "spec_node_id": "ux.view",
+      "type": "view",
+      "layer_id": "ux",
+      "name": "DrBot Chat Drawer",
+      "attributes": {}
+    },
+    {
+      "id": "ae4906cb-fd0c-4849-a373-f8c4fdcf3145",
+      "spec_node_id": "ux.view",
+      "type": "view",
+      "layer_id": "ux",
+      "name": "Topbar Search",
+      "attributes": {}
+    },
+    {
+      "id": "a69be5e5-d12d-4753-b45a-7560b165c116",
+      "spec_node_id": "ux.view",
+      "type": "view",
+      "layer_id": "ux",
+      "name": "Architecture View",
+      "attributes": {}
+    },
+    {
+      "id": "f96a33a2-793b-48f4-a682-9de83f2382d2",
+      "spec_node_id": "ux.view",
+      "type": "view",
+      "layer_id": "ux",
+      "name": "Checkout Picker View",
+      "attributes": {}
+    },
+    {
+      "id": "6fa06008-110f-46c8-bdb1-65334631285a",
+      "spec_node_id": "ux.view",
+      "type": "view",
+      "layer_id": "ux",
+      "name": "Apply Review",
+      "attributes": {}
+    },
+    {
+      "id": "550c391b-f82d-42ce-903c-eb64e7f678a1",
+      "spec_node_id": "ux.view",
+      "type": "view",
+      "layer_id": "ux",
+      "name": "Checkout Shell View",
+      "attributes": {}
+    },
+    {
+      "id": "bd3c9cfa-aae2-4f1d-bffd-3d044955518e",
+      "spec_node_id": "navigation.route",
+      "type": "route",
+      "layer_id": "navigation",
+      "name": "Index Route",
+      "attributes": {}
+    },
+    {
+      "id": "68cfdda4-3413-4827-98c4-b44fec8346d2",
+      "spec_node_id": "navigation.route",
+      "type": "route",
+      "layer_id": "navigation",
+      "name": "App Shell Section/View Route",
+      "attributes": {}
+    },
+    {
+      "id": "f93d2b68-1d01-43d0-9e9f-8263ebc60fcf",
+      "spec_node_id": "navigation.route",
+      "type": "route",
+      "layer_id": "navigation",
+      "name": "Checkout Shell Route",
+      "attributes": {}
+    },
+    {
+      "id": "df660b62-81bc-4d92-a75b-ce680da400e7",
+      "spec_node_id": "navigation.route",
+      "type": "route",
+      "layer_id": "navigation",
+      "name": "Checkout Index Route",
+      "attributes": {}
+    },
+    {
+      "id": "5a72377d-cc01-4795-baeb-c1b2e7608e09",
+      "spec_node_id": "navigation.route",
+      "type": "route",
+      "layer_id": "navigation",
+      "name": "Root Route",
+      "attributes": {}
+    },
+    {
+      "id": "a4c15ab3-1ba6-4ab0-8e6d-0a7d06cdd7a8",
+      "spec_node_id": "navigation.route",
+      "type": "route",
+      "layer_id": "navigation",
+      "name": "Model Section Route",
+      "attributes": {}
+    },
+    {
+      "id": "36bbbda0-67aa-4cab-b330-9d41049f2529",
+      "spec_node_id": "navigation.route",
+      "type": "route",
+      "layer_id": "navigation",
+      "name": "Schema Section Route",
+      "attributes": {}
+    },
+    {
+      "id": "89d92708-13a7-4975-9271-7f93c3a0846c",
+      "spec_node_id": "navigation.route",
+      "type": "route",
+      "layer_id": "navigation",
+      "name": "Changesets Section Route",
+      "attributes": {}
+    },
+    {
+      "id": "60f61ea4-5bd1-4509-b4f8-75d4e745baea",
+      "spec_node_id": "navigation.route",
+      "type": "route",
+      "layer_id": "navigation",
+      "name": "Architecture Section Route",
+      "attributes": {}
+    }
+  ],
+  "links": [
+    {
+      "id": "rel:navigation.route.app-shell-sectionview-route:ux.view.checkout-picker-view:maps-to",
+      "source": "navigation.route.app-shell-sectionview-route",
+      "target": "ux.view.checkout-picker-view",
+      "type": "maps-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.app-shell-sectionview-route:navigation.route.checkout-shell-route:navigates-to",
+      "source": "navigation.route.app-shell-sectionview-route",
+      "target": "navigation.route.checkout-shell-route",
+      "type": "navigates-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.architecture-section-route:ux.view.architecture-view:maps-to",
+      "source": "navigation.route.architecture-section-route",
+      "target": "ux.view.architecture-view",
+      "type": "maps-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.architecture-section-route:navigation.route.changesets-section-route:navigates-to",
+      "source": "navigation.route.architecture-section-route",
+      "target": "navigation.route.changesets-section-route",
+      "type": "navigates-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.architecture-section-route:navigation.route.model-section-route:navigates-to",
+      "source": "navigation.route.architecture-section-route",
+      "target": "navigation.route.model-section-route",
+      "type": "navigates-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.changesets-section-route:ux.view.changesets-view:maps-to",
+      "source": "navigation.route.changesets-section-route",
+      "target": "ux.view.changesets-view",
+      "type": "maps-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.changesets-section-route:navigation.route.architecture-section-route:navigates-to",
+      "source": "navigation.route.changesets-section-route",
+      "target": "navigation.route.architecture-section-route",
+      "type": "navigates-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.changesets-section-route:navigation.route.model-section-route:navigates-to",
+      "source": "navigation.route.changesets-section-route",
+      "target": "navigation.route.model-section-route",
+      "type": "navigates-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.checkout-index-route:navigation.route.checkout-shell-route:navigates-to",
+      "source": "navigation.route.checkout-index-route",
+      "target": "navigation.route.checkout-shell-route",
+      "type": "navigates-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.checkout-index-route:navigation.route.model-section-route:navigates-to",
+      "source": "navigation.route.checkout-index-route",
+      "target": "navigation.route.model-section-route",
+      "type": "navigates-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.checkout-shell-route:navigation.route.architecture-section-route:aggregates",
+      "source": "navigation.route.checkout-shell-route",
+      "target": "navigation.route.architecture-section-route",
+      "type": "aggregates",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.checkout-shell-route:navigation.route.changesets-section-route:aggregates",
+      "source": "navigation.route.checkout-shell-route",
+      "target": "navigation.route.changesets-section-route",
+      "type": "aggregates",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.checkout-shell-route:navigation.route.model-section-route:aggregates",
+      "source": "navigation.route.checkout-shell-route",
+      "target": "navigation.route.model-section-route",
+      "type": "aggregates",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.checkout-shell-route:navigation.route.schema-section-route:aggregates",
+      "source": "navigation.route.checkout-shell-route",
+      "target": "navigation.route.schema-section-route",
+      "type": "aggregates",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.checkout-shell-route:ux.view.checkout-shell-view:maps-to",
+      "source": "navigation.route.checkout-shell-route",
+      "target": "ux.view.checkout-shell-view",
+      "type": "maps-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.checkout-shell-route:navigation.route.index-route:navigates-to",
+      "source": "navigation.route.checkout-shell-route",
+      "target": "navigation.route.index-route",
+      "type": "navigates-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.index-route:ux.view.checkout-picker-view:maps-to",
+      "source": "navigation.route.index-route",
+      "target": "ux.view.checkout-picker-view",
+      "type": "maps-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.index-route:navigation.route.checkout-shell-route:navigates-to",
+      "source": "navigation.route.index-route",
+      "target": "navigation.route.checkout-shell-route",
+      "type": "navigates-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.model-section-route:ux.view.model-view:maps-to",
+      "source": "navigation.route.model-section-route",
+      "target": "ux.view.model-view",
+      "type": "maps-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.model-section-route:navigation.route.schema-section-route:navigates-to",
+      "source": "navigation.route.model-section-route",
+      "target": "navigation.route.schema-section-route",
+      "type": "navigates-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.root-route:navigation.route.app-shell-sectionview-route:aggregates",
+      "source": "navigation.route.root-route",
+      "target": "navigation.route.app-shell-sectionview-route",
+      "type": "aggregates",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.root-route:navigation.route.checkout-index-route:aggregates",
+      "source": "navigation.route.root-route",
+      "target": "navigation.route.checkout-index-route",
+      "type": "aggregates",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.root-route:navigation.route.checkout-shell-route:aggregates",
+      "source": "navigation.route.root-route",
+      "target": "navigation.route.checkout-shell-route",
+      "type": "aggregates",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.root-route:navigation.route.index-route:aggregates",
+      "source": "navigation.route.root-route",
+      "target": "navigation.route.index-route",
+      "type": "aggregates",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:navigation.route.schema-section-route:ux.view.schema-view:maps-to",
+      "source": "navigation.route.schema-section-route",
+      "target": "ux.view.schema-view",
+      "type": "maps-to",
+      "layer_id": "navigation"
+    },
+    {
+      "id": "rel:ux.view.architecture-view:ux.subview.c4-changeset-bar:composes",
+      "source": "ux.view.architecture-view",
+      "target": "ux.subview.c4-changeset-bar",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.architecture-view:ux.subview.c4-diagram:composes",
+      "source": "ux.view.architecture-view",
+      "target": "ux.subview.c4-diagram",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.architecture-view:ux.subview.c4-export-menu:composes",
+      "source": "ux.view.architecture-view",
+      "target": "ux.subview.c4-export-menu",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.architecture-view:ux.subview.c4-plan-comparison-bar:composes",
+      "source": "ux.view.architecture-view",
+      "target": "ux.subview.c4-plan-comparison-bar",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.architecture-view:ux.subview.coverage-canvas:composes",
+      "source": "ux.view.architecture-view",
+      "target": "ux.subview.coverage-canvas",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.architecture-view:ux.subview.coverage-heat-map:composes",
+      "source": "ux.view.architecture-view",
+      "target": "ux.subview.coverage-heat-map",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.architecture-view:ux.subview.coverage-pair-panel:composes",
+      "source": "ux.view.architecture-view",
+      "target": "ux.subview.coverage-pair-panel",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.architecture-view:ux.subview.coverage-rules:composes",
+      "source": "ux.view.architecture-view",
+      "target": "ux.subview.coverage-rules",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.architecture-view:ux.subview.deployment-canvas:composes",
+      "source": "ux.view.architecture-view",
+      "target": "ux.subview.deployment-canvas",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.architecture-view:ux.subview.navigation-map-canvas:composes",
+      "source": "ux.view.architecture-view",
+      "target": "ux.subview.navigation-map-canvas",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.architecture-view:ux.subview.navigation-map-summary:composes",
+      "source": "ux.view.architecture-view",
+      "target": "ux.subview.navigation-map-summary",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.changesets-view:ux.subview.change-inspector-panel:composes",
+      "source": "ux.view.changesets-view",
+      "target": "ux.subview.change-inspector-panel",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.changesets-view:ux.subview.changeset-annotations:composes",
+      "source": "ux.view.changesets-view",
+      "target": "ux.subview.changeset-annotations",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.changesets-view:ux.subview.changeset-impact-tab:composes",
+      "source": "ux.view.changesets-view",
+      "target": "ux.subview.changeset-impact-tab",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.changesets-view:ux.subview.changeset-inbox:composes",
+      "source": "ux.view.changesets-view",
+      "target": "ux.subview.changeset-inbox",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.changesets-view:ux.subview.changeset-inspector:composes",
+      "source": "ux.view.changesets-view",
+      "target": "ux.subview.changeset-inspector",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.changesets-view:ux.subview.changeset-review-list:composes",
+      "source": "ux.view.changesets-view",
+      "target": "ux.subview.changeset-review-list",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.changesets-view:ux.subview.flagged-gaps:composes",
+      "source": "ux.view.changesets-view",
+      "target": "ux.subview.flagged-gaps",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.changesets-view:ux.subview.tier1-panel:composes",
+      "source": "ux.view.changesets-view",
+      "target": "ux.subview.tier1-panel",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.checkout-shell-view:ux.subview.checkout-switcher:composes",
+      "source": "ux.view.checkout-shell-view",
+      "target": "ux.subview.checkout-switcher",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.inspector-drawer:ux.subview.annotations-section:composes",
+      "source": "ux.view.inspector-drawer",
+      "target": "ux.subview.annotations-section",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.inspector-drawer:ux.subview.edge-inspector:composes",
+      "source": "ux.view.inspector-drawer",
+      "target": "ux.subview.edge-inspector",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.inspector-drawer:ux.subview.flagged-gaps:composes",
+      "source": "ux.view.inspector-drawer",
+      "target": "ux.subview.flagged-gaps",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.inspector-drawer:ux.subview.relationships-with-tooltips:composes",
+      "source": "ux.view.inspector-drawer",
+      "target": "ux.subview.relationships-with-tooltips",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.model-view:ux.subview.annotations-section:composes",
+      "source": "ux.view.model-view",
+      "target": "ux.subview.annotations-section",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.model-view:ux.subview.edge-inspector:composes",
+      "source": "ux.view.model-view",
+      "target": "ux.subview.edge-inspector",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.model-view:ux.subview.hive-by-type:composes",
+      "source": "ux.view.model-view",
+      "target": "ux.subview.hive-by-type",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.model-view:ux.subview.lanes-by-type:composes",
+      "source": "ux.view.model-view",
+      "target": "ux.subview.lanes-by-type",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.model-view:ux.subview.page-view:composes",
+      "source": "ux.view.model-view",
+      "target": "ux.subview.page-view",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.model-view:ux.subview.relationships-with-tooltips:composes",
+      "source": "ux.view.model-view",
+      "target": "ux.subview.relationships-with-tooltips",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.model-view:ux.subview.trace-view:composes",
+      "source": "ux.view.model-view",
+      "target": "ux.subview.trace-view",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.schema-view:ux.subview.edge-inspector:composes",
+      "source": "ux.view.schema-view",
+      "target": "ux.subview.edge-inspector",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.schema-view:ux.subview.page-view:composes",
+      "source": "ux.view.schema-view",
+      "target": "ux.subview.page-view",
+      "type": "composes",
+      "layer_id": "ux"
+    },
+    {
+      "id": "rel:ux.view.schema-view:ux.subview.relationships-with-tooltips:composes",
+      "source": "ux.view.schema-view",
+      "target": "ux.subview.relationships-with-tooltips",
+      "type": "composes",
+      "layer_id": "ux"
+    }
+  ]
+}

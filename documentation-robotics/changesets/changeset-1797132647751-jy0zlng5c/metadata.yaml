@@ -1,0 +1,10 @@
+id: changeset-1797132647751-jy0zlng5c
+name: nav-map-graph-descriptions
+description: "Review fix for PR 737: the Nav Map Graph schema and service descriptions say what the code returns (orphan nodes, the degenerate list)."
+created: 2026-12-13T03:30:47.763Z
+modified: 2026-12-13T03:30:59.775Z
+status: committed
+baseSnapshot: v2:sha256:3d41a7675898bcc654a44d5387a82946631e870e2ab9cdc9fb128d314c96d359
+origin:
+  kind: plan
+purpose: plan

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797132503211-m6qlx7t2q",
+  "changesetName": "extract-nav-map-graph",
+  "gitHead": "ae2052db48474aee4750f673f4904b35c19552e4",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-13T03:28:31.933Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationservice.c4-diagram-export::accesses::data-model.objectschema.nav-map-graph",
+    "application.applicationservice.changeset-impact-analysis::accesses::data-model.objectschema.nav-map-graph",
+    "application.applicationservice.use-c4model::accesses::data-model.objectschema.nav-map-graph",
+    "data-model.objectschema.nav-map-graph::references::data-model.objectschema.plan-verification"
+  ],
+  "suggestedDeletes": []
+}

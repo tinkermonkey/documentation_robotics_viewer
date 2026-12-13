@@ -9,6 +9,7 @@ time).
 | `model.json` | `GET /api/model` | `{ nodes (285), links (445) }` |
 | `spec.json` | `GET /api/spec` | `schema-collection` (16 layer schemas) |
 | `c4-mapping.json` | the dr CLI's `c4` mapping (`POST .../mappings/c4`) | recorded answers of the CLI's own engine, keyed by a hash of the model sent (ids made positional); see below |
+| `viewer-navigation.json` | the UX views, sub-views and Navigation routes of this repo's own DR model, with their `maps-to` / `aggregates` / `composes` / `navigates-to` links, in `/api/model` shape (dotted ids as endpoints) | the viewer's own modelled navigation (#731), for the Navigation map's `navMapGraph` tests; regenerate when the model's pages or routes change |
 | `changesets.json` | `GET /api/changesets` | `{ version, changesets: { [id]: … } }` (3 changesets) |
 | `changeset-detail.json` | `GET /api/changesets/<first id>` | `{ id, name, stats, changes: [...] }` |
 

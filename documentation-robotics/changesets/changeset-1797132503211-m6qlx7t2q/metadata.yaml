@@ -1,0 +1,14 @@
+id: changeset-1797132503211-m6qlx7t2q
+name: extract-nav-map-graph
+description: As-built record of the navMapGraph build (#735), verifying nav-map-graph-data.
+created: 2026-12-13T03:28:23.220Z
+modified: 2026-12-13T03:29:15.057Z
+status: recorded
+baseSnapshot: v2:sha256:33c2ffa3ec031d760590692b56e47825cd069040094d7321d4ca1dd7af1f540f
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797132078608-upkzl6imi
+scope:
+  since: origin/main
+  codeCommit: ae2052db48474aee4750f673f4904b35c19552e4

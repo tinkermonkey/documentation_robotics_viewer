@@ -80,6 +80,7 @@ src/
 │   │   ├── relationships.ts   # in/out/cross-layer RelationshipLink derivation
 │   │   ├── reach.ts followDepth.ts   # whole-model Heimdall layered index + inspector "followed across layers" reach
 │   │   ├── coverage.ts useCoverage.ts  # pure: what the spec allows between layers vs what the model links (Coverage level)
+│   │   ├── navMap/navMapGraph.ts  # pure: the model as the Navigation map's graph (#735): pages (views bound to a route), page tree, subview@page instances, navigation routes, orphans, summary
 │   │   ├── trace.ts           # pure: an element's reach as a Trace (lanes per layer, Testing folded past 12), Model › Trace
 │   │   ├── changesetImpact.ts # changeset over the model → multi-origin reach subgraph + per-layer blast radius
 │   │   ├── modelOverlay.ts    # the model with a changeset applied (staged) or reverted (applied); netChanges is shared
