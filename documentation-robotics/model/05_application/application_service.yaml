@@ -1400,3 +1400,41 @@ application.applicationservice.navigation-trigger:
     created_at: 2026-12-13T11:09:24.087Z
     updated_at: 2026-12-13T11:09:24.087Z
     version: 1
+application.applicationservice.navigation-map-search:
+  id: 5b71e704-4c58-4ef2-a774-24ca15456b78
+  path: application.applicationservice.navigation-map-search
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Navigation Map Search
+  description: "navMapSearch: finds the map's nodes by name with the viewer's search tiers (data/search.ts matchName: exact, prefix, word start, substring, fuzzy only when few match better) and says which pages hold a match, so the canvas can expand them and highlight the match."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/navMap/navMapSearch.ts
+        symbol: navMapSearch
+  metadata:
+    created_at: 2026-12-13T11:37:41.686Z
+    updated_at: 2026-12-13T11:37:41.686Z
+    version: 1
+application.applicationservice.navigation-map-keyboard:
+  id: edfeca31-035b-420f-a109-503c39d939de
+  path: application.applicationservice.navigation-map-keyboard
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Navigation Map Keyboard
+  description: "nextInDirection: given the drawn cards' boxes and the focused one, the card an arrow key moves to (the nearest in that direction), so every page, sub-view and unbound view can be reached without a pointer."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/navMap/navMapKeyboard.ts
+        symbol: nextInDirection
+  metadata:
+    created_at: 2026-12-13T11:37:41.686Z
+    updated_at: 2026-12-13T11:37:41.686Z
+    version: 1

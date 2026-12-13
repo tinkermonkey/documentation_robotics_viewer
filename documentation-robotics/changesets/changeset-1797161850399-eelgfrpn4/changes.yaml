@@ -1,0 +1,371 @@
+- type: add
+  elementId: ux.subview.navigation-map-controls
+  layerName: ux
+  after:
+    id: 9875cb67-47a9-48a8-aeec-fb47a275f1b5
+    path: ux.subview.navigation-map-controls
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Navigation Map Controls
+    description: "The Navigation level's header controls: a Routes control (on demand, all, off), Find (a text box; the pages holding a match expand and the match is highlighted) and Expand all / Collapse all. None of them moves a node: they change what is drawn, never where."
+    metadata:
+      created_at: 2026-12-13T11:37:41.686Z
+      updated_at: 2026-12-13T11:37:41.686Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/NavMapCanvas.tsx
+          symbol: NavMapCanvas
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 0
+#
+- type: add
+  elementId: application.applicationservice.navigation-map-search
+  layerName: application
+  after:
+    id: 5b71e704-4c58-4ef2-a774-24ca15456b78
+    path: application.applicationservice.navigation-map-search
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Navigation Map Search
+    description: "navMapSearch: finds the map's nodes by name with the viewer's search tiers (data/search.ts matchName: exact, prefix, word start, substring, fuzzy only when few match better) and says which pages hold a match, so the canvas can expand them and highlight the match."
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/data/navMap/navMapSearch.ts
+          symbol: navMapSearch
+    metadata:
+      created_at: 2026-12-13T11:37:41.686Z
+      updated_at: 2026-12-13T11:37:41.686Z
+      version: 1
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 1
+#
+- type: add
+  elementId: application.applicationservice.navigation-map-keyboard
+  layerName: application
+  after:
+    id: edfeca31-035b-420f-a109-503c39d939de
+    path: application.applicationservice.navigation-map-keyboard
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Navigation Map Keyboard
+    description: "nextInDirection: given the drawn cards' boxes and the focused one, the card an arrow key moves to (the nearest in that direction), so every page, sub-view and unbound view can be reached without a pointer."
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/data/navMap/navMapKeyboard.ts
+          symbol: nextInDirection
+    metadata:
+      created_at: 2026-12-13T11:37:41.686Z
+      updated_at: 2026-12-13T11:37:41.686Z
+      version: 1
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 2
+#
+- type: add
+  elementId: motivation.requirement.the-navigation-map-can-be-used-from-the-keyboard
+  layerName: motivation
+  after:
+    id: 26e90558-11a8-499a-8e9b-e3f68b972ba2
+    path: motivation.requirement.the-navigation-map-can-be-used-from-the-keyboard
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: The Navigation map can be used from the keyboard
+    description: "Every page, sub-view and unbound view on the Navigation map can be reached and selected without a pointer: one Tab stop, arrow keys move to the nearest card, Home and End to the first and last, Enter or Space selects (which draws the card's routes, as hover does), Escape clears, and focus is visible and kept in view (WCAG 2.1 AA)."
+    attributes:
+      requirementType: functional
+      priority: high
+    metadata:
+      created_at: 2026-12-13T11:37:41.686Z
+      updated_at: 2026-12-13T11:37:41.686Z
+      version: 1
+  timestamp: 2026-12-13T11:46:58.463Z
+  sequenceNumber: 3
+#
+- type: add
+  elementId: motivation.requirement.the-navigation-maps-selection-and-level-are-in-the-url
+  layerName: motivation
+  after:
+    id: ba64c2b9-7c62-451c-9d45-1a215a8e249b
+    path: motivation.requirement.the-navigation-maps-selection-and-level-are-in-the-url
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: The Navigation map's selection and level are in the URL
+    description: "The Navigation level (?level=navigation) and the selected page, sub-view or edge (?node=) are in the URL like the other Architecture levels: a reload or shared link reopens them, Back and Forward replay selections."
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-13T11:37:41.686Z
+      updated_at: 2026-12-13T11:37:41.686Z
+      version: 1
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 4
+#
+- type: add
+  elementId: motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match
+  layerName: motivation
+  after:
+    id: f4b7b8f3-0e69-462b-9397-f0529483f85e
+    path: motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Searching the Navigation map expands the pages holding a match
+    description: Finding a name on the Navigation map expands every page that holds a matching sub-view and highlights the match, using the viewer's search tiers; clearing the search restores the reader's own expand and collapse.
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-13T11:37:41.687Z
+      updated_at: 2026-12-13T11:37:41.687Z
+      version: 1
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 5
+#
+- type: relationship-add
+  elementId: ux.view.architecture-view::composes::ux.subview.navigation-map-controls
+  layerName: ux
+  after:
+    source: ux.view.architecture-view
+    target: ux.subview.navigation-map-controls
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 6
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-search::serves::ux.subview.navigation-map-controls
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-search
+    target: ux.subview.navigation-map-controls
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 7
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-search::depends-on::application.applicationservice.navigation-map-graph
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-search
+    target: application.applicationservice.navigation-map-graph
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 8
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-search::realizes::product.feature.navigation-map-view
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-search
+    target: product.feature.navigation-map-view
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 9
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-search::satisfies::motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-search
+    target: motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 10
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-keyboard::serves::ux.subview.navigation-map-canvas
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-keyboard
+    target: ux.subview.navigation-map-canvas
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 11
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-keyboard::realizes::product.feature.navigation-map-view
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-keyboard
+    target: product.feature.navigation-map-view
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 12
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-keyboard::satisfies::motivation.requirement.the-navigation-map-can-be-used-from-the-keyboard
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-keyboard
+    target: motivation.requirement.the-navigation-map-can-be-used-from-the-keyboard
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 13
+#
+- type: relationship-add
+  elementId: product.feature.navigation-map-view::satisfies::motivation.requirement.the-navigation-map-can-be-used-from-the-keyboard
+  layerName: product
+  after:
+    source: product.feature.navigation-map-view
+    target: motivation.requirement.the-navigation-map-can-be-used-from-the-keyboard
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 14
+#
+- type: relationship-add
+  elementId: product.feature.navigation-map-view::satisfies::motivation.requirement.the-navigation-maps-selection-and-level-are-in-the-url
+  layerName: product
+  after:
+    source: product.feature.navigation-map-view
+    target: motivation.requirement.the-navigation-maps-selection-and-level-are-in-the-url
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 15
+#
+- type: relationship-add
+  elementId: product.feature.navigation-map-view::satisfies::motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match
+  layerName: product
+  after:
+    source: product.feature.navigation-map-view
+    target: motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 16
+#
+- type: relationship-add
+  elementId: motivation.requirement.the-navigation-map-can-be-used-from-the-keyboard::realizes::motivation.goal.ensure-accessible-architecture-views
+  layerName: motivation
+  after:
+    source: motivation.requirement.the-navigation-map-can-be-used-from-the-keyboard
+    target: motivation.goal.ensure-accessible-architecture-views
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 17
+#
+- type: relationship-add
+  elementId: motivation.requirement.the-navigation-maps-selection-and-level-are-in-the-url::realizes::motivation.goal.visualize-multi-layer-architecture-models
+  layerName: motivation
+  after:
+    source: motivation.requirement.the-navigation-maps-selection-and-level-are-in-the-url
+    target: motivation.goal.visualize-multi-layer-architecture-models
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 18
+#
+- type: relationship-add
+  elementId: motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match::realizes::motivation.goal.visualize-multi-layer-architecture-models
+  layerName: motivation
+  after:
+    source: motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match
+    target: motivation.goal.visualize-multi-layer-architecture-models
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-13T11:37:41.709Z
+  sequenceNumber: 19
+#
+- type: update
+  elementId: ux.subview.navigation-map-summary
+  layerName: ux
+  before:
+    id: d4d6c6f1-322a-45ad-8056-743d02226f22
+    path: ux.subview.navigation-map-summary
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Navigation Map Summary
+    description: "A strip over the map stating what was drawn: pages, root pages, sub-views, orphan sub-views, shared sub-views and navigation routes. It is what stops a model with no route hierarchy from passing as a working layout."
+    metadata: &a1
+      created_at: 2026-12-12T13:33:19.061Z
+      updated_at: 2026-12-12T13:33:19.061Z
+      version: 1
+  after:
+    id: d4d6c6f1-322a-45ad-8056-743d02226f22
+    path: ux.subview.navigation-map-summary
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Navigation Map Summary
+    description: "A strip under the map stating what was drawn: pages, roots, sub-views, orphans (not in tree), shared sub-views and navigation routes, with a legend. A model with no route hierarchy, no page bindings or no navigation links says so in words (from buildNavMapGraph's degenerate list): it is what stops a flat row of roots from passing as a working layout."
+    metadata: *a1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: src/apps/embedded/ui/NavMapSummary.tsx
+          symbol: NavMapSummary
+  timestamp: 2026-12-13T11:37:44.938Z
+  sequenceNumber: 20
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-search::accesses::data-model.objectschema.nav-map-graph
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-search
+    target: data-model.objectschema.nav-map-graph
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-13T11:37:49.495Z
+  sequenceNumber: 21
+#
+- type: relationship-add
+  elementId: product.feature.navigation-map-view::satisfies::motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate
+  layerName: product
+  after:
+    source: product.feature.navigation-map-view
+    target: motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-13T11:37:49.495Z
+  sequenceNumber: 22
+#

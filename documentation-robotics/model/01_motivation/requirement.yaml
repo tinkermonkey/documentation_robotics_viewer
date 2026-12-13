@@ -352,3 +352,48 @@ motivation.requirement.selecting-a-navigation-edge-shows-what-triggers-it:
     created_at: 2026-12-13T11:09:24.087Z
     updated_at: 2026-12-13T11:09:24.087Z
     version: 1
+motivation.requirement.the-navigation-map-can-be-used-from-the-keyboard:
+  id: 26e90558-11a8-499a-8e9b-e3f68b972ba2
+  path: motivation.requirement.the-navigation-map-can-be-used-from-the-keyboard
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: The Navigation map can be used from the keyboard
+  description: "Every page, sub-view and unbound view on the Navigation map can be reached and selected without a pointer: one Tab stop, arrow keys move to the nearest card, Home and End to the first and last, Enter or Space selects (which draws the card's routes, as hover does), Escape clears, and focus is visible and kept in view (WCAG 2.1 AA)."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-13T11:37:41.686Z
+    updated_at: 2026-12-13T11:37:41.686Z
+    version: 1
+motivation.requirement.the-navigation-maps-selection-and-level-are-in-the-url:
+  id: ba64c2b9-7c62-451c-9d45-1a215a8e249b
+  path: motivation.requirement.the-navigation-maps-selection-and-level-are-in-the-url
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: The Navigation map's selection and level are in the URL
+  description: "The Navigation level (?level=navigation) and the selected page, sub-view or edge (?node=) are in the URL like the other Architecture levels: a reload or shared link reopens them, Back and Forward replay selections."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-13T11:37:41.686Z
+    updated_at: 2026-12-13T11:37:41.686Z
+    version: 1
+motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match:
+  id: f4b7b8f3-0e69-462b-9397-f0529483f85e
+  path: motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Searching the Navigation map expands the pages holding a match
+  description: Finding a name on the Navigation map expands every page that holds a matching sub-view and highlights the match, using the viewer's search tiers; clearing the search restores the reader's own expand and collapse.
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-13T11:37:41.687Z
+    updated_at: 2026-12-13T11:37:41.687Z
+    version: 1

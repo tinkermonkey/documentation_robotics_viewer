@@ -1,0 +1,55 @@
+- type: add
+  elementId: application.applicationservice.next-in-direction
+  layerName: application
+  after:
+    id: bba139c9-e7c7-4809-a01b-1f96d948b5bc
+    path: application.applicationservice.next-in-direction
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: nextInDirection
+    description: The card an arrow key moves to from `fromId`. Left and Right find the nearest card in that direction, a sideways miss measured between top edges (a page and the first of its views share one, so Right from a page reaches the top of its column of views). Up and Down stay among c...
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/navMap/navMapKeyboard.ts
+          symbol: nextInDirection
+    metadata:
+      created_at: 2026-12-13T11:50:32.967Z
+      updated_at: 2026-12-13T11:50:32.967Z
+      version: 1
+  timestamp: 2026-12-13T11:50:33.957Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
+#
+- type: add
+  elementId: application.applicationservice.nav-map-search
+  layerName: application
+  after:
+    id: 66436a2f-6fa6-48d7-8549-8c8cadb9faac
+    path: application.applicationservice.nav-map-search
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: navMapSearch
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/navMap/navMapSearch.ts
+          symbol: navMapSearch
+    metadata:
+      created_at: 2026-12-13T11:50:32.967Z
+      updated_at: 2026-12-13T11:50:32.967Z
+      version: 1
+  timestamp: 2026-12-13T11:50:33.957Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-1
+#
