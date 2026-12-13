@@ -1,0 +1,14 @@
+id: changeset-1797132078608-upkzl6imi
+name: nav-map-graph-data
+description: |-
+  Build `data/navMap/navMapGraph.ts` (#735, part of #732): the pure function from the DR model to the Navigation map's pages, sub-view instances, navigation routes, orphans and summary. The feature, service (`application.applicationservice.navigation-map-graph`) and requirements were planned in `ux-navigation-map` (landed); this changeset adds only the data shape the service returns and anchors the service in code.
+
+  **In scope:** `data-model.objectschema.nav-map-graph` (nodes, edges, summary), accessed by the Navigation Map Graph service and the layout service that consumes it; source references on the service.
+
+  **Done when:** the service has a source reference, the schema exists and is wired, extraction accounts for every change in the diff.
+created: 2026-12-13T03:21:18.617Z
+status: staged
+baseSnapshot: v2:sha256:33c2ffa3ec031d760590692b56e47825cd069040094d7321d4ca1dd7af1f540f
+origin:
+  kind: plan
+purpose: plan

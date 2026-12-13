@@ -1,0 +1,46 @@
+- type: add
+  elementId: data-model.objectschema.nav-map-graph
+  layerName: data-model
+  after:
+    id: bfad98b2-6f19-4d33-b0dd-870bebc6afdd
+    path: data-model.objectschema.nav-map-graph
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Nav Map Graph
+    description: "The Navigation map's graph as the viewer reads it from the model: nodes (pages as kind page, sub-view instances as kind sub-view), edges (containment: tree and fan, structural; navigation routes), the orphan ids ('Not in tree') and the summary counts (pages, roots, sub-views, orphans, shared, routes). Ids are stable and deterministic; sub-view instances are subview@page."
+    attributes:
+      type: object
+    metadata:
+      created_at: 2026-12-13T03:21:26.789Z
+      updated_at: 2026-12-13T03:21:26.789Z
+      version: 1
+  timestamp: 2026-12-13T03:21:26.813Z
+  sequenceNumber: 0
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-graph::accesses::data-model.objectschema.nav-map-graph
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-graph
+    target: data-model.objectschema.nav-map-graph
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-13T03:21:26.813Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: application.applicationservice.navigation-map-layout::accesses::data-model.objectschema.nav-map-graph
+  layerName: application
+  after:
+    source: application.applicationservice.navigation-map-layout
+    target: data-model.objectschema.nav-map-graph
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-13T03:21:26.813Z
+  sequenceNumber: 2
+#
