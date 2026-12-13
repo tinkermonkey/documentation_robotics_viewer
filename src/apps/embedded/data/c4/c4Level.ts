@@ -10,14 +10,15 @@ export const C4_LEVELS: readonly C4Level[] = ['context', 'container', 'component
 /**
  * What the Architecture view can be on: a C4 level, the Deployment diagram (a second reading of the model, the
  * dr CLI's `c4-deployment` mapping, with the environment as its scope), or Coverage (#718: not a diagram, the spec's
- * link types against the model's links, by layer pair). `uiStore.c4Level` and `?level=` hold one.
+ * link types against the model's links, by layer pair), or Navigation (#732: the application's pages as a map).
+ * `uiStore.c4Level` and `?level=` hold one.
  */
-export type ArchitectureLevel = C4Level | 'deployment' | 'coverage';
+export type ArchitectureLevel = C4Level | 'deployment' | 'coverage' | 'navigation';
 
-export const ARCHITECTURE_LEVELS: readonly ArchitectureLevel[] = [...C4_LEVELS, 'deployment', 'coverage'];
+export const ARCHITECTURE_LEVELS: readonly ArchitectureLevel[] = [...C4_LEVELS, 'deployment', 'coverage', 'navigation'];
 
-/** The C4 level a diagram canvas draws for `level`: Deployment and Coverage have canvases of their own, so Context. */
-export const c4LevelOf = (level: ArchitectureLevel): C4Level => (level === 'deployment' || level === 'coverage' ? 'context' : level);
+/** The C4 level a diagram canvas draws for `level`: Deployment, Coverage and Navigation have canvases of their own, so Context. */
+export const c4LevelOf = (level: ArchitectureLevel): C4Level => (level === 'deployment' || level === 'coverage' || level === 'navigation' ? 'context' : level);
 
 /**
  * Whether `level` has a scope: a Component diagram's container, a Deployment diagram's environment, Coverage's

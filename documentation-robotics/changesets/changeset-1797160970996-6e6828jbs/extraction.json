@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797160970996-6e6828jbs",
+  "changesetName": "extract-f8e1152..4eff737",
+  "gitHead": "4eff7371aa6bcadf5e4e1e0ee8da6433c1d73b35",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-13T11:23:49.527Z",
+  "staged": [
+    {
+      "id": "application.applicationservice.nav-map-layout",
+      "file": "src/apps/embedded/data/navMap/navMapLayout.ts",
+      "symbol": "NavMapLayout",
+      "name": "NavMapLayout",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationservice.triggers-of-edge",
+      "file": "src/apps/embedded/data/navMap/navMapTrigger.ts",
+      "symbol": "triggersOfEdge",
+      "name": "triggersOfEdge",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.subview.nav-map-canvas",
+      "file": "src/apps/embedded/ui/NavMapCanvas.tsx",
+      "symbol": "NavMapCanvas",
+      "name": "NavMapCanvas",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationservice.c4-view-scoping::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.changeset-purpose::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.chat-anchor::serves::ux.subview.nav-map-canvas",
+    "application.applicationservice.layer-domain-palette::serves::ux.subview.nav-map-canvas",
+    "application.applicationservice.load-state::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.load-state::serves::ux.subview.nav-map-canvas",
+    "application.applicationservice.nav-tree-changeset-groups::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.nav-tree-groups::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.navigation-map-graph::serves::ux.subview.nav-map-canvas",
+    "application.applicationservice.triggers-of-edge::depends-on::application.applicationservice.model-graph-transform",
+    "application.applicationservice.triggers-of-edge::serves::ux.subview.nav-map-canvas",
+    "application.applicationservice.use-c4model::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.use-changesets::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.use-model::serves::ux.librarycomponent.nav-tree",
+    "application.applicationservice.use-model::serves::ux.subview.nav-map-canvas",
+    "application.applicationservice.use-spec::serves::ux.librarycomponent.nav-tree",
+    "ux.subview.nav-map-canvas::composes::ux.librarycomponent.load-status",
+    "ux.subview.nav-map-canvas::composes::ux.librarycomponent.markdown-text",
+    "ux.view.architecture-view::composes::ux.subview.nav-map-canvas"
+  ],
+  "suggestedDeletes": []
+}

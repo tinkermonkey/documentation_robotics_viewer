@@ -451,6 +451,11 @@ ux.subview.navigation-map-canvas:
   layer_id: ux
   name: Navigation Map Canvas
   description: "The Navigation level's shell: the page header, the level control and the Heimdall graph drawing the map, with the loading, error and no-navigation-data states. Hovering or selecting a page or sub-view reveals its navigation routes; a collapsed page reveals its sub-views' routes too."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/NavMapCanvas.tsx
+        symbol: NavMapCanvas
   metadata:
     created_at: 2026-12-12T13:33:19.061Z
     updated_at: 2026-12-12T13:33:19.061Z
@@ -466,4 +471,21 @@ ux.subview.navigation-map-summary:
   metadata:
     created_at: 2026-12-12T13:33:19.061Z
     updated_at: 2026-12-12T13:33:19.061Z
+    version: 1
+ux.subview.navigation-map-trigger-panel:
+  id: 2fc54b51-24df-4c4d-991b-3b483b519e1a
+  path: ux.subview.navigation-map-trigger-panel
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Navigation Map Trigger Panel
+  description: "The panel under the Navigation map's selected edge: the flow step (and its transition) that triggers the navigation, each opening in the Inspector, or the plain sentence that nothing is modelled for it."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/NavMapCanvas.tsx
+        symbol: Details
+  metadata:
+    created_at: 2026-12-13T11:09:09.197Z
+    updated_at: 2026-12-13T11:09:09.197Z
     version: 1

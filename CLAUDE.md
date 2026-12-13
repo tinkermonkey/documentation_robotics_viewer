@@ -58,6 +58,7 @@ src/
 │   │   │                      # environment selector, nested nodes + instances, "not deployed" footnote; the five-level control
 │   │   ├── CoverageCanvas.tsx CoverageHeatMap.tsx CoveragePair.tsx CoverageRules.tsx coverage.css  # Architecture view, Coverage level (#718):
 │   │   │                      # the shell (Heat map / Rules tabs; the Rules tab is a slot, #719), the layer-pair heat map, one pair's panel + element matrix
+│   │   ├── NavMapCanvas.tsx navmap.css  # Architecture view, Navigation level (#732): page cards + sub-view pills on GraphCanvas `layoutEngine`, routes on demand, "Not in tree", details drawer
 │   │   ├── C4ChangesetPicker.tsx C4ChangesetBar.tsx c4Marks.ts opStyles.ts  # changeset overlay: picker, bar, mark words,
 │   │   │                                          # op outlines shared with the Impact tab
 │   │   ├── C4PlanComparisonBar.tsx verdictStyles.ts  # plan vs as built: the pair's bar + verdict marks
@@ -80,6 +81,7 @@ src/
 │   │   ├── relationships.ts   # in/out/cross-layer RelationshipLink derivation
 │   │   ├── reach.ts followDepth.ts   # whole-model Heimdall layered index + inspector "followed across layers" reach
 │   │   ├── coverage.ts useCoverage.ts  # pure: what the spec allows between layers vs what the model links (Coverage level)
+│   │   ├── navMap/navMapLayout.ts navMapCanvasGraph.ts navMapTrigger.ts  # Navigation map (#732): NavMapLayout (an OrthogonalLayout subclass), the graph as GraphCanvas draws it (collapse, orphans set aside), what triggers an edge (flow steps)
 │   │   ├── navMap/navMapGraph.ts  # pure: the model as the Navigation map's graph (#735): pages (views bound to a route), page tree, subview@page instances, navigation routes, orphans, summary
 │   │   ├── trace.ts           # pure: an element's reach as a Trace (lanes per layer, Testing folded past 12), Model › Trace
 │   │   ├── changesetImpact.ts # changeset over the model → multi-origin reach subgraph + per-layer blast radius
@@ -120,7 +122,7 @@ src/
 
 ## Design System: Heimdall
 
-Package `@tinkermonkey/heimdall-ui`, published to npm and pinned to an exact version (0.23.0 today; no `^`/`~` range —
+Package `@tinkermonkey/heimdall-ui`, published to npm and pinned to an exact version (0.24.0 today; no `^`/`~` range —
 `npm view @tinkermonkey/heimdall-ui versions` before bumping, and confirm `package-lock.json` actually
 resolves it via `https://registry.npmjs.org/...` rather than reusing a stale git-resolved lockfile entry;
 `npm install` alone won't force that switch if the currently-locked version number already satisfies the
@@ -468,6 +470,21 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   `coverageMetric` (`types | links`), none persisted; `showCoverage(pair, tab)` and `setCoverageMetric` navigate
   (`navSeq`, so a history step), `restoreCoverage` is the router's. URL: `?level=coverage&scope=<pair>&tab=matrix|rules
   &metric=links`; an unknown pair is dropped. **Rules tab (#719):** `ui/CoverageRules.tsx`, given the `Coverage`, the open pair (null: every pair) and the model. Lists the spec's relationship rules (each `LinkType`: source type, predicate, destination type, cardinality, required) grouped by layer pair in spec order, each with whether the model uses it (`linkIds`) and, opened, its model links (a way into the Model view); a status filter (All / Modelled / Not modelled) and a text filter are local to the tab; a group heading opens that pair, "All pairs" clears it; the model's links the spec has no rule for close the list. Test ids `coverage-rules`, `coverage-rule` (`data-used`), `coverage-rule-toggle`, `coverage-rules-status`, `coverage-rules-search`, `coverage-rules-all`, `coverage-rules-offspec`. Nothing is recounted: the numbers are `data/coverage.ts`'s. DrBot's context names the open pair.
+- **Architecture view: Navigation** (#732, heimdall-ui 0.24.0) — a sixth level of the Architecture view (`level=navigation`,
+  nav row "Navigation" under Coverage, `data-testid="nav-c4-navigation"`; `c4LevelOf` reads it as `context`): the app's pages,
+  the views each holds and how a reader moves between them. `data/navMap/navMapGraph.ts` (#735) builds the graph; `navMapCanvasGraph`
+  turns it into `GraphCanvas` nodes and edges (orphans set aside for the "Not in tree" block, one page collapsed at a time with its
+  routes carried to the page); `navMapLayout.ts` is `class NavMapLayout extends OrthogonalLayout` (overrides `isPageNode`,
+  `isStructural`, `isNavigationRoute`; `viewWrap` 4), one instance passed as `layoutEngine`. Tree and fan edges are structural and
+  always drawn; a route (`navigates-to`) is drawn only when it touches the hovered or selected node, `labelOnlyInFocus` shows its
+  label. Edge objects given to `renderEdge` carry no custom fields: the canvas keeps an id to role map. Selecting an edge opens the
+  details drawer's "What triggers it": the modelled flow steps that `navigates-to` the route it arrives at (`navMapTrigger.ts`;
+  steps that happen on the route it leaves from win), or a line saying the model has none. The drawer is the canvas's own
+  `DetailDrawer` (the Inspector is tied to the Model/Schema selection), with "Open in Model". Heimdall has no blue token, so the page
+  band is `--status-violet`, a root `--status-emerald`, a route `--status-cyan`. Not here (#736): the summary strip, keyboard
+  selection, show-all-routes, search expansion, URL and history polish, Expand all / Collapse all. Test ids `navmap`,
+  `navmap-page(-node|-toggle|-count)`, `navmap-subview`, `navmap-orphan(s)`, `navmap-edge` (`data-role`), `navmap-details(-name|-open|-route)`,
+  `navmap-trigger(-panel|-none|-anywhere|-more)`, `navmap-footnote`, `navmap-empty`.
 - **Node page descriptions** (#593) — `PageView` shows the record's own `description` in a "Description"
   section above the stats and facts, as markdown via `ui/MarkdownText.tsx` (Heimdall `ChatMarkdownContent`:
   react-markdown, no raw HTML, `javascript:` links stripped; `.drv-markdown` sets it as 14px `--canvas-fg-2` page

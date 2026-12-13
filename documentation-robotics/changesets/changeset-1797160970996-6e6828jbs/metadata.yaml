@@ -1,0 +1,14 @@
+id: changeset-1797160970996-6e6828jbs
+name: extract-f8e1152..4eff737
+description: nav-map-canvas-as-built
+created: 2026-12-13T11:22:51.007Z
+modified: 2026-12-13T11:27:13.681Z
+status: recorded
+baseSnapshot: v2:sha256:3949456c56cd73371eaaa6115409cc4b4be3eb79e3def99a49a782b046733091
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797160144627-qqijrx5pq
+scope:
+  since: origin/main
+  codeCommit: 4eff7371aa6bcadf5e4e1e0ee8da6433c1d73b35

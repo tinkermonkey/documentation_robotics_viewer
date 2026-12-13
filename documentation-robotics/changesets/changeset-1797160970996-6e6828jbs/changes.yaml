@@ -1,0 +1,80 @@
+- type: add
+  elementId: application.applicationservice.nav-map-layout
+  layerName: application
+  after:
+    id: 873f72b5-cb88-4fb0-8c4f-bb60c62a6d02
+    path: application.applicationservice.nav-map-layout
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: NavMapLayout
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/navMap/navMapLayout.ts
+          symbol: NavMapLayout
+    metadata:
+      created_at: 2026-12-13T11:23:30.121Z
+      updated_at: 2026-12-13T11:23:30.121Z
+      version: 1
+  timestamp: 2026-12-13T11:23:31.056Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-1
+#
+- type: add
+  elementId: application.applicationservice.triggers-of-edge
+  layerName: application
+  after:
+    id: ccadf218-7e7d-4626-a74c-76b348ee1a9f
+    path: application.applicationservice.triggers-of-edge
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: triggersOfEdge
+    description: The flow steps that trigger `edge`, in sequence order. Every step that navigates to a route the edge arrives at is a candidate; when some of them happen on a route the edge leaves from, only those are the trigger. Empty when the model has no flow step for it.
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/data/navMap/navMapTrigger.ts
+          symbol: triggersOfEdge
+    metadata:
+      created_at: 2026-12-13T11:23:30.121Z
+      updated_at: 2026-12-13T11:23:30.121Z
+      version: 1
+  timestamp: 2026-12-13T11:23:31.056Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+#
+- type: add
+  elementId: ux.subview.nav-map-canvas
+  layerName: ux
+  after:
+    id: 51eeef59-9471-41ef-9594-56a0bdc286b6
+    path: ux.subview.nav-map-canvas
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: NavMapCanvas
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: src/apps/embedded/ui/NavMapCanvas.tsx
+          symbol: NavMapCanvas
+    metadata:
+      created_at: 2026-12-13T11:23:30.121Z
+      updated_at: 2026-12-13T11:23:30.121Z
+      version: 1
+  timestamp: 2026-12-13T11:23:31.056Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:decide-card-2
+#

@@ -337,3 +337,18 @@ motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate:
     created_at: 2026-12-12T13:33:19.062Z
     updated_at: 2026-12-12T13:33:19.062Z
     version: 1
+motivation.requirement.selecting-a-navigation-edge-shows-what-triggers-it:
+  id: edf5c829-5dc2-432f-b94d-e381f28feb31
+  path: motivation.requirement.selecting-a-navigation-edge-shows-what-triggers-it
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Selecting a navigation edge shows what triggers it
+  description: Selecting a page-to-page, page-to-view or route edge on the Navigation map shows what triggers the navigation, from the modelled flow step; where the model has none, the map says so and invents no trigger.
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-13T11:09:24.087Z
+    updated_at: 2026-12-13T11:09:24.087Z
+    version: 1

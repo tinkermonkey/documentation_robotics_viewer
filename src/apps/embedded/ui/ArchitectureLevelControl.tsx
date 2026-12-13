@@ -1,6 +1,6 @@
 /**
  * ArchitectureLevelControl — the Architecture view's level control: the three
- * C4 levels, the Deployment diagram and Coverage. One control for both canvases, so the
+ * C4 levels, the Deployment diagram, Coverage and Navigation. One control for both canvases, so the
  * header reads the same wherever the view is.
  */
 import { SegmentedControl } from '@tinkermonkey/heimdall-ui';
@@ -12,6 +12,7 @@ export const LEVEL_OPTIONS: { value: ArchitectureLevel; label: string }[] = [
   { value: 'component', label: 'Components' },
   { value: 'deployment', label: 'Deployment' },
   { value: 'coverage', label: 'Coverage' },
+  { value: 'navigation', label: 'Navigation' },
 ];
 
 export function ArchitectureLevelControl({ level, onChange }: { level: ArchitectureLevel; onChange: (level: ArchitectureLevel) => void }) {

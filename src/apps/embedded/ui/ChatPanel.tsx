@@ -166,6 +166,9 @@ export function ChatPanel() {
           layerId: s.layerId,
         });
       }
+      if (s.c4Level === 'navigation') {
+        return buildChatContext({ c4: { level: 'navigation' }, view: s.view, mode: s.mode, layerId: s.layerId });
+      }
       if (s.c4Level === 'deployment') {
         // The Deployment diagram's boxes are named by the dotted id of the element behind them (an instance
         // `<container>@<host>`): that is what DrBot can look up in the model.

@@ -67,6 +67,7 @@ const C4_LEVEL_NAMES: Record<ArchitectureLevel, string> = {
   component: 'Components',
   deployment: 'Deployment',
   coverage: "Coverage (the spec's link types against the model's links, by layer pair)",
+  navigation: "Navigation (the application's pages as a map: UX views bound to a route, their sub-views and the routes between them)",
 };
 
 const VIEW_NAMES: Record<ChatContextInput['view'], string> = {
@@ -92,6 +93,8 @@ export function buildChatContext(input: ChatContextInput): string | null {
       // Not a diagram: the heat map of layer pairs, with the pair open in its panel (scopeName) when one is.
       lines.push(`Diagram: ${C4_LEVEL_NAMES.coverage}`);
       lines.push(scopeName ? `Layer pair open: ${scopeName}` : 'No layer pair open.');
+    } else if (level === 'navigation') {
+      lines.push(`Diagram: ${C4_LEVEL_NAMES.navigation}`);
     } else {
       lines.push(`Diagram: ${C4_LEVEL_NAMES[level]}${scopeName && level !== 'context' ? ` of "${scopeName}"` : ''}`);
       if (changeset) {

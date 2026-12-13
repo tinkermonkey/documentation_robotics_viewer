@@ -1,0 +1,260 @@
+/**
+ * navmap.css — the Architecture view's Navigation level (#732): page cards, sub-view pills, routes, the
+ * "Not in tree" block and the footnote.
+ *
+ * Canvas tokens and Heimdall status tokens only, so the dark canvas flips it. A page is told apart from a view by
+ * its size and the band along its top (emerald for a root page, violet for a page), a route by its dashed line AND
+ * its cyan: never by colour alone. Heimdall's bundle has no blue, so the design's blue page band is violet here.
+ * Sizes are fixed (the layout measures what is drawn): PAGE_W x PAGE_H and PILL_W x PILL_H in NavMapCanvas.tsx.
+ */
+
+.navmap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.navmap__canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.navmap__graph {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+
+/* ---- page cards ------------------------------------------------------------ */
+
+.navmap-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px 8px;
+  border-radius: 8px;
+  background: rgb(var(--canvas-card));
+  border: 1px solid rgb(var(--canvas-border-strong, var(--canvas-border)));
+  border-top: 3px solid rgb(var(--status-violet));
+  color: rgb(var(--canvas-fg-1));
+  font-family: Inter, system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.navmap-page--root {
+  border-top-color: rgb(var(--status-emerald));
+}
+
+.navmap-page--selected,
+.navmap-pill--selected {
+  border-color: rgb(var(--accent-primary));
+  outline: 2px solid rgb(var(--accent-primary));
+  outline-offset: 2px;
+}
+
+.navmap-page:focus-visible,
+.navmap-pill:focus-visible {
+  outline: 2px solid rgb(var(--accent-primary));
+  outline-offset: 2px;
+}
+
+.navmap-page__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.navmap-page__name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navmap-tag {
+  flex: none;
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid rgb(var(--canvas-border));
+  background: rgb(var(--canvas-bg-2, var(--canvas-surface)));
+  color: rgb(var(--canvas-fg-2));
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 500;
+}
+
+.navmap-page__desc {
+  margin-top: 4px;
+  font-size: 11.5px;
+  line-height: 15px;
+  color: rgb(var(--canvas-fg-2));
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.navmap-page__foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+}
+
+.navmap-page__toggle {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border: 1px solid rgb(var(--canvas-border-strong, var(--canvas-border)));
+  background: rgb(var(--canvas-surface));
+  color: rgb(var(--canvas-fg-2));
+  cursor: pointer;
+}
+
+.navmap-page__toggle:hover {
+  color: rgb(var(--canvas-fg-1));
+}
+
+.navmap-page__toggle:focus-visible {
+  outline: 2px solid rgb(var(--accent-primary));
+  outline-offset: 1px;
+}
+
+.navmap-page__count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: rgb(var(--canvas-fg-2));
+}
+
+/* ---- sub-view pills ---------------------------------------------------------- */
+
+.navmap-pill {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 8px 0 9px;
+  border-radius: 6px;
+  background: rgb(var(--canvas-surface));
+  border: 1px solid rgb(var(--canvas-border));
+  border-left: 3px solid rgb(var(--status-neutral, var(--canvas-fg-3)));
+  color: rgb(var(--canvas-fg-1));
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.navmap-pill__name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navmap-pill__shared {
+  margin-left: 5px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgb(var(--canvas-surface-2, var(--canvas-bg-2)));
+  color: rgb(var(--canvas-fg-2));
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+}
+
+/* ---- edges ------------------------------------------------------------------- */
+
+.navmap-edge--tree .graph-edge__line {
+  stroke-width: 1.5;
+}
+
+.navmap-edge--fan .graph-edge__line {
+  stroke-width: 1.25;
+}
+
+.navmap-edge--route .graph-edge__line {
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+
+.navmap-edge--hot .graph-edge__line {
+  stroke-width: 3;
+}
+
+/* ---- Not in tree --------------------------------------------------------------- */
+
+.navmap-orphans {
+  flex: none;
+  max-height: 34%;
+  overflow: auto;
+  margin: 0 22px 10px;
+  padding: 8px 14px 10px;
+  border: 1px dashed rgb(var(--canvas-border-strong, var(--canvas-border)));
+  border-radius: 8px;
+}
+
+.navmap-orphans__title {
+  margin: 0 0 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--canvas-fg-2));
+}
+
+.navmap-orphans__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.navmap-orphans .navmap-pill {
+  width: 190px;
+  height: 28px;
+}
+
+/* ---- footnote -------------------------------------------------------------------- */
+
+.navmap-footnote {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  padding: 6px 22px 8px;
+  border-top: 1px solid rgb(var(--canvas-border));
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: rgb(var(--canvas-fg-2));
+}
+
+.navmap-footnote__issue {
+  color: rgb(var(--canvas-fg-1));
+}
+
+/* ---- details drawer ---------------------------------------------------------------- */
+
+.navmap-details__route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+
+.navmap-details__trigger {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
