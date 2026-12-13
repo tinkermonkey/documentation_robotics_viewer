@@ -1,0 +1,15 @@
+id: changeset-1797171520665-rs3i6rcyq
+name: release-0-25-0-milestones
+description: |-
+  Mirror the released milestones into the model at the 0.25.0 release: viewer 0.24.0 was tagged and released on 2026-12-13, so `product.milestone.n-0-24-0-navigation-map-and-flagged-gaps` becomes `completed`.
+
+  **Not in scope:** `product.milestone.n-0-25-0-dynamic-diagram` stays `active` until its tag is out; the next model change marks it.
+
+  **Done when:** 0.24.0 reads `completed`, as 0.23.0 does.
+created: 2026-12-13T14:18:40.721Z
+modified: 2026-12-13T14:18:54.218Z
+status: committed
+baseSnapshot: v2:sha256:a5f1eaa090f2ef1434f88e5a5fd2ad1f5cd1c2f18bf21687b9a46e2f6bcdada8
+origin:
+  kind: plan
+purpose: plan

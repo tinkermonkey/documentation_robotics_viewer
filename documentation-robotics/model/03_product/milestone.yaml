@@ -21,7 +21,7 @@ product.milestone.n-0-24-0-navigation-map-and-flagged-gaps:
   name: 0.24.0 — Navigation map and flagged gaps
   description: 'Viewer release 0.24.0: the viewer takes Heimdall 0.24.0 (up from 0.19.1), shows flagged accepted gaps as red flags (#694), and gains the Architecture view''s Navigation map (#730 to #736) with the viewer''s own pages and navigation modelled for it. Renamed from "0.24.0 — Heimdall 0.23.0 and flagged gaps".'
   attributes:
-    status: active
+    status: completed
   metadata:
     created_at: 2026-12-13T12:08:14.181Z
     updated_at: 2026-12-13T12:08:14.181Z
