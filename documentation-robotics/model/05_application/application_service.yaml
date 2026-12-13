@@ -1033,13 +1033,6 @@ application.applicationservice.c4-diagram-export:
         symbol: toSvg
   accepted_gaps:
     - direction: incoming
-      predicate: depends-on
-      other_spec_node_id: application.applicationservice
-      reason: "A leaf: only the Architecture canvas calls the export writers; no other service builds on them."
-      decided_by: agent
-      decided_at: 2026-11-23T23:18:36.318Z
-      changeset: changeset-1795475865021-rebuu0x5f
-    - direction: incoming
       predicate: covers
       other_spec_node_id: testing.testcoveragetarget
       reason: Covered by its planned unit test sketches and the repo-wide Vitest coverage include (src/apps/embedded/{ui,data}); the slice adds no coverage target of its own.
@@ -1471,4 +1464,23 @@ application.applicationservice.dynamic-view:
   metadata:
     created_at: 2026-12-12T13:54:10.235Z
     updated_at: 2026-12-12T13:54:10.235Z
+    version: 1
+application.applicationservice.dynamic-diagram-export:
+  id: 1cdd2e08-6320-4bb6-8948-8af2e8247dca
+  path: application.applicationservice.dynamic-diagram-export
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Dynamic Diagram Export
+  description: "`data/c4/dynamicExport.ts` (pure): `toDynamicSvg(view, layout, palette)` draws a self-contained SVG from the Dynamic lane layout (participant cards, square-cornered numbered arrows and labels; no DOM capture; the scenario's issues travel as the SVG's `<desc>`); `toDynamicStructurizr(view, model)` writes a Structurizr DSL workspace with the participants, one relationship per distinct step text and one `dynamic` view whose relationships are ordered `1: ... ` to `n: ...`; `toDynamicPlantUml(view, model)` writes C4-PlantUML with the `C4_Dynamic.puml` include and a numbered `Rel` (`$index`) per step; the text formats carry the issues as `//` and `'` comments and each arrow's short text; `dynamicFileName(view, format)` names the file `dynamic-<scenario>.<ext>`. PNG is `c4Export`'s `toPng` of the SVG."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/c4/dynamicExport.ts
+        symbol: toDynamicSvg
+  metadata:
+    created_at: 2026-12-13T14:37:31.336Z
+    updated_at: 2026-12-13T14:37:31.336Z
     version: 1

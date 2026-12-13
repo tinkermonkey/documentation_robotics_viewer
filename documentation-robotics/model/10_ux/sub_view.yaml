@@ -518,7 +518,7 @@ ux.subview.dynamic-canvas:
   type: subview
   layer_id: ux
   name: Dynamic Canvas
-  description: "The Architecture view's Dynamic level: a scenario selector (?scope=<scenario id>), the scenario drawn on Heimdall's GraphCanvas with the person, containers and external systems as cards and each step a numbered, labelled arrow, the scenario's issues as a notice above it, and an empty state when the model has no navigation flows or the CLI has no c4-dynamic mapping."
+  description: "The Architecture view's Dynamic level: a scenario selector (?scope=<scenario id>), the scenario drawn on Heimdall's GraphCanvas with the person, containers and external systems taking part and numbered arrows between them, the mapping's issues as a notice, a details drawer, a Steps list, and an Export menu (SVG, PNG, Structurizr DSL, C4-PlantUML; disabled until the diagram is laid out, a polite status line after each download)."
   source_reference:
     provenance: extracted
     locations:

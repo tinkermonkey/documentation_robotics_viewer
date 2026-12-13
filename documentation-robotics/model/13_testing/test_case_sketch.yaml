@@ -21811,3 +21811,79 @@ testing.testcasesketch.dynamic-canvas-shows-a-message-when-the-cli-has-no-c4-dyn
     created_at: 2026-12-12T13:54:41.185Z
     updated_at: 2026-12-12T13:54:41.185Z
     version: 1
+testing.testcasesketch.dynamic-export-svg-draws-a-card-per-participant-and-a-numbered-arrow-per-step-nothing-more:
+  id: 635a9641-dfe3-43de-b4f8-3b3f82dd9f7e
+  path: testing.testcasesketch.dynamic-export-svg-draws-a-card-per-participant-and-a-numbered-arrow-per-step-nothing-more
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Dynamic export SVG draws a card per participant and a numbered arrow per step, nothing more
+  description: The recorded scenario drawn by toDynamicSvg holds one card per participant and one arrow with its 'N. text' label per step, and escapes the text it draws.
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/unit/c4/dynamicExport.spec.ts
+        symbol: "dynamicExport: SVG > draws a card per participant and an arrow with its numbered label per step, nothing more"
+  metadata:
+    created_at: 2026-12-13T14:37:44.330Z
+    updated_at: 2026-12-13T14:37:44.330Z
+    version: 1
+testing.testcasesketch.dynamic-export-structurizr-and-plant-uml-carry-the-step-numbers-in-order:
+  id: a501417f-9b3b-4ff6-9343-aa4b6c274647
+  path: testing.testcasesketch.dynamic-export-structurizr-and-plant-uml-carry-the-step-numbers-in-order
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Dynamic export Structurizr and PlantUML carry the step numbers in order
+  description: toDynamicStructurizr writes a dynamic view whose relationships are ordered 1..n; toDynamicPlantUml includes C4_Dynamic.puml and writes a numbered Rel per step, identifiers valid and unique.
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/unit/c4/dynamicExport.spec.ts
+        symbol: "dynamicExport: C4-PlantUML > includes C4_Dynamic and writes a numbered Rel per step, in order"
+  metadata:
+    created_at: 2026-12-13T14:37:44.330Z
+    updated_at: 2026-12-13T14:37:44.330Z
+    version: 1
+testing.testcasesketch.dynamic-export-menu-downloads-each-format-named-after-the-scenario:
+  id: 59cbf6a1-481c-4ea1-ba96-60853d74c2dc
+  path: testing.testcasesketch.dynamic-export-menu-downloads-each-format-named-after-the-scenario
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Dynamic export menu downloads each format named after the scenario
+  description: The Dynamic level's Export menu is disabled until the diagram is laid out and downloads dynamic-<scenario>.svg|png|dsl|puml, with a polite status line.
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/components/DynamicExport.spec.tsx
+        symbol: Dynamic export > names the file after the scenario chosen
+  metadata:
+    created_at: 2026-12-13T14:37:44.330Z
+    updated_at: 2026-12-13T14:37:44.330Z
+    version: 1
+testing.testcasesketch.dynamic-diagram-export-downloads-an-svg-that-matches-the-canvas:
+  id: d9d2c738-15fb-4c84-a91d-4413fb724b38
+  path: testing.testcasesketch.dynamic-diagram-export-downloads-an-svg-that-matches-the-canvas
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Dynamic diagram export downloads an SVG that matches the canvas
+  description: "E2E over the recorded c4-dynamic answer: the downloaded SVG has the participants and numbered steps the canvas draws, in the canvas's palette."
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/e2e/dynamic.spec.ts
+        symbol: Architecture view — Dynamic diagram (recorded answer) > exports the scenario on screen in the four formats, named after it, with the numbered steps
+  metadata:
+    created_at: 2026-12-13T14:37:44.330Z
+    updated_at: 2026-12-13T14:37:44.330Z
+    version: 1
