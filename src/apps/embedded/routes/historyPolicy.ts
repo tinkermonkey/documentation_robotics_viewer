@@ -78,3 +78,49 @@ export function decideHistoryStep({ destination, move, entrySelection, lastPush 
   if (STEP_MOVES.has(move.kind)) return repeatsLastPush ? 'coalesce' : 'push';
   return 'replace';
 }
+
+/**
+ * What a store → URL write is about, to tell a viewport report from a canvas the browser has just left (#749).
+ * `viewportOnly`: the only thing new is a dwell or fit of the canvas (no destination, selection, tab or other
+ * URL-visible state, no select / focus / expand / recentre move). `urlAhead`: the browser's URL is not the one
+ * the router last rendered (Back or Forward moved it and the router, or React, has not caught up). `storeAhead`:
+ * the store moved under the render this write was made from (a restore from that URL has just run).
+ */
+export interface ViewportWriteInput {
+  viewportOnly: boolean;
+  urlAhead: boolean;
+  storeAhead: boolean;
+}
+
+/**
+ * A viewport dwell or fit reported by a canvas while Back or Forward is in flight belongs to the entry being left.
+ * Writing it would REPLACE the entry the browser has just reached with the view being left (the Back is undone,
+ * the entry's own `?vp=` lost), so it is dropped: the URL → store restore that follows puts the entry's own
+ * viewport back. Only a viewport-only change is ever dropped; a real state change is always written.
+ */
+export function isStaleViewportWrite({ viewportOnly, urlAhead, storeAhead }: ViewportWriteInput): boolean {
+  return viewportOnly && (urlAhead || storeAhead);
+}
+
+/**
+ * Whether the browser's URL holds a destination the render has not absorbed yet: Back or Forward has moved the
+ * hash, and the router (which reads it on `popstate`, a task later) and React have not caught up, so the `search`
+ * a render holds is still the entry being left. Compares the URL's params with the render's, key by key (the
+ * `keys` that name a destination, never `vp`); a missing param and an empty one read the same. `path`, when
+ * given, is the section and view the render holds: a hash whose path ends in another pair (Model graph → page)
+ * is ahead too, with every param equal.
+ */
+export function isBrowserAheadOfRender(
+  hash: string,
+  rendered: object,
+  keys: readonly string[],
+  path?: { section?: string; view?: string },
+): boolean {
+  if (path?.section && path.view) {
+    const hashPath = hash.split('?')[0];
+    if (!hashPath.endsWith(`/${path.section}/${path.view}`)) return true;
+  }
+  const query = hash.indexOf('?') < 0 ? '' : hash.slice(hash.indexOf('?') + 1);
+  const params = new URLSearchParams(query);
+  return keys.some((key) => (params.get(key) ?? '') !== String((rendered as Record<string, unknown>)[key] ?? ''));
+}

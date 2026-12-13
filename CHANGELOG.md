@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Back after "Show the plan only" lands on the comparison, every time** (#749): a diagram being left could report its mount fit or a dwell while the browser had already moved to the entry Back reached, and the router replaced that entry with the one being left (the comparison's `?built=` lost). Such a viewport report is now dropped while the browser's URL is ahead of what the page has rendered. Found as a test that passed only on its retry.
+- **E2E suite fails fast on a dr CLI older than 0.18.0** (#738): such a CLI blocks `dr serve` for about 90 seconds on a layer report, so tests timed out on `page.goto`. `scripts/e2e-server.sh` now says which CLI is needed. In CI a test that passes only on retry now fails the E2E job (`failOnFlakyTests`).
+
 ## [0.25.0] - 2026-12-13
 
 The Architecture view's Dynamic diagram. It needs a dr CLI with the `c4-dynamic` mapping (0.17.0 or later); with 0.19.0 a flow's calls to an external system are drawn too.

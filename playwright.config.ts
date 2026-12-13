@@ -19,7 +19,8 @@ import { defineConfig, devices } from '@playwright/test';
  *   (E2E_PORT), in a scratch farm whose one project is a clone of the repo's
  *   committed model: deterministic counts, one checkout (`main`), and no state
  *   shared with the user's own farm. Needs a dr CLI with `dr serve`; DR_CLI
- *   overrides the command (e.g. `DR_CLI="node <cli>/dist/cli.js"`).
+ *   overrides the command (e.g. `DR_CLI="node <cli>/dist/cli.js"`). It needs dr CLI 0.18.0 or later: an older
+ *   one blocks on a layer report for ~90 s and every test after it times out (#738); the script checks.
  * - The central process makes a new token each start: the script writes it to
  *   `tests/e2e/.server.json`, and `tests/e2e/fixtures.ts` hands it to every page
  *   and request.
@@ -36,6 +37,9 @@ export default defineConfig({
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
+  // A test that fails and then passes on retry is a bug in the product or the test, not a pass: in CI it turns the
+  // run red, so a flake gets fixed at its cause instead of absorbed by the retry (#749).
+  failOnFlakyTests: !!process.env.CI,
   workers: 1,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   timeout: 60_000,

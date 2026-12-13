@@ -9,6 +9,8 @@ import { describe, it, expect } from 'vitest';
 import {
   COALESCE_MS,
   decideHistoryStep,
+  isBrowserAheadOfRender,
+  isStaleViewportWrite,
   type GraphMove,
   type GraphMoveKind,
   type HistoryStepInput,
@@ -191,5 +193,58 @@ describe('liveCanvasKey', () => {
   it('is the C4 diagram in Architecture, ignoring a scope the level ignores', () => {
     expect(liveCanvasKey({ ...base, view: 'architecture' })).toBe('c4:component:web::');
     expect(c4CanvasKey({ ...base, c4Level: 'context' })).toBe('c4:context:::');
+  });
+});
+
+describe('a viewport report landing while Back or Forward is in flight (#749)', () => {
+  const keys = ['layer', 'node', 'changeset', 'built'] as const;
+
+  describe('isBrowserAheadOfRender', () => {
+    it('is false when the URL holds what the render holds, whatever the viewport', () => {
+      expect(isBrowserAheadOfRender('#/p/a/c/b/architecture/diagram?changeset=x&built=y&vp=1%2C2%2C3', { changeset: 'x', built: 'y' }, keys)).toBe(false);
+    });
+
+    it('is true when Back moved the URL to an entry the render has not read (a param it lacks)', () => {
+      expect(isBrowserAheadOfRender('#/p/a/c/b/architecture/diagram?changeset=x&built=y', { changeset: 'x' }, keys)).toBe(true);
+    });
+
+    it('is true when a param the render holds is gone from the URL, or differs', () => {
+      expect(isBrowserAheadOfRender('#/p/a/c/b/architecture/diagram?changeset=x', { changeset: 'x', built: 'y' }, keys)).toBe(true);
+      expect(isBrowserAheadOfRender('#/p/a/c/b/architecture/diagram?changeset=x&built=z', { changeset: 'x', built: 'y' }, keys)).toBe(true);
+    });
+
+    it('reads a hash with no query, and a missing or empty param alike', () => {
+      expect(isBrowserAheadOfRender('#/p/a/c/b/architecture/diagram', {}, keys)).toBe(false);
+      expect(isBrowserAheadOfRender('#/p/a/c/b/architecture/diagram?node=', { node: undefined }, keys)).toBe(false);
+    });
+
+    it('ignores params outside the keys (the viewport, an element link)', () => {
+      expect(isBrowserAheadOfRender('#/x?vp=1%2C2%2C3&element=e', {}, keys)).toBe(false);
+    });
+
+    it('is true when only the path differs (Back from the Model page to its graph, params equal)', () => {
+      const path = { section: 'model', view: 'graph' };
+      expect(isBrowserAheadOfRender('#/p/a/c/b/model/page?layer=x', { layer: 'x' }, keys, path)).toBe(true);
+      expect(isBrowserAheadOfRender('#/p/a/c/b/model/graph?layer=x&vp=1', { layer: 'x' }, keys, path)).toBe(false);
+    });
+
+    it('compares a numeric param by its text', () => {
+      expect(isBrowserAheadOfRender('#/x?seq=3', { seq: 3 }, ['seq'])).toBe(false);
+    });
+  });
+
+  describe('isStaleViewportWrite', () => {
+    it('drops a viewport-only write while the URL or the store is ahead of the render', () => {
+      expect(isStaleViewportWrite({ viewportOnly: true, urlAhead: true, storeAhead: false })).toBe(true);
+      expect(isStaleViewportWrite({ viewportOnly: true, urlAhead: false, storeAhead: true })).toBe(true);
+    });
+
+    it('writes a viewport-only report when nothing is ahead', () => {
+      expect(isStaleViewportWrite({ viewportOnly: true, urlAhead: false, storeAhead: false })).toBe(false);
+    });
+
+    it('never drops a write that carries a real state change', () => {
+      expect(isStaleViewportWrite({ viewportOnly: false, urlAhead: true, storeAhead: true })).toBe(false);
+    });
   });
 });

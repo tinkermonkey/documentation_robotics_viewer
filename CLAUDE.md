@@ -920,7 +920,14 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   cleared with the layer, changeset, view or Model view, and by a navigation into another view).
   `?focus=` / `?open=` stay in the URL on the Review tab while the changeset is open, so returning to Impact
   finds them. The router restores the Changesets view in one
-  write (`restoreChangeset`). Not built: a cap or grouping of long explorations (the issue's optional item;
+  write (`restoreChangeset`). **Back / Forward in flight (#749):** the browser moves its hash first; the router
+  (on `popstate`, a task later) and React follow, and a diagram being left can report its mount fit or a dwell in
+  between. The store → URL effect would then REPLACE the entry Back reached with the one being left, and Back is
+  undone (the comparison's `?built=` lost). So a viewport-only write (`dwell` / `fit`, nothing else new) is dropped
+  while the browser's params differ from the `search` the render holds (`isBrowserAheadOfRender`) or the store moved
+  under the render (`isStaleViewportWrite`, both pure, in `routes/historyPolicy.ts`). Compare the browser against
+  `search` (the matched route), never `useLocation`: the router's location leads its matches by a render.
+  Not built: a cap or grouping of long explorations (the issue's optional item;
   a browser history entry can't be merged after the fact, so it would have to coalesce while exploring).
 - **Viewport history** (`?vp=centerX,centerY,zoom,tag`, heimdall-ui 0.9.4; #619) — `ui/useViewportHistory.ts`
   spreads onto the Model/Schema `GraphCanvas`, the Impact lanes' `GraphCanvas` and `C4Diagram`: it records
@@ -1012,7 +1019,11 @@ The Heimdall-era suite (Vitest + Playwright) — see [documentation/TESTING_STRA
   persistence, live chat single-render (double-emit), annotations CRUD (self-cleaning), and **axe** WCAG
   2.1 AA on every view in light + dark.
 - **CI**: `.github/workflows/test.yml` — Vitest + `test:types` + build are the required gate; the E2E job is
-  separate and skips (with a warning) while the installed dr CLI has no `dr serve`.
+  separate and skips (with a warning) while the installed dr CLI has no `dr serve`. `failOnFlakyTests` is on in
+  CI (`playwright.config.ts`): a test that passes only on its retry fails the job, so a flake is fixed at its cause
+  (#749). E2E needs **dr CLI 0.18.0 or later** (`scripts/e2e-server.sh` checks): an older `dr serve` blocks its whole
+  event loop for ~90 s on `GET .../layers/<layer>/report`, so the first node page stalls and every later test times
+  out on `page.goto` (#738). A Back/Forward race shows with `--repeat-each=20` on the one test.
 
 Tests assert **our** code (transforms, adapter, store, composition, flows) — not Heimdall or the CLI. Add tests
 alongside changes; for UI behavior also verify live with chrome-devtools / CDP.
