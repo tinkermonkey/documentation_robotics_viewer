@@ -1,0 +1,19 @@
+id: changeset-1797172643580-7dyx7y5wz
+name: dynamic-diagram-export
+description: |-
+  The Architecture view's **Dynamic** level gains the **Export** menu the other levels have (#747, under #751): the scenario on screen as SVG, PNG, Structurizr DSL or C4-PlantUML, downloaded as `dynamic-<scenario>.<ext>`. SVG/PNG are drawn from the Dynamic lane layout (not a DOM capture), in the canvas's live light/dark palette. Structurizr gets a `dynamic` view with ordered relationships (`1: …`), C4-PlantUML a `C4_Dynamic.puml` include with numbered `Rel`s.
+
+  **In scope:**
+  - `product.feature.dynamic-diagram-export` — the feature
+  - `application.applicationservice.dynamic-diagram-export` — `data/c4/dynamicExport.ts`: `toDynamicSvg`, `toDynamicStructurizr`, `toDynamicPlantUml`, `dynamicFileName`
+  - `ux.subview.dynamic-canvas` — updated: its header holds the generic `ExportMenu`, disabled until laid out
+  - test sketches for the writers, the menu and the E2E download
+
+  **Done when:** all four formats download from the Dynamic level with the numbered steps; the menu is disabled until the diagram is laid out and says what it downloaded in a polite status line; unit, component and E2E tests pass.
+created: 2026-12-13T14:37:23.601Z
+modified: 2026-12-13T14:52:11.141Z
+status: committed
+baseSnapshot: v2:sha256:6ce1ccc96517f1f719633b31533bf9e5224ec0496d47cd98dc47c5457f6d1e5e
+origin:
+  kind: plan
+purpose: plan

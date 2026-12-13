@@ -24,6 +24,7 @@ import { useChatAnchor } from './chatAnchor';
 import { MarkdownText } from './MarkdownText';
 import { ArchitectureLevelControl } from './ArchitectureLevelControl';
 import { DynamicDiagram } from './DynamicDiagram';
+import { ExportMenu, FORMATS, imageFile, textFile } from './C4ExportMenu';
 import { useViewportHistory } from './useViewportHistory';
 import { c4CanvasKey } from './graphViewport';
 import { useModel } from '../data/useModel';
@@ -35,6 +36,8 @@ import { useDynamicLayout, useDynamicModel } from '../data/c4/useDynamicModel';
 import { buildDynamicView, stepCountLabel, type DynamicView } from '../data/c4/dynamicViews';
 import { isEmptyDynamic, type DynamicModel, type DynamicStep } from '../data/c4/dynamicModel';
 import { C4_KIND_LABELS } from '../data/c4/c4Layout';
+import { svgSize } from '../data/c4/c4Export';
+import { dynamicFileName, toDynamicPlantUml, toDynamicStructurizr, toDynamicSvg } from '../data/c4/dynamicExport';
 import type { ArchitectureLevel } from '../data/c4/c4Level';
 
 const SelectItem = Select.Item;
@@ -345,6 +348,15 @@ export function DynamicCanvas() {
               </div>
             )}
             <ArchitectureLevelControl level="dynamic" onChange={setLevel} />
+            <ExportMenu
+              ready={drawn && !!layout}
+              fileName={(format) => dynamicFileName(view!, format)}
+              make={async (format, palette) => {
+                const type = FORMATS.find((f) => f.id === format)!.type;
+                if (format === 'svg' || format === 'png') return imageFile(format, toDynamicSvg(view!, layout!, palette), svgSize(layout!));
+                return textFile(format === 'plantuml' ? toDynamicPlantUml(view!, model) : toDynamicStructurizr(view!, model), type);
+              }}
+            />
           </div>
         }
       />

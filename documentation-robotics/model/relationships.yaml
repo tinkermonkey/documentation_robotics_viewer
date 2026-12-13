@@ -1677,6 +1677,52 @@
   layer: application
   targetLayer: ux
   category: structural
+- source: application.applicationservice.dynamic-diagram-export
+  target: data-model.objectschema.dynamic-scenario
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.dynamic-diagram-export
+  target: application.applicationservice.c4-diagram-export
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.dynamic-diagram-export
+  target: application.applicationservice.dynamic-view
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.dynamic-diagram-export
+  target: business.businessservice.architecture-model-visualization
+  predicate: realizes
+  layer: application
+  targetLayer: business
+  category: structural
+- source: application.applicationservice.dynamic-diagram-export
+  target: product.feature.dynamic-diagram-export
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.dynamic-diagram-export
+  target: motivation.requirement.diagrams-travel-outside-the-viewer
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.dynamic-diagram-export
+  target: ux.subview.dynamic-canvas
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
+- source: application.applicationservice.dynamic-diagram-export
+  target: ux.view.architecture-view
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
 - source: application.applicationservice.dynamic-view
   target: data-model.objectschema.dynamic-scenario
   predicate: accesses
@@ -4044,6 +4090,12 @@
   layer: navigation
   category: structural
 - source: navigation.flowstep.dynamic-reading-step
+  target: application.applicationservice.dynamic-diagram-export
+  predicate: uses
+  layer: navigation
+  targetLayer: application
+  category: structural
+- source: navigation.flowstep.dynamic-reading-step
   target: application.applicationservice.dynamic-view
   predicate: uses
   layer: navigation
@@ -4907,6 +4959,43 @@
   targetLayer: motivation
   category: structural
 - source: product.feature.dr-bot-chat-drawer
+  target: product.persona.model-author
+  predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.dynamic-diagram-export
+  target: product.feature.c4-diagram-export
+  predicate: depends-on
+  layer: product
+  category: structural
+- source: product.feature.dynamic-diagram-export
+  target: product.feature.c4-dynamic-diagram
+  predicate: depends-on
+  layer: product
+  category: structural
+- source: product.feature.dynamic-diagram-export
+  target: product.softwarecapability.model-visualization
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.dynamic-diagram-export
+  target: motivation.requirement.diagrams-travel-outside-the-viewer
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.feature.dynamic-diagram-export
+  target: motivation.requirement.wcag-21-aa-compliance
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.feature.dynamic-diagram-export
+  target: product.persona.architecture-reviewer
+  predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.dynamic-diagram-export
   target: product.persona.model-author
   predicate: serves
   layer: product
@@ -9280,6 +9369,30 @@
   predicate: tests
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.dynamic-diagram-export-downloads-an-svg-that-matches-the-canvas
+  target: product.feature.dynamic-diagram-export
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: testing.testcasesketch.dynamic-export-menu-downloads-each-format-named-after-the-scenario
+  target: ux.subview.dynamic-canvas
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.dynamic-export-structurizr-and-plant-uml-carry-the-step-numbers-in-order
+  target: application.applicationservice.dynamic-diagram-export
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.dynamic-export-svg-draws-a-card-per-participant-and-a-numbered-arrow-per-step-nothing-more
+  target: application.applicationservice.dynamic-diagram-export
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.dynamic-view-draws-a-call-that-ends-at-an-external-system
   target: application.applicationservice.dynamic-view
@@ -15278,6 +15391,12 @@
   category: structural
 - source: ux.view.architecture-view
   target: product.feature.coverage-view
+  predicate: realizes
+  layer: ux
+  targetLayer: product
+  category: structural
+- source: ux.view.architecture-view
+  target: product.feature.dynamic-diagram-export
   predicate: realizes
   layer: ux
   targetLayer: product

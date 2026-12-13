@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797173148241-zw4d492b2",
+  "changesetName": "extract-dynamic-diagram-export",
+  "gitHead": "39206524ac6e20e689b40b4197a3108b3e75fc75",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-13T14:46:38.438Z",
+  "staged": [
+    {
+      "id": "application.applicationservice.dynamic-diagram-export",
+      "file": "src/apps/embedded/data/c4/dynamicExport.ts",
+      "symbol": "toDynamicSvg",
+      "name": "Dynamic Diagram Export",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-downloads-a-png-made-from-that-svg",
+      "file": "tests/components/DynamicExport.spec.tsx",
+      "symbol": "Dynamic export > downloads a PNG made from that SVG",
+      "name": "Dynamic export > downloads a PNG made from that SVG",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-downloads-a-structurizr-workspace-with-a-dynamic-view-of-the-steps-in-order",
+      "file": "tests/components/DynamicExport.spec.tsx",
+      "symbol": "Dynamic export > downloads a Structurizr workspace with a dynamic view of the steps in order",
+      "name": "Dynamic export > downloads a Structurizr workspace with a dynamic view of the steps in order",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-downloads-c4-plant-uml-with-the-c4-dynamic-include-and-a-numbered-rel-per-step",
+      "file": "tests/components/DynamicExport.spec.tsx",
+      "symbol": "Dynamic export > downloads C4-PlantUML with the C4_Dynamic include and a numbered Rel per step",
+      "name": "Dynamic export > downloads C4-PlantUML with the C4_Dynamic include and a numbered Rel per step",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-downloads-the-svg-of-the-scenario-on-screen-with-its-numbered-steps-and-says-so",
+      "file": "tests/components/DynamicExport.spec.tsx",
+      "symbol": "Dynamic export > downloads the SVG of the scenario on screen, with its numbered steps, and says so",
+      "name": "Dynamic export > downloads the SVG of the scenario on screen, with its numbered steps, and says so",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-names-the-file-after-the-scenario-chosen",
+      "file": "tests/components/DynamicExport.spec.tsx",
+      "symbol": "Dynamic export > names the file after the scenario chosen",
+      "name": "Dynamic export > names the file after the scenario chosen",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-offers-the-four-formats-all-disabled-until-the-diagram-is-laid-out",
+      "file": "tests/components/DynamicExport.spec.tsx",
+      "symbol": "Dynamic export > offers the four formats, all disabled until the diagram is laid out",
+      "name": "Dynamic export > offers the four formats, all disabled until the diagram is laid out",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-says-so-when-an-export-fails-and-downloads-nothing",
+      "file": "tests/components/DynamicExport.spec.tsx",
+      "symbol": "Dynamic export > says so when an export fails, and downloads nothing",
+      "name": "Dynamic export > says so when an export fails, and downloads nothing",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.architecture-view-dynamic-diagram-recorded-answer-exports-the-scenario-on-screen-in-the-four-882b9a8a",
+      "file": "tests/e2e/dynamic.spec.ts",
+      "symbol": "Architecture view — Dynamic diagram (recorded answer) > exports the scenario on screen in the four formats, named after it, with the numbered steps",
+      "name": "Architecture view — Dynamic diagram (recorded answer) > exports the scenario on screen in the four formats, named after it, with the numbered steps",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.architecture-view-dynamic-diagram-recorded-answer-exports-the-svg-the-canvas-draws-the-cards-where-16390cc6",
+      "file": "tests/e2e/dynamic.spec.ts",
+      "symbol": "Architecture view — Dynamic diagram (recorded answer) > exports the SVG the canvas draws: the cards where they stand, in the canvas’s palette",
+      "name": "Architecture view — Dynamic diagram (recorded answer) > exports the SVG the canvas draws: the cards where they stand, in the canvas’s palette",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-c4-plant-uml-includes-c4-dynamic-and-writes-a-numbered-rel-per-step-in-order",
+      "file": "tests/unit/c4/dynamicExport.spec.ts",
+      "symbol": "dynamicExport: C4-PlantUML > includes C4_Dynamic and writes a numbered Rel per step, in order",
+      "name": "dynamicExport: C4-PlantUML > includes C4_Dynamic and writes a numbered Rel per step, in order",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-c4-plant-uml-references-only-declared-aliases",
+      "file": "tests/unit/c4/dynamicExport.spec.ts",
+      "symbol": "dynamicExport: C4-PlantUML > references only declared aliases",
+      "name": "dynamicExport: C4-PlantUML > references only declared aliases",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-names-names-a-file-after-the-scenario",
+      "file": "tests/unit/c4/dynamicExport.spec.ts",
+      "symbol": "dynamicExport: names > names a file after the scenario",
+      "name": "dynamicExport: names > names a file after the scenario",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-structurizr-dsl-declares-each-distinct-relationship-once-before-the-view-uses-it",
+      "file": "tests/unit/c4/dynamicExport.spec.ts",
+      "symbol": "dynamicExport: Structurizr DSL > declares each distinct relationship once, before the view uses it",
+      "name": "dynamicExport: Structurizr DSL > declares each distinct relationship once, before the view uses it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-structurizr-dsl-keeps-identifiers-valid-and-unique-and-carries-the-issues-as-comments",
+      "file": "tests/unit/c4/dynamicExport.spec.ts",
+      "symbol": "dynamicExport: Structurizr DSL > keeps identifiers valid and unique, and carries the issues as comments",
+      "name": "dynamicExport: Structurizr DSL > keeps identifiers valid and unique, and carries the issues as comments",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-structurizr-dsl-writes-the-people-containers-and-external-systems-and-one-dynamic-954ff888",
+      "file": "tests/unit/c4/dynamicExport.spec.ts",
+      "symbol": "dynamicExport: Structurizr DSL > writes the people, containers and external systems and one dynamic view with the steps in order",
+      "name": "dynamicExport: Structurizr DSL > writes the people, containers and external systems and one dynamic view with the steps in order",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-structurizr-dsl-writes-the-recorded-scenario-its-steps-are-numbered-as-the-arrows-are",
+      "file": "tests/unit/c4/dynamicExport.spec.ts",
+      "symbol": "dynamicExport: Structurizr DSL > writes the recorded scenario: its steps are numbered as the arrows are",
+      "name": "dynamicExport: Structurizr DSL > writes the recorded scenario: its steps are numbered as the arrows are",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-svg-draws-a-card-per-participant-and-an-arrow-with-its-numbered-label-per-step-7cb8507d",
+      "file": "tests/unit/c4/dynamicExport.spec.ts",
+      "symbol": "dynamicExport: SVG > draws a card per participant and an arrow with its numbered label per step, nothing more",
+      "name": "dynamicExport: SVG > draws a card per participant and an arrow with its numbered label per step, nothing more",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-svg-draws-two-steps-on-one-pair-as-two-arrows-on-their-own-lanes",
+      "file": "tests/unit/c4/dynamicExport.spec.ts",
+      "symbol": "dynamicExport: SVG > draws two steps on one pair as two arrows on their own lanes",
+      "name": "dynamicExport: SVG > draws two steps on one pair as two arrows on their own lanes",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-svg-escapes-the-text-it-draws-and-carries-the-scenarios-issues-as-its-description",
+      "file": "tests/unit/c4/dynamicExport.spec.ts",
+      "symbol": "dynamicExport: SVG > escapes the text it draws, and carries the scenario’s issues as its description",
+      "name": "dynamicExport: SVG > escapes the text it draws, and carries the scenario’s issues as its description",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-svg-is-sized-to-the-layout-and-its-margin",
+      "file": "tests/unit/c4/dynamicExport.spec.ts",
+      "symbol": "dynamicExport: SVG > is sized to the layout and its margin",
+      "name": "dynamicExport: SVG > is sized to the layout and its margin",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dynamic-export-svg-takes-the-canvass-palette-a-dark-canvas-exports-dark",
+      "file": "tests/unit/c4/dynamicExport.spec.ts",
+      "symbol": "dynamicExport: SVG > takes the canvas’s palette: a dark canvas exports dark",
+      "name": "dynamicExport: SVG > takes the canvas’s palette: a dark canvas exports dark",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationservice.c4-diagram-export::serves::ux.subview.dynamic-canvas",
+    "application.applicationservice.c4-link-resolution::serves::ux.subview.dynamic-canvas",
+    "application.applicationservice.chat-anchor::serves::ux.subview.dynamic-canvas",
+    "application.applicationservice.graph-viewport-key::serves::ux.subview.dynamic-canvas",
+    "application.applicationservice.model-graph-transform::serves::ux.subview.dynamic-canvas",
+    "application.applicationservice.use-model::serves::ux.subview.dynamic-canvas",
+    "application.applicationservice.use-viewport-history::serves::ux.subview.dynamic-canvas",
+    "ux.subview.dynamic-canvas::composes::ux.librarycomponent.markdown-text"
+  ],
+  "suggestedDeletes": []
+}
