@@ -142,7 +142,7 @@ export const EXPORT_EXTENSIONS: Record<C4ExportFormat, string> = {
   plantuml: 'puml',
 };
 
-function slug(text: string): string {
+export function slug(text: string): string {
   return (
     text
       .toLowerCase()
@@ -317,7 +317,8 @@ export function toSvg(
   return out.join('\n');
 }
 
-function svgCard(
+/** One card of the SVG: the element's accent band, name, kind line and description, with the marks a view's element carries. */
+export function svgCard(
   item: C4ViewElement,
   box: { x: number; y: number },
   index: number,
@@ -493,7 +494,7 @@ const PLANTUML_LINE: Partial<Record<C4LineStyle, string>> = {
   groove: 'BoldLine()',
 };
 
-function plantUmlMacro(element: C4Element): string {
+export function plantUmlMacro(element: C4Element): string {
   const db = element.shape === 'datastore' ? 'Db' : '';
   switch (element.kind) {
     case 'person':

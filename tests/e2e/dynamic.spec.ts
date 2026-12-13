@@ -126,6 +126,71 @@ test.describe('Architecture view — Dynamic diagram (recorded answer)', () => {
     expect(serious(await new AxeBuilder({ page }).include('[data-testid="canvas"]').analyze())).toEqual([]);
   });
 
+  test('exports the scenario on screen in the four formats, named after it, with the numbered steps', async ({ page }) => {
+    await serveMapping(page, 'recorded');
+    await gotoView(page, DYNAMIC);
+    await expect(page.getByTestId('dynamic-diagram')).toHaveAttribute('data-scenario', EXPLORE);
+    await expect(page.getByTestId('dynamic-edge')).toHaveCount(5);
+    const saved = async (id: string) => {
+      await page.getByTestId('c4-export-menu').getByTestId('row-menu-trigger').click();
+      const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId(`row-menu-action-${id}`).click()]);
+      return { name: download.suggestedFilename(), text: readFileSync((await download.path())!, id === 'png' ? 'latin1' : 'utf8') };
+    };
+    const svg = await saved('svg');
+    expect(svg.name).toBe('dynamic-explore-the-model-flow.svg');
+    expect(svg.text).toMatch(/^<svg /);
+    expect(svg.text.match(/data-dynamic="edge"/g)).toHaveLength(5);
+    const dsl = await saved('structurizr');
+    expect(dsl.name).toBe('dynamic-explore-the-model-flow.dsl');
+    expect([...dsl.text.matchAll(/^ {6}(\d+): /gm)].map((m) => m[1])).toEqual(['1', '2', '3', '4', '5']);
+    const puml = await saved('plantuml');
+    expect(puml.name).toBe('dynamic-explore-the-model-flow.puml');
+    expect(puml.text).toContain('C4_Dynamic.puml');
+    expect(puml.text.match(/\$index="\d+"/g)).toHaveLength(5);
+    const png = await saved('png');
+    expect(png.name).toBe('dynamic-explore-the-model-flow.png');
+    expect(png.text.startsWith('\x89PNG')).toBe(true);
+    await expect(page.getByTestId('c4-export-status')).toHaveText('Downloaded dynamic-explore-the-model-flow.png');
+  });
+
+  test('exports the SVG the canvas draws: the cards where they stand, in the canvas’s palette', async ({ page }) => {
+    await serveMapping(page, 'recorded');
+    await gotoView(page, DYNAMIC);
+    await expect(page.getByTestId('dynamic-card')).toHaveCount(2);
+    await expect(page.locator('.graph-canvas[data-layout-state="idle"]')).toBeVisible();
+    await page.getByRole('button', { name: 'Zoom to fit' }).click();
+    await page.waitForTimeout(400);
+    const onScreen = await page.getByTestId('dynamic-card').evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { id: el.getAttribute('data-c4-id')!, x: r.x, y: r.y, w: r.width };
+      }),
+    );
+    const exportSvg = async () => {
+      await page.getByTestId('c4-export-menu').getByTestId('row-menu-trigger').click();
+      const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId('row-menu-action-svg').click()]);
+      return readFileSync((await download.path())!, 'utf8');
+    };
+    const light = await exportSvg();
+    const cards = [...light.matchAll(/<g data-c4="card" data-c4-id="([^"]+)"[\s\S]*?<clipPath id="[^"]+"><rect x="([\d.-]+)" y="([\d.-]+)" width="([\d.-]+)"/g)].map(
+      (m) => ({ id: m[1], x: Number(m[2]), y: Number(m[3]), w: Number(m[4]) }),
+    );
+    expect(cards).toHaveLength(onScreen.length);
+    // Screen pixels per layout unit, from a card's width; offsets from the first card must agree to a pixel.
+    const first = cards.find((c) => c.id === onScreen[0].id)!;
+    const k = onScreen[0].w / first.w;
+    for (const on of onScreen) {
+      const out = cards.find((c) => c.id === on.id)!;
+      expect(Math.abs((on.x - onScreen[0].x) / k - (out.x - first.x)), `${on.id} x`).toBeLessThan(1.5);
+      expect(Math.abs((on.y - onScreen[0].y) / k - (out.y - first.y)), `${on.id} y`).toBeLessThan(1.5);
+    }
+    // The palette is the canvas's: a dark canvas exports dark.
+    const background = (svg: string) => svg.match(/<rect x="-24" y="-24" width="\d+" height="\d+" fill="(#[0-9a-f]{6})"/)![1];
+    await page.getByRole('radio', { name: 'dark', exact: true }).click();
+    await expect(page.locator('body')).toHaveClass(/dark-canvas/);
+    expect(background(await exportSvg())).not.toBe(background(light));
+  });
+
   test('says so, without an error, when the dr CLI has no c4-dynamic mapping', async ({ page }) => {
     await serveMapping(page, 'missing');
     await gotoView(page, DYNAMIC);
