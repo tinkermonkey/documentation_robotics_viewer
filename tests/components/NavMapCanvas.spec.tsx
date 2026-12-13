@@ -116,6 +116,17 @@ describe('NavMapCanvas', () => {
     expect(await screen.findByTestId('navmap-trigger-none')).toHaveTextContent('no flow step');
   });
 
+  it('collapsing the page of a selected sub-view moves the selection to the page', async () => {
+    serve();
+    await renderNavigation();
+    const node = () => pageCard('Architecture View').closest('[data-testid="navmap-page-node"]') as HTMLElement;
+    const pill = screen.getAllByTestId('navmap-subview').find((p) => p.textContent?.includes('Coverage Canvas'))!;
+    fireEvent.click(pill);
+    expect(await screen.findByTestId('navmap-details-name')).toHaveTextContent('Coverage Canvas');
+    fireEvent.click(within(node()).getByTestId('navmap-page-toggle'));
+    expect(pageCard('Architecture View').getAttribute('aria-pressed')).toBe('true');
+  });
+
   it('says what is missing when the model has no navigation', async () => {
     serve({ nodes: [], links: [] });
     renderWithProviders(<ArchitectureCanvas />);

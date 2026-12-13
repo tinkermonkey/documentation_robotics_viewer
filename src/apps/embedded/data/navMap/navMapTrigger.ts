@@ -36,7 +36,7 @@ export interface NavTrigger {
 
 export interface TriggerIndex {
   index: ModelIndex;
-  links: ModelDerived['links'];
+  linkById: Map<string, ModelDerived['links'][number]>;
   /** Sub-view id → the routes bound to it. */
   routesOfSubView: Map<string, string[]>;
   /** Route id → the flow steps that navigate to it, in sequence order. */
@@ -54,8 +54,12 @@ function push<K, V>(map: Map<K, V[]>, key: K, value: V): void {
 }
 
 const bySequence = (a: ModelNode, b: ModelNode): number => {
-  const sa = Number(a.attributes?.sequence ?? Infinity);
-  const sb = Number(b.attributes?.sequence ?? Infinity);
+  const seq = (n: ModelNode) => {
+    const v = Number(n.attributes?.sequence);
+    return Number.isFinite(v) ? v : Infinity;
+  };
+  const sa = seq(a);
+  const sb = seq(b);
   if (sa !== sb) return sa < sb ? -1 : 1;
   return a.name < b.name ? -1 : a.name > b.name ? 1 : a.id < b.id ? -1 : 1;
 };
@@ -86,7 +90,14 @@ export function buildTriggerIndex(model: Pick<ModelDerived, 'nodes' | 'links'>):
   for (const steps of stepsOfRoute.values()) steps.sort(bySequence);
   for (const transitions of transitionsOfStep.values())
     transitions.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-  return { index, links: model.links, routesOfSubView, stepsOfRoute, transitionsOfStep, keysOfRoute };
+  return {
+    index,
+    linkById: new Map(model.links.map((l) => [l.id, l])),
+    routesOfSubView,
+    stepsOfRoute,
+    transitionsOfStep,
+    keysOfRoute,
+  };
 }
 
 /** The routes an edge leaves from and arrives at, as model element ids (sorted, unique). */
@@ -102,9 +113,9 @@ function routesOfEdge(
     for (const r of source.routeIds ?? []) from.add(r);
     for (const r of trigger.routesOfSubView.get(target.modelId) ?? []) to.add(r);
   } else {
-    const wanted = new Set(edge.linkIds);
-    for (const link of trigger.links) {
-      if (!wanted.has(link.id)) continue;
+    for (const id of edge.linkIds) {
+      const link = trigger.linkById.get(id);
+      if (!link) continue;
       const a = resolveEndpoint(trigger.index, link.source);
       const b = resolveEndpoint(trigger.index, link.target);
       if (a?.spec_node_id === ROUTE) from.add(a.id);

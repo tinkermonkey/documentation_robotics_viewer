@@ -357,15 +357,20 @@ export function NavMapCanvas() {
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(() => new Set());
   const [selection, setSelection] = useState<Selection>(null);
 
-  const routeLabel = useCallback(
-    (edgeId: string) => {
-      const edge = graph.edges.find((e) => e.id === edgeId);
-      const source = edge && graph.nodes.find((n) => n.id === edge.source);
-      const target = edge && graph.nodes.find((n) => n.id === edge.target);
-      return edge && source && target ? triggersOfEdge(trigger, edge, source, target)[0]?.step.name : undefined;
-    },
-    [graph, trigger],
-  );
+  // What triggers each route edge, once per model: collapsing a page does not change it.
+  const routeLabels = useMemo(() => {
+    const byNode = new Map(graph.nodes.map((n) => [n.id, n]));
+    const labels = new Map<string, string>();
+    for (const e of graph.edges) {
+      const source = byNode.get(e.source);
+      const target = byNode.get(e.target);
+      if (e.role !== 'route' || !source || !target) continue;
+      const name = triggersOfEdge(trigger, e, source, target)[0]?.step.name;
+      if (name) labels.set(e.id, name);
+    }
+    return labels;
+  }, [graph, trigger]);
+  const routeLabel = useCallback((edgeId: string) => routeLabels.get(edgeId), [routeLabels]);
   const data = useMemo(() => navMapCanvasGraph(graph, collapsed, routeLabel), [graph, collapsed, routeLabel]);
   const reveal = useMemo(
     () =>
@@ -387,12 +392,14 @@ export function NavMapCanvas() {
 
   // A selection the graph no longer holds (the model changed under it) is none.
   const live =
-    selection && (selection.kind === 'node' ? data.nodeById.has(selection.id) : graph.edges.some((e) => e.id === selection.id))
+    selection && (selection.kind === 'node' ? data.nodeById.has(selection.id) : data.edges.some((e) => e.id === selection.id))
       ? selection
       : null;
   const selectedNodeId = live?.kind === 'node' && !data.orphans.some((o) => o.id === live.id) ? live.id : undefined;
   // A node of a collapsed page is not drawn: its page is the one selected on the canvas.
-  const drawnNodeId = selectedNodeId && data.nodes.some((n) => n.id === selectedNodeId) ? selectedNodeId : undefined;
+  const drawnNodeId =
+    selectedNodeId &&
+    (data.nodes.some((n) => n.id === selectedNodeId) ? selectedNodeId : data.nodeById.get(selectedNodeId)?.pageId);
 
   const renderNode = useCallback(
     (node: GraphNodeData, selected: boolean) => {
@@ -528,11 +535,11 @@ export function NavMapCanvas() {
                         tabIndex={0}
                         aria-pressed={live?.kind === 'node' && live.id === o.id}
                         aria-label={`${o.label}, ${o.kind === 'view' ? 'view' : 'sub-view'} with no route`}
-                        onClick={() => select({ kind: 'node', id: o.id })}
+                        onClick={() => select(live?.kind === 'node' && live.id === o.id ? null : { kind: 'node', id: o.id })}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
-                            select({ kind: 'node', id: o.id });
+                            select(live?.kind === 'node' && live.id === o.id ? null : { kind: 'node', id: o.id });
                           }
                         }}
                         data-testid="navmap-orphan"
