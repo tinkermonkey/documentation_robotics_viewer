@@ -187,6 +187,12 @@ describe('NavMapCanvas', () => {
     expect(screen.queryAllByTestId('navmap-subview')).toHaveLength(0);
   });
 
+  it('names the Find input for a screen reader', async () => {
+    serve();
+    await renderNavigation();
+    expect(within(screen.getByTestId('navmap-find')).getByTestId('filter-bar-search')).toHaveAccessibleName('Find a page or view on the map');
+  });
+
   it('says there is no match', async () => {
     serve();
     await renderNavigation();

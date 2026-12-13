@@ -23,7 +23,7 @@
  *   and Back / Forward replay it like the other levels; the viewport is `?vp=` (`useViewportHistory`).
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Button,
   DetailDrawer,
@@ -100,6 +100,45 @@ interface CardProps {
   onCardKeyDown: (e: React.KeyboardEvent) => void;
 }
 
+/**
+ * What every card reads about the selection, Find and the Tab stop. It travels by context, not through `renderNode`'s
+ * closure: a new `renderNode` makes GraphCanvas measure and lay the whole map out again, and a keystroke or a pan
+ * must not do that.
+ */
+interface CardState {
+  /** The card the canvas draws as selected (a collapsed page stands for its selected view). */
+  drawnId: string | undefined;
+  /** The selected node, wherever it is drawn (the "Not in tree" block draws its own). */
+  nodeId: string | undefined;
+  matches: ReadonlyMap<string, readonly MatchRange[]>;
+  tabStop: string | undefined;
+  select: (id: string) => void;
+  focus: (id: string) => void;
+  keyDown: (id: string) => (e: React.KeyboardEvent) => void;
+}
+const NO_CARD_STATE: CardState = {
+  drawnId: undefined,
+  nodeId: undefined,
+  matches: new Map(),
+  tabStop: undefined,
+  select: () => {},
+  focus: () => {},
+  keyDown: () => () => {},
+};
+const CardStateContext = createContext<CardState>(NO_CARD_STATE);
+
+function useCardProps(id: string, drawn: boolean): CardProps {
+  const c = useContext(CardStateContext);
+  return {
+    selected: (drawn ? c.drawnId : c.nodeId) === id,
+    match: c.matches.get(id),
+    tabStop: c.tabStop === id,
+    onSelect: () => c.select(id),
+    onFocusCard: () => c.focus(id),
+    onCardKeyDown: c.keyDown(id),
+  };
+}
+
 /** A label with its matched text marked (underlined as well as tinted: never colour alone). */
 function MatchedText({ text, ranges }: { text: string; ranges?: readonly MatchRange[] }) {
   if (!ranges || ranges.length === 0) return <>{text}</>;
@@ -124,20 +163,15 @@ function PageCard({
   node,
   views,
   expanded,
-  selected,
-  match,
-  tabStop,
-  onSelect,
-  onFocusCard,
-  onCardKeyDown,
   onToggle,
-}: CardProps & {
+}: {
   node: NavMapNode;
   views: number;
   expanded: boolean;
   onToggle: () => void;
 }) {
   const canvas = useCanvasOrNull();
+  const { selected, match, tabStop, onSelect, onFocusCard, onCardKeyDown } = useCardProps(node.id, true);
   if (!canvas) return <div style={PAGE_CARD} />;
   const name = `${node.label}, ${node.root ? 'root page' : 'page'}${views ? `, ${views} ${viewsWord(views)}, ${expanded ? 'shown' : 'hidden'}` : ''}`;
   return (
@@ -198,8 +232,9 @@ function PageCard({
   );
 }
 
-function SubViewPill({ node, selected, match, tabStop, onSelect, onFocusCard, onCardKeyDown }: CardProps & { node: NavMapNode }) {
+function SubViewPill({ node }: { node: NavMapNode }) {
   const canvas = useCanvasOrNull();
+  const { selected, match, tabStop, onSelect, onFocusCard, onCardKeyDown } = useCardProps(node.id, true);
   if (!canvas) return <div style={SUBVIEW_PILL} />;
   return (
     <div
@@ -400,6 +435,32 @@ function TriggerRow({ trigger, onOpen }: { trigger: NavTrigger; onOpen: (id: str
 
 const ARROWS: readonly string[] = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
 
+/** A view or sub-view that is not in the tree: drawn under the map, a card like the others (same keyboard, selection and Find). */
+function OrphanCard({ node: o }: { node: NavMapNode }) {
+  const c = useCardProps(o.id, false);
+  return (
+    <div
+      className={`navmap-pill${c.selected ? ' navmap-pill--selected' : ''}${c.match ? ' navmap-pill--match' : ''}`}
+      role="button"
+      tabIndex={c.tabStop ? 0 : -1}
+      aria-pressed={c.selected}
+      aria-label={`${o.label}, ${o.kind === 'view' ? 'view' : 'sub-view'} with no route${c.match ? ', matches the search' : ''}`}
+      onClick={c.onSelect}
+      onFocus={c.onFocusCard}
+      onKeyDown={c.onCardKeyDown}
+      data-navmap-card={o.id}
+      data-testid="navmap-orphan"
+    >
+      <span className="navmap-pill__name">
+        <MatchedText text={o.label} ranges={c.match} />
+      </span>
+      <span className="navmap-tag" aria-hidden="true">
+        {o.kind === 'view' ? 'V' : 'S'}
+      </span>
+    </div>
+  );
+}
+
 const ROUTE_OPTIONS = [
   { value: 'demand', label: 'On demand' },
   { value: 'all', label: 'All' },
@@ -418,7 +479,8 @@ export function NavMapCanvas() {
   const bodyRef = useRef<HTMLDivElement>(null);
   useChatAnchor(bodyRef);
   // The viewport is in `?vp=`, scoped to this level's diagram (#619), as the other Architecture levels do.
-  const viewportProps = useViewportHistory(c4CanvasKey({ c4Level: 'navigation', c4Scope: null, c4ChangesetId: null, c4BuiltId: null }));
+  const viewportKey = useUiStore((s) => c4CanvasKey({ ...s, c4Level: 'navigation' }));
+  const viewportProps = useViewportHistory(viewportKey);
 
   const graph = useMemo(() => buildNavMapGraph(model), [model]);
   const trigger = useMemo(() => buildTriggerIndex(model), [model]);
@@ -426,6 +488,12 @@ export function NavMapCanvas() {
   const [routeMode, setRouteMode] = useState<RouteMode>('demand');
   const [query, setQuery] = useState('');
   const [tabStopId, setTabStopId] = useState<string | null>(null);
+  // Heimdall's FilterBar names its input "Search" and takes no label prop (its aria-label lands on a div with no role),
+  // so the input is named here: a reader hears what it searches.
+  const findRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    findRef.current?.querySelector('input')?.setAttribute('aria-label', 'Find a page or view on the map');
+  });
 
   // Find: the pages holding a match are open while it is on; the reader's own collapse is back when it is cleared.
   const search = useMemo(() => navMapSearch(graph, query), [graph, query]);
@@ -471,12 +539,15 @@ export function NavMapCanvas() {
 
   // The selection is the store's (`?node=`): a card's id or an edge's. One the graph no longer draws (the model changed
   // under it, a collapse hid its edge) is let go without a history step.
-  const live: Selection =
-    selectedId && data.edges.some((e) => e.id === selectedId)
-      ? { kind: 'edge', id: selectedId }
-      : selectedId && data.nodeById.has(selectedId)
-        ? { kind: 'node', id: selectedId }
-        : null;
+  const live = useMemo<Selection>(
+    () =>
+      selectedId && data.edges.some((e) => e.id === selectedId)
+        ? { kind: 'edge', id: selectedId }
+        : selectedId && data.nodeById.has(selectedId)
+          ? { kind: 'node', id: selectedId }
+          : null,
+    [selectedId, data],
+  );
   useEffect(() => {
     if (state === 'ready' && selectedId && !live) clearC4Selection();
   }, [state, selectedId, live, clearC4Selection]);
@@ -527,38 +598,29 @@ export function NavMapCanvas() {
     },
     [cards, focusCard, toggleSelect, clearC4Selection],
   );
-  const cardProps = useCallback(
-    (id: string): CardProps => ({
-      selected: live?.kind === 'node' && live.id === id,
-      match: search.matches.get(id),
-      tabStop: tabStop === id,
-      onSelect: () => toggleSelect(id),
-      onFocusCard: () => setTabStopId(id),
-      onCardKeyDown: onCardKeyDown(id),
+  const cardState = useMemo<CardState>(
+    () => ({
+      drawnId: drawnNodeId,
+      nodeId: live?.kind === 'node' ? live.id : undefined,
+      matches: search.matches,
+      tabStop,
+      select: toggleSelect,
+      focus: setTabStopId,
+      keyDown: onCardKeyDown,
     }),
-    [live, search, tabStop, toggleSelect, onCardKeyDown],
+    [drawnNodeId, live, search, tabStop, toggleSelect, onCardKeyDown],
   );
 
   const renderNode = useCallback(
     (node: GraphNodeData) => {
       const n = data.nodeById.get(node.id);
       if (!n) return null;
-      // `selected` is the canvas's: a collapsed page stands for its selected view.
-      const props = { ...cardProps(n.id), selected: drawnNodeId === n.id };
       if (n.kind === 'page') {
-        return (
-          <PageCard
-            {...props}
-            node={n}
-            views={data.viewCount.get(n.id) ?? 0}
-            expanded={!effectiveCollapsed.has(n.id)}
-            onToggle={() => toggle(n.id)}
-          />
-        );
+        return <PageCard node={n} views={data.viewCount.get(n.id) ?? 0} expanded={!effectiveCollapsed.has(n.id)} onToggle={() => toggle(n.id)} />;
       }
-      return <SubViewPill {...props} node={n} />;
+      return <SubViewPill node={n} />;
     },
-    [data, effectiveCollapsed, cardProps, drawnNodeId, toggle],
+    [data, effectiveCollapsed, toggle],
   );
 
   const roleOf = useMemo(() => new Map(data.edges.map((e) => [e.id, e.role])), [data.edges]);
@@ -606,162 +668,144 @@ export function NavMapCanvas() {
     : '';
 
   return (
-    <div
-      style={{
-        flex: 1,
-        display: 'flex',
-        flexDirection: 'column',
-        minWidth: 0,
-        background: 'rgb(var(--canvas-bg))',
-        borderTopLeftRadius: 8,
-        overflow: 'hidden',
-      }}
-      data-testid="canvas"
-    >
-      <PageHeader
-        className="canvas-header"
-        style={{ flex: 'none', padding: '12px 22px 14px' }}
-        eyebrow={<span>ARCHITECTURE · NAVIGATION</span>}
-        title="Navigation"
-        subtitle="Pages, the views each one holds, and how a reader moves between them."
-        actions={<ArchitectureLevelControl level="navigation" onChange={setLevel} />}
-      />
+    <CardStateContext.Provider value={cardState}>
+      <div
+        style={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          minWidth: 0,
+          background: 'rgb(var(--canvas-bg))',
+          borderTopLeftRadius: 8,
+          overflow: 'hidden',
+        }}
+        data-testid="canvas"
+      >
+        <PageHeader
+          className="canvas-header"
+          style={{ flex: 'none', padding: '12px 22px 14px' }}
+          eyebrow={<span>ARCHITECTURE · NAVIGATION</span>}
+          title="Navigation"
+          subtitle="Pages, the views each one holds, and how a reader moves between them."
+          actions={<ArchitectureLevelControl level="navigation" onChange={setLevel} />}
+        />
 
-      <div className="navmap-controls" data-testid="navmap-controls" role="group" aria-label="Map controls">
-            <div className="navmap-controls__group">
-              <FilterBar
-                className="navmap-controls__find"
-                value={query}
-                onSearchChange={setQuery}
-                searchPlaceholder="Find a page or view"
-                aria-label="Find a page or view on the map"
-                data-testid="navmap-find"
-              />
-              <span className="navmap-controls__status" role="status" data-testid="navmap-find-status">
-                {findStatus}
-              </span>
-            </div>
-            <div className="navmap-controls__group">
-              <span className="navmap-controls__label" aria-hidden="true">
-                Routes
-              </span>
-              <SegmentedControl
-                value={routeMode}
-                onChange={(v) => setRouteMode(v as RouteMode)}
-                options={ROUTE_OPTIONS.map((o) => ({ ...o }))}
-                aria-label="Routes: on demand, all, or off"
-                data-testid="navmap-routes-control"
-              />
-            </div>
-            <div className="navmap-controls__group">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={expandAll}
-                disabled={collapsed.size === 0}
-                data-testid="navmap-expand-all"
-              >
-                Expand all
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={collapseAll}
-                disabled={pagesWithViews.length > 0 && pagesWithViews.every((p) => collapsed.has(p))}
-                data-testid="navmap-collapse-all"
-              >
-                Collapse all
-              </Button>
-            </div>
-      </div>
-
-      <div ref={bodyRef} style={{ flex: 1, position: 'relative', minHeight: 0 }} data-testid="navmap-body">
-        {state !== 'ready' ? (
-          <div className="c4-message">
-            <LoadStatus state={state} error="The model could not be loaded." data-testid="navmap-loading" />
-          </div>
-        ) : empty ? (
-          <div className="c4-message" role="status" data-testid="navmap-empty">
-            No view in this model is bound to a route, so there are no pages to draw. A page is a UX view that a navigation route
-            maps to.
-          </div>
-        ) : (
-          <div className={`navmap${routeMode === 'off' ? ' navmap--routes-off' : ''}`} data-testid="navmap" data-routes={routeMode}>
-            <div className="navmap__canvas">
-              {data.nodes.length > 0 && (
-                <GraphCanvas
-                  className="navmap__graph"
-                  aria-label="Navigation map: pages, their sub-views and the routes between them. Tab to the map, then use the arrow keys to move between cards, Enter to select, Escape to clear. Drag to pan, scroll to zoom."
-                  layoutEngine={navMapLayout}
-                  nodes={data.nodes}
-                  edges={data.edges}
-                  isStructuralEdge={isNavMapStructuralEdge}
-                  revealEdges={reveal}
-                  showAllRelations={routeMode === 'all'}
-                  labelOnlyInFocus={isNavMapRouteEdge}
-                  edgeLabelMaxWidth={EDGE_LABEL_MAX_WIDTH}
-                  selectedNodeId={drawnNodeId}
-                  selectedEdgeId={live?.kind === 'edge' ? live.id : undefined}
-                  onEdgeSelect={(id) => toggleSelect(id)}
-                  onBackgroundClick={() => clearC4Selection()}
-                  renderNode={renderNode}
-                  renderEdge={renderEdge}
-                  draggable={false}
-                  fitView
-                  fitPadding={32}
-                  minZoom={0.1}
-                  maxZoom={2}
-                  toolbarPosition="top-left"
-                  fullscreenContainerRef={bodyRef}
-                  {...viewportProps}
+        <div className="navmap-controls" data-testid="navmap-controls" role="group" aria-label="Map controls">
+              <div className="navmap-controls__group">
+                <div ref={findRef} style={{ display: 'contents' }}>
+                  <FilterBar
+                    className="navmap-controls__find"
+                    value={query}
+                    onSearchChange={setQuery}
+                    searchPlaceholder="Find a page or view"
+                    data-testid="navmap-find"
+                  />
+                </div>
+                <span className="navmap-controls__status" role="status" data-testid="navmap-find-status">
+                  {findStatus}
+                </span>
+              </div>
+              <div className="navmap-controls__group">
+                <span className="navmap-controls__label" aria-hidden="true">
+                  Routes
+                </span>
+                <SegmentedControl
+                  value={routeMode}
+                  onChange={(v) => setRouteMode(v as RouteMode)}
+                  options={ROUTE_OPTIONS.map((o) => ({ ...o }))}
+                  aria-label="Routes: on demand, all, or off"
+                  data-testid="navmap-routes-control"
                 />
-              )}
+              </div>
+              <div className="navmap-controls__group">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={expandAll}
+                  disabled={collapsed.size === 0}
+                  data-testid="navmap-expand-all"
+                >
+                  Expand all
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={collapseAll}
+                  disabled={pagesWithViews.length > 0 && pagesWithViews.every((p) => collapsed.has(p))}
+                  data-testid="navmap-collapse-all"
+                >
+                  Collapse all
+                </Button>
+              </div>
+        </div>
+
+        <div ref={bodyRef} style={{ flex: 1, position: 'relative', minHeight: 0 }} data-testid="navmap-body">
+          {state !== 'ready' ? (
+            <div className="c4-message">
+              <LoadStatus state={state} error="The model could not be loaded." data-testid="navmap-loading" />
             </div>
+          ) : empty ? (
+            <div className="c4-message" role="status" data-testid="navmap-empty">
+              No view in this model is bound to a route, so there are no pages to draw. A page is a UX view that a navigation route
+              maps to.
+            </div>
+          ) : (
+            <div className={`navmap${routeMode === 'off' ? ' navmap--routes-off' : ''}`} data-testid="navmap" data-routes={routeMode}>
+              <div className="navmap__canvas">
+                {data.nodes.length > 0 && (
+                  <GraphCanvas
+                    className="navmap__graph"
+                    aria-label="Navigation map: pages, their sub-views and the routes between them. Tab to the map, then use the arrow keys to move between cards, Enter to select, Escape to clear. Drag to pan, scroll to zoom."
+                    layoutEngine={navMapLayout}
+                    nodes={data.nodes}
+                    edges={data.edges}
+                    isStructuralEdge={isNavMapStructuralEdge}
+                    revealEdges={reveal}
+                    showAllRelations={routeMode === 'all'}
+                    labelOnlyInFocus={isNavMapRouteEdge}
+                    edgeLabelMaxWidth={EDGE_LABEL_MAX_WIDTH}
+                    selectedNodeId={drawnNodeId}
+                    selectedEdgeId={live?.kind === 'edge' ? live.id : undefined}
+                    onEdgeSelect={(id) => toggleSelect(id)}
+                    onBackgroundClick={() => clearC4Selection()}
+                    renderNode={renderNode}
+                    renderEdge={renderEdge}
+                    draggable={false}
+                    fitView
+                    fitPadding={32}
+                    minZoom={0.1}
+                    maxZoom={2}
+                    toolbarPosition="top-left"
+                    fullscreenContainerRef={bodyRef}
+                    {...viewportProps}
+                  />
+                )}
+              </div>
 
-            {data.orphans.length > 0 && (
-              <section className="navmap-orphans" aria-label="Not in tree" data-testid="navmap-orphans">
-                <h3 className="navmap-orphans__title">Not in tree · {data.orphans.length}</h3>
-                <ul className="navmap-orphans__list">
-                  {data.orphans.map((o) => {
-                    const c = cardProps(o.id);
-                    return (
+              {data.orphans.length > 0 && (
+                <section className="navmap-orphans" aria-label="Not in tree" data-testid="navmap-orphans">
+                  <h3 className="navmap-orphans__title">Not in tree · {data.orphans.length}</h3>
+                  <ul className="navmap-orphans__list">
+                    {data.orphans.map((o) => (
                       <li key={o.id}>
-                        <div
-                          className={`navmap-pill${c.selected ? ' navmap-pill--selected' : ''}${c.match ? ' navmap-pill--match' : ''}`}
-                          role="button"
-                          tabIndex={c.tabStop ? 0 : -1}
-                          aria-pressed={c.selected}
-                          aria-label={`${o.label}, ${o.kind === 'view' ? 'view' : 'sub-view'} with no route${c.match ? ', matches the search' : ''}`}
-                          onClick={c.onSelect}
-                          onFocus={c.onFocusCard}
-                          onKeyDown={c.onCardKeyDown}
-                          data-navmap-card={o.id}
-                          data-testid="navmap-orphan"
-                        >
-                          <span className="navmap-pill__name">
-                            <MatchedText text={o.label} ranges={c.match} />
-                          </span>
-                          <span className="navmap-tag" aria-hidden="true">
-                            {o.kind === 'view' ? 'V' : 'S'}
-                          </span>
-                        </div>
+                        <OrphanCard node={o} />
                       </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            )}
+                    ))}
+                  </ul>
+                </section>
+              )}
 
-            <NavMapSummary summary={summary} routeMode={routeMode} />
-          </div>
-        )}
-        <DetailDrawer open={!!detail} width={DRAWER_WIDTH}>
-          {detail && (
-            <Details selection={detail} graph={graph} trigger={trigger} onSelect={(s) => selectC4(s ? s.id : null)} onClose={() => clearC4Selection()} />
+              <NavMapSummary summary={summary} routeMode={routeMode} />
+            </div>
           )}
-        </DetailDrawer>
+          <DetailDrawer open={!!detail} width={DRAWER_WIDTH}>
+            {detail && (
+              <Details selection={detail} graph={graph} trigger={trigger} onSelect={(s) => selectC4(s ? s.id : null)} onClose={() => clearC4Selection()} />
+            )}
+          </DetailDrawer>
+        </div>
       </div>
-    </div>
+    </CardStateContext.Provider>
   );
 }
 
