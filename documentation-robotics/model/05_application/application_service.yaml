@@ -1372,7 +1372,31 @@ application.applicationservice.navigation-map-layout:
   description: "NavMapLayout: a subclass of Heimdall's OrthogonalLayout that classifies pages (UX views), tree edges (route aggregates route) and navigation routes (route navigates-to route) and sets the fan numbers. Drawn through a GraphCanvas layout engine in viewer 0.24.0."
   attributes:
     serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/navMap/navMapLayout.ts
+        symbol: NavMapLayout
   metadata:
     created_at: 2026-12-12T13:33:19.061Z
     updated_at: 2026-12-12T13:33:19.061Z
+    version: 1
+application.applicationservice.navigation-trigger:
+  id: ffbdb6cd-ca0a-47a2-bff7-a648c67eb0f9
+  path: application.applicationservice.navigation-trigger
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Navigation Trigger
+  description: "triggersOfEdge: for a Navigation map edge, the modelled flow steps that navigate to the route the edge arrives at, in sequence order, with the navigation transitions each triggers. Steps that happen on a route the edge leaves from win; when the model has no flow step for the edge the result is empty and the map says so."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/navMap/navMapTrigger.ts
+        symbol: triggersOfEdge
+  metadata:
+    created_at: 2026-12-13T11:09:24.087Z
+    updated_at: 2026-12-13T11:09:24.087Z
     version: 1

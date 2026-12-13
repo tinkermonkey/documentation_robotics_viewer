@@ -2046,6 +2046,35 @@
   layer: application
   targetLayer: ux
   category: structural
+- source: application.applicationservice.navigation-trigger
+  target: data-model.objectschema.nav-map-graph
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.navigation-trigger
+  target: application.applicationservice.navigation-map-graph
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.navigation-trigger
+  target: product.feature.navigation-map-view
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.navigation-trigger
+  target: motivation.requirement.selecting-a-navigation-edge-shows-what-triggers-it
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.navigation-trigger
+  target: ux.subview.navigation-map-trigger-panel
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
 - source: application.applicationservice.neighborhood-graph
   target: application.applicationservice.node-type-label
   predicate: depends-on
@@ -3582,6 +3611,11 @@
   predicate: realizes
   layer: motivation
   category: structural
+- source: motivation.requirement.selecting-a-navigation-edge-shows-what-triggers-it
+  target: motivation.goal.visualize-multi-layer-architecture-models
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.viewer-covers-every-spec-layer
   target: motivation.goal.visualize-multi-layer-architecture-models
   predicate: realizes
@@ -4836,6 +4870,12 @@
   category: structural
 - source: product.feature.navigation-map-view
   target: motivation.requirement.pages-form-a-tree-and-sub-views-fan-beside-their-page
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.feature.navigation-map-view
+  target: motivation.requirement.selecting-a-navigation-edge-shows-what-triggers-it
   predicate: satisfies
   layer: product
   targetLayer: motivation
@@ -14943,6 +14983,11 @@
   category: structural
 - source: ux.view.architecture-view
   target: ux.subview.navigation-map-summary
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.architecture-view
+  target: ux.subview.navigation-map-trigger-panel
   predicate: composes
   layer: ux
   category: structural

@@ -1,0 +1,15 @@
+id: changeset-1797160144627-qqijrx5pq
+name: nav-map-canvas
+description: |-
+  The Navigation map's canvas (#732), on top of the landed `ux-navigation-map` plan and `nav-map-graph-data`: `NavMapLayout` (a subclass of Heimdall 0.24.0's `OrthogonalLayout`) lays out `buildNavMapGraph`, `NavMapCanvas` draws it through `GraphCanvas layoutEngine` (page cards, sub-view pills, per-page expand/collapse, routes on demand via `revealEdges`, a "Not in tree" block), and selecting an edge shows what triggers it from the modelled flow step. A Navigation row under Architecture opens it. Out of scope, #736: the summary strip, keyboard selection, show-all-routes toggle, search expansion and URL/history polish.
+
+  **Adds** (the rest of the plan is already in the model): `application.applicationservice.navigation-trigger` (which modelled flow step triggers a navigation edge), `ux.subview.navigation-map-trigger-panel` (the panel that says it, or says nothing is modelled), and the requirement they satisfy. **Updates** `technology.systemsoftware.heimdall-ui` to 0.24.0.
+
+  **Done when:** the Navigation level draws the viewer's own pages, a route appears on hover or selection without moving a node, a selected edge says what triggers it, and the PR's source references are adopted onto the layout service and the canvas sub-view.
+created: 2026-12-13T11:09:04.636Z
+modified: 2026-12-13T11:27:11.994Z
+status: committed
+baseSnapshot: v2:sha256:3949456c56cd73371eaaa6115409cc4b4be3eb79e3def99a49a782b046733091
+origin:
+  kind: plan
+purpose: plan

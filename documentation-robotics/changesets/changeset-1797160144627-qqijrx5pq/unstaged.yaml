@@ -1,0 +1,28 @@
+- sequence: 1
+  removedAt: 14
+  change:
+    type: add
+    elementId: application.applicationservice.navigation-trigger
+    layerName: application
+    after:
+      id: ffbdb6cd-ca0a-47a2-bff7-a648c67eb0f9
+      path: application.applicationservice.navigation-trigger
+      spec_node_id: application.applicationservice
+      type: applicationservice
+      layer_id: application
+      name: Navigation Trigger
+      description: "Names what triggers a navigation edge on the Navigation map: the modelled flow step whose `navigates-to` route is the edge's target route, with the transition the step `triggers`. Reads the model's navigation layer only; an edge nothing models says so rather than guessing."
+      attributes:
+        serviceType: synchronous
+      source_reference:
+        provenance: manual
+        locations:
+          - file: src/apps/embedded/data/navMap/navMapTrigger.ts
+            symbol: triggersOfEdge
+      metadata:
+        created_at: 2026-12-13T11:09:24.087Z
+        updated_at: 2026-12-13T11:09:24.087Z
+        version: 1
+    timestamp: 2026-12-13T11:09:24.102Z
+  rewritten: true
+#
