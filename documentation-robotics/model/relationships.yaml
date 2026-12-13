@@ -5939,6 +5939,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.architecture-view-c4-diagrams-plan-vs-as-built-changeset-built-a-viewport-report-landing-while-back-06d77a37
+  target: navigation.navigationtransition.layer-deep-link-transition
+  predicate: tests
+  layer: testing
+  targetLayer: navigation
+  category: structural
 - source: testing.testcasesketch.architecture-view-c4-diagrams-plan-vs-as-built-changeset-built-draws-the-plan-with-each-box-marked-2b95f6b0
   target: application.applicationservice.c4-plan-comparison
   predicate: tests
