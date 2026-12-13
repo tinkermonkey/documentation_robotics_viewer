@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The Model inspector's flags need a dr CLI that sends `accepted_gaps` on the `/api/model` nodes (today it leaves them out); changeset review reads them from the changes themselves.
 
+### Changed
+- **Heimdall 0.23.0** (#725): the viewer takes @tinkermonkey/heimdall-ui 0.23.0, up from 0.19.1. What shows: the Inspector's `DetailDrawer` surface is more opaque (0.22.0), so text over a busy graph reads better; the orthogonal layout draws a crowded hub's edges as a declared bus and sizes rows and columns to their own busiest channel (0.23.0), so the Model view's Orthogonal layout is more compact; Zoom to fit is disabled where zoom in and out already are (0.22.0); Escape closes only the topmost overlay, and fit-to-view frames edge labels (0.23.0). No viewer code changed beyond the pin, and no dr CLI change is needed.
+
 ### Added
 - **Flagged gaps show as red flags** (#694): an element whose `accepted_gaps` has an entry with `disposition: flagged` (spec 0.21.0, dr #1713: a connection that applies and is missing) shows a red flag with the missing connection and the reason, in the Model inspector and in the change inspector of a changeset review (read from the model as the changeset leaves it). The flag clears once a matching link exists. `not-applicable` gaps, the default, are not shown.
 
