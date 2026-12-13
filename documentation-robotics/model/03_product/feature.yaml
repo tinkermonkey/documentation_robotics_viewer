@@ -493,3 +493,24 @@ product.feature.c4-dynamic-diagram:
     created_at: 2026-12-12T13:54:03.658Z
     updated_at: 2026-12-12T13:54:03.658Z
     version: 1
+product.feature.dynamic-diagram-export:
+  id: 5da82fda-e8ab-4184-89f1-1dbe95d9a87c
+  path: product.feature.dynamic-diagram-export
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Dynamic Diagram Export
+  description: "An Export menu on the Architecture view's Dynamic level: the scenario on screen as SVG, PNG, Structurizr DSL or C4-PlantUML, downloaded as dynamic-<scenario>.<ext>. The export holds exactly the participants and numbered steps drawn, in the canvas's light or dark palette; the text formats carry the step numbers (a Structurizr dynamic view with ordered relationships, C4_Dynamic.puml with numbered Rels)."
+  attributes:
+    priority: medium
+    status: planned
+    size: m
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/DynamicCanvas.tsx
+        symbol: DynamicCanvas
+  metadata:
+    created_at: 2026-12-13T14:37:31.335Z
+    updated_at: 2026-12-13T14:37:31.335Z
+    version: 1

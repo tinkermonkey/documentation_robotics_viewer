@@ -57,7 +57,7 @@ src/
 │   │   ├── DeploymentCanvas.tsx DeploymentDiagram.tsx ArchitectureLevelControl.tsx  # Architecture view, Deployment level:
 │   │   │                      # environment selector, nested nodes + instances, "not deployed" footnote; the five-level control
 │   │   ├── DynamicCanvas.tsx DynamicDiagram.tsx  # Architecture view, Dynamic level (#659): scenario selector, notice for the mapping's issues,
-│   │   │                      # numbered arrows between a person, containers and external systems on GraphCanvas `layout="manual"`, steps list, drawer
+│   │   │                      # numbered arrows between a person, containers and external systems on GraphCanvas `layout="manual"`, steps list, drawer, Export menu
 │   │   ├── CoverageCanvas.tsx CoverageHeatMap.tsx CoveragePair.tsx CoverageRules.tsx coverage.css  # Architecture view, Coverage level (#718):
 │   │   │                      # the shell (Heat map / Rules tabs; the Rules tab is a slot, #719), the layer-pair heat map, one pair's panel + element matrix
 │   │   ├── NavMapCanvas.tsx navmap.css  # Architecture view, Navigation level (#732): page cards + sub-view pills on GraphCanvas `layoutEngine`, routes on demand, "Not in tree", details drawer
@@ -96,7 +96,7 @@ src/
 │   │   │                      # c4PlanCompare.ts (a plan verification's verdicts lifted onto C4 boxes/arrows),
 │   │   │                      # c4Export.ts (SVG / PNG / Structurizr DSL / C4-PlantUML of the drawn view),
 │   │   │                      # deploymentModel/Views/Layout/Export.ts + useDeploymentModel.ts (the `c4-deployment` mapping),
-│   │   │                      # dynamicModel/Views/Layout.ts + useDynamicModel.ts (the `c4-dynamic` mapping: scenarios as numbered steps)
+│   │   │                      # dynamicModel/Views/Layout/Export.ts + useDynamicModel.ts (the `c4-dynamic` mapping: scenarios as numbered steps)
 │   │   ├── planVerification.ts usePlanVerification.ts  # the dr CLI's plan-vs-as-built report (validated) + pairing
 │   │   ├── tier1.ts useTier1.ts  # Tier 1 wire types (ChangeOrigin, Tier1Status) + origin/spend helpers + status hook
 │   │   ├── loadState.ts       # pure: a read's first-load state (loading / error / ready; data in hand = ready)
@@ -370,7 +370,7 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   the diagram that shows the box: person, system, external system on Context; container on Container; component on its
   parent's Component diagram) and `restoreC4`s the result (no history push); an id it can't place is dropped as before. DrBot's context names the
   diagram and the selected box's model elements. Known model gaps it exposes: no ownership (which system an
-  element belongs to) and no container membership in the spec. Not built yet: Dynamic export.
+  element belongs to) and no container membership in the spec. Dynamic export is below (the Dynamic level entry).
   **Changeset overlay** (slice 2): `?changeset=` ⇄ `uiStore.c4ChangesetId` (not persisted; separate from the
   Changesets view's `changesetId`), set by the header's `C4ChangesetPicker` (staged, then applied; testid
   `c4-changeset-picker`), `showC4Overlay` (a navigation; keeps level, scope, selection) or the Changesets view's
@@ -476,7 +476,14 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
   the page says so and names the CLI release, never an error; a model with no flows and a flow with no steps each have a message.
   Tests replay `tests/fixtures/c4-dynamic-mapping.json` (`tests/helpers/dynamicMapped.ts`); E2E (`tests/e2e/dynamic.spec.ts`) replays
   it through `page.route`, and its real-CLI tests skip with a reason when the server lacks the mapping (`dynamicMappingAvailable`).
-  Not built: an Export menu for this level.
+  **Export** (#747): the header's `ExportMenu` (the Deployment level's generic one, `ui/C4ExportMenu.tsx`: disabled until the diagram is laid out, a polite status
+  line after each download) saves the scenario on screen as `dynamic-<scenario>.<ext>` (`dynamicFileName`: `dynamic-explore-the-model-flow.svg`). `data/c4/dynamicExport.ts`:
+  `toDynamicSvg` draws from `layoutDynamicView`'s boxes and routes (not a DOM capture): `c4Export`'s `svgCard` per participant, each step's square-cornered arrow and its
+  `N. text` label, colours as hex from the live canvas tokens (`readExportPalette`, so a dark canvas exports dark); the PNG is `toPng` of it at 2x. `toDynamicStructurizr`
+  writes the participants, one relationship per distinct step (source, target, text) and ONE `dynamic` view, scoped to the software system (`*` when no container takes part),
+  whose relationships are ordered `1:` … `n:` (the step numbers); `toDynamicPlantUml` the `C4_Dynamic.puml` include, the participants (containers in a `System_Boundary`) and a
+  `Rel(…, $index="n")` per step. The text formats carry each arrow's short text (what the screen draws), not the flow step's whole description. The screen marks no card, so
+  the scenario's issues travel as the SVG's `<desc>` and as `//` / `'` comments in the text formats. E2E (`dynamic.spec.ts`) downloads all four and compares the SVG's cards with the canvas's.
 - **Architecture view: Coverage** (#718, heimdall-ui 0.19.1) — a fifth level of the Architecture view (`level=coverage`,
   nav row "Coverage" under Deployment, `data-testid="nav-c4-coverage"`): which link types the spec allows between
   layers and how many this model uses. The baseline is computed in the viewer, not by the dr CLI: `data/coverage.ts`

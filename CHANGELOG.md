@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Export the Dynamic diagram** (#747): the Dynamic level gets the Export menu the other levels have. The scenario on screen is saved as SVG, PNG, Structurizr DSL or C4-PlantUML, named `dynamic-<scenario>.<ext>`. The images are drawn from the diagram's own layout in the canvas's light or dark colours; the Structurizr file has a `dynamic` view with the steps ordered 1 to n, and the C4-PlantUML file includes `C4_Dynamic` with each step numbered.
+
 ## [0.25.0] - 2026-12-13
 
 The Architecture view's Dynamic diagram. It needs a dr CLI with the `c4-dynamic` mapping (0.17.0 or later); with 0.19.0 a flow's calls to an external system are drawn too.
