@@ -1,0 +1,60 @@
+- type: add
+  elementId: product.milestone.n-0-23-0-trace-and-coverage-views
+  layerName: product
+  after:
+    id: ebeee98e-544f-4993-b997-f73a0dfc8240
+    path: product.milestone.n-0-23-0-trace-and-coverage-views
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: 0.23.0 — Trace and Coverage views
+    description: "Viewer release 0.23.0: Trace lanes in Model (with a Stack toggle) and the Architecture coverage view. Reached 2026-12-10."
+    attributes:
+      status: completed
+    metadata:
+      created_at: 2026-12-13T12:08:14.181Z
+      updated_at: 2026-12-13T12:08:14.181Z
+      version: 1
+  timestamp: 2026-12-13T12:08:14.369Z
+  sequenceNumber: 0
+#
+- type: add
+  elementId: product.milestone.n-0-24-0-navigation-map-and-flagged-gaps
+  layerName: product
+  after:
+    id: 290f2b6c-408e-4523-b8a5-8f19d7c4be5d
+    path: product.milestone.n-0-24-0-navigation-map-and-flagged-gaps
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: 0.24.0 — Navigation map and flagged gaps
+    description: 'Viewer release 0.24.0: the viewer takes Heimdall 0.24.0 (up from 0.19.1), shows flagged accepted gaps as red flags (#694), and gains the Architecture view''s Navigation map (#730 to #736) with the viewer''s own pages and navigation modelled for it. Renamed from "0.24.0 — Heimdall 0.23.0 and flagged gaps".'
+    attributes:
+      status: active
+    metadata:
+      created_at: 2026-12-13T12:08:14.181Z
+      updated_at: 2026-12-13T12:08:14.181Z
+      version: 1
+  timestamp: 2026-12-13T12:08:14.369Z
+  sequenceNumber: 1
+#
+- type: add
+  elementId: product.milestone.n-0-25-0-dynamic-diagram
+  layerName: product
+  after:
+    id: 915a0b06-993b-427d-a4f2-a6ce19f6bed2
+    path: product.milestone.n-0-25-0-dynamic-diagram
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: 0.25.0 — Dynamic diagram
+    description: "Viewer release 0.25.0: the Architecture view draws the C4 Dynamic diagram from navigation flows (c4-dynamic mapping), once models carry richer flows. Was 0.24.0 until 2026-12-11."
+    attributes:
+      status: active
+    metadata:
+      created_at: 2026-12-13T12:08:14.182Z
+      updated_at: 2026-12-13T12:08:14.182Z
+      version: 1
+  timestamp: 2026-12-13T12:08:14.369Z
+  sequenceNumber: 2
+#

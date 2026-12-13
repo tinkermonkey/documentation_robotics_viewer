@@ -1,0 +1,20 @@
+id: changeset-1797163690740-2drc09v7d
+name: house-milestones-2026-12-13
+description: |-
+  Mirror the viewer's House milestones for the 0.24.0 release into the model as `product.milestone` elements. The model had none.
+
+  **In scope:**
+  - add `product.milestone.n-0-23-0-trace-and-coverage-views`: completed
+  - add `product.milestone.n-0-24-0-navigation-map-and-flagged-gaps`: active (renamed from "0.24.0 — Heimdall 0.23.0 and flagged gaps")
+  - add `product.milestone.n-0-25-0-dynamic-diagram`: active (was 0.24.0 until 2026-12-11)
+
+  Status changes: none (all new). No `precedes` links: House holds none between viewer milestones. Earlier milestones (0.6 to 0.22) are not backfilled.
+
+  **Done when:** the three elements match House and the changeset is landed as the release PR's last commit.
+created: 2026-12-13T12:08:10.748Z
+modified: 2026-12-13T12:12:02.752Z
+status: committed
+baseSnapshot: v2:sha256:42233871fc89593177e9bde27b77c02183983ba3d845711bc0066bf9f7d24800
+origin:
+  kind: plan
+purpose: plan
