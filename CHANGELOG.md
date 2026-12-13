@@ -7,8 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-13
+
+The Architecture view's Dynamic diagram. It needs a dr CLI with the `c4-dynamic` mapping (0.17.0 or later); with 0.19.0 a flow's calls to an external system are drawn too.
+
 ### Added
-- **Dynamic diagram** (#659): the Architecture view gains a Dynamic level (a nav row under Deployment and a control option; `?level=dynamic&scope=<flow id>`). Each navigation flow is a scenario: the person, containers and external systems taking part, and the flow's steps as numbered arrows in order, two steps on one pair as two arrows. A selector switches scenario; the mapping's notes (a stand-in User, interactions inside one container that are not drawn) show as a notice; a card or a step opens a details drawer. Cards are one Tab stop with arrow keys, and a Steps list reaches every arrow from the keyboard. It reads the dr CLI's `c4-dynamic` mapping (dr CLI 0.17.0 and later); an older CLI gets a message naming the mapping, never an error. There is no export for this level yet.
+- **Dynamic diagram** (#659): the Architecture view gains a Dynamic level (a nav row under Deployment and a control option; `?level=dynamic&scope=<flow id>`). Each navigation flow is a scenario: the person, containers and external systems taking part, and the flow's steps as numbered arrows in order, two steps on one pair as two arrows. A selector switches scenario; the mapping's notes (a stand-in User, interactions inside one container that are not drawn) show as a notice; a card or a step opens a details drawer. Cards are one Tab stop with arrow keys, and a Steps list reaches every arrow from the keyboard. It reads the dr CLI's `c4-dynamic` mapping (dr CLI 0.17.0 and later); an older CLI gets a message naming the mapping, never an error. There is no export for this level yet (#747).
+
+### Fixed
+- **Saved viewport on the newer Architecture levels** (#746): on the Deployment, Dynamic, Coverage and Navigation levels a changeset in the URL no longer changes the viewport key, so `?vp=` is kept there instead of being dropped.
+
+### Changed
+- **The viewer's own DR model** (#659): models the Dynamic diagram (a feature, an application service, a scenario schema, a sub-view and a reading step in the Read the Architecture flow), landed from the `dynamic-diagram` plan after extraction and verification against it.
 
 ## [0.24.0] - 2026-12-13
 
