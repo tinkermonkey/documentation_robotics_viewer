@@ -63,7 +63,9 @@ describe('dynamicExport: SVG', () => {
     expect(count(svg, /data-dynamic="edge"/g)).toBe(view.arrows.length);
     for (const step of view.arrows) {
       expect(svg).toContain(`data-sequence="${step.sequence}"`);
-      expect(svg).toContain(dynamicArrowLabel(step).replace(/&/g, '&amp;').split(' ')[0]);
+      // the arrow's own group holds its label, which opens with the step's number
+      expect(svg).toMatch(new RegExp(`data-sequence="${step.sequence}"[\\s\\S]*?<tspan[^>]*>${step.sequence}\\. `));
+      expect(dynamicArrowLabel(step)).toMatch(new RegExp(`^${step.sequence}\\. `));
     }
     for (const p of view.participants) expect(svg).toContain(`data-c4-id="${p.id}"`);
     expect(svg).toContain(dynamicExportTitle(view));
@@ -112,7 +114,10 @@ describe('dynamicExport: Structurizr DSL', () => {
     expect(dsl).toMatch(/= softwareSystem "Payments & 'Co'" "" "External"/);
     expect(dsl).toMatch(/= container "/);
     const view = dsl.slice(dsl.indexOf('views {'));
-    expect(view).toMatch(/dynamic __system__|dynamic \w+ "dynamic-pay-flow"/);
+    // containers take part, so the view is scoped to the system that holds them: the identifier a software system declares
+    const scope = view.match(/dynamic (\w+) "dynamic-pay-flow"/);
+    expect(scope).not.toBeNull();
+    expect(dsl).toContain(`${scope![1]} = softwareSystem "`);
     const steps = [...view.matchAll(/^ {6}(\d+): (\w+) -> (\w+) "(.*)"$/gm)];
     expect(steps.map((m) => Number(m[1]))).toEqual([1, 2, 3, 4]);
     expect(steps.map((m) => m[4])).toEqual(["Opens the 'checkout'", 'Charges the card', 'Charges the card', 'Confirms']);
@@ -125,6 +130,44 @@ describe('dynamicExport: Structurizr DSL', () => {
     // Steps 2 and 3 are one relationship between the same pair with the same text.
     expect(count(model, /"Charges the card"/g)).toBe(1);
     expect(count(model, / -> /g)).toBe(3);
+  });
+
+  it('uses only relationships the model declares: every step of the view is one, with the same text', () => {
+    const dsl = toDynamicStructurizr(pay.view, pay.model);
+    const declared = new Set([...dsl.slice(0, dsl.indexOf('views {')).matchAll(/^ {4}(\w+) -> (\w+) (".*")$/gm)].map((m) => `${m[1]} ${m[2]} ${m[3]}`));
+    const steps = [...dsl.slice(dsl.indexOf('views {')).matchAll(/^ {6}\d+: (\w+) -> (\w+) (".*")$/gm)];
+    expect(steps).toHaveLength(pay.view.arrows.length);
+    for (const m of steps) expect(declared.has(`${m[1]} ${m[2]} ${m[3]}`)).toBe(true);
+  });
+
+  it('scopes a scenario with no container to the enterprise (*)', () => {
+    const noContainers = { ...pay.view, participants: pay.view.participants.filter((p) => p.element.kind !== 'container'), arrows: [] };
+    expect(toDynamicStructurizr(noContainers, pay.model)).toMatch(/dynamic \* "dynamic-pay-flow"/);
+  });
+
+  it('declares two steps whose text differs only in quote marks or spacing as one relationship', () => {
+    const [first] = pay.view.arrows;
+    const arrows = [
+      { ...first, sequence: 1, shortLabel: 'Opens "Model"' },
+      { ...first, sequence: 2, shortLabel: "Opens   'Model'" },
+    ];
+    const dsl = toDynamicStructurizr({ ...pay.view, arrows }, pay.model);
+    const model = dsl.slice(0, dsl.indexOf('views {'));
+    expect(count(model, /"Opens 'Model'"/g)).toBe(1);
+  });
+
+  it('writes the system box taking part as a system of its own, never a relationship from a container to its parent', () => {
+    const [first] = pay.view.arrows;
+    const container = pay.view.participants.find((p) => p.element.kind === 'container')!;
+    const platform = { id: 'platform', element: { ...container.element, id: 'platform', kind: 'system', name: 'Platform' } } as typeof container;
+    const arrows = [{ ...first, sequence: 1, sourceId: container.id, targetId: 'platform', shortLabel: 'Calls' }];
+    const withSystem = { ...pay.view, participants: [...pay.view.participants, platform], arrows };
+    const dsl = toDynamicStructurizr(withSystem, pay.model);
+    expect(dsl).toMatch(/^ {4}platform = softwareSystem "Platform"/m);
+    const scope = dsl.match(/dynamic (\w+) "dynamic-pay-flow"/)![1];
+    expect(scope).not.toBe('platform');
+    expect(dsl).not.toContain(`-> ${scope} "Calls"`);
+    expect(toDynamicPlantUml(withSystem, pay.model)).toMatch(/^System\(platform, "Platform"/m);
   });
 
   it('keeps identifiers valid and unique, and carries the issues as comments', () => {

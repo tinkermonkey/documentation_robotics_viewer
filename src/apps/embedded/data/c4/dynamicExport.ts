@@ -116,7 +116,7 @@ const systemNameOf = (model: DynamicModel): string => model.c4.byId.get(model.c4
 
 const SYSTEM_KEY = '__system__';
 
-/** A participant is a person, an external system or (the system's own) a container; a system or component stands in as one. */
+/** A participant is a person, an external system or (the system's own) a container; a component stands in as one. */
 const holdsInSystem = (element: C4Element): boolean => element.kind === 'container' || element.kind === 'component';
 
 /** The distinct relationships the steps use: one per source, target and text. */
@@ -124,7 +124,8 @@ function relationshipsOf(view: DynamicView): { sourceId: string; targetId: strin
   const seen = new Map<string, { sourceId: string; targetId: string; text: string }>();
   for (const step of view.arrows) {
     const text = stepText(step);
-    seen.set(`${step.sourceId}\n${step.targetId}\n${text}`, { sourceId: step.sourceId, targetId: step.targetId, text });
+    // keyed on the text as written (`quoted` merges quote marks and spacing), so two steps that print alike are one relationship
+    seen.set(`${step.sourceId}\n${step.targetId}\n${quoted(text)}`, { sourceId: step.sourceId, targetId: step.targetId, text });
   }
   return [...seen.values()];
 }
@@ -139,9 +140,7 @@ function relationshipsOf(view: DynamicView): { sourceId: string; targetId: strin
 export function toDynamicStructurizr(view: DynamicView, model: DynamicModel): string {
   const ids = identifiers([SYSTEM_KEY, ...view.participants.map((p) => p.id)], ['workspace', 'model', 'views']);
   const system = ids.get(SYSTEM_KEY)!;
-  // A participant that is the system itself is drawn as the system.
-  const idOf = (participantId: string): string | undefined =>
-    view.participants.find((p) => p.id === participantId)?.element.kind === 'system' ? system : ids.get(participantId);
+  const idOf = (participantId: string): string | undefined => ids.get(participantId);
 
   const names = new Map<string, Set<string>>();
   const unique = (parent: string, name: string) => {
@@ -161,6 +160,8 @@ export function toDynamicStructurizr(view: DynamicView, model: DynamicModel): st
   for (const p of view.participants) {
     if (p.element.kind === 'person') lines.push(`    ${declare('person', p, TOP)}`);
     else if (p.element.kind === 'external-system') lines.push(`    ${declare('softwareSystem', p, TOP, [quoted('External')])}`);
+    // the model's own system box taking part is a system beside the one the containers sit in: Structurizr takes no relationship from a container to its parent
+    else if (p.element.kind === 'system') lines.push(`    ${declare('softwareSystem', p, TOP)}`);
   }
   lines.push(`    ${system} = softwareSystem ${quoted(unique(TOP, systemNameOf(model)))} {`);
   for (const p of inSystem) lines.push(`      ${declare('container', p, SYSTEM_KEY, [quoted(p.element.technology)])}`);
@@ -216,5 +217,3 @@ export function toDynamicPlantUml(view: DynamicView, model: DynamicModel): strin
   lines.push('', 'SHOW_LEGEND()', '@enduml', '');
   return lines.join('\n');
 }
-
-export { svgSize } from './c4Export';
