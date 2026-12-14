@@ -203,7 +203,7 @@ past slice 4B (not used).
   reason, decided_by, decided_at, changeset, disposition? }]`; `data/flaggedGaps.ts` reads only `disposition: 'flagged'` (a
   malformed entry is skipped) and keeps those no link satisfies (`openFlaggedGaps`: the predicate in the gap's direction to
   an element of `other_spec_node_id`), drawn by `ui/FlaggedGaps.tsx` in the Inspector and the `ChangeInspector` (the latter over
-  `overlayModel`, so a link the changeset adds clears it). A dr CLI that leaves `accepted_gaps` out of `/api/model` (today's) shows
+  `overlayModel`, so a link the changeset adds clears it). A dr CLI before 0.19.0 leaves `accepted_gaps` out of `/api/model` and shows
   no flags in the Inspector; changeset snapshots carry it.
 - `GET /api/layers/:name`, `GET /api/spec` (per-layer `nodeSchemas` + `relationshipSchemas`),
   `GET /api/changesets`, `GET /api/changesets/:id` (+ `revision`, `origin`, `unstaged` tombstones, `review`,
@@ -961,8 +961,8 @@ process sweeps no other viewers). `scripts/e2e-server.sh` does exactly this.
 ## Local Development & Verification
 
 ```bash
-# Backend (API + WS): run from a project with a populated .dr model (this repo has one)
-dr visualize --no-auth --port 8080 --no-browser   # a CLI with dr serve: run `dr serve --foreground` on a farm instead (see Auth above)
+# Backend (API + WS): the dr CLI's central process for the farm (this repo's own model can be one of its projects)
+dr visualize --no-browser   # starts `dr serve` if none runs and prints this checkout's link; --no-auth is refused (see Auth above)
 
 # Frontend (Vite :3001, proxies /api,/health,/ws → :8080)
 npm run dev

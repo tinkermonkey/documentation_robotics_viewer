@@ -1,10 +1,9 @@
 # Testing Strategy (post-Heimdall rebuild)
 
-**Status:** Implemented (June 2026). The previous Playwright + Storybook suite was removed during the Heimdall
-UX rebuild; this is the suite that replaced it. Delivered across Phases A–D: **262 Vitest tests**
-(`tests/unit` + `tests/integration` + `tests/components`) and **20 Playwright E2E tests** (`tests/e2e`,
-incl. axe a11y), with CI in `.github/workflows/test.yml`. This document is both the original scope and the
-as-built reference — the sections below describe what was built.
+The plan for the Vitest + Playwright suite that replaced the earlier Playwright + Storybook one in the Heimdall
+UX rebuild (June 2026). Its goals and priorities still describe the suite; the file lists and the `dr visualize`
+backend below are from that plan. The suite has grown well past them and now runs against `dr serve`
+(`scripts/e2e-server.sh`); [CLAUDE.md](../CLAUDE.md) "Testing" describes it as it is.
 
 ## Goals & philosophy
 
