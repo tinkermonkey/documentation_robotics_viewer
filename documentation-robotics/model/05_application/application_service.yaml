@@ -1,232 +1,210 @@
-application.applicationservice.generated-api-client:
-  id: a77489e0-4e1f-42b1-b3e1-b1b534e6e7f8
-  path: application.applicationservice.generated-api-client
+application.applicationservice.c4-changeset-diff:
+  id: 736617eb-c972-4d45-9d64-8276e10dbe9f
+  path: application.applicationservice.c4-changeset-diff
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Generated API Client
-  description: Auto-generated TypeScript HTTP client from the OpenAPI spec; provides typed methods for all DR CLI REST endpoints. Project data is called only through its /api/projects/{project}/checkouts/{checkout}/... operations, with the current checkout from Checkout Scope.
+  name: C4 Changeset Diff
+  description: "`data/c4/c4Diff.ts`: `diffC4(base, after, trace)` matches C4 elements across the two models by the model elements behind them (UUID, then dotted id), so a rename reads as changed; it gives each box a status (added, removed, moved, changed, parts changed) and each arrow one (added, removed, relabelled, or relinked: same label, different model links), with the change sequences behind each, roll-ups of changes below a box, and the changes no diagram shows (counted, never dropped). Ids are union ids (the after id, else a removed element's base id). `unionC4View` is the diagram drawn: the after view plus removed boxes and arrows as ghosts."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/c4/c4Diff.ts
+        symbol: diffC4
+  metadata:
+    created_at: 2026-11-21T01:28:54.103Z
+    updated_at: 2026-11-21T01:28:54.103Z
+    version: 1
+application.applicationservice.c4-diagram-export:
+  id: 4f9f35e7-92e0-4ba8-b1af-135d10521063
+  path: application.applicationservice.c4-diagram-export
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: C4 Diagram Export
+  description: "`data/c4/c4Export.ts` (pure): `toSvg(view, layout, marks, palette)` draws a self-contained SVG from the laid-out view (no DOM capture: boundary, cards, right-angle arrows and labels, colours and fonts inlined); `toPlantUml(view, marks)` writes C4-PlantUML (the C4 stdlib include, Person / System / System_Ext / Container / ContainerDb / Component, System_Boundary / Container_Boundary, Rel with the arrow's labels, marks as $tags with a legend); `toStructurizr(view, marks)` writes a Structurizr DSL workspace holding this diagram's elements and one view of its kind (systemContext / container / component) including exactly the drawn elements, marks as tags. Identifiers are made valid per format and text is escaped. `toPng` rasterises the SVG through a canvas at 2x."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/c4/c4Export.ts
+        symbol: toSvg
+  accepted_gaps:
+    - direction: incoming
+      predicate: covers
+      other_spec_node_id: testing.testcoveragetarget
+      reason: Covered by its planned unit test sketches and the repo-wide Vitest coverage include (src/apps/embedded/{ui,data}); the slice adds no coverage target of its own.
+      decided_by: agent
+      decided_at: 2026-11-23T23:18:36.598Z
+      changeset: changeset-1795475865021-rebuu0x5f
+  metadata:
+    created_at: 2026-11-23T23:18:18.912Z
+    updated_at: 2026-11-23T23:18:18.912Z
+    version: 1
+application.applicationservice.c4-diagram-layout:
+  id: 6b62a496-1289-4a79-b75a-94937c2fb87a
+  path: application.applicationservice.c4-diagram-layout
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: C4 Diagram Layout
+  description: "data/c4/c4Layout.ts: turns one C4 view into Heimdall graph nodes and edges (c4Graph: the scope's boundary is the parent of its boxes, every box a fixed-size card) and lays it out synchronously with Heimdall's compoundLayout (top to bottom). Returns absolute boxes for elements and the boundary plus a route and label position per relationship, so the SVG export draws what GraphCanvas draws. Arrow labels are wrapped to Heimdall's edgeLabelMaxWidth and placed with findClearLabelPosition; none is cut. Pure, so no cache or loader."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: src/core/services/generatedApiClient.ts
-        symbol: generatedApiClient
+      - file: src/apps/embedded/data/c4/c4Layout.ts
+        symbol: layoutC4View
   metadata:
-    created_at: 2026-03-20T12:55:36.541Z
-    updated_at: 2026-03-20T12:55:36.542Z
+    created_at: 2026-11-20T15:40:02.899Z
+    updated_at: 2026-11-20T15:40:02.899Z
     version: 1
-application.applicationservice.exception-classifier:
-  id: 41f01291-171d-47a9-9d25-ab0a60b1938f
-  path: application.applicationservice.exception-classifier
+application.applicationservice.c4-diagram-marks:
+  id: e1cf170d-37b7-4bc9-857d-329041aace53
+  path: application.applicationservice.c4-diagram-marks
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Exception Classifier
-  description: Classifies a runtime error by its message and type into a category, severity, expected-failure-or-bug flag, transience and recovery strategy (retry or not), for the error tracker's structured error log
+  name: C4 Diagram Marks
+  description: "ui/c4DiagramMarks.ts: one mark resolution for a C4 box or arrow (cardMark / edgeMark / isGhost) from a changeset overlay or a plan comparison, shared by C4Diagram on screen and by the export (toExportMarks resolves each token to a colour)."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: src/core/services/exceptionClassifier.ts
-        symbol: classifyException
+      - file: src/apps/embedded/ui/c4DiagramMarks.ts
+        symbol: src.apps.embedded.ui.c4DiagramMarks
   metadata:
-    created_at: 2026-03-20T12:56:00.213Z
-    updated_at: 2026-03-20T12:56:00.213Z
+    created_at: 2026-11-25T14:11:10.984Z
+    updated_at: 2026-11-25T14:11:10.984Z
     version: 1
-application.applicationservice.chat-service:
-  id: a920ab1c-c481-46b6-bdb4-4050501adeac
-  path: application.applicationservice.chat-service
+application.applicationservice.c4-link-resolution:
+  id: 0bb82494-e71f-4903-90ac-57cdc78e128e
+  path: application.applicationservice.c4-link-resolution
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Chat Service
-  description: "DrBot chat over the central process's websocket: sends chat.send / chat.cancel / chat.status with the current project and checkout, streams the reply (text, tool calls, thinking, usage), matches every frame by conversation id and checkout, and shows a turn queued behind the process's cap (chat.turn.queued / chat.turn.started)"
-  attributes:
-    serviceType: asynchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/services/chatService.ts
-        symbol: chatService
-  metadata:
-    created_at: 2026-03-20T12:56:04.291Z
-    updated_at: 2026-03-20T12:56:04.291Z
-    version: 1
-application.applicationservice.web-socket-client:
-  id: b7775f1a-2418-4c7a-84aa-997efd658a97
-  path: application.applicationservice.web-socket-client
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: WebSocket Client
-  description: Manages the persistent WebSocket connection to the DR CLI's central process (/ws); handles reconnection, the per-checkout feed subscription (subscribe / unsubscribe frames, resent after a reconnect), filtering of events stamped for another checkout, and JSON-RPC message dispatch
-  attributes:
-    serviceType: event-driven
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/services/websocketClient.ts
-        symbol: websocketClient
-      - file: src/apps/embedded/services/websocketClient.ts
-        symbol: WebSocketClient
-  metadata:
-    created_at: 2026-03-20T12:56:05.522Z
-    updated_at: 2026-03-20T12:56:05.522Z
-    version: 1
-application.applicationservice.json-rpc-handler:
-  id: fbd68c51-36fa-48ef-b381-5599d2678a90
-  path: application.applicationservice.json-rpc-handler
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: JSON-RPC Handler
-  description: Processes incoming JSON-RPC 2.0 messages from the WebSocket connection; routes model/changeset/annotation update events to the appropriate stores
-  attributes:
-    serviceType: event-driven
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/services/jsonRpcHandler.ts
-        symbol: jsonRpcHandler
-  metadata:
-    created_at: 2026-03-20T12:56:09.063Z
-    updated_at: 2026-03-20T12:56:09.063Z
-    version: 1
-application.applicationservice.error-tracker:
-  id: 9e5ef4a3-c7cb-48bd-a7c4-f1b9de5506ad
-  path: application.applicationservice.error-tracker
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Error Tracker
-  description: Captures and categorizes runtime errors with context for display in the UI and structured logging
+  name: C4 Link Resolution
+  description: "data/c4/c4Link.ts: a pure function from a C4 model and a link's level, scope and node (model element ids: dotted id or UUID, or C4 ids) to the C4 ids and the diagram that shows the box: a person, system or external system on Context, a container on Container, a component on its parent's Component diagram. Reads the C4 model's elementOf / anchorsOf; holds no C4 rule."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/services/errorTracker.ts
-        symbol: errorTracker
+      - file: src/apps/embedded/data/c4/c4Link.ts
+        symbol: resolveC4Link
   metadata:
-    created_at: 2026-03-20T12:56:20.092Z
-    updated_at: 2026-03-20T12:56:20.092Z
+    created_at: 2026-12-04T21:02:02.788Z
+    updated_at: 2026-12-04T21:02:02.788Z
     version: 1
-application.applicationservice.chat-validation:
-  id: f13381af-57e0-4205-8e4a-4c7da5319f82
-  path: application.applicationservice.chat-validation
+application.applicationservice.c4-model-transform:
+  id: 28041603-690b-4ffd-a8a4-409b578995e4
+  path: application.applicationservice.c4-model-transform
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Chat Validation
-  description: Validates chat message content and enforces conversation constraints before submission
+  name: C4 Model Transform
+  description: "`data/c4/c4Model.ts`: the adapter from a mapped graph (the DR CLI's spec mapping `c4`, read by `Mapped Graph Client`) to the C4 model the diagrams draw. It makes the Maps the views need (element by id, children, model element to C4 element, what was folded where), names each source with the element it came from, and keeps the C4 kinds. The C4 rules (which model types are people, containers or components, what folds onto what, which arrows are derived) are the CLI's, in `spec/mappings/c4`, and maintained through Context Studio; the viewer has none. Every C4 element and relationship keeps the dotted ids of its sources."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/services/chatValidation.ts
-        symbol: chatValidation
+      - file: src/apps/embedded/data/c4/c4Model.ts
+        symbol: buildC4Model
+      - file: src/apps/embedded/data/c4/c4Model.ts
+        symbol: c4FromMapped
   metadata:
-    created_at: 2026-03-20T12:56:21.148Z
-    updated_at: 2026-03-20T12:56:21.149Z
+    created_at: 2026-11-20T15:40:02.898Z
+    updated_at: 2026-11-20T15:40:02.898Z
     version: 1
-application.applicationservice.model-graph-transform:
-  id: 6bc69ab9-b486-4104-8008-f7ff4ebcd484
-  path: application.applicationservice.model-graph-transform
+application.applicationservice.c4-plan-comparison:
+  id: 4089d032-d6da-4e7b-9800-29f1ae5e0f9e
+  path: application.applicationservice.c4-plan-comparison
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Model Graph Transform
-  description: Pure transforms of the /api/model payload into per-layer Heimdall GraphCanvas view models (nodes + edges); builds the dual-index (UUID + derived dotted id) used to resolve every link endpoint, since links reference nodes by either form. /api/model doesn't send the dotted id, so it is derived from the element's name with a verbatim port of the dr CLI's toKebabCase (punctuation dropped, dotted chains joined as the CLI does); any other rule leaves links unresolved. Replaced the old dataLoader.ts/crossLayerReferenceExtractor.ts/nodeTransformer.ts/yamlParser.ts client-side YAML-parsing pipeline — the app now consumes pre-parsed JSON from the DR CLI REST API via React Query.
+  name: C4 Plan Comparison
+  description: "`data/c4/c4PlanCompare.ts`: `compareC4Plan(model, c4, verification)` lifts the plan verification's verdicts onto the C4 model the comparison is drawn on (built by `useC4PlanComparison`: the plan applied, the as-built laid over it with `overlayModel`). An element goes to the C4 element it is or the ones it is folded onto (`elementOf` / `anchorsOf`); a relationship to every arrow carrying its model link (`viewArrowVerdicts` per drawn view). Each box shows the worst verdict behind it (planned but not built > built differently > probable > can't be checked > built as planned; built but not planned only alone), rolled up to its ancestors; what reaches no box is counted."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/c4/c4PlanCompare.ts
+        symbol: compareC4Plan
+  accepted_gaps:
+    - direction: incoming
+      predicate: covers
+      other_spec_node_id: testing.testcoveragetarget
+      reason: Covered by its planned unit test sketches and the repo-wide Vitest coverage include (src/apps/embedded/{ui,data}); the slice adds no coverage target of its own.
+      decided_by: agent
+      decided_at: 2026-11-23T16:35:04.041Z
+      changeset: changeset-1795451597047-v7kr9sz5s
+  metadata:
+    created_at: 2026-11-23T16:33:54.252Z
+    updated_at: 2026-11-23T16:33:54.252Z
+    version: 1
+application.applicationservice.c4-view-scoping:
+  id: b21b1876-c27b-4641-8322-27f85baa5984
+  path: application.applicationservice.c4-view-scoping
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: C4 View Scoping
+  description: "data/c4/c4Views.ts: a pure function from the C4 model, a level (context, container, component) and a scope element to one diagram: the scope's children, the outside elements they are linked to (each lifted to its nearest ancestor that isn't an ancestor of the scope), and the relationships between them aggregated per pair with a count, their predicates and their source link ids. Technology elements stay out of Context, Container and Component views. Also the scope's ancestor chain for the breadcrumb, and which elements can be drilled into."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/data/modelGraph.ts
-        symbol: buildModelIndex
+      - file: src/apps/embedded/data/c4/c4Views.ts
+        symbol: buildC4View
   metadata:
-    created_at: 2026-09-19T15:18:09.691Z
-    updated_at: 2026-09-19T15:18:09.691Z
+    created_at: 2026-11-20T15:40:02.899Z
+    updated_at: 2026-11-20T15:40:02.899Z
     version: 1
-application.applicationservice.relationship-derivation:
-  id: af2b0467-fff1-4b39-9b82-c0980563543f
-  path: application.applicationservice.relationship-derivation
+application.applicationservice.change-origin-helpers:
+  id: 87ba9153-add1-464a-93f0-af21f90f0423
+  path: application.applicationservice.change-origin-helpers
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Relationship Derivation
-  description: Derives a selected element's inbound/outbound relationship links (including cross-layer links, with targetDomain set to the other endpoint's layer for swatch coloring and cross-layer navigation) from the /api/model payload for the GraphInspector/Inspector click-to-navigate feature.
+  name: Change Origin Helpers
+  description: Tier 1 wire types aliased from the generated client, and the checks that keep a change's origin and the Tier 1 status renderable (originOf, toTier1Status), with decider labels and spend formatting.
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/data/relationships.ts
-        symbol: relationshipsForElement
+      - file: src/apps/embedded/data/tier1.ts
+        symbol: originOf
   metadata:
-    created_at: 2026-09-19T15:18:10.343Z
-    updated_at: 2026-09-19T15:18:10.343Z
+    created_at: 2026-11-18T16:26:33.167Z
+    updated_at: 2026-11-18T16:26:33.167Z
     version: 1
-application.applicationservice.spec-graph-transform:
-  id: cdc0d563-37f6-4ffb-90a5-e59432086bbd
-  path: application.applicationservice.spec-graph-transform
+application.applicationservice.changeset-drift:
+  id: 5fd8124e-faf2-4a50-ac5e-428a95c7db35
+  path: application.applicationservice.changeset-drift
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Spec Graph Transform
-  description: Turns /api/spec into per-layer node-type graphs, attribute rows and relationship-schema counts for the Schema view; node types are named with the node type label's full singular ("Application Component"), never the raw title.
+  name: Changeset Drift
+  description: "Reads a changeset's base drift from the dr CLI's changeset endpoints (drift on GET /api/changesets and /api/changesets/:id): state (none, content-free, drifted, not-applicable, unknown), blocksCommit and the server's message, and on the detail the overlaps, when the changeset was re-baselined (rebaselined: when and how often) and what changed in the base (counts, per-layer, lists that are a page with truncated). mergeBaseChanges folds the next page into what is shown. toCommitDrift reads the drift a commit result carries when it landed over drift. Validated from the wire like tier1.ts: malformed values are dropped, an older dr CLI's missing drift reads as none known. driftTone says whether drift is a problem to warn about (blocks a commit), a quiet note (content-free), unchecked (unknown) or nothing to show."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/data/specGraph.ts
-        symbol: schemaForLayer
+      - file: src/apps/embedded/data/changesetDrift.ts
+        symbol: src.apps.embedded.data.changesetDrift
   metadata:
-    created_at: 2026-11-12T13:44:46.093Z
-    updated_at: 2026-11-12T13:44:46.093Z
-    version: 1
-application.applicationservice.page-data-builder:
-  id: 9037c16e-7a88-4afa-8199-0e80bcd5bc96
-  path: application.applicationservice.page-data-builder
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Page Data Builder
-  description: Builds the page view's records (header, breadcrumb, summary, markdown description, stats, facts, tables) for a layer, spec node type or model element; the description is its own field, never a fact. A node type is named with the node type label's full singular in headers and tables; the spec's raw title stays a fact.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/pageData.ts
-        symbol: layerPageData
-  metadata:
-    created_at: 2026-11-12T13:44:46.093Z
-    updated_at: 2026-11-12T13:44:46.093Z
-    version: 1
-application.applicationservice.layered-reach:
-  id: 2127243e-6612-4325-982e-2184e0269da2
-  path: application.applicationservice.layered-reach
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Layered Reach
-  description: Whole-model heimdall-ui layered index and the inspector's followed-across-layers reach (computeReach at the chosen follow depth).
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/reach.ts
-        symbol: elementReach
-  metadata:
-    created_at: 2026-11-12T13:44:46.093Z
-    updated_at: 2026-11-12T13:44:46.093Z
+    created_at: 2026-11-18T20:17:32.126Z
+    updated_at: 2026-11-18T20:17:32.126Z
     version: 1
 application.applicationservice.changeset-impact-analysis:
   id: 5b68ace2-6239-4670-ab0e-7a9dcc36ef43
@@ -247,43 +225,62 @@ application.applicationservice.changeset-impact-analysis:
     created_at: 2026-11-12T13:44:46.093Z
     updated_at: 2026-11-12T13:44:46.093Z
     version: 1
-application.applicationservice.chat-context-builder:
-  id: 3c551f82-499b-4cf7-9b71-285cf8f4f14b
-  path: application.applicationservice.chat-context-builder
+application.applicationservice.changeset-model-overlay:
+  id: 5290c381-1718-46f9-8547-9af8d6e8cbaa
+  path: application.applicationservice.changeset-model-overlay
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Chat Context Builder
-  description: Builds the <viewer-context> block (view, layer, selected element or changeset) sent ahead of each DrBot message. In the Architecture view it names the C4 level, the scope and the selected box with the dotted ids of the model elements behind it.
+  name: Changeset Model Overlay
+  description: "`data/modelOverlay.ts`: the model with a changeset applied (staged) or reversed (applied), netted in change order, as a `ModelDerived`. Extracted from `changesetImpact.ts`, which then uses it too; changes that don't resolve against the model are counted, not dropped."
   attributes:
     serviceType: synchronous
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
-      - file: src/apps/embedded/data/chatContext.ts
-        symbol: buildChatContext
+      - file: src/apps/embedded/data/modelOverlay.ts
+        symbol: overlayModel
   metadata:
-    created_at: 2026-11-12T13:44:46.093Z
-    updated_at: 2026-11-12T13:44:46.093Z
+    created_at: 2026-11-21T01:28:54.100Z
+    updated_at: 2026-11-21T01:28:54.100Z
     version: 1
-application.applicationservice.neighborhood-graph:
-  id: 82d54efd-afe7-4daa-a81d-f8305b417f9f
-  path: application.applicationservice.neighborhood-graph
+application.applicationservice.changeset-op-rows:
+  id: 27e22d18-53e6-4b66-82ec-37a846cadc75
+  path: application.applicationservice.changeset-op-rows
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Neighborhood Graph
-  description: The one-hop neighborhood graph of a model element or spec node type shown on its page; node types are named with the node type label's full singular.
+  name: Changeset Op Rows
+  description: Folds a changeset's change records into op rows (add, update, delete) with their changed fields, detail line and JSON diff lines.
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/data/neighborhoodGraph.ts
-        symbol: modelElementNeighborhoodGraph
+      - file: src/apps/embedded/data/changesets.ts
+        symbol: toChangeRows
   metadata:
-    created_at: 2026-11-12T13:44:46.093Z
-    updated_at: 2026-11-12T13:44:46.093Z
+    created_at: 2026-11-18T16:26:33.167Z
+    updated_at: 2026-11-18T16:26:33.167Z
+    version: 1
+application.applicationservice.changeset-purpose:
+  id: c07e59bd-8554-4d4e-82be-7bfd40a8bdc4
+  path: application.applicationservice.changeset-purpose
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Changeset Purpose
+  description: "Reads a changeset's purpose (plan, chat, bootstrap, reconcile, verification) and allowed actions (commit, discard) from the dr CLI's /api/changesets and /api/changesets/:id, keeping only known values; answers whether Apply or Discard is offered (from actions, or a staged status on an older dr CLI that sends none); names each purpose and its lifecycle; and sorts the inbox by what each changeset needs: plans and chat to review, bootstrap/reconcile to land as built, verification records paired with the plan they verify, then history."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/changesetPurpose.ts
+        symbol: inboxGroups
+  metadata:
+    created_at: 2026-11-18T19:24:40.393Z
+    updated_at: 2026-11-18T19:24:40.393Z
     version: 1
 application.applicationservice.changeset-review-model:
   id: fc29b9bf-4f62-4236-a64d-6c17a31a5380
@@ -304,6 +301,375 @@ application.applicationservice.changeset-review-model:
     created_at: 2026-11-17T22:03:59.328Z
     updated_at: 2026-11-17T22:03:59.328Z
     version: 1
+application.applicationservice.chat-adapter:
+  id: cc6d2e34-7094-40a5-934f-5df012295c85
+  path: application.applicationservice.chat-adapter
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Chat Adapter
+  description: Maps the chat store's message parts onto Heimdall's chat message, tool and thinking blocks.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/chatAdapter.ts
+        symbol: toHeimdallMessages
+  metadata:
+    created_at: 2026-11-18T16:26:33.167Z
+    updated_at: 2026-11-18T16:26:33.167Z
+    version: 1
+application.applicationservice.chat-anchor:
+  id: 6a15565c-d8eb-490a-8234-b2f363f6a2c0
+  path: application.applicationservice.chat-anchor
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Chat Anchor
+  description: "ui/chatAnchor.ts: useChatAnchor(ref) lets a view register the area the DrBot panel anchors to (Canvas's graph area, ChangesetCanvas's body) in a small Zustand store; the chat drawer reads it and places the panel from the anchor's rect through a ResizeObserver. Also names the topbar launcher's test id so Escape can return focus to it."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/chatAnchor.ts
+        symbol: useChatAnchor
+  metadata:
+    created_at: 2026-11-20T15:45:01.924Z
+    updated_at: 2026-11-20T15:45:01.924Z
+    version: 1
+application.applicationservice.chat-context-builder:
+  id: 3c551f82-499b-4cf7-9b71-285cf8f4f14b
+  path: application.applicationservice.chat-context-builder
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Chat Context Builder
+  description: Builds the <viewer-context> block (view, layer, selected element or changeset) sent ahead of each DrBot message. In the Architecture view it names the C4 level, the scope and the selected box with the dotted ids of the model elements behind it.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/chatContext.ts
+        symbol: buildChatContext
+  metadata:
+    created_at: 2026-11-12T13:44:46.093Z
+    updated_at: 2026-11-12T13:44:46.093Z
+    version: 1
+application.applicationservice.chat-panel-layout:
+  id: 89067a7b-ecf4-46aa-a5e9-948ee52a4c23
+  path: application.applicationservice.chat-panel-layout
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Chat Panel Layout
+  description: "ui/chatPanelLayout.ts: the pure placement rule for the floating DrBot panel. Given the anchor area, whether the Inspector drawer is open and its width, and the panel size, it places the panel beside the drawer (top-right, left of it), over the drawer (when panel + drawer + 240px of graph don't fit, setting chatCoversDrawer) or filling the area (under 720px). Also clamps the persisted panel size (340-820px wide, at least 360px tall) and dock width (320-760px), and maps resize keys (arrows, Shift, Home/End) to a new width."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/chatPanelLayout.ts
+        symbol: chatPanelLayout
+  metadata:
+    created_at: 2026-11-20T15:45:01.924Z
+    updated_at: 2026-11-20T15:45:01.924Z
+    version: 1
+application.applicationservice.chat-service:
+  id: a920ab1c-c481-46b6-bdb4-4050501adeac
+  path: application.applicationservice.chat-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Chat Service
+  description: "DrBot chat over the central process's websocket: sends chat.send / chat.cancel / chat.status with the current project and checkout, streams the reply (text, tool calls, thinking, usage), matches every frame by conversation id and checkout, and shows a turn queued behind the process's cap (chat.turn.queued / chat.turn.started)"
+  attributes:
+    serviceType: asynchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/services/chatService.ts
+        symbol: chatService
+  metadata:
+    created_at: 2026-03-20T12:56:04.291Z
+    updated_at: 2026-03-20T12:56:04.291Z
+    version: 1
+application.applicationservice.chat-validation:
+  id: f13381af-57e0-4205-8e4a-4c7da5319f82
+  path: application.applicationservice.chat-validation
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Chat Validation
+  description: Validates chat message content and enforces conversation constraints before submission
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/services/chatValidation.ts
+        symbol: chatValidation
+  metadata:
+    created_at: 2026-03-20T12:56:21.148Z
+    updated_at: 2026-03-20T12:56:21.149Z
+    version: 1
+application.applicationservice.checkout-scope:
+  id: 0abc272c-bee9-4fe1-acd2-28c3e3705c43
+  path: application.applicationservice.checkout-scope
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Checkout Scope
+  description: "data/checkoutScope.ts: the current CheckoutRef ({project, checkout}) from checkoutStore as a hook (useCheckoutRef), the scoped query keys the data hooks share (the generated client's scoped operation ids, then project and checkout), invalidation for one checkout, and whether an API error means the checkout is unavailable (404 on a scoped route). Every project-data hook (model, layers, tier1, changesets with commit/discard/review/verification, annotations) calls the generated client's /api/projects/{project}/checkouts/{checkout}/... operations through it."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/checkoutScope.ts
+        symbol: useCheckoutRef
+  metadata:
+    created_at: 2026-11-24T11:32:08.571Z
+    updated_at: 2026-11-24T11:32:08.571Z
+    version: 1
+application.applicationservice.commit-progress:
+  id: b72dfce1-2724-41dd-b882-1ebcdebd558e
+  path: application.applicationservice.commit-progress
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Commit Progress
+  description: "data/commitProgress.ts: toCommitProgress validates a changeset.commit.progress frame; commitProgressReducer keeps the latest progress per changeset (never moving applied backwards within a phase); useCommitProgress(changesetId) listens on the websocket for the route's checkout and returns that changeset's progress, or null when none has arrived (an older dr CLI); useAnyCommitProgress returns the progress of any commit in the checkout for the status bar. progressAnnouncement picks when the polite live region speaks (start, each quarter, phase change, finish)."
+  attributes:
+    serviceType: event-driven
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/commitProgress.ts
+        symbol: src.apps.embedded.data.commitProgress
+  metadata:
+    created_at: 2026-11-24T14:08:44.682Z
+    updated_at: 2026-11-24T14:08:44.682Z
+    version: 1
+application.applicationservice.deployment-view:
+  id: 8729e2d3-92cf-4404-ad05-84959b5afa0d
+  path: application.applicationservice.deployment-view
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Deployment View
+  description: "data/c4/deploymentModel.ts and deploymentViews.ts: adapt the c4-deployment mapped graph into environments, nodes, instances and arrows, and build one view per environment root (default the first, Unassigned last). Containers with no instance are listed as not deployed, never drawn."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/c4/deploymentViews.ts
+        symbol: buildDeploymentView
+  metadata:
+    created_at: 2026-12-05T13:38:49.689Z
+    updated_at: 2026-12-05T13:38:49.689Z
+    version: 1
+application.applicationservice.dynamic-diagram-export:
+  id: 1cdd2e08-6320-4bb6-8948-8af2e8247dca
+  path: application.applicationservice.dynamic-diagram-export
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Dynamic Diagram Export
+  description: "`data/c4/dynamicExport.ts` (pure): `toDynamicSvg(view, layout, palette)` draws a self-contained SVG from the Dynamic lane layout (participant cards, square-cornered numbered arrows and labels; no DOM capture; the scenario's issues travel as the SVG's `<desc>`); `toDynamicStructurizr(view, model)` writes a Structurizr DSL workspace with the participants, one relationship per distinct step text and one `dynamic` view whose relationships are ordered `1: ... ` to `n: ...`; `toDynamicPlantUml(view, model)` writes C4-PlantUML with the `C4_Dynamic.puml` include and a numbered `Rel` (`$index`) per step; the text formats carry the issues as `//` and `'` comments and each arrow's short text; `dynamicFileName(view, format)` names the file `dynamic-<scenario>.<ext>`. PNG is `c4Export`'s `toPng` of the SVG."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/c4/dynamicExport.ts
+        symbol: toDynamicSvg
+  metadata:
+    created_at: 2026-12-13T14:37:31.336Z
+    updated_at: 2026-12-13T14:37:31.336Z
+    version: 1
+application.applicationservice.dynamic-view:
+  id: c227da36-ef10-403d-863e-89357ad1971b
+  path: application.applicationservice.dynamic-view
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Dynamic View
+  description: "data/c4/dynamicModel.ts and dynamicViews.ts: adapt the c4-dynamic mapped graph (elements plus sequences) into scenarios, each with its participants in order of first appearance and its numbered steps (sourceId, targetId, label, the gap-free sequence number), and build the view for one scenario. Element ids are the ones the c4 mapping gives, so a participant joins the Container diagram's element by id. Read through the Mapped Graph Client from the dr CLI (GET .../mappings/c4-dynamic, @documentation-robotics/api.operation.get-model-through-a-mapping)."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/c4/dynamicViews.ts
+        symbol: buildDynamicView
+      - file: src/apps/embedded/data/c4/dynamicModel.ts
+        symbol: dynamicFromMapped
+      - file: src/apps/embedded/data/c4/useDynamicModel.ts
+        symbol: useDynamicModel
+      - file: src/apps/embedded/data/c4/dynamicLayout.ts
+        symbol: layoutDynamicView
+  accepted_gaps:
+    - direction: incoming
+      predicate: references
+      other_spec_node_id: api.operation
+      reason: The operation this service calls (GET .../mappings/c4-dynamic) is the DR server's, modelled in the documentation-robotics model as api.operation.get-model-through-a-mapping, not in this model. The link is a cross-model reference (@documentation-robotics/api.operation.get-model-through-a-mapping) that the planning tools can't stage (documentation_robotics#1962); extraction with the cross-repo pass is expected to write it after the build.
+      decided_by: agent
+      decided_at: 2026-12-12T13:54:45.771Z
+      changeset: changeset-1797083624669-qcllaxl4l
+      disposition: flagged
+  metadata:
+    created_at: 2026-12-12T13:54:10.235Z
+    updated_at: 2026-12-12T13:54:10.235Z
+    version: 1
+application.applicationservice.error-tracker:
+  id: 9e5ef4a3-c7cb-48bd-a7c4-f1b9de5506ad
+  path: application.applicationservice.error-tracker
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Error Tracker
+  description: Captures and categorizes runtime errors with context for display in the UI and structured logging
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/services/errorTracker.ts
+        symbol: errorTracker
+  metadata:
+    created_at: 2026-03-20T12:56:20.092Z
+    updated_at: 2026-03-20T12:56:20.092Z
+    version: 1
+application.applicationservice.exception-classifier:
+  id: 41f01291-171d-47a9-9d25-ab0a60b1938f
+  path: application.applicationservice.exception-classifier
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Exception Classifier
+  description: Classifies a runtime error by its message and type into a category, severity, expected-failure-or-bug flag, transience and recovery strategy (retry or not), for the error tracker's structured error log
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/core/services/exceptionClassifier.ts
+        symbol: classifyException
+  metadata:
+    created_at: 2026-03-20T12:56:00.213Z
+    updated_at: 2026-03-20T12:56:00.213Z
+    version: 1
+application.applicationservice.flagged-gap-reader:
+  id: cd73bb3d-ef2d-4c8b-a9d5-b58c111d6cad
+  path: application.applicationservice.flagged-gap-reader
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Flagged Gap Reader
+  description: "Reads an element's flagged accepted gaps (accepted_gaps entries with disposition flagged; not-applicable ones are ignored) and keeps those no model link satisfies yet: a link of the gap's predicate in its direction to an element of its other spec node type clears the flag. Over the model, or the model as a staged changeset leaves it."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/flaggedGaps.ts
+        symbol: openFlaggedGaps
+  metadata:
+    created_at: 2026-12-12T13:17:44.908Z
+    updated_at: 2026-12-12T13:17:44.908Z
+    version: 1
+application.applicationservice.generated-api-client:
+  id: a77489e0-4e1f-42b1-b3e1-b1b534e6e7f8
+  path: application.applicationservice.generated-api-client
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Generated API Client
+  description: Auto-generated TypeScript HTTP client from the OpenAPI spec; provides typed methods for all DR CLI REST endpoints. Project data is called only through its /api/projects/{project}/checkouts/{checkout}/... operations, with the current checkout from Checkout Scope.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/core/services/generatedApiClient.ts
+        symbol: generatedApiClient
+  metadata:
+    created_at: 2026-03-20T12:55:36.541Z
+    updated_at: 2026-03-20T12:55:36.542Z
+    version: 1
+application.applicationservice.graph-viewport-key:
+  id: 9d940b03-0844-40c9-9630-0790585c0f0b
+  path: application.applicationservice.graph-viewport-key
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Graph Viewport Key
+  description: "The GraphCanvas key and its scope tag, the ?vp= format and parsing, and liveCanvasKey: the key of whichever canvas the view shows (Model/Schema graph, the Impact lanes, the C4 diagram), so ?vp= applies only to the canvas it was recorded on."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/graphViewport.ts
+        symbol: graphCanvasKey
+  metadata:
+    created_at: 2026-11-18T16:26:33.167Z
+    updated_at: 2026-11-18T16:26:33.167Z
+    version: 1
+application.applicationservice.history-policy:
+  id: c3ba2339-2c39-45c0-bc60-b2fe14fe7536
+  path: application.applicationservice.history-policy
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: History Policy
+  description: "routes/historyPolicy.ts: pure decideHistoryStep({ destination, move, entrySelection, lastPush }) → push | replace | coalesce. Destination changes and deliberate graph moves (select, focus, expand, a recentre onto something the entry doesn't select) push; dwells and fits replace; a recentre onto the entry's own selection, or a repeat of the last pushed move on the same target within COALESCE_MS (a double-click), coalesces into the current entry. Also two pure guards for Back / Forward in flight (#749): isBrowserAheadOfRender(hash, rendered, keys, path) says whether the browser's URL params or path differ from what the page last rendered, and isStaleViewportWrite({ viewportOnly, urlAhead, storeAhead }) drops a dwell or fit report that would replace the entry Back reached with the view being left."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/routes/historyPolicy.ts
+        symbol: decideHistoryStep
+      - file: src/apps/embedded/routes/historyPolicy.ts
+        symbol: isStaleViewportWrite
+      - file: src/apps/embedded/routes/historyPolicy.ts
+        symbol: isBrowserAheadOfRender
+  accepted_gaps:
+    - direction: outgoing
+      predicate: serves
+      other_spec_node_id: application.applicationcomponent
+      reason: A pure function only the router (navigation.route.checkout-shell-route uses it) calls; no component consumes it.
+      decided_by: agent
+      decided_at: 2026-11-24T15:10:00.119Z
+      changeset: changeset-1795532959167-dqn0l9q3r
+  metadata:
+    created_at: 2026-11-24T15:09:41.796Z
+    updated_at: 2026-11-24T15:09:41.796Z
+    version: 1
+application.applicationservice.json-rpc-handler:
+  id: fbd68c51-36fa-48ef-b381-5599d2678a90
+  path: application.applicationservice.json-rpc-handler
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: JSON-RPC Handler
+  description: Processes incoming JSON-RPC 2.0 messages from the WebSocket connection; routes model/changeset/annotation update events to the appropriate stores
+  attributes:
+    serviceType: event-driven
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/services/jsonRpcHandler.ts
+        symbol: jsonRpcHandler
+  metadata:
+    created_at: 2026-03-20T12:56:09.063Z
+    updated_at: 2026-03-20T12:56:09.063Z
+    version: 1
 application.applicationservice.layer-domain-palette:
   id: 22f728f6-82fc-4fb8-baa6-a624197a96ef
   path: application.applicationservice.layer-domain-palette
@@ -322,40 +688,572 @@ application.applicationservice.layer-domain-palette:
     created_at: 2026-11-17T22:03:59.328Z
     updated_at: 2026-11-17T22:03:59.328Z
     version: 1
-application.applicationservice.use-model:
-  id: c35606fe-4f9a-4b97-b3ed-62744f154a90
-  path: application.applicationservice.use-model
+application.applicationservice.layered-reach:
+  id: 2127243e-6612-4325-982e-2184e0269da2
+  path: application.applicationservice.layered-reach
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: useModel
-  description: React Query hook over GET /api/model, deriving the model graph index; useLiveModelUpdates refetches model and changesets on the server's model.updated broadcast.
+  name: Layered Reach
+  description: Whole-model heimdall-ui layered index and the inspector's followed-across-layers reach (computeReach at the chosen follow depth).
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/data/useModel.ts
-        symbol: useModel
+      - file: src/apps/embedded/data/reach.ts
+        symbol: elementReach
+  metadata:
+    created_at: 2026-11-12T13:44:46.093Z
+    updated_at: 2026-11-12T13:44:46.093Z
+    version: 1
+application.applicationservice.link-coverage:
+  id: 0bd0c025-b3c4-4e4c-b7ad-3512fbbb7b0d
+  path: application.applicationservice.link-coverage
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Link Coverage
+  description: "Computes in the viewer, from /api/spec, the link types the spec allows between layers (one per relationship schema) and matches each model link to one by source type, predicate and target type: per pair used and allowed link types, links, off-spec and unresolved counts, cross-layer totals."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/coverage.ts
+        symbol: buildCoverage
+  metadata:
+    created_at: 2026-12-10T15:56:45.609Z
+    updated_at: 2026-12-10T15:56:45.609Z
+    version: 1
+application.applicationservice.load-state:
+  id: 5042a0a3-04e5-4227-80fe-fd81dbc094ca
+  path: application.applicationservice.load-state
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Load State
+  description: "`data/loadState.ts`: one read's first-load state as loading / error / ready, from a React Query result (`loadStateOf`), and several reads combined (`combineLoadStates`: error wins, then loading). Data in hand always reads as ready, so a background refetch (model.updated, window focus) or a failed refetch never takes a view back to Loading or to an error over data it still shows."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/loadState.ts
+        symbol: LoadState
+  metadata:
+    created_at: 2026-11-24T16:03:11.559Z
+    updated_at: 2026-11-24T16:03:11.559Z
+    version: 1
+application.applicationservice.mapped-graph-client:
+  id: 1a42e22f-3b4a-4266-b879-7a7e3494b82d
+  path: application.applicationservice.mapped-graph-client
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Mapped Graph Client
+  description: "`data/mapping/mappedGraph.ts` + `useMappedGraph`: reads a model through a spec mapping on the DR CLI, whatever the mapping (C4 is the first). `GET .../mappings/{id}` for the checkout's model (React Query, refetched when the model changes); `POST .../mappings/{id}` for a model the viewer builds itself, a changeset laid over the model or a plan beside what was built, cached per model payload. The wire types are declared here, from the CLI's `MappedGraph`. The rules and the engine are the CLI's: the viewer never applies a mapping."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/mapping/mappedGraph.ts
+        symbol: fetchMappedGraph
+  metadata:
+    created_at: 2026-12-04T14:46:31.335Z
+    updated_at: 2026-12-04T14:46:31.335Z
+    version: 1
+application.applicationservice.markdown-excerpt:
+  id: 1a1d357f-d896-4b12-a3ae-f0ddbb23dfed
+  path: application.applicationservice.markdown-excerpt
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Markdown Excerpt
+  description: "ui/markdownExcerpt.ts: descriptionExcerpt takes the first paragraph of a markdown description and drops list and heading markup (plain text unchanged, single newlines folded); inlineTokens splits that line into text, code-span and emphasis tokens, links as plain text. Used by MarkdownExcerpt for the one-paragraph inline description on a changeset inbox card, with no raw HTML."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/markdownExcerpt.ts
+        symbol: descriptionExcerpt
+  metadata:
+    created_at: 2026-11-20T15:45:01.924Z
+    updated_at: 2026-11-20T15:45:01.924Z
+    version: 1
+application.applicationservice.model-graph-transform:
+  id: 6bc69ab9-b486-4104-8008-f7ff4ebcd484
+  path: application.applicationservice.model-graph-transform
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Model Graph Transform
+  description: Pure transforms of the /api/model payload into per-layer Heimdall GraphCanvas view models (nodes + edges); builds the dual-index (UUID + derived dotted id) used to resolve every link endpoint, since links reference nodes by either form. /api/model doesn't send the dotted id, so it is derived from the element's name with a verbatim port of the dr CLI's toKebabCase (punctuation dropped, dotted chains joined as the CLI does); any other rule leaves links unresolved. Replaced the old dataLoader.ts/crossLayerReferenceExtractor.ts/nodeTransformer.ts/yamlParser.ts client-side YAML-parsing pipeline — the app now consumes pre-parsed JSON from the DR CLI REST API via React Query.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/modelGraph.ts
+        symbol: buildModelIndex
+  metadata:
+    created_at: 2026-09-19T15:18:09.691Z
+    updated_at: 2026-09-19T15:18:09.691Z
+    version: 1
+application.applicationservice.nav-tree-changeset-groups:
+  id: 355e176e-368d-4154-a960-62fe2f0f9e45
+  path: application.applicationservice.nav-tree-changeset-groups
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Nav Tree Changeset Groups
+  description: "Pure transform for the nav tree: the changeset list split into Open (status staged) and Closed (every other status: applied, discarded or unknown, as the inbox's History reads it), each keeping the list's order (newest first), plus the group key holding a given changeset, so the tree can open it."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/navTreeGroups.ts
+        symbol: groupChangesetsByState
+  metadata:
+    created_at: 2026-11-24T14:01:50.630Z
+    updated_at: 2026-11-24T14:01:50.630Z
+    version: 1
+application.applicationservice.nav-tree-groups:
+  id: 5b117791-acda-41f6-8666-8c6159bdda4e
+  path: application.applicationservice.nav-tree-groups
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Nav Tree Groups
+  description: 'Pure transform for the nav tree: a layer''s model elements grouped by node type, each group with its type key, label (the node type label''s short plural, e.g. "Components" in Application, the same name the by-type lanes use) and count, groups sorted A–Z by that label and elements A–Z; plus the group key holding a given element, so the tree can open it.'
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/navTreeGroups.ts
+        symbol: groupByType
+  metadata:
+    created_at: 2026-11-19T17:47:57.291Z
+    updated_at: 2026-11-19T17:47:57.291Z
+    version: 1
+application.applicationservice.navigation-map-graph:
+  id: 9c86bffe-edaa-41de-9585-9771240f5a9b
+  path: application.applicationservice.navigation-map-graph
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Navigation Map Graph
+  description: "Reads the model's UX and Navigation layers into the navigation map's graph: a page per UX view bound to a route (maps-to), the page tree from route aggregation, a node per sub-view composed by a page (one instance per parent page, so a shared sub-view appears under each; a route to a shared sub-view attaches to the instance in the nearest page), a navigation route per navigates-to link between pages, and the nodes not in the tree. Also returns the structural summary (pages, roots, sub-views, orphans, shared, routes, and why the model reads as degenerate) the legend shows. Pure; viewer-side."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/navMap/navMapGraph.ts
+        symbol: buildNavMapGraph
+  metadata:
+    created_at: 2026-12-12T13:33:19.061Z
+    updated_at: 2026-12-12T13:33:19.061Z
+    version: 1
+application.applicationservice.navigation-map-keyboard:
+  id: edfeca31-035b-420f-a109-503c39d939de
+  path: application.applicationservice.navigation-map-keyboard
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Navigation Map Keyboard
+  description: "nextInDirection: given the drawn cards' boxes and the focused one, the card an arrow key moves to (the nearest in that direction), so every page, sub-view and unbound view can be reached without a pointer."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/navMap/navMapKeyboard.ts
+        symbol: nextInDirection
+  metadata:
+    created_at: 2026-12-13T11:37:41.686Z
+    updated_at: 2026-12-13T11:37:41.686Z
+    version: 1
+application.applicationservice.navigation-map-layout:
+  id: 038704cc-5081-4600-903f-82fa224b9722
+  path: application.applicationservice.navigation-map-layout
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Navigation Map Layout
+  description: "NavMapLayout: a subclass of Heimdall's OrthogonalLayout that classifies pages (UX views), tree edges (route aggregates route) and navigation routes (route navigates-to route) and sets the fan numbers. Drawn through a GraphCanvas layout engine in viewer 0.24.0."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/navMap/navMapLayout.ts
+        symbol: NavMapLayout
+  metadata:
+    created_at: 2026-12-12T13:33:19.061Z
+    updated_at: 2026-12-12T13:33:19.061Z
+    version: 1
+application.applicationservice.navigation-map-search:
+  id: 5b71e704-4c58-4ef2-a774-24ca15456b78
+  path: application.applicationservice.navigation-map-search
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Navigation Map Search
+  description: "navMapSearch: finds the map's nodes by name with the viewer's search tiers (data/search.ts matchName: exact, prefix, word start, substring, fuzzy only when few match better) and says which pages hold a match, so the canvas can expand them and highlight the match."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/navMap/navMapSearch.ts
+        symbol: navMapSearch
+  metadata:
+    created_at: 2026-12-13T11:37:41.686Z
+    updated_at: 2026-12-13T11:37:41.686Z
+    version: 1
+application.applicationservice.navigation-trigger:
+  id: ffbdb6cd-ca0a-47a2-bff7-a648c67eb0f9
+  path: application.applicationservice.navigation-trigger
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Navigation Trigger
+  description: "triggersOfEdge: for a Navigation map edge, the modelled flow steps that navigate to the route the edge arrives at, in sequence order, with the navigation transitions each triggers. Steps that happen on a route the edge leaves from win; when the model has no flow step for the edge the result is empty and the map says so."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/navMap/navMapTrigger.ts
+        symbol: triggersOfEdge
+  metadata:
+    created_at: 2026-12-13T11:09:24.087Z
+    updated_at: 2026-12-13T11:09:24.087Z
+    version: 1
+application.applicationservice.neighborhood-graph:
+  id: 82d54efd-afe7-4daa-a81d-f8305b417f9f
+  path: application.applicationservice.neighborhood-graph
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Neighborhood Graph
+  description: The one-hop neighborhood graph of a model element or spec node type shown on its page; node types are named with the node type label's full singular.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/neighborhoodGraph.ts
+        symbol: modelElementNeighborhoodGraph
+  metadata:
+    created_at: 2026-11-12T13:44:46.093Z
+    updated_at: 2026-11-12T13:44:46.093Z
+    version: 1
+application.applicationservice.node-type-label:
+  id: 9d94af2b-192f-4710-b0e1-a12f1f4a8284
+  path: application.applicationservice.node-type-label
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Node Type Label
+  description: 'data/typeLabel.ts: one display name for a node type, from the spec''s title (else the type id) and its layer: singular and plural, split into words ("Application Component"), and a short plural that drops the layer''s own leading word ("Components"). The short form is only used where the view is scoped to one layer (by-type lanes and hive, and the nav tree type groups, whose count stays in the NavItem badge); views that mix layers use the full form. withCount gives "Components · 37" for lane and hive titles. data/useTypeName.ts gives the full singular from the live spec for one element''s type beside its layer ("application · Application Service"): review rows, link ends, the change inspector and its neighbourhood, the Impact matches and focus line. Type ids stay ids wherever they are ids.'
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/typeLabel.ts
+        symbol: typeLabel
+  metadata:
+    created_at: 2026-11-20T14:04:49.110Z
+    updated_at: 2026-11-20T14:04:49.110Z
+    version: 1
+application.applicationservice.page-data-builder:
+  id: 9037c16e-7a88-4afa-8199-0e80bcd5bc96
+  path: application.applicationservice.page-data-builder
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Page Data Builder
+  description: Builds the page view's records (header, breadcrumb, summary, markdown description, stats, facts, tables) for a layer, spec node type or model element; the description is its own field, never a fact. A node type is named with the node type label's full singular in headers and tables; the spec's raw title stays a fact.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/pageData.ts
+        symbol: layerPageData
+  metadata:
+    created_at: 2026-11-12T13:44:46.093Z
+    updated_at: 2026-11-12T13:44:46.093Z
+    version: 1
+application.applicationservice.plan-verification:
+  id: b34dc660-f2e4-4844-af73-3cccbc35db56
+  path: application.applicationservice.plan-verification
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Plan Verification
+  description: '`data/planVerification.ts` + `usePlanVerification(planId, asBuiltId)`: fetches Get Changeset Verification through React Query, validates it into a Plan Verification (malformed items dropped and counted), and pairs a plan with its verification records first, then any other as-built changeset (`asBuiltChoices`). A 405/501 or a non-JSON 404 reads as "this dr CLI can''t compare", not an error; refetched on `changesets.updated` and `model.updated`.'
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/usePlanVerification.ts
+        symbol: usePlanVerification
+  accepted_gaps:
+    - direction: incoming
+      predicate: covers
+      other_spec_node_id: testing.testcoveragetarget
+      reason: Covered by its planned unit test sketches and the repo-wide Vitest coverage include (src/apps/embedded/{ui,data}); the slice adds no coverage target of its own.
+      decided_by: agent
+      decided_at: 2026-11-23T16:35:02.761Z
+      changeset: changeset-1795451597047-v7kr9sz5s
+  metadata:
+    created_at: 2026-11-23T16:33:54.250Z
+    updated_at: 2026-11-23T16:33:54.250Z
+    version: 1
+application.applicationservice.predicate-definitions:
+  id: a244c820-034f-49fd-8679-1687f89c2bc1
+  path: application.applicationservice.predicate-definitions
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Predicate Definitions
+  description: Plain-language definitions of DR relationship predicates, shown by the predicate tooltip.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/predicateDefinitions.ts
+        symbol: predicateDefinition
   metadata:
     created_at: 2026-11-18T16:26:33.167Z
     updated_at: 2026-11-18T16:26:33.167Z
     version: 1
-application.applicationservice.use-spec:
-  id: d2bd9d4e-7ee4-41b6-b36e-f5aa1c0882f3
-  path: application.applicationservice.use-spec
+application.applicationservice.relationship-derivation:
+  id: af2b0467-fff1-4b39-9b82-c0980563543f
+  path: application.applicationservice.relationship-derivation
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: useSpec
-  description: "React Query hook over GET /api/spec: per-layer node schemas and relationship schemas, with the layer order derived from them. Its version is the spec version from the manifest schema's specVersion (a layer schema's as fallback), not the response's own version field (the API's 0.1.0); empty when the server sends none."
+  name: Relationship Derivation
+  description: Derives a selected element's inbound/outbound relationship links (including cross-layer links, with targetDomain set to the other endpoint's layer for swatch coloring and cross-layer navigation) from the /api/model payload for the GraphInspector/Inspector click-to-navigate feature.
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/data/useSpec.ts
-        symbol: useSpec
+      - file: src/apps/embedded/data/relationships.ts
+        symbol: relationshipsForElement
+  metadata:
+    created_at: 2026-09-19T15:18:10.343Z
+    updated_at: 2026-09-19T15:18:10.343Z
+    version: 1
+application.applicationservice.search-index:
+  id: 15ee056b-c277-4302-800a-4bc4bfd4f664
+  path: application.applicationservice.search-index
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Search Index
+  description: "Pure, React-free search over the loaded /api/model elements and /api/spec node types (data/search.ts): builds a lower-cased index once per payload (node types named with the node type label's full singular, matched by that name or the spec title), ranks exact > prefix > word-prefix > substring > in-order fuzzy (subsequence) matches, caps the results, groups them by layer in LAYER_ORDER and returns the matched character ranges for highlighting. Stays fast on a large model: one pass over the index per keystroke, no allocation for a candidate that fails."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/search.ts
+        symbol: buildSearchIndex
+  metadata:
+    created_at: 2026-11-19T17:48:37.422Z
+    updated_at: 2026-11-19T17:48:37.422Z
+    version: 1
+application.applicationservice.shell-params:
+  id: cf99178a-9228-40bf-b7d5-5a91f1c13948
+  path: application.applicationservice.shell-params
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Shell Params
+  description: "routes/shellParams.ts: pure parsing of the shell route's ?open= (the opened lanes and groups, sorted, comma-separated) and ?seq= (a changeset change sequence), and openGroups' normal form, each read only in its own view."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/routes/shellParams.ts
+        symbol: src.apps.embedded.routes.shellParams
+  metadata:
+    created_at: 2026-11-25T14:11:10.983Z
+    updated_at: 2026-11-25T14:11:10.983Z
+    version: 1
+application.applicationservice.spec-graph-transform:
+  id: cdc0d563-37f6-4ffb-90a5-e59432086bbd
+  path: application.applicationservice.spec-graph-transform
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Spec Graph Transform
+  description: Turns /api/spec into per-layer node-type graphs, attribute rows and relationship-schema counts for the Schema view; node types are named with the node type label's full singular ("Application Component"), never the raw title.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/specGraph.ts
+        symbol: schemaForLayer
+  metadata:
+    created_at: 2026-11-12T13:44:46.093Z
+    updated_at: 2026-11-12T13:44:46.093Z
+    version: 1
+application.applicationservice.structural-predicate-classifier:
+  id: f4d47b79-6a49-4278-9722-05ebdbf72200
+  path: application.applicationservice.structural-predicate-classifier
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Structural Predicate Classifier
+  description: Hardcoded DR predicate category classification (isStructuralEdge) behind the Relations control's structural-only filter; not exposed by /api/model or /api/spec.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/predicates.ts
+        symbol: isStructuralEdge
+  metadata:
+    created_at: 2026-11-18T16:26:33.167Z
+    updated_at: 2026-11-18T16:26:33.167Z
+    version: 1
+application.applicationservice.trace-lanes:
+  id: 60bb1270-c28b-4206-97e2-42765e3ff44c
+  path: application.applicationservice.trace-lanes
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Trace Lanes
+  description: "Turns one element's computeReach over the whole-model layered index into a Trace: nodes, one edge per predicate, per-layer lanes with counts, and the Testing fold (a fold:testing node once the lane passes 12, merged edges, opened through the opened-groups set)."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/trace.ts
+        symbol: traceOf
+  metadata:
+    created_at: 2026-12-10T13:33:18.758Z
+    updated_at: 2026-12-10T13:33:18.758Z
+    version: 1
+application.applicationservice.type-bands:
+  id: 500be8a4-c52a-4463-bbfd-ca599208c8db
+  path: application.applicationservice.type-bands
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Type Bands
+  description: 'data/typeBands.ts: TYPE_BANDS (BuildLayeredIndexOptions, layerBy ''kind'') for one DR layer''s elements; band order with the least lane-skipping between linked types; each band named with the node type label''s short plural ("Components · 37"); the row cap for large lanes. Where it meets Heimdall, Heimdall''s ''layer'' is our node type; layerId only ever means a DR layer.'
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/typeBands.ts
+        symbol: typeBands
+  accepted_gaps:
+    - direction: incoming
+      predicate: depends-on
+      other_spec_node_id: application.applicationservice
+      reason: Only the two by-type view components call it; no other data service builds on the type bands.
+      decided_by: agent
+      decided_at: 2026-11-19T18:02:22.848Z
+      changeset: changeset-1795111279160-shbw81238
+    - direction: incoming
+      predicate: covers
+      other_spec_node_id: testing.testcoveragetarget
+      reason: Covered by its own unit test case sketches (ordering, naming); the viewer models no coverage target per data service.
+      decided_by: agent
+      decided_at: 2026-11-19T18:02:23.063Z
+      changeset: changeset-1795111279160-shbw81238
+  metadata:
+    created_at: 2026-11-19T18:01:46.735Z
+    updated_at: 2026-11-19T18:01:46.735Z
+    version: 1
+application.applicationservice.use-annotations:
+  id: 9d24bc44-7e59-4618-a195-a452c5a8d1fa
+  path: application.applicationservice.use-annotations
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: useAnnotations
+  description: "React Query hooks for annotation CRUD and replies, scoped to the checkout and, for annotations staged in a changeset, to that changeset (?changeset=): useChangesetAnnotations lists what a changeset stages; useLiveAnnotationUpdates invalidates on the server's annotation broadcasts so comments written elsewhere show without a reload."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/useAnnotations.ts
+        symbol: useAnnotations
+  metadata:
+    created_at: 2026-11-18T16:26:33.167Z
+    updated_at: 2026-11-18T16:26:33.167Z
+    version: 1
+application.applicationservice.use-c4model:
+  id: f7612fda-eef8-421b-b1e8-8e824ac26b60
+  path: application.applicationservice.use-c4model
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: useC4Model
+  description: "data/c4/useC4Model.ts: the loaded model as a C4 model, built once per /api/model payload and spec catalog and shared by the Architecture canvas, the nav tree and DrBot's context; useC4Overlay, a changeset's C4 Diff (the model with the changeset applied or reverted, rebuilt as a C4 model and diffed against the base), cached per payload and changeset revision; and useC4Layout, one view laid out through a React Query keyed on the view's content and overlay."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/c4/useC4Model.ts
+        symbol: useC4Model
+  accepted_gaps:
+    - direction: incoming
+      predicate: covers
+      other_spec_node_id: testing.testcoveragetarget
+      reason: It has no unit test of its own; the Architecture canvas component tests exercise it.
+      decided_by: agent
+      decided_at: 2026-11-20T17:19:07.849Z
+      changeset: changeset-1795193070668-0q1lrgyd5
+    - direction: incoming
+      predicate: depends-on
+      other_spec_node_id: application.applicationservice
+      reason: Only components call the hook (the Architecture canvas, the nav tree and the chat panel); no data service builds on it.
+      decided_by: agent
+      decided_at: 2026-11-20T17:19:11.007Z
+      changeset: changeset-1795193070668-0q1lrgyd5
+  metadata:
+    created_at: 2026-11-20T16:45:15.400Z
+    updated_at: 2026-11-20T16:45:15.400Z
+    version: 1
+application.applicationservice.use-changeset-review:
+  id: d5bdde8b-4797-44cd-b7e1-3019ee0efd28
+  path: application.applicationservice.use-changeset-review
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: useChangesetReview
+  description: Per-change verdicts (keep, drop, ask) through PUT /api/changesets/:id/review, optimistic and queued per changeset; falls back to the local review store on an older dr CLI.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/useChangesetReview.ts
+        symbol: useChangesetReview
   metadata:
     created_at: 2026-11-18T16:26:33.167Z
     updated_at: 2026-11-18T16:26:33.167Z
@@ -379,195 +1277,24 @@ application.applicationservice.use-changesets:
     created_at: 2026-11-18T16:26:33.167Z
     updated_at: 2026-11-18T16:26:33.167Z
     version: 1
-application.applicationservice.use-annotations:
-  id: 9d24bc44-7e59-4618-a195-a452c5a8d1fa
-  path: application.applicationservice.use-annotations
+application.applicationservice.use-cli-version:
+  id: dee6f57a-624a-4375-8ff2-5f156c5bc374
+  path: application.applicationservice.use-cli-version
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: useAnnotations
-  description: "React Query hooks for annotation CRUD and replies, scoped to the checkout and, for annotations staged in a changeset, to that changeset (?changeset=): useChangesetAnnotations lists what a changeset stages; useLiveAnnotationUpdates invalidates on the server's annotation broadcasts so comments written elsewhere show without a reload."
+  name: useCliVersion
+  description: "React Query hook over GET /health: `{ version, state }`, the dr CLI version serving the viewer when /health sends one as cliVersion (else undefined, so the status bar shows —) and the read's load state, so the status bar says `cli …` until /health answers (#636). Never /health's version, which is the API's own (0.1.0). Pure helpers specVersionOf (spec manifest) and cliVersionOf live beside it in data/serverVersions.ts."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/data/useAnnotations.ts
-        symbol: useAnnotations
+      - file: src/apps/embedded/data/serverVersions.ts
+        symbol: useCliVersion
   metadata:
-    created_at: 2026-11-18T16:26:33.167Z
-    updated_at: 2026-11-18T16:26:33.167Z
-    version: 1
-application.applicationservice.use-changeset-review:
-  id: d5bdde8b-4797-44cd-b7e1-3019ee0efd28
-  path: application.applicationservice.use-changeset-review
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: useChangesetReview
-  description: Per-change verdicts (keep, drop, ask) through PUT /api/changesets/:id/review, optimistic and queued per changeset; falls back to the local review store on an older dr CLI.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/useChangesetReview.ts
-        symbol: useChangesetReview
-  metadata:
-    created_at: 2026-11-18T16:26:33.167Z
-    updated_at: 2026-11-18T16:26:33.167Z
-    version: 1
-application.applicationservice.use-tier1:
-  id: 932fd07a-7c0c-43ab-a75b-bc2f42af6c13
-  path: application.applicationservice.use-tier1
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: useTier1
-  description: React Query hook over GET /api/tier1; treats 404/405/501 or a non-Tier1Status body as unavailable and asks again on inbox mount, changesets.updated and window focus, and every few seconds while Tier 1 is warming so the fill's progress moves without a reload.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/useTier1.ts
-        symbol: useTier1
-  metadata:
-    created_at: 2026-11-18T16:26:33.167Z
-    updated_at: 2026-11-18T16:26:33.167Z
-    version: 1
-application.applicationservice.change-origin-helpers:
-  id: 87ba9153-add1-464a-93f0-af21f90f0423
-  path: application.applicationservice.change-origin-helpers
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Change Origin Helpers
-  description: Tier 1 wire types aliased from the generated client, and the checks that keep a change's origin and the Tier 1 status renderable (originOf, toTier1Status), with decider labels and spend formatting.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/tier1.ts
-        symbol: originOf
-  metadata:
-    created_at: 2026-11-18T16:26:33.167Z
-    updated_at: 2026-11-18T16:26:33.167Z
-    version: 1
-application.applicationservice.changeset-op-rows:
-  id: 27e22d18-53e6-4b66-82ec-37a846cadc75
-  path: application.applicationservice.changeset-op-rows
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Changeset Op Rows
-  description: Folds a changeset's change records into op rows (add, update, delete) with their changed fields, detail line and JSON diff lines.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/changesets.ts
-        symbol: toChangeRows
-  metadata:
-    created_at: 2026-11-18T16:26:33.167Z
-    updated_at: 2026-11-18T16:26:33.167Z
-    version: 1
-application.applicationservice.structural-predicate-classifier:
-  id: f4d47b79-6a49-4278-9722-05ebdbf72200
-  path: application.applicationservice.structural-predicate-classifier
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Structural Predicate Classifier
-  description: Hardcoded DR predicate category classification (isStructuralEdge) behind the Relations control's structural-only filter; not exposed by /api/model or /api/spec.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/predicates.ts
-        symbol: isStructuralEdge
-  metadata:
-    created_at: 2026-11-18T16:26:33.167Z
-    updated_at: 2026-11-18T16:26:33.167Z
-    version: 1
-application.applicationservice.predicate-definitions:
-  id: a244c820-034f-49fd-8679-1687f89c2bc1
-  path: application.applicationservice.predicate-definitions
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Predicate Definitions
-  description: Plain-language definitions of DR relationship predicates, shown by the predicate tooltip.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/predicateDefinitions.ts
-        symbol: predicateDefinition
-  metadata:
-    created_at: 2026-11-18T16:26:33.167Z
-    updated_at: 2026-11-18T16:26:33.167Z
-    version: 1
-application.applicationservice.chat-adapter:
-  id: cc6d2e34-7094-40a5-934f-5df012295c85
-  path: application.applicationservice.chat-adapter
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Chat Adapter
-  description: Maps the chat store's message parts onto Heimdall's chat message, tool and thinking blocks.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/ui/chatAdapter.ts
-        symbol: toHeimdallMessages
-  metadata:
-    created_at: 2026-11-18T16:26:33.167Z
-    updated_at: 2026-11-18T16:26:33.167Z
-    version: 1
-application.applicationservice.use-viewport-history:
-  id: 7105a2b2-4cd3-4ea5-81c6-6e0555b9ba17
-  path: application.applicationservice.use-viewport-history
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: useViewportHistory
-  description: Records the graph viewport on dwell and navigate, and restores it from ?vp= (reload, deep link) or silently on back/forward.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/ui/useViewportHistory.ts
-        symbol: useViewportHistory
-  metadata:
-    created_at: 2026-11-18T16:26:33.167Z
-    updated_at: 2026-11-18T16:26:33.167Z
-    version: 1
-application.applicationservice.graph-viewport-key:
-  id: 9d940b03-0844-40c9-9630-0790585c0f0b
-  path: application.applicationservice.graph-viewport-key
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Graph Viewport Key
-  description: "The GraphCanvas key and its scope tag, the ?vp= format and parsing, and liveCanvasKey: the key of whichever canvas the view shows (Model/Schema graph, the Impact lanes, the C4 diagram), so ?vp= applies only to the canvas it was recorded on."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/ui/graphViewport.ts
-        symbol: graphCanvasKey
-  metadata:
-    created_at: 2026-11-18T16:26:33.167Z
-    updated_at: 2026-11-18T16:26:33.167Z
+    created_at: 2026-11-18T19:23:31.214Z
+    updated_at: 2026-11-18T19:23:31.214Z
     version: 1
 application.applicationservice.use-edge-interaction:
   id: 64ea79cb-835d-46e4-bb14-85a81ec78227
@@ -607,460 +1334,24 @@ application.applicationservice.use-hover-dwell:
     created_at: 2026-11-18T16:26:33.167Z
     updated_at: 2026-11-18T16:26:33.167Z
     version: 1
-application.applicationservice.use-cli-version:
-  id: dee6f57a-624a-4375-8ff2-5f156c5bc374
-  path: application.applicationservice.use-cli-version
+application.applicationservice.use-model:
+  id: c35606fe-4f9a-4b97-b3ed-62744f154a90
+  path: application.applicationservice.use-model
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: useCliVersion
-  description: "React Query hook over GET /health: `{ version, state }`, the dr CLI version serving the viewer when /health sends one as cliVersion (else undefined, so the status bar shows —) and the read's load state, so the status bar says `cli …` until /health answers (#636). Never /health's version, which is the API's own (0.1.0). Pure helpers specVersionOf (spec manifest) and cliVersionOf live beside it in data/serverVersions.ts."
+  name: useModel
+  description: React Query hook over GET /api/model, deriving the model graph index; useLiveModelUpdates refetches model and changesets on the server's model.updated broadcast.
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/data/serverVersions.ts
-        symbol: useCliVersion
+      - file: src/apps/embedded/data/useModel.ts
+        symbol: useModel
   metadata:
-    created_at: 2026-11-18T19:23:31.214Z
-    updated_at: 2026-11-18T19:23:31.214Z
-    version: 1
-application.applicationservice.changeset-drift:
-  id: 5fd8124e-faf2-4a50-ac5e-428a95c7db35
-  path: application.applicationservice.changeset-drift
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Changeset Drift
-  description: "Reads a changeset's base drift from the dr CLI's changeset endpoints (drift on GET /api/changesets and /api/changesets/:id): state (none, content-free, drifted, not-applicable, unknown), blocksCommit and the server's message, and on the detail the overlaps, when the changeset was re-baselined (rebaselined: when and how often) and what changed in the base (counts, per-layer, lists that are a page with truncated). mergeBaseChanges folds the next page into what is shown. toCommitDrift reads the drift a commit result carries when it landed over drift. Validated from the wire like tier1.ts: malformed values are dropped, an older dr CLI's missing drift reads as none known. driftTone says whether drift is a problem to warn about (blocks a commit), a quiet note (content-free), unchecked (unknown) or nothing to show."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/changesetDrift.ts
-        symbol: src.apps.embedded.data.changesetDrift
-  metadata:
-    created_at: 2026-11-18T20:17:32.126Z
-    updated_at: 2026-11-18T20:17:32.126Z
-    version: 1
-application.applicationservice.changeset-purpose:
-  id: c07e59bd-8554-4d4e-82be-7bfd40a8bdc4
-  path: application.applicationservice.changeset-purpose
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Changeset Purpose
-  description: "Reads a changeset's purpose (plan, chat, bootstrap, reconcile, verification) and allowed actions (commit, discard) from the dr CLI's /api/changesets and /api/changesets/:id, keeping only known values; answers whether Apply or Discard is offered (from actions, or a staged status on an older dr CLI that sends none); names each purpose and its lifecycle; and sorts the inbox by what each changeset needs: plans and chat to review, bootstrap/reconcile to land as built, verification records paired with the plan they verify, then history."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/changesetPurpose.ts
-        symbol: inboxGroups
-  metadata:
-    created_at: 2026-11-18T19:24:40.393Z
-    updated_at: 2026-11-18T19:24:40.393Z
-    version: 1
-application.applicationservice.nav-tree-groups:
-  id: 5b117791-acda-41f6-8666-8c6159bdda4e
-  path: application.applicationservice.nav-tree-groups
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Nav Tree Groups
-  description: 'Pure transform for the nav tree: a layer''s model elements grouped by node type, each group with its type key, label (the node type label''s short plural, e.g. "Components" in Application, the same name the by-type lanes use) and count, groups sorted A–Z by that label and elements A–Z; plus the group key holding a given element, so the tree can open it.'
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/navTreeGroups.ts
-        symbol: groupByType
-  metadata:
-    created_at: 2026-11-19T17:47:57.291Z
-    updated_at: 2026-11-19T17:47:57.291Z
-    version: 1
-application.applicationservice.search-index:
-  id: 15ee056b-c277-4302-800a-4bc4bfd4f664
-  path: application.applicationservice.search-index
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Search Index
-  description: "Pure, React-free search over the loaded /api/model elements and /api/spec node types (data/search.ts): builds a lower-cased index once per payload (node types named with the node type label's full singular, matched by that name or the spec title), ranks exact > prefix > word-prefix > substring > in-order fuzzy (subsequence) matches, caps the results, groups them by layer in LAYER_ORDER and returns the matched character ranges for highlighting. Stays fast on a large model: one pass over the index per keystroke, no allocation for a candidate that fails."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/search.ts
-        symbol: buildSearchIndex
-  metadata:
-    created_at: 2026-11-19T17:48:37.422Z
-    updated_at: 2026-11-19T17:48:37.422Z
-    version: 1
-application.applicationservice.type-bands:
-  id: 500be8a4-c52a-4463-bbfd-ca599208c8db
-  path: application.applicationservice.type-bands
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Type Bands
-  description: 'data/typeBands.ts: TYPE_BANDS (BuildLayeredIndexOptions, layerBy ''kind'') for one DR layer''s elements; band order with the least lane-skipping between linked types; each band named with the node type label''s short plural ("Components · 37"); the row cap for large lanes. Where it meets Heimdall, Heimdall''s ''layer'' is our node type; layerId only ever means a DR layer.'
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/typeBands.ts
-        symbol: typeBands
-  accepted_gaps:
-    - direction: incoming
-      predicate: depends-on
-      other_spec_node_id: application.applicationservice
-      reason: Only the two by-type view components call it; no other data service builds on the type bands.
-      decided_by: agent
-      decided_at: 2026-11-19T18:02:22.848Z
-      changeset: changeset-1795111279160-shbw81238
-    - direction: incoming
-      predicate: covers
-      other_spec_node_id: testing.testcoveragetarget
-      reason: Covered by its own unit test case sketches (ordering, naming); the viewer models no coverage target per data service.
-      decided_by: agent
-      decided_at: 2026-11-19T18:02:23.063Z
-      changeset: changeset-1795111279160-shbw81238
-  metadata:
-    created_at: 2026-11-19T18:01:46.735Z
-    updated_at: 2026-11-19T18:01:46.735Z
-    version: 1
-application.applicationservice.node-type-label:
-  id: 9d94af2b-192f-4710-b0e1-a12f1f4a8284
-  path: application.applicationservice.node-type-label
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Node Type Label
-  description: 'data/typeLabel.ts: one display name for a node type, from the spec''s title (else the type id) and its layer: singular and plural, split into words ("Application Component"), and a short plural that drops the layer''s own leading word ("Components"). The short form is only used where the view is scoped to one layer (by-type lanes and hive, and the nav tree type groups, whose count stays in the NavItem badge); views that mix layers use the full form. withCount gives "Components · 37" for lane and hive titles. data/useTypeName.ts gives the full singular from the live spec for one element''s type beside its layer ("application · Application Service"): review rows, link ends, the change inspector and its neighbourhood, the Impact matches and focus line. Type ids stay ids wherever they are ids.'
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/typeLabel.ts
-        symbol: typeLabel
-  metadata:
-    created_at: 2026-11-20T14:04:49.110Z
-    updated_at: 2026-11-20T14:04:49.110Z
-    version: 1
-application.applicationservice.chat-panel-layout:
-  id: 89067a7b-ecf4-46aa-a5e9-948ee52a4c23
-  path: application.applicationservice.chat-panel-layout
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Chat Panel Layout
-  description: "ui/chatPanelLayout.ts: the pure placement rule for the floating DrBot panel. Given the anchor area, whether the Inspector drawer is open and its width, and the panel size, it places the panel beside the drawer (top-right, left of it), over the drawer (when panel + drawer + 240px of graph don't fit, setting chatCoversDrawer) or filling the area (under 720px). Also clamps the persisted panel size (340-820px wide, at least 360px tall) and dock width (320-760px), and maps resize keys (arrows, Shift, Home/End) to a new width."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/ui/chatPanelLayout.ts
-        symbol: chatPanelLayout
-  metadata:
-    created_at: 2026-11-20T15:45:01.924Z
-    updated_at: 2026-11-20T15:45:01.924Z
-    version: 1
-application.applicationservice.chat-anchor:
-  id: 6a15565c-d8eb-490a-8234-b2f363f6a2c0
-  path: application.applicationservice.chat-anchor
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Chat Anchor
-  description: "ui/chatAnchor.ts: useChatAnchor(ref) lets a view register the area the DrBot panel anchors to (Canvas's graph area, ChangesetCanvas's body) in a small Zustand store; the chat drawer reads it and places the panel from the anchor's rect through a ResizeObserver. Also names the topbar launcher's test id so Escape can return focus to it."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/ui/chatAnchor.ts
-        symbol: useChatAnchor
-  metadata:
-    created_at: 2026-11-20T15:45:01.924Z
-    updated_at: 2026-11-20T15:45:01.924Z
-    version: 1
-application.applicationservice.markdown-excerpt:
-  id: 1a1d357f-d896-4b12-a3ae-f0ddbb23dfed
-  path: application.applicationservice.markdown-excerpt
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Markdown Excerpt
-  description: "ui/markdownExcerpt.ts: descriptionExcerpt takes the first paragraph of a markdown description and drops list and heading markup (plain text unchanged, single newlines folded); inlineTokens splits that line into text, code-span and emphasis tokens, links as plain text. Used by MarkdownExcerpt for the one-paragraph inline description on a changeset inbox card, with no raw HTML."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/ui/markdownExcerpt.ts
-        symbol: descriptionExcerpt
-  metadata:
-    created_at: 2026-11-20T15:45:01.924Z
-    updated_at: 2026-11-20T15:45:01.924Z
-    version: 1
-application.applicationservice.use-type-name:
-  id: a0bc9cdf-0a88-4a77-b40d-90b6643f578b
-  path: application.applicationservice.use-type-name
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: useTypeName
-  description: 'data/useTypeName.ts: a node type''s full singular display name from the live spec ("Application Service"), for views that name one element''s type beside its layer: review rows and link ends (through the review model''s typeNameOf), the change inspector''s band, related rows and neighbourhood, and the Impact matches and focus line. Before the spec loads, the type id split into words stands in.'
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/useTypeName.ts
-        symbol: useTypeName
-  metadata:
-    created_at: 2026-11-20T15:48:29.376Z
-    updated_at: 2026-11-20T15:48:29.376Z
-    version: 1
-application.applicationservice.c4-model-transform:
-  id: 28041603-690b-4ffd-a8a4-409b578995e4
-  path: application.applicationservice.c4-model-transform
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: C4 Model Transform
-  description: "`data/c4/c4Model.ts`: the adapter from a mapped graph (the DR CLI's spec mapping `c4`, read by `Mapped Graph Client`) to the C4 model the diagrams draw. It makes the Maps the views need (element by id, children, model element to C4 element, what was folded where), names each source with the element it came from, and keeps the C4 kinds. The C4 rules (which model types are people, containers or components, what folds onto what, which arrows are derived) are the CLI's, in `spec/mappings/c4`, and maintained through Context Studio; the viewer has none. Every C4 element and relationship keeps the dotted ids of its sources."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/c4/c4Model.ts
-        symbol: buildC4Model
-      - file: src/apps/embedded/data/c4/c4Model.ts
-        symbol: c4FromMapped
-  metadata:
-    created_at: 2026-11-20T15:40:02.898Z
-    updated_at: 2026-11-20T15:40:02.898Z
-    version: 1
-application.applicationservice.c4-view-scoping:
-  id: b21b1876-c27b-4641-8322-27f85baa5984
-  path: application.applicationservice.c4-view-scoping
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: C4 View Scoping
-  description: "data/c4/c4Views.ts: a pure function from the C4 model, a level (context, container, component) and a scope element to one diagram: the scope's children, the outside elements they are linked to (each lifted to its nearest ancestor that isn't an ancestor of the scope), and the relationships between them aggregated per pair with a count, their predicates and their source link ids. Technology elements stay out of Context, Container and Component views. Also the scope's ancestor chain for the breadcrumb, and which elements can be drilled into."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/c4/c4Views.ts
-        symbol: buildC4View
-  metadata:
-    created_at: 2026-11-20T15:40:02.899Z
-    updated_at: 2026-11-20T15:40:02.899Z
-    version: 1
-application.applicationservice.c4-diagram-layout:
-  id: 6b62a496-1289-4a79-b75a-94937c2fb87a
-  path: application.applicationservice.c4-diagram-layout
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: C4 Diagram Layout
-  description: "data/c4/c4Layout.ts: turns one C4 view into Heimdall graph nodes and edges (c4Graph: the scope's boundary is the parent of its boxes, every box a fixed-size card) and lays it out synchronously with Heimdall's compoundLayout (top to bottom). Returns absolute boxes for elements and the boundary plus a route and label position per relationship, so the SVG export draws what GraphCanvas draws. Arrow labels are wrapped to Heimdall's edgeLabelMaxWidth and placed with findClearLabelPosition; none is cut. Pure, so no cache or loader."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/c4/c4Layout.ts
-        symbol: layoutC4View
-  metadata:
-    created_at: 2026-11-20T15:40:02.899Z
-    updated_at: 2026-11-20T15:40:02.899Z
-    version: 1
-application.applicationservice.use-c4model:
-  id: f7612fda-eef8-421b-b1e8-8e824ac26b60
-  path: application.applicationservice.use-c4model
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: useC4Model
-  description: "data/c4/useC4Model.ts: the loaded model as a C4 model, built once per /api/model payload and spec catalog and shared by the Architecture canvas, the nav tree and DrBot's context; useC4Overlay, a changeset's C4 Diff (the model with the changeset applied or reverted, rebuilt as a C4 model and diffed against the base), cached per payload and changeset revision; and useC4Layout, one view laid out through a React Query keyed on the view's content and overlay."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/c4/useC4Model.ts
-        symbol: useC4Model
-  accepted_gaps:
-    - direction: incoming
-      predicate: covers
-      other_spec_node_id: testing.testcoveragetarget
-      reason: It has no unit test of its own; the Architecture canvas component tests exercise it.
-      decided_by: agent
-      decided_at: 2026-11-20T17:19:07.849Z
-      changeset: changeset-1795193070668-0q1lrgyd5
-    - direction: incoming
-      predicate: depends-on
-      other_spec_node_id: application.applicationservice
-      reason: Only components call the hook (the Architecture canvas, the nav tree and the chat panel); no data service builds on it.
-      decided_by: agent
-      decided_at: 2026-11-20T17:19:11.007Z
-      changeset: changeset-1795193070668-0q1lrgyd5
-  metadata:
-    created_at: 2026-11-20T16:45:15.400Z
-    updated_at: 2026-11-20T16:45:15.400Z
-    version: 1
-application.applicationservice.changeset-model-overlay:
-  id: 5290c381-1718-46f9-8547-9af8d6e8cbaa
-  path: application.applicationservice.changeset-model-overlay
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Changeset Model Overlay
-  description: "`data/modelOverlay.ts`: the model with a changeset applied (staged) or reversed (applied), netted in change order, as a `ModelDerived`. Extracted from `changesetImpact.ts`, which then uses it too; changes that don't resolve against the model are counted, not dropped."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/modelOverlay.ts
-        symbol: overlayModel
-  metadata:
-    created_at: 2026-11-21T01:28:54.100Z
-    updated_at: 2026-11-21T01:28:54.100Z
-    version: 1
-application.applicationservice.c4-changeset-diff:
-  id: 736617eb-c972-4d45-9d64-8276e10dbe9f
-  path: application.applicationservice.c4-changeset-diff
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: C4 Changeset Diff
-  description: "`data/c4/c4Diff.ts`: `diffC4(base, after, trace)` matches C4 elements across the two models by the model elements behind them (UUID, then dotted id), so a rename reads as changed; it gives each box a status (added, removed, moved, changed, parts changed) and each arrow one (added, removed, relabelled, or relinked: same label, different model links), with the change sequences behind each, roll-ups of changes below a box, and the changes no diagram shows (counted, never dropped). Ids are union ids (the after id, else a removed element's base id). `unionC4View` is the diagram drawn: the after view plus removed boxes and arrows as ghosts."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/c4/c4Diff.ts
-        symbol: diffC4
-  metadata:
-    created_at: 2026-11-21T01:28:54.103Z
-    updated_at: 2026-11-21T01:28:54.103Z
-    version: 1
-application.applicationservice.plan-verification:
-  id: b34dc660-f2e4-4844-af73-3cccbc35db56
-  path: application.applicationservice.plan-verification
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Plan Verification
-  description: '`data/planVerification.ts` + `usePlanVerification(planId, asBuiltId)`: fetches Get Changeset Verification through React Query, validates it into a Plan Verification (malformed items dropped and counted), and pairs a plan with its verification records first, then any other as-built changeset (`asBuiltChoices`). A 405/501 or a non-JSON 404 reads as "this dr CLI can''t compare", not an error; refetched on `changesets.updated` and `model.updated`.'
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/usePlanVerification.ts
-        symbol: usePlanVerification
-  accepted_gaps:
-    - direction: incoming
-      predicate: covers
-      other_spec_node_id: testing.testcoveragetarget
-      reason: Covered by its planned unit test sketches and the repo-wide Vitest coverage include (src/apps/embedded/{ui,data}); the slice adds no coverage target of its own.
-      decided_by: agent
-      decided_at: 2026-11-23T16:35:02.761Z
-      changeset: changeset-1795451597047-v7kr9sz5s
-  metadata:
-    created_at: 2026-11-23T16:33:54.250Z
-    updated_at: 2026-11-23T16:33:54.250Z
-    version: 1
-application.applicationservice.c4-plan-comparison:
-  id: 4089d032-d6da-4e7b-9800-29f1ae5e0f9e
-  path: application.applicationservice.c4-plan-comparison
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: C4 Plan Comparison
-  description: "`data/c4/c4PlanCompare.ts`: `compareC4Plan(model, c4, verification)` lifts the plan verification's verdicts onto the C4 model the comparison is drawn on (built by `useC4PlanComparison`: the plan applied, the as-built laid over it with `overlayModel`). An element goes to the C4 element it is or the ones it is folded onto (`elementOf` / `anchorsOf`); a relationship to every arrow carrying its model link (`viewArrowVerdicts` per drawn view). Each box shows the worst verdict behind it (planned but not built > built differently > probable > can't be checked > built as planned; built but not planned only alone), rolled up to its ancestors; what reaches no box is counted."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/c4/c4PlanCompare.ts
-        symbol: compareC4Plan
-  accepted_gaps:
-    - direction: incoming
-      predicate: covers
-      other_spec_node_id: testing.testcoveragetarget
-      reason: Covered by its planned unit test sketches and the repo-wide Vitest coverage include (src/apps/embedded/{ui,data}); the slice adds no coverage target of its own.
-      decided_by: agent
-      decided_at: 2026-11-23T16:35:04.041Z
-      changeset: changeset-1795451597047-v7kr9sz5s
-  metadata:
-    created_at: 2026-11-23T16:33:54.252Z
-    updated_at: 2026-11-23T16:33:54.252Z
-    version: 1
-application.applicationservice.c4-diagram-export:
-  id: 4f9f35e7-92e0-4ba8-b1af-135d10521063
-  path: application.applicationservice.c4-diagram-export
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: C4 Diagram Export
-  description: "`data/c4/c4Export.ts` (pure): `toSvg(view, layout, marks, palette)` draws a self-contained SVG from the laid-out view (no DOM capture: boundary, cards, right-angle arrows and labels, colours and fonts inlined); `toPlantUml(view, marks)` writes C4-PlantUML (the C4 stdlib include, Person / System / System_Ext / Container / ContainerDb / Component, System_Boundary / Container_Boundary, Rel with the arrow's labels, marks as $tags with a legend); `toStructurizr(view, marks)` writes a Structurizr DSL workspace holding this diagram's elements and one view of its kind (systemContext / container / component) including exactly the drawn elements, marks as tags. Identifiers are made valid per format and text is escaped. `toPng` rasterises the SVG through a canvas at 2x."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/c4/c4Export.ts
-        symbol: toSvg
-  accepted_gaps:
-    - direction: incoming
-      predicate: covers
-      other_spec_node_id: testing.testcoveragetarget
-      reason: Covered by its planned unit test sketches and the repo-wide Vitest coverage include (src/apps/embedded/{ui,data}); the slice adds no coverage target of its own.
-      decided_by: agent
-      decided_at: 2026-11-23T23:18:36.598Z
-      changeset: changeset-1795475865021-rebuu0x5f
-  metadata:
-    created_at: 2026-11-23T23:18:18.912Z
-    updated_at: 2026-11-23T23:18:18.912Z
-    version: 1
-application.applicationservice.checkout-scope:
-  id: 0abc272c-bee9-4fe1-acd2-28c3e3705c43
-  path: application.applicationservice.checkout-scope
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Checkout Scope
-  description: "data/checkoutScope.ts: the current CheckoutRef ({project, checkout}) from checkoutStore as a hook (useCheckoutRef), the scoped query keys the data hooks share (the generated client's scoped operation ids, then project and checkout), invalidation for one checkout, and whether an API error means the checkout is unavailable (404 on a scoped route). Every project-data hook (model, layers, tier1, changesets with commit/discard/review/verification, annotations) calls the generated client's /api/projects/{project}/checkouts/{checkout}/... operations through it."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/checkoutScope.ts
-        symbol: useCheckoutRef
-  metadata:
-    created_at: 2026-11-24T11:32:08.571Z
-    updated_at: 2026-11-24T11:32:08.571Z
+    created_at: 2026-11-18T16:26:33.167Z
+    updated_at: 2026-11-18T16:26:33.167Z
     version: 1
 application.applicationservice.use-projects:
   id: 3f522d29-7f30-4b67-8a5d-123d52b9d94f
@@ -1081,131 +1372,81 @@ application.applicationservice.use-projects:
     created_at: 2026-11-24T11:32:08.572Z
     updated_at: 2026-11-24T11:32:08.572Z
     version: 1
-application.applicationservice.nav-tree-changeset-groups:
-  id: 355e176e-368d-4154-a960-62fe2f0f9e45
-  path: application.applicationservice.nav-tree-changeset-groups
+application.applicationservice.use-spec:
+  id: d2bd9d4e-7ee4-41b6-b36e-f5aa1c0882f3
+  path: application.applicationservice.use-spec
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Nav Tree Changeset Groups
-  description: "Pure transform for the nav tree: the changeset list split into Open (status staged) and Closed (every other status: applied, discarded or unknown, as the inbox's History reads it), each keeping the list's order (newest first), plus the group key holding a given changeset, so the tree can open it."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/navTreeGroups.ts
-        symbol: groupChangesetsByState
-  metadata:
-    created_at: 2026-11-24T14:01:50.630Z
-    updated_at: 2026-11-24T14:01:50.630Z
-    version: 1
-application.applicationservice.commit-progress:
-  id: b72dfce1-2724-41dd-b882-1ebcdebd558e
-  path: application.applicationservice.commit-progress
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Commit Progress
-  description: "data/commitProgress.ts: toCommitProgress validates a changeset.commit.progress frame; commitProgressReducer keeps the latest progress per changeset (never moving applied backwards within a phase); useCommitProgress(changesetId) listens on the websocket for the route's checkout and returns that changeset's progress, or null when none has arrived (an older dr CLI); useAnyCommitProgress returns the progress of any commit in the checkout for the status bar. progressAnnouncement picks when the polite live region speaks (start, each quarter, phase change, finish)."
-  attributes:
-    serviceType: event-driven
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/commitProgress.ts
-        symbol: src.apps.embedded.data.commitProgress
-  metadata:
-    created_at: 2026-11-24T14:08:44.682Z
-    updated_at: 2026-11-24T14:08:44.682Z
-    version: 1
-application.applicationservice.history-policy:
-  id: c3ba2339-2c39-45c0-bc60-b2fe14fe7536
-  path: application.applicationservice.history-policy
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: History Policy
-  description: "routes/historyPolicy.ts: pure decideHistoryStep({ destination, move, entrySelection, lastPush }) → push | replace | coalesce. Destination changes and deliberate graph moves (select, focus, expand, a recentre onto something the entry doesn't select) push; dwells and fits replace; a recentre onto the entry's own selection, or a repeat of the last pushed move on the same target within COALESCE_MS (a double-click), coalesces into the current entry. Also two pure guards for Back / Forward in flight (#749): isBrowserAheadOfRender(hash, rendered, keys, path) says whether the browser's URL params or path differ from what the page last rendered, and isStaleViewportWrite({ viewportOnly, urlAhead, storeAhead }) drops a dwell or fit report that would replace the entry Back reached with the view being left."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/routes/historyPolicy.ts
-        symbol: decideHistoryStep
-      - file: src/apps/embedded/routes/historyPolicy.ts
-        symbol: isStaleViewportWrite
-      - file: src/apps/embedded/routes/historyPolicy.ts
-        symbol: isBrowserAheadOfRender
-  accepted_gaps:
-    - direction: outgoing
-      predicate: serves
-      other_spec_node_id: application.applicationcomponent
-      reason: A pure function only the router (navigation.route.checkout-shell-route uses it) calls; no component consumes it.
-      decided_by: agent
-      decided_at: 2026-11-24T15:10:00.119Z
-      changeset: changeset-1795532959167-dqn0l9q3r
-  metadata:
-    created_at: 2026-11-24T15:09:41.796Z
-    updated_at: 2026-11-24T15:09:41.796Z
-    version: 1
-application.applicationservice.load-state:
-  id: 5042a0a3-04e5-4227-80fe-fd81dbc094ca
-  path: application.applicationservice.load-state
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Load State
-  description: "`data/loadState.ts`: one read's first-load state as loading / error / ready, from a React Query result (`loadStateOf`), and several reads combined (`combineLoadStates`: error wins, then loading). Data in hand always reads as ready, so a background refetch (model.updated, window focus) or a failed refetch never takes a view back to Loading or to an error over data it still shows."
+  name: useSpec
+  description: "React Query hook over GET /api/spec: per-layer node schemas and relationship schemas, with the layer order derived from them. Its version is the spec version from the manifest schema's specVersion (a layer schema's as fallback), not the response's own version field (the API's 0.1.0); empty when the server sends none."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/data/loadState.ts
-        symbol: LoadState
+      - file: src/apps/embedded/data/useSpec.ts
+        symbol: useSpec
   metadata:
-    created_at: 2026-11-24T16:03:11.559Z
-    updated_at: 2026-11-24T16:03:11.559Z
+    created_at: 2026-11-18T16:26:33.167Z
+    updated_at: 2026-11-18T16:26:33.167Z
     version: 1
-application.applicationservice.shell-params:
-  id: cf99178a-9228-40bf-b7d5-5a91f1c13948
-  path: application.applicationservice.shell-params
+application.applicationservice.use-tier1:
+  id: 932fd07a-7c0c-43ab-a75b-bc2f42af6c13
+  path: application.applicationservice.use-tier1
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Shell Params
-  description: "routes/shellParams.ts: pure parsing of the shell route's ?open= (the opened lanes and groups, sorted, comma-separated) and ?seq= (a changeset change sequence), and openGroups' normal form, each read only in its own view."
+  name: useTier1
+  description: React Query hook over GET /api/tier1; treats 404/405/501 or a non-Tier1Status body as unavailable and asks again on inbox mount, changesets.updated and window focus, and every few seconds while Tier 1 is warming so the fill's progress moves without a reload.
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/routes/shellParams.ts
-        symbol: src.apps.embedded.routes.shellParams
+      - file: src/apps/embedded/data/useTier1.ts
+        symbol: useTier1
   metadata:
-    created_at: 2026-11-25T14:11:10.983Z
-    updated_at: 2026-11-25T14:11:10.983Z
+    created_at: 2026-11-18T16:26:33.167Z
+    updated_at: 2026-11-18T16:26:33.167Z
     version: 1
-application.applicationservice.c4-diagram-marks:
-  id: e1cf170d-37b7-4bc9-857d-329041aace53
-  path: application.applicationservice.c4-diagram-marks
+application.applicationservice.use-type-name:
+  id: a0bc9cdf-0a88-4a77-b40d-90b6643f578b
+  path: application.applicationservice.use-type-name
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: C4 Diagram Marks
-  description: "ui/c4DiagramMarks.ts: one mark resolution for a C4 box or arrow (cardMark / edgeMark / isGhost) from a changeset overlay or a plan comparison, shared by C4Diagram on screen and by the export (toExportMarks resolves each token to a colour)."
+  name: useTypeName
+  description: 'data/useTypeName.ts: a node type''s full singular display name from the live spec ("Application Service"), for views that name one element''s type beside its layer: review rows and link ends (through the review model''s typeNameOf), the change inspector''s band, related rows and neighbourhood, and the Impact matches and focus line. Before the spec loads, the type id split into words stands in.'
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/ui/c4DiagramMarks.ts
-        symbol: src.apps.embedded.ui.c4DiagramMarks
+      - file: src/apps/embedded/data/useTypeName.ts
+        symbol: useTypeName
   metadata:
-    created_at: 2026-11-25T14:11:10.984Z
-    updated_at: 2026-11-25T14:11:10.984Z
+    created_at: 2026-11-20T15:48:29.376Z
+    updated_at: 2026-11-20T15:48:29.376Z
+    version: 1
+application.applicationservice.use-viewport-history:
+  id: 7105a2b2-4cd3-4ea5-81c6-6e0555b9ba17
+  path: application.applicationservice.use-viewport-history
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: useViewportHistory
+  description: Records the graph viewport on dwell and navigate, and restores it from ?vp= (reload, deep link) or silently on back/forward.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/useViewportHistory.ts
+        symbol: useViewportHistory
+  metadata:
+    created_at: 2026-11-18T16:26:33.167Z
+    updated_at: 2026-11-18T16:26:33.167Z
     version: 1
 application.applicationservice.verdict-styles:
   id: 220bfe87-1a60-47e9-a215-51470296107f
@@ -1226,265 +1467,24 @@ application.applicationservice.verdict-styles:
     created_at: 2026-11-25T14:11:10.984Z
     updated_at: 2026-11-25T14:11:10.984Z
     version: 1
-application.applicationservice.mapped-graph-client:
-  id: 1a42e22f-3b4a-4266-b879-7a7e3494b82d
-  path: application.applicationservice.mapped-graph-client
+application.applicationservice.web-socket-client:
+  id: b7775f1a-2418-4c7a-84aa-997efd658a97
+  path: application.applicationservice.web-socket-client
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Mapped Graph Client
-  description: "`data/mapping/mappedGraph.ts` + `useMappedGraph`: reads a model through a spec mapping on the DR CLI, whatever the mapping (C4 is the first). `GET .../mappings/{id}` for the checkout's model (React Query, refetched when the model changes); `POST .../mappings/{id}` for a model the viewer builds itself, a changeset laid over the model or a plan beside what was built, cached per model payload. The wire types are declared here, from the CLI's `MappedGraph`. The rules and the engine are the CLI's: the viewer never applies a mapping."
+  name: WebSocket Client
+  description: Manages the persistent WebSocket connection to the DR CLI's central process (/ws); handles reconnection, the per-checkout feed subscription (subscribe / unsubscribe frames, resent after a reconnect), filtering of events stamped for another checkout, and JSON-RPC message dispatch
   attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/mapping/mappedGraph.ts
-        symbol: fetchMappedGraph
-  metadata:
-    created_at: 2026-12-04T14:46:31.335Z
-    updated_at: 2026-12-04T14:46:31.335Z
-    version: 1
-application.applicationservice.c4-link-resolution:
-  id: 0bb82494-e71f-4903-90ac-57cdc78e128e
-  path: application.applicationservice.c4-link-resolution
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: C4 Link Resolution
-  description: "data/c4/c4Link.ts: a pure function from a C4 model and a link's level, scope and node (model element ids: dotted id or UUID, or C4 ids) to the C4 ids and the diagram that shows the box: a person, system or external system on Context, a container on Container, a component on its parent's Component diagram. Reads the C4 model's elementOf / anchorsOf; holds no C4 rule."
-  attributes:
-    serviceType: synchronous
+    serviceType: event-driven
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/data/c4/c4Link.ts
-        symbol: resolveC4Link
+      - file: src/apps/embedded/services/websocketClient.ts
+        symbol: websocketClient
+      - file: src/apps/embedded/services/websocketClient.ts
+        symbol: WebSocketClient
   metadata:
-    created_at: 2026-12-04T21:02:02.788Z
-    updated_at: 2026-12-04T21:02:02.788Z
-    version: 1
-application.applicationservice.deployment-view:
-  id: 8729e2d3-92cf-4404-ad05-84959b5afa0d
-  path: application.applicationservice.deployment-view
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Deployment View
-  description: "data/c4/deploymentModel.ts and deploymentViews.ts: adapt the c4-deployment mapped graph into environments, nodes, instances and arrows, and build one view per environment root (default the first, Unassigned last). Containers with no instance are listed as not deployed, never drawn."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/c4/deploymentViews.ts
-        symbol: buildDeploymentView
-  metadata:
-    created_at: 2026-12-05T13:38:49.689Z
-    updated_at: 2026-12-05T13:38:49.689Z
-    version: 1
-application.applicationservice.trace-lanes:
-  id: 60bb1270-c28b-4206-97e2-42765e3ff44c
-  path: application.applicationservice.trace-lanes
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Trace Lanes
-  description: "Turns one element's computeReach over the whole-model layered index into a Trace: nodes, one edge per predicate, per-layer lanes with counts, and the Testing fold (a fold:testing node once the lane passes 12, merged edges, opened through the opened-groups set)."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/trace.ts
-        symbol: traceOf
-  metadata:
-    created_at: 2026-12-10T13:33:18.758Z
-    updated_at: 2026-12-10T13:33:18.758Z
-    version: 1
-application.applicationservice.link-coverage:
-  id: 0bd0c025-b3c4-4e4c-b7ad-3512fbbb7b0d
-  path: application.applicationservice.link-coverage
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Link Coverage
-  description: "Computes in the viewer, from /api/spec, the link types the spec allows between layers (one per relationship schema) and matches each model link to one by source type, predicate and target type: per pair used and allowed link types, links, off-spec and unresolved counts, cross-layer totals."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/coverage.ts
-        symbol: buildCoverage
-  metadata:
-    created_at: 2026-12-10T15:56:45.609Z
-    updated_at: 2026-12-10T15:56:45.609Z
-    version: 1
-application.applicationservice.flagged-gap-reader:
-  id: cd73bb3d-ef2d-4c8b-a9d5-b58c111d6cad
-  path: application.applicationservice.flagged-gap-reader
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Flagged Gap Reader
-  description: "Reads an element's flagged accepted gaps (accepted_gaps entries with disposition flagged; not-applicable ones are ignored) and keeps those no model link satisfies yet: a link of the gap's predicate in its direction to an element of its other spec node type clears the flag. Over the model, or the model as a staged changeset leaves it."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/flaggedGaps.ts
-        symbol: openFlaggedGaps
-  metadata:
-    created_at: 2026-12-12T13:17:44.908Z
-    updated_at: 2026-12-12T13:17:44.908Z
-    version: 1
-application.applicationservice.navigation-map-graph:
-  id: 9c86bffe-edaa-41de-9585-9771240f5a9b
-  path: application.applicationservice.navigation-map-graph
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Navigation Map Graph
-  description: "Reads the model's UX and Navigation layers into the navigation map's graph: a page per UX view bound to a route (maps-to), the page tree from route aggregation, a node per sub-view composed by a page (one instance per parent page, so a shared sub-view appears under each; a route to a shared sub-view attaches to the instance in the nearest page), a navigation route per navigates-to link between pages, and the nodes not in the tree. Also returns the structural summary (pages, roots, sub-views, orphans, shared, routes, and why the model reads as degenerate) the legend shows. Pure; viewer-side."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/navMap/navMapGraph.ts
-        symbol: buildNavMapGraph
-  metadata:
-    created_at: 2026-12-12T13:33:19.061Z
-    updated_at: 2026-12-12T13:33:19.061Z
-    version: 1
-application.applicationservice.navigation-map-layout:
-  id: 038704cc-5081-4600-903f-82fa224b9722
-  path: application.applicationservice.navigation-map-layout
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Navigation Map Layout
-  description: "NavMapLayout: a subclass of Heimdall's OrthogonalLayout that classifies pages (UX views), tree edges (route aggregates route) and navigation routes (route navigates-to route) and sets the fan numbers. Drawn through a GraphCanvas layout engine in viewer 0.24.0."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/navMap/navMapLayout.ts
-        symbol: NavMapLayout
-  metadata:
-    created_at: 2026-12-12T13:33:19.061Z
-    updated_at: 2026-12-12T13:33:19.061Z
-    version: 1
-application.applicationservice.navigation-trigger:
-  id: ffbdb6cd-ca0a-47a2-bff7-a648c67eb0f9
-  path: application.applicationservice.navigation-trigger
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Navigation Trigger
-  description: "triggersOfEdge: for a Navigation map edge, the modelled flow steps that navigate to the route the edge arrives at, in sequence order, with the navigation transitions each triggers. Steps that happen on a route the edge leaves from win; when the model has no flow step for the edge the result is empty and the map says so."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/navMap/navMapTrigger.ts
-        symbol: triggersOfEdge
-  metadata:
-    created_at: 2026-12-13T11:09:24.087Z
-    updated_at: 2026-12-13T11:09:24.087Z
-    version: 1
-application.applicationservice.navigation-map-search:
-  id: 5b71e704-4c58-4ef2-a774-24ca15456b78
-  path: application.applicationservice.navigation-map-search
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Navigation Map Search
-  description: "navMapSearch: finds the map's nodes by name with the viewer's search tiers (data/search.ts matchName: exact, prefix, word start, substring, fuzzy only when few match better) and says which pages hold a match, so the canvas can expand them and highlight the match."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/navMap/navMapSearch.ts
-        symbol: navMapSearch
-  metadata:
-    created_at: 2026-12-13T11:37:41.686Z
-    updated_at: 2026-12-13T11:37:41.686Z
-    version: 1
-application.applicationservice.navigation-map-keyboard:
-  id: edfeca31-035b-420f-a109-503c39d939de
-  path: application.applicationservice.navigation-map-keyboard
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Navigation Map Keyboard
-  description: "nextInDirection: given the drawn cards' boxes and the focused one, the card an arrow key moves to (the nearest in that direction), so every page, sub-view and unbound view can be reached without a pointer."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/navMap/navMapKeyboard.ts
-        symbol: nextInDirection
-  metadata:
-    created_at: 2026-12-13T11:37:41.686Z
-    updated_at: 2026-12-13T11:37:41.686Z
-    version: 1
-application.applicationservice.dynamic-view:
-  id: c227da36-ef10-403d-863e-89357ad1971b
-  path: application.applicationservice.dynamic-view
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Dynamic View
-  description: "data/c4/dynamicModel.ts and dynamicViews.ts: adapt the c4-dynamic mapped graph (elements plus sequences) into scenarios, each with its participants in order of first appearance and its numbered steps (sourceId, targetId, label, the gap-free sequence number), and build the view for one scenario. Element ids are the ones the c4 mapping gives, so a participant joins the Container diagram's element by id. Read through the Mapped Graph Client from the dr CLI (GET .../mappings/c4-dynamic, @documentation-robotics/api.operation.get-model-through-a-mapping)."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/c4/dynamicViews.ts
-        symbol: buildDynamicView
-      - file: src/apps/embedded/data/c4/dynamicModel.ts
-        symbol: dynamicFromMapped
-      - file: src/apps/embedded/data/c4/useDynamicModel.ts
-        symbol: useDynamicModel
-      - file: src/apps/embedded/data/c4/dynamicLayout.ts
-        symbol: layoutDynamicView
-  accepted_gaps:
-    - direction: incoming
-      predicate: references
-      other_spec_node_id: api.operation
-      reason: The operation this service calls (GET .../mappings/c4-dynamic) is the DR server's, modelled in the documentation-robotics model as api.operation.get-model-through-a-mapping, not in this model. The link is a cross-model reference (@documentation-robotics/api.operation.get-model-through-a-mapping) that the planning tools can't stage (documentation_robotics#1962); extraction with the cross-repo pass is expected to write it after the build.
-      decided_by: agent
-      decided_at: 2026-12-12T13:54:45.771Z
-      changeset: changeset-1797083624669-qcllaxl4l
-      disposition: flagged
-  metadata:
-    created_at: 2026-12-12T13:54:10.235Z
-    updated_at: 2026-12-12T13:54:10.235Z
-    version: 1
-application.applicationservice.dynamic-diagram-export:
-  id: 1cdd2e08-6320-4bb6-8948-8af2e8247dca
-  path: application.applicationservice.dynamic-diagram-export
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Dynamic Diagram Export
-  description: "`data/c4/dynamicExport.ts` (pure): `toDynamicSvg(view, layout, palette)` draws a self-contained SVG from the Dynamic lane layout (participant cards, square-cornered numbered arrows and labels; no DOM capture; the scenario's issues travel as the SVG's `<desc>`); `toDynamicStructurizr(view, model)` writes a Structurizr DSL workspace with the participants, one relationship per distinct step text and one `dynamic` view whose relationships are ordered `1: ... ` to `n: ...`; `toDynamicPlantUml(view, model)` writes C4-PlantUML with the `C4_Dynamic.puml` include and a numbered `Rel` (`$index`) per step; the text formats carry the issues as `//` and `'` comments and each arrow's short text; `dynamicFileName(view, format)` names the file `dynamic-<scenario>.<ext>`. PNG is `c4Export`'s `toPng` of the SVG."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/c4/dynamicExport.ts
-        symbol: toDynamicSvg
-  metadata:
-    created_at: 2026-12-13T14:37:31.336Z
-    updated_at: 2026-12-13T14:37:31.336Z
+    created_at: 2026-03-20T12:56:05.522Z
+    updated_at: 2026-03-20T12:56:05.522Z
     version: 1

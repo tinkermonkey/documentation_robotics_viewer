@@ -1,23 +1,23 @@
-navigation.navigationtransition.tab-navigation-transition:
-  id: 6194b2d5-7baf-49ca-b7c3-8e96b5405e06
-  path: navigation.navigationtransition.tab-navigation-transition
+navigation.navigationtransition.cli-deep-link-transition:
+  id: dbaccd23-631b-4928-bdfa-e1b3dc437f33
+  path: navigation.navigationtransition.cli-deep-link-transition
   spec_node_id: navigation.navigationtransition
   type: navigationtransition
   layer_id: navigation
-  name: Tab Navigation Transition
-  description: "Switching between the Architecture, Model, Schema and Changesets sections in the sidebar nav tree (an accordion: opening a section collapses the others). The section is the route's :section segment."
+  name: CLI Deep-Link Transition
+  description: "Reads a dr CLI viewer link: changesets/<id> opens the Changesets view on that changeset (and with ?element=<id> selects its change to that element); elements/<id> waits for the model, resolves the dotted id (or UUID) and opens the Model view on that element's layer with it selected; an id the model lacks shows the layer with a notice. Replaces the history entry, so Back never returns to the raw link."
   attributes:
-    from: any-route
-    to: section-root
-    trigger: user-click
+    from: /p/:project/c/:checkout/changesets/:id | /p/:project/c/:checkout/elements/:id
+    to: /p/:project/c/:checkout/:section/:view
+    trigger: redirect
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
-      - file: src/apps/embedded/ui/NavTree.tsx
-        symbol: NavTree
+      - file: src/apps/embedded/routes/checkoutLinks.ts
+        symbol: readCliLink
   metadata:
-    created_at: 2026-03-20T13:26:14.912Z
-    updated_at: 2026-03-20T13:26:14.912Z
+    created_at: 2026-11-24T11:32:31.378Z
+    updated_at: 2026-11-24T11:32:31.378Z
     version: 1
 navigation.navigationtransition.layer-deep-link-transition:
   id: ff98ecbb-8bc5-4687-bcea-8d208c56496c
@@ -42,24 +42,24 @@ navigation.navigationtransition.layer-deep-link-transition:
     created_at: 2026-03-20T13:26:31.679Z
     updated_at: 2026-03-20T13:26:31.679Z
     version: 1
-navigation.navigationtransition.cli-deep-link-transition:
-  id: dbaccd23-631b-4928-bdfa-e1b3dc437f33
-  path: navigation.navigationtransition.cli-deep-link-transition
+navigation.navigationtransition.tab-navigation-transition:
+  id: 6194b2d5-7baf-49ca-b7c3-8e96b5405e06
+  path: navigation.navigationtransition.tab-navigation-transition
   spec_node_id: navigation.navigationtransition
   type: navigationtransition
   layer_id: navigation
-  name: CLI Deep-Link Transition
-  description: "Reads a dr CLI viewer link: changesets/<id> opens the Changesets view on that changeset (and with ?element=<id> selects its change to that element); elements/<id> waits for the model, resolves the dotted id (or UUID) and opens the Model view on that element's layer with it selected; an id the model lacks shows the layer with a notice. Replaces the history entry, so Back never returns to the raw link."
+  name: Tab Navigation Transition
+  description: "Switching between the Architecture, Model, Schema and Changesets sections in the sidebar nav tree (an accordion: opening a section collapses the others). The section is the route's :section segment."
   attributes:
-    from: /p/:project/c/:checkout/changesets/:id | /p/:project/c/:checkout/elements/:id
-    to: /p/:project/c/:checkout/:section/:view
-    trigger: redirect
+    from: any-route
+    to: section-root
+    trigger: user-click
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: src/apps/embedded/routes/checkoutLinks.ts
-        symbol: readCliLink
+      - file: src/apps/embedded/ui/NavTree.tsx
+        symbol: NavTree
   metadata:
-    created_at: 2026-11-24T11:32:31.378Z
-    updated_at: 2026-11-24T11:32:31.378Z
+    created_at: 2026-03-20T13:26:14.912Z
+    updated_at: 2026-03-20T13:26:14.912Z
     version: 1

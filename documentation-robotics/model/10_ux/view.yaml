@@ -1,3 +1,148 @@
+ux.view.apply-review:
+  id: 6fa06008-110f-46c8-bdb1-65334631285a
+  path: ux.view.apply-review
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Apply Review
+  description: Apply confirmation (what lands, what's left out, links deleted with their elements, how many undecided changes land as kept, and a still-writing note when something is writing to the changeset, whose button then reads 'Apply anyway') and the applied result, landed by layer, with how many changes landed without a per-change decision. A landed-by-layer row keeps the layer name and its counts apart at any inspector width.
+  attributes:
+    type: dialog
+    routable: false
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ApplyReview.tsx
+        symbol: ApplyConfirm
+  metadata:
+    created_at: 2026-11-29T11:29:51.358Z
+    updated_at: 2026-11-29T11:29:51.358Z
+    version: 1
+ux.view.architecture-view:
+  id: a69be5e5-d12d-4753-b45a-7560b165c116
+  path: ux.view.architecture-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Architecture View
+  description: "The model as C4 diagrams (#/architecture): a level control (Context · Containers · Components), a breadcrumb of the scope, and the diagram. Clicking a box selects it and opens its details; a box with parts drills into them. A changeset can be laid over the diagrams (`?changeset=`, from the C4 Changeset Bar's picker or the Changesets view): what it adds, removes or changes is marked on the boxes and arrows. A plan can be compared with what was built (`?changeset=` + `?built=`, from the C4 Plan Comparison Bar or a verification record in the Changesets view): each box and arrow carries the plan verification's verdict."
+  attributes:
+    type: page
+    title: Architecture
+    routable: true
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ArchitectureCanvas.tsx
+        symbol: ArchitectureCanvas
+  metadata:
+    created_at: 2026-11-20T15:40:02.904Z
+    updated_at: 2026-11-20T15:40:02.904Z
+    version: 1
+ux.view.changesets-view:
+  id: 51fcb9c1-f25b-48ae-a5fc-1fa7708e49fe
+  path: ux.view.changesets-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Changesets View
+  description: "One changeset: its change list (Changes) or its reach outside itself (Impact), with the changeset inspector and Apply / Discard for a staged changeset."
+  attributes:
+    type: page
+    title: Changesets
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/ChangesetCanvas.tsx
+        symbol: ChangesetCanvas
+  metadata:
+    created_at: 2026-11-12T13:45:15.984Z
+    updated_at: 2026-11-12T13:45:15.984Z
+    version: 1
+ux.view.checkout-picker-view:
+  id: f96a33a2-793b-48f4-a682-9de83f2382d2
+  path: ux.view.checkout-picker-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Checkout Picker View
+  description: "The page a bare /#/ (and any old unscoped /#/:section/:view link) opens: every project the central process serves, each with its checkouts (main checkout first, then worktrees, with branch), from GET /api/projects and GET /api/projects/{project}/checkouts. Choosing one opens it (an old link's section, view and search carried over). A farm with exactly one checkout opens it directly. An older dr CLI without /api/projects gets a message saying the viewer needs dr serve."
+  attributes:
+    type: page
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/CheckoutPicker.tsx
+        symbol: CheckoutPickerPage
+  metadata:
+    created_at: 2026-11-24T11:32:08.566Z
+    updated_at: 2026-11-24T11:32:08.566Z
+    version: 1
+ux.view.checkout-shell-view:
+  id: 550c391b-f82d-42ce-903c-eb64e7f678a1
+  path: ux.view.checkout-shell-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Checkout Shell View
+  description: "The frame every section of a checkout is drawn in: topbar (with the project and checkout switcher and the search box), nav tree, the section's canvas, the DrBot drawer and the status bar. Rendered by the checkout shell route around the Model, Schema, Changesets and Architecture sections."
+  attributes:
+    type: page
+    title: Checkout
+    routable: true
+    layout: app-shell
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/AppShell.tsx
+        symbol: AppShell
+  metadata:
+    created_at: 2026-12-12T17:08:04.989Z
+    updated_at: 2026-12-12T17:08:04.989Z
+    version: 1
+ux.view.dr-bot-chat-drawer:
+  id: 60ebdaa7-e2d2-456f-981f-e7f6cc2d2b67
+  path: ux.view.dr-bot-chat-drawer
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: DrBot Chat Drawer
+  description: "The DrBot assistant, scoped to the current selection: a floating non-modal panel under the topbar launcher that never reflows the canvas, with an opt-in docked column. Closed on a first visit; a persisted choice wins after that."
+  attributes:
+    type: panel
+    routable: false
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ChatPanel.tsx
+        symbol: ChatPanel
+      - file: src/apps/embedded/ui/ChatDrawer.tsx
+        symbol: ChatDrawer
+  metadata:
+    created_at: 2026-11-12T13:45:15.984Z
+    updated_at: 2026-11-12T13:45:15.984Z
+    version: 1
+ux.view.inspector-drawer:
+  id: a7b64ef4-e6e3-482f-980f-2f74d8d40606
+  path: ux.view.inspector-drawer
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Inspector Drawer
+  description: Selection details floating over the graph; auto-hides when nothing is selected.
+  attributes:
+    type: drawer
+    routable: false
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/Inspector.tsx
+        symbol: Inspector
+  metadata:
+    created_at: 2026-11-12T13:45:15.984Z
+    updated_at: 2026-11-12T13:45:15.984Z
+    version: 1
 ux.view.model-view:
   id: 8d1770a7-b93e-49d0-afc7-ef0ebb5c16f8
   path: ux.view.model-view
@@ -40,69 +185,6 @@ ux.view.schema-view:
     created_at: 2026-11-12T13:45:15.984Z
     updated_at: 2026-11-12T13:45:15.984Z
     version: 1
-ux.view.changesets-view:
-  id: 51fcb9c1-f25b-48ae-a5fc-1fa7708e49fe
-  path: ux.view.changesets-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Changesets View
-  description: "One changeset: its change list (Changes) or its reach outside itself (Impact), with the changeset inspector and Apply / Discard for a staged changeset."
-  attributes:
-    type: page
-    title: Changesets
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/ui/ChangesetCanvas.tsx
-        symbol: ChangesetCanvas
-  metadata:
-    created_at: 2026-11-12T13:45:15.984Z
-    updated_at: 2026-11-12T13:45:15.984Z
-    version: 1
-ux.view.inspector-drawer:
-  id: a7b64ef4-e6e3-482f-980f-2f74d8d40606
-  path: ux.view.inspector-drawer
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Inspector Drawer
-  description: Selection details floating over the graph; auto-hides when nothing is selected.
-  attributes:
-    type: drawer
-    routable: false
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/ui/Inspector.tsx
-        symbol: Inspector
-  metadata:
-    created_at: 2026-11-12T13:45:15.984Z
-    updated_at: 2026-11-12T13:45:15.984Z
-    version: 1
-ux.view.dr-bot-chat-drawer:
-  id: 60ebdaa7-e2d2-456f-981f-e7f6cc2d2b67
-  path: ux.view.dr-bot-chat-drawer
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: DrBot Chat Drawer
-  description: "The DrBot assistant, scoped to the current selection: a floating non-modal panel under the topbar launcher that never reflows the canvas, with an opt-in docked column. Closed on a first visit; a persisted choice wins after that."
-  attributes:
-    type: panel
-    routable: false
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/ui/ChatPanel.tsx
-        symbol: ChatPanel
-      - file: src/apps/embedded/ui/ChatDrawer.tsx
-        symbol: ChatDrawer
-  metadata:
-    created_at: 2026-11-12T13:45:15.984Z
-    updated_at: 2026-11-12T13:45:15.984Z
-    version: 1
 ux.view.topbar-search:
   id: ae4906cb-fd0c-4849-a373-f8c4fdcf3145
   path: ux.view.topbar-search
@@ -137,86 +219,4 @@ ux.view.topbar-search:
   metadata:
     created_at: 2026-11-19T17:48:18.607Z
     updated_at: 2026-11-19T17:48:18.607Z
-    version: 1
-ux.view.architecture-view:
-  id: a69be5e5-d12d-4753-b45a-7560b165c116
-  path: ux.view.architecture-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Architecture View
-  description: "The model as C4 diagrams (#/architecture): a level control (Context · Containers · Components), a breadcrumb of the scope, and the diagram. Clicking a box selects it and opens its details; a box with parts drills into them. A changeset can be laid over the diagrams (`?changeset=`, from the C4 Changeset Bar's picker or the Changesets view): what it adds, removes or changes is marked on the boxes and arrows. A plan can be compared with what was built (`?changeset=` + `?built=`, from the C4 Plan Comparison Bar or a verification record in the Changesets view): each box and arrow carries the plan verification's verdict."
-  attributes:
-    type: page
-    title: Architecture
-    routable: true
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/ui/ArchitectureCanvas.tsx
-        symbol: ArchitectureCanvas
-  metadata:
-    created_at: 2026-11-20T15:40:02.904Z
-    updated_at: 2026-11-20T15:40:02.904Z
-    version: 1
-ux.view.checkout-picker-view:
-  id: f96a33a2-793b-48f4-a682-9de83f2382d2
-  path: ux.view.checkout-picker-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Checkout Picker View
-  description: "The page a bare /#/ (and any old unscoped /#/:section/:view link) opens: every project the central process serves, each with its checkouts (main checkout first, then worktrees, with branch), from GET /api/projects and GET /api/projects/{project}/checkouts. Choosing one opens it (an old link's section, view and search carried over). A farm with exactly one checkout opens it directly. An older dr CLI without /api/projects gets a message saying the viewer needs dr serve."
-  attributes:
-    type: page
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/ui/CheckoutPicker.tsx
-        symbol: CheckoutPickerPage
-  metadata:
-    created_at: 2026-11-24T11:32:08.566Z
-    updated_at: 2026-11-24T11:32:08.566Z
-    version: 1
-ux.view.apply-review:
-  id: 6fa06008-110f-46c8-bdb1-65334631285a
-  path: ux.view.apply-review
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Apply Review
-  description: Apply confirmation (what lands, what's left out, links deleted with their elements, how many undecided changes land as kept, and a still-writing note when something is writing to the changeset, whose button then reads 'Apply anyway') and the applied result, landed by layer, with how many changes landed without a per-change decision. A landed-by-layer row keeps the layer name and its counts apart at any inspector width.
-  attributes:
-    type: dialog
-    routable: false
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/ui/ApplyReview.tsx
-        symbol: ApplyConfirm
-  metadata:
-    created_at: 2026-11-29T11:29:51.358Z
-    updated_at: 2026-11-29T11:29:51.358Z
-    version: 1
-ux.view.checkout-shell-view:
-  id: 550c391b-f82d-42ce-903c-eb64e7f678a1
-  path: ux.view.checkout-shell-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Checkout Shell View
-  description: "The frame every section of a checkout is drawn in: topbar (with the project and checkout switcher and the search box), nav tree, the section's canvas, the DrBot drawer and the status bar. Rendered by the checkout shell route around the Model, Schema, Changesets and Architecture sections."
-  attributes:
-    type: page
-    title: Checkout
-    routable: true
-    layout: app-shell
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/ui/AppShell.tsx
-        symbol: AppShell
-  metadata:
-    created_at: 2026-12-12T17:08:04.989Z
-    updated_at: 2026-12-12T17:08:04.989Z
     version: 1

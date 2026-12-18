@@ -1,256 +1,3 @@
-product.feature.model-graph-view:
-  id: 3ddd01fd-d265-41a6-8672-363fa316f4c2
-  path: product.feature.model-graph-view
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Model Graph View
-  description: Per-layer instance graph with Clustered, Organic and Orthogonal layouts, card or pill nodes and the inspector drawer.
-  attributes:
-    priority: critical
-    status: delivered
-  metadata:
-    created_at: 2026-11-18T16:29:24.509Z
-    updated_at: 2026-11-18T16:29:24.509Z
-    version: 1
-product.feature.schema-graph-view:
-  id: df81a8f4-3324-4055-be8b-1a8ecc5058ab
-  path: product.feature.schema-graph-view
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Schema Graph View
-  description: Per-layer node-type graph with predicates and cardinality.
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-18T16:29:24.511Z
-    updated_at: 2026-11-18T16:29:24.511Z
-    version: 1
-product.feature.page-view:
-  id: 4eea0eef-95a7-40bc-9634-bce281809412
-  path: product.feature.page-view
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Page View
-  description: Layer, node type and element detail pages with tables and a neighbourhood graph; a layer page also shows the layer report's analysis (relationship classification, quality, cycles, data-model notes).
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-18T16:29:24.511Z
-    updated_at: 2026-11-18T16:29:24.511Z
-    version: 1
-product.feature.cross-layer-follow:
-  id: 00c9c0f0-1027-47e7-95d5-a02e64fcde8d
-  path: product.feature.cross-layer-follow
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Cross-Layer Follow
-  description: "The inspector's Followed across layers section: the selection's reach past its direct links, by layer."
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-18T16:29:24.511Z
-    updated_at: 2026-11-18T16:29:24.511Z
-    version: 1
-product.feature.changeset-inbox:
-  id: d391b8e6-5e96-4eef-bc0f-d4a01c051c12
-  path: product.feature.changeset-inbox
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Changeset Inbox
-  description: "Changesets sorted by what they need from you: plans and DrBot's changes waiting on you or on DrBot (with review progress), extracted changes ready to land as built, verification records paired with the plan they verify, then the history."
-  attributes:
-    priority: high
-    status: delivered
-  metadata:
-    created_at: 2026-11-18T16:29:24.511Z
-    updated_at: 2026-11-18T16:29:24.511Z
-    version: 1
-product.feature.per-change-review:
-  id: cb6feaad-f0cc-43ab-b1ba-87c6ba870172
-  path: product.feature.per-change-review
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Per-Change Review
-  description: Keep, Drop or Ask DrBot on each change, grouped by review weight, with the change inspector and Apply of the kept ones.
-  attributes:
-    priority: critical
-    status: delivered
-  metadata:
-    created_at: 2026-11-18T16:29:24.511Z
-    updated_at: 2026-11-18T16:29:24.511Z
-    version: 1
-product.feature.changeset-impact-tab:
-  id: ea5850b1-fccd-42ce-882e-56b8642e56ec
-  path: product.feature.changeset-impact-tab
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Changeset Impact Tab
-  description: What a changeset reaches outside itself, as layer lanes, before Apply.
-  attributes:
-    priority: high
-    status: delivered
-  metadata:
-    created_at: 2026-11-18T16:29:24.511Z
-    updated_at: 2026-11-18T16:29:24.511Z
-    version: 1
-product.feature.change-origin-badges:
-  id: de78f87f-f41d-4857-8e70-660fe3c909d6
-  path: product.feature.change-origin-badges
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Change Origin Badges
-  description: Who decided each staged change (Tier 0 rule, Tier 1 model, agent), with a Decided by filter.
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-18T16:29:24.511Z
-    updated_at: 2026-11-18T16:29:24.511Z
-    version: 1
-product.feature.tier1-spend-panel:
-  id: 8f3a8d0b-4a78-415c-9800-67269aeec3d0
-  path: product.feature.tier1-spend-panel
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Tier1 Spend Panel
-  description: Tier 1's state and this month's spend against the cap, in the changeset inbox. The warming progress and the mode and routing rows build on it.
-  attributes:
-    priority: low
-    status: delivered
-  metadata:
-    created_at: 2026-11-18T16:29:24.511Z
-    updated_at: 2026-11-18T16:29:24.511Z
-    version: 1
-product.feature.dr-bot-chat-drawer:
-  id: 458f50bb-0a12-4ae8-9c5f-395172589e17
-  path: product.feature.dr-bot-chat-drawer
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: DrBot Chat Drawer
-  description: Streaming chat with DrBot that carries the current view and selection as context, in a floating panel that leaves the canvas and the Inspector in place (or a docked column, by choice).
-  attributes:
-    priority: high
-    status: delivered
-  metadata:
-    created_at: 2026-11-18T16:29:24.511Z
-    updated_at: 2026-11-18T16:29:24.511Z
-    version: 1
-product.feature.element-annotations:
-  id: 56bf068f-87df-41c6-8ed5-aa79dfd08486
-  path: product.feature.element-annotations
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Element Annotations
-  description: Comments and replies on model elements in the inspector, resolved or edited in place.
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-18T16:29:24.511Z
-    updated_at: 2026-11-18T16:29:24.511Z
-    version: 1
-product.feature.tier1-warming-progress:
-  id: 629d530a-f2bc-49b4-90a1-a40bf1f2a3d8
-  path: product.feature.tier1-warming-progress
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Tier1 Warming Progress
-  description: While Tier 1 warms up (a codebase_index job filling the answer cache), the Tier 1 panel shows how many cards are done out of the total (or that the cards are still being built), when the fill started, about how long it has left and what it has cost so far, and refreshes until the fill ends.
-  attributes:
-    priority: low
-    status: planned
-    size: s
-  metadata:
-    created_at: 2026-11-18T18:31:42.918Z
-    updated_at: 2026-11-18T18:31:42.918Z
-    version: 1
-product.feature.tier1-mode-and-routing:
-  id: e75f1d19-423e-4a1a-9070-a1d04d1f73cc
-  path: product.feature.tier1-mode-and-routing
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Tier1 Mode And Routing
-  description: The Tier 1 panel says whether Tier 1 stages changes without the agent or only suggests them (with the server's reason), and, for OpenRouter, which upstreams may receive card text, with no fallbacks, no data collection and zero data retention when set.
-  attributes:
-    priority: low
-    status: planned
-    size: s
-  metadata:
-    created_at: 2026-11-18T18:31:43.980Z
-    updated_at: 2026-11-18T18:31:43.980Z
-    version: 1
-product.feature.nav-tree-type-groups:
-  id: e1aff2db-327f-4b05-8797-430a8add7c32
-  path: product.feature.nav-tree-type-groups
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Nav Tree Type Groups
-  description: The left rail's Model tree groups each layer's elements under their node type with a count (Layer › Node type (n) › Element). Groups start collapsed and sort A–Z by type label, elements A–Z inside; a type with one element still gets a group. The selected element's group opens wherever it was chosen. Opening a group pushes no history. The Schema tree is unchanged.
-  attributes:
-    priority: medium
-    status: planned
-    size: s
-  accepted_gaps:
-    - direction: incoming
-      predicate: realizes
-      other_spec_node_id: ux.view
-      reason: The nav tree is shell chrome in the left rail, not a view; the model has no UX element for the rail, and the feature is realized by the nav-tree component and its grouping service.
-      decided_by: agent
-      decided_at: 2026-11-19T17:48:21.827Z
-      changeset: changeset-1795110463195-az6w0eh20
-  metadata:
-    created_at: 2026-11-19T17:47:57.267Z
-    updated_at: 2026-11-19T17:47:57.267Z
-    version: 1
-product.feature.topbar-search:
-  id: f1fb0937-e859-49da-9abf-fd181fa286e7
-  path: product.feature.topbar-search
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Topbar Search
-  description: "Find an element or a Schema node type by name from the topbar: type-ahead results grouped by layer (swatch, name, type, the match highlighted); choosing one goes there as the nav tree does. `/` or ⌘K/Ctrl+K focuses it."
-  attributes:
-    priority: medium
-    status: planned
-    size: m
-  metadata:
-    created_at: 2026-11-19T17:48:18.561Z
-    updated_at: 2026-11-19T17:48:18.561Z
-    version: 1
-product.feature.model-view-by-type:
-  id: 857f49f5-7c88-4ab2-85e1-73f405321ac8
-  path: product.feature.model-view-by-type
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Model View by Type
-  description: "See one DR layer's elements grouped by node type: lanes (one per type, linked types adjacent) or a hive (one axis per type), chosen in the Model view's View control beside Layout."
-  attributes:
-    priority: medium
-    status: planned
-    size: m
-  metadata:
-    created_at: 2026-11-19T18:01:36.750Z
-    updated_at: 2026-11-19T18:01:36.750Z
-    version: 1
 product.feature.c4-architecture-diagrams:
   id: 36272138-53f2-429a-be42-3e555869131b
   path: product.feature.c4-architecture-diagrams
@@ -283,21 +30,20 @@ product.feature.c4-changeset-overlay:
     created_at: 2026-11-21T01:28:54.097Z
     updated_at: 2026-11-21T01:28:54.097Z
     version: 1
-product.feature.c4-plan-vs-as-built:
-  id: f2c160ad-188f-4727-a3f6-a154bb885695
-  path: product.feature.c4-plan-vs-as-built
+product.feature.c4-deployment-diagram:
+  id: 17c4b503-9458-4605-9048-d5904d70bbc5
+  path: product.feature.c4-deployment-diagram
   spec_node_id: product.feature
   type: feature
   layer_id: product
-  name: C4 Plan vs As-Built
-  description: "A plan changeset compared with what was built, on the Architecture view's C4 diagrams. The diagram is the model as the plan leaves it, with the as-built record's unplanned elements laid over it. Each box and arrow gets the plan verification's verdict (built as planned, probable, built differently, planned but not built, can't be checked, built but not planned): a glyph and a line style, never colour alone, rolled up to the boxes above it. A verification record pairs with the plan it verifies; any as-built or reconcile changeset can be picked by hand."
+  name: C4 Deployment Diagram
+  description: "The Architecture view draws where the containers run: one diagram per environment (plus Unassigned), deployment and infrastructure nodes nested, container instances inside the node that runs them, a list of containers deployed nowhere. The reading is the dr CLI's c4-deployment spec mapping; a CLI without it shows a message, not an error."
   attributes:
-    priority: high
-    status: planned
-    size: m
+    priority: medium
+    status: delivered
   metadata:
-    created_at: 2026-11-23T16:33:54.243Z
-    updated_at: 2026-11-23T16:33:54.243Z
+    created_at: 2026-12-05T13:38:53.474Z
+    updated_at: 2026-12-05T13:38:53.474Z
     version: 1
 product.feature.c4-diagram-export:
   id: 70c187fd-c430-45ef-8976-a1f97243838f
@@ -314,6 +60,273 @@ product.feature.c4-diagram-export:
   metadata:
     created_at: 2026-11-23T23:18:18.912Z
     updated_at: 2026-11-23T23:18:18.912Z
+    version: 1
+product.feature.c4-dynamic-diagram:
+  id: e178da03-6f5f-4e52-8b8f-d49a767d35dc
+  path: product.feature.c4-dynamic-diagram
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: C4 Dynamic Diagram
+  description: "The Architecture view draws how the system behaves in a scenario: one C4 Dynamic diagram per navigation flow, a selector of the model's scenarios, numbered arrows in step order from the person to the container that holds the view and from that container to the container or external system it calls, and the mapping's issues as a notice. The reading is the dr CLI's c4-dynamic spec mapping; a CLI without it, or a model with no flows, shows a message, not an error."
+  attributes:
+    priority: medium
+    status: delivered
+    size: m
+  metadata:
+    created_at: 2026-12-12T13:54:03.658Z
+    updated_at: 2026-12-12T13:54:03.658Z
+    version: 1
+product.feature.c4-overlay-change-counts:
+  id: 7764c462-d013-4c01-83b9-e0de6d42bf47
+  path: product.feature.c4-overlay-change-counts
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: C4 Overlay Change Counts
+  description: 'With a changeset overlaid on the C4 diagrams, each marked box and arrow says how many of the changeset''s changes are behind it ("~ changed · 12 changes", "+ uses · 4 changes", none when it is 1), in its chip, label, accessible name and the hidden arrow list; the changeset bar states the total for the drawn scope ("37 changes in Web App, each counted once") so a reader can check it against the "N changes inside" chip they followed. Issue #629.'
+  attributes:
+    priority: medium
+    status: planned
+    size: s
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/c4Marks.ts
+        symbol: changeCountLabel
+  metadata:
+    created_at: 2026-11-24T14:02:29.158Z
+    updated_at: 2026-11-24T14:02:29.158Z
+    version: 1
+product.feature.c4-plan-vs-as-built:
+  id: f2c160ad-188f-4727-a3f6-a154bb885695
+  path: product.feature.c4-plan-vs-as-built
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: C4 Plan vs As-Built
+  description: "A plan changeset compared with what was built, on the Architecture view's C4 diagrams. The diagram is the model as the plan leaves it, with the as-built record's unplanned elements laid over it. Each box and arrow gets the plan verification's verdict (built as planned, probable, built differently, planned but not built, can't be checked, built but not planned): a glyph and a line style, never colour alone, rolled up to the boxes above it. A verification record pairs with the plan it verifies; any as-built or reconcile changeset can be picked by hand."
+  attributes:
+    priority: high
+    status: planned
+    size: m
+  metadata:
+    created_at: 2026-11-23T16:33:54.243Z
+    updated_at: 2026-11-23T16:33:54.243Z
+    version: 1
+product.feature.change-origin-badges:
+  id: de78f87f-f41d-4857-8e70-660fe3c909d6
+  path: product.feature.change-origin-badges
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Change Origin Badges
+  description: Who decided each staged change (Tier 0 rule, Tier 1 model, agent), with a Decided by filter.
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-11-18T16:29:24.511Z
+    updated_at: 2026-11-18T16:29:24.511Z
+    version: 1
+product.feature.changeset-impact-tab:
+  id: ea5850b1-fccd-42ce-882e-56b8642e56ec
+  path: product.feature.changeset-impact-tab
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Changeset Impact Tab
+  description: What a changeset reaches outside itself, as layer lanes, before Apply.
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-11-18T16:29:24.511Z
+    updated_at: 2026-11-18T16:29:24.511Z
+    version: 1
+product.feature.changeset-inbox:
+  id: d391b8e6-5e96-4eef-bc0f-d4a01c051c12
+  path: product.feature.changeset-inbox
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Changeset Inbox
+  description: "Changesets sorted by what they need from you: plans and DrBot's changes waiting on you or on DrBot (with review progress), extracted changes ready to land as built, verification records paired with the plan they verify, then the history."
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-11-18T16:29:24.511Z
+    updated_at: 2026-11-18T16:29:24.511Z
+    version: 1
+product.feature.consistent-error-states:
+  id: e1c8e3c7-5f5d-47d6-b35d-8a7148658ab7
+  path: product.feature.consistent-error-states
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Consistent Error States
+  description: "What the viewer can't show (a missing element link, an unknown route, an unavailable checkout, a changeset the server doesn't have, a failed read) says the same four things: what happened, what to do, a way back that needs no back button, and the id or address asked for, copyable."
+  attributes:
+    priority: medium
+    status: planned
+    size: s
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/ErrorState.tsx
+        symbol: ErrorState
+  metadata:
+    created_at: 2026-12-04T21:15:09.966Z
+    updated_at: 2026-12-04T21:15:09.966Z
+    version: 1
+product.feature.coverage-view:
+  id: 6492ac13-c126-4539-9c14-81d07663a16c
+  path: product.feature.coverage-view
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Coverage View
+  description: "The Architecture view's Coverage level: a heat map of the 13 layers showing, for each pair, how many of the link types the spec allows between them this model uses (a dashed cell is allowed with none modelled), totals, a Links metric, a pair panel listing its allowed link types and an element matrix of the two layers."
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-12-10T15:56:45.608Z
+    updated_at: 2026-12-10T15:56:45.608Z
+    version: 1
+product.feature.cross-layer-follow:
+  id: 00c9c0f0-1027-47e7-95d5-a02e64fcde8d
+  path: product.feature.cross-layer-follow
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Cross-Layer Follow
+  description: "The inspector's Followed across layers section: the selection's reach past its direct links, by layer."
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-11-18T16:29:24.511Z
+    updated_at: 2026-11-18T16:29:24.511Z
+    version: 1
+product.feature.dr-bot-chat-drawer:
+  id: 458f50bb-0a12-4ae8-9c5f-395172589e17
+  path: product.feature.dr-bot-chat-drawer
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: DrBot Chat Drawer
+  description: Streaming chat with DrBot that carries the current view and selection as context, in a floating panel that leaves the canvas and the Inspector in place (or a docked column, by choice).
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-11-18T16:29:24.511Z
+    updated_at: 2026-11-18T16:29:24.511Z
+    version: 1
+product.feature.dynamic-diagram-export:
+  id: 5da82fda-e8ab-4184-89f1-1dbe95d9a87c
+  path: product.feature.dynamic-diagram-export
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Dynamic Diagram Export
+  description: "An Export menu on the Architecture view's Dynamic level: the scenario on screen as SVG, PNG, Structurizr DSL or C4-PlantUML, downloaded as dynamic-<scenario>.<ext>. The export holds exactly the participants and numbered steps drawn, in the canvas's light or dark palette; the text formats carry the step numbers (a Structurizr dynamic view with ordered relationships, C4_Dynamic.puml with numbered Rels)."
+  attributes:
+    priority: medium
+    status: planned
+    size: m
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/ui/DynamicCanvas.tsx
+        symbol: DynamicCanvas
+  metadata:
+    created_at: 2026-12-13T14:37:31.335Z
+    updated_at: 2026-12-13T14:37:31.335Z
+    version: 1
+product.feature.element-annotations:
+  id: 56bf068f-87df-41c6-8ed5-aa79dfd08486
+  path: product.feature.element-annotations
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Element Annotations
+  description: Comments and replies on model elements in the inspector, resolved or edited in place.
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-11-18T16:29:24.511Z
+    updated_at: 2026-11-18T16:29:24.511Z
+    version: 1
+product.feature.flagged-gap-red-flags:
+  id: 9c9afa60-4abf-4c1d-a0f7-a3867800c256
+  path: product.feature.flagged-gap-red-flags
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Flagged Gap Red Flags
+  description: "A known open gap, an accepted gap the model flags (spec 0.21.0, DR #1713), shows as a red flag with its reason on the element in the Model inspector and in changeset review, and clears when the link appears. Not-applicable gaps are not shown."
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-12-12T13:17:44.908Z
+    updated_at: 2026-12-12T13:17:44.908Z
+    version: 1
+product.feature.links-by-element-id:
+  id: b8d0d0b2-aeb9-4fc5-88ce-b67113adb6c3
+  path: product.feature.links-by-element-id
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Links by Element Id
+  description: "A link names an element by the dotted id an agent knows (`api.operation.get-mcp`), not an internal UUID: `model/graph?node=` selects it on its layer, and `architecture/diagram?node=` / `?scope=` open the C4 diagram that shows its box (the box it is, or the one it is folded onto). Companion to the dr CLI's viewer_link (documentation_robotics#1430)."
+  attributes:
+    priority: high
+    status: planned
+    size: s
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/router.tsx
+        symbol: AppShellRoute
+  metadata:
+    created_at: 2026-12-04T21:02:02.788Z
+    updated_at: 2026-12-04T21:02:02.788Z
+    version: 1
+product.feature.model-graph-view:
+  id: 3ddd01fd-d265-41a6-8672-363fa316f4c2
+  path: product.feature.model-graph-view
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Model Graph View
+  description: Per-layer instance graph with Clustered, Organic and Orthogonal layouts, card or pill nodes and the inspector drawer.
+  attributes:
+    priority: critical
+    status: delivered
+  metadata:
+    created_at: 2026-11-18T16:29:24.509Z
+    updated_at: 2026-11-18T16:29:24.509Z
+    version: 1
+product.feature.model-view-by-type:
+  id: 857f49f5-7c88-4ab2-85e1-73f405321ac8
+  path: product.feature.model-view-by-type
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Model View by Type
+  description: "See one DR layer's elements grouped by node type: lanes (one per type, linked types adjacent) or a hive (one axis per type), chosen in the Model view's View control beside Layout."
+  attributes:
+    priority: medium
+    status: planned
+    size: m
+  metadata:
+    created_at: 2026-11-19T18:01:36.750Z
+    updated_at: 2026-11-19T18:01:36.750Z
     version: 1
 product.feature.nav-tree-changeset-groups:
   id: 67887b0c-7e7d-46a8-a687-98754eb53d8f
@@ -339,128 +352,29 @@ product.feature.nav-tree-changeset-groups:
     created_at: 2026-11-24T14:01:50.616Z
     updated_at: 2026-11-24T14:01:50.616Z
     version: 1
-product.feature.c4-overlay-change-counts:
-  id: 7764c462-d013-4c01-83b9-e0de6d42bf47
-  path: product.feature.c4-overlay-change-counts
+product.feature.nav-tree-type-groups:
+  id: e1aff2db-327f-4b05-8797-430a8add7c32
+  path: product.feature.nav-tree-type-groups
   spec_node_id: product.feature
   type: feature
   layer_id: product
-  name: C4 Overlay Change Counts
-  description: 'With a changeset overlaid on the C4 diagrams, each marked box and arrow says how many of the changeset''s changes are behind it ("~ changed · 12 changes", "+ uses · 4 changes", none when it is 1), in its chip, label, accessible name and the hidden arrow list; the changeset bar states the total for the drawn scope ("37 changes in Web App, each counted once") so a reader can check it against the "N changes inside" chip they followed. Issue #629.'
+  name: Nav Tree Type Groups
+  description: The left rail's Model tree groups each layer's elements under their node type with a count (Layer › Node type (n) › Element). Groups start collapsed and sort A–Z by type label, elements A–Z inside; a type with one element still gets a group. The selected element's group opens wherever it was chosen. Opening a group pushes no history. The Schema tree is unchanged.
   attributes:
     priority: medium
     status: planned
     size: s
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/ui/c4Marks.ts
-        symbol: changeCountLabel
+  accepted_gaps:
+    - direction: incoming
+      predicate: realizes
+      other_spec_node_id: ux.view
+      reason: The nav tree is shell chrome in the left rail, not a view; the model has no UX element for the rail, and the feature is realized by the nav-tree component and its grouping service.
+      decided_by: agent
+      decided_at: 2026-11-19T17:48:21.827Z
+      changeset: changeset-1795110463195-az6w0eh20
   metadata:
-    created_at: 2026-11-24T14:02:29.158Z
-    updated_at: 2026-11-24T14:02:29.158Z
-    version: 1
-product.feature.links-by-element-id:
-  id: b8d0d0b2-aeb9-4fc5-88ce-b67113adb6c3
-  path: product.feature.links-by-element-id
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Links by Element Id
-  description: "A link names an element by the dotted id an agent knows (`api.operation.get-mcp`), not an internal UUID: `model/graph?node=` selects it on its layer, and `architecture/diagram?node=` / `?scope=` open the C4 diagram that shows its box (the box it is, or the one it is folded onto). Companion to the dr CLI's viewer_link (documentation_robotics#1430)."
-  attributes:
-    priority: high
-    status: planned
-    size: s
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/router.tsx
-        symbol: AppShellRoute
-  metadata:
-    created_at: 2026-12-04T21:02:02.788Z
-    updated_at: 2026-12-04T21:02:02.788Z
-    version: 1
-product.feature.consistent-error-states:
-  id: e1c8e3c7-5f5d-47d6-b35d-8a7148658ab7
-  path: product.feature.consistent-error-states
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Consistent Error States
-  description: "What the viewer can't show (a missing element link, an unknown route, an unavailable checkout, a changeset the server doesn't have, a failed read) says the same four things: what happened, what to do, a way back that needs no back button, and the id or address asked for, copyable."
-  attributes:
-    priority: medium
-    status: planned
-    size: s
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/ui/ErrorState.tsx
-        symbol: ErrorState
-  metadata:
-    created_at: 2026-12-04T21:15:09.966Z
-    updated_at: 2026-12-04T21:15:09.966Z
-    version: 1
-product.feature.c4-deployment-diagram:
-  id: 17c4b503-9458-4605-9048-d5904d70bbc5
-  path: product.feature.c4-deployment-diagram
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: C4 Deployment Diagram
-  description: "The Architecture view draws where the containers run: one diagram per environment (plus Unassigned), deployment and infrastructure nodes nested, container instances inside the node that runs them, a list of containers deployed nowhere. The reading is the dr CLI's c4-deployment spec mapping; a CLI without it shows a message, not an error."
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-12-05T13:38:53.474Z
-    updated_at: 2026-12-05T13:38:53.474Z
-    version: 1
-product.feature.trace-view:
-  id: 0c797568-7632-4d4e-8435-35f0a7b182e7
-  path: product.feature.trace-view
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Trace View
-  description: An element's reach drawn as lanes per layer at the Follow depth you chose, with the Testing lane folded into one node once it holds more than 12 elements. Opened from the Inspector's Followed across layers, or the Model view's View control.
-  attributes:
-    priority: high
-    status: delivered
-  metadata:
-    created_at: 2026-12-10T13:33:18.758Z
-    updated_at: 2026-12-10T13:33:18.758Z
-    version: 1
-product.feature.coverage-view:
-  id: 6492ac13-c126-4539-9c14-81d07663a16c
-  path: product.feature.coverage-view
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Coverage View
-  description: "The Architecture view's Coverage level: a heat map of the 13 layers showing, for each pair, how many of the link types the spec allows between them this model uses (a dashed cell is allowed with none modelled), totals, a Links metric, a pair panel listing its allowed link types and an element matrix of the two layers."
-  attributes:
-    priority: high
-    status: delivered
-  metadata:
-    created_at: 2026-12-10T15:56:45.608Z
-    updated_at: 2026-12-10T15:56:45.608Z
-    version: 1
-product.feature.flagged-gap-red-flags:
-  id: 9c9afa60-4abf-4c1d-a0f7-a3867800c256
-  path: product.feature.flagged-gap-red-flags
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Flagged Gap Red Flags
-  description: "A known open gap, an accepted gap the model flags (spec 0.21.0, DR #1713), shows as a red flag with its reason on the element in the Model inspector and in changeset review, and clears when the link appears. Not-applicable gaps are not shown."
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-12-12T13:17:44.908Z
-    updated_at: 2026-12-12T13:17:44.908Z
+    created_at: 2026-11-19T17:47:57.267Z
+    updated_at: 2026-11-19T17:47:57.267Z
     version: 1
 product.feature.navigation-map-view:
   id: 5c1e1158-6288-4024-85cb-2a156da1a5d4
@@ -477,40 +391,126 @@ product.feature.navigation-map-view:
     created_at: 2026-12-12T13:33:19.059Z
     updated_at: 2026-12-12T13:33:19.059Z
     version: 1
-product.feature.c4-dynamic-diagram:
-  id: e178da03-6f5f-4e52-8b8f-d49a767d35dc
-  path: product.feature.c4-dynamic-diagram
+product.feature.page-view:
+  id: 4eea0eef-95a7-40bc-9634-bce281809412
+  path: product.feature.page-view
   spec_node_id: product.feature
   type: feature
   layer_id: product
-  name: C4 Dynamic Diagram
-  description: "The Architecture view draws how the system behaves in a scenario: one C4 Dynamic diagram per navigation flow, a selector of the model's scenarios, numbered arrows in step order from the person to the container that holds the view and from that container to the container or external system it calls, and the mapping's issues as a notice. The reading is the dr CLI's c4-dynamic spec mapping; a CLI without it, or a model with no flows, shows a message, not an error."
+  name: Page View
+  description: Layer, node type and element detail pages with tables and a neighbourhood graph; a layer page also shows the layer report's analysis (relationship classification, quality, cycles, data-model notes).
   attributes:
     priority: medium
     status: delivered
-    size: m
   metadata:
-    created_at: 2026-12-12T13:54:03.658Z
-    updated_at: 2026-12-12T13:54:03.658Z
+    created_at: 2026-11-18T16:29:24.511Z
+    updated_at: 2026-11-18T16:29:24.511Z
     version: 1
-product.feature.dynamic-diagram-export:
-  id: 5da82fda-e8ab-4184-89f1-1dbe95d9a87c
-  path: product.feature.dynamic-diagram-export
+product.feature.per-change-review:
+  id: cb6feaad-f0cc-43ab-b1ba-87c6ba870172
+  path: product.feature.per-change-review
   spec_node_id: product.feature
   type: feature
   layer_id: product
-  name: Dynamic Diagram Export
-  description: "An Export menu on the Architecture view's Dynamic level: the scenario on screen as SVG, PNG, Structurizr DSL or C4-PlantUML, downloaded as dynamic-<scenario>.<ext>. The export holds exactly the participants and numbered steps drawn, in the canvas's light or dark palette; the text formats carry the step numbers (a Structurizr dynamic view with ordered relationships, C4_Dynamic.puml with numbered Rels)."
+  name: Per-Change Review
+  description: Keep, Drop or Ask DrBot on each change, grouped by review weight, with the change inspector and Apply of the kept ones.
+  attributes:
+    priority: critical
+    status: delivered
+  metadata:
+    created_at: 2026-11-18T16:29:24.511Z
+    updated_at: 2026-11-18T16:29:24.511Z
+    version: 1
+product.feature.schema-graph-view:
+  id: df81a8f4-3324-4055-be8b-1a8ecc5058ab
+  path: product.feature.schema-graph-view
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Schema Graph View
+  description: Per-layer node-type graph with predicates and cardinality.
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-11-18T16:29:24.511Z
+    updated_at: 2026-11-18T16:29:24.511Z
+    version: 1
+product.feature.tier1-mode-and-routing:
+  id: e75f1d19-423e-4a1a-9070-a1d04d1f73cc
+  path: product.feature.tier1-mode-and-routing
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Tier1 Mode And Routing
+  description: The Tier 1 panel says whether Tier 1 stages changes without the agent or only suggests them (with the server's reason), and, for OpenRouter, which upstreams may receive card text, with no fallbacks, no data collection and zero data retention when set.
+  attributes:
+    priority: low
+    status: planned
+    size: s
+  metadata:
+    created_at: 2026-11-18T18:31:43.980Z
+    updated_at: 2026-11-18T18:31:43.980Z
+    version: 1
+product.feature.tier1-spend-panel:
+  id: 8f3a8d0b-4a78-415c-9800-67269aeec3d0
+  path: product.feature.tier1-spend-panel
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Tier1 Spend Panel
+  description: Tier 1's state and this month's spend against the cap, in the changeset inbox. The warming progress and the mode and routing rows build on it.
+  attributes:
+    priority: low
+    status: delivered
+  metadata:
+    created_at: 2026-11-18T16:29:24.511Z
+    updated_at: 2026-11-18T16:29:24.511Z
+    version: 1
+product.feature.tier1-warming-progress:
+  id: 629d530a-f2bc-49b4-90a1-a40bf1f2a3d8
+  path: product.feature.tier1-warming-progress
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Tier1 Warming Progress
+  description: While Tier 1 warms up (a codebase_index job filling the answer cache), the Tier 1 panel shows how many cards are done out of the total (or that the cards are still being built), when the fill started, about how long it has left and what it has cost so far, and refreshes until the fill ends.
+  attributes:
+    priority: low
+    status: planned
+    size: s
+  metadata:
+    created_at: 2026-11-18T18:31:42.918Z
+    updated_at: 2026-11-18T18:31:42.918Z
+    version: 1
+product.feature.topbar-search:
+  id: f1fb0937-e859-49da-9abf-fd181fa286e7
+  path: product.feature.topbar-search
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Topbar Search
+  description: "Find an element or a Schema node type by name from the topbar: type-ahead results grouped by layer (swatch, name, type, the match highlighted); choosing one goes there as the nav tree does. `/` or ⌘K/Ctrl+K focuses it."
   attributes:
     priority: medium
     status: planned
     size: m
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/ui/DynamicCanvas.tsx
-        symbol: DynamicCanvas
   metadata:
-    created_at: 2026-12-13T14:37:31.335Z
-    updated_at: 2026-12-13T14:37:31.335Z
+    created_at: 2026-11-19T17:48:18.561Z
+    updated_at: 2026-11-19T17:48:18.561Z
+    version: 1
+product.feature.trace-view:
+  id: 0c797568-7632-4d4e-8435-35f0a7b182e7
+  path: product.feature.trace-view
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Trace View
+  description: An element's reach drawn as lanes per layer at the Follow depth you chose, with the Testing lane folded into one node once it holds more than 12 elements. Opened from the Inspector's Followed across layers, or the Model view's View control.
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-12-10T13:33:18.758Z
+    updated_at: 2026-12-10T13:33:18.758Z
     version: 1

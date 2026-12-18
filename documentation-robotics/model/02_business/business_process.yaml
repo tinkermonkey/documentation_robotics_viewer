@@ -1,18 +1,18 @@
-business.businessprocess.real-time-model-synchronization:
-  id: 83c81f34-4376-4ff9-8fb4-98f3ecbc6d68
-  path: business.businessprocess.real-time-model-synchronization
+business.businessprocess.authentication-flow:
+  id: c20e00b6-ef86-415a-92a3-3e9fd9dc7cd6
+  path: business.businessprocess.authentication-flow
   spec_node_id: business.businessprocess
   type: businessprocess
   layer_id: business
-  name: Real-time Model Synchronization
-  description: Continuous synchronization of model state via WebSocket JSON-RPC connection to DR CLI server
+  name: Authentication Flow
+  description: Magic-link token receipt, storage, and injection into all subsequent API requests
   source_reference:
-    provenance: inferred
+    provenance: extracted
     locations:
-      - file: src/apps/embedded/stores/connectionStore.ts
+      - file: src/apps/embedded/stores/authStore.ts
   metadata:
-    created_at: 2026-03-20T13:40:35.058Z
-    updated_at: 2026-03-20T13:40:35.058Z
+    created_at: 2026-03-20T13:40:35.731Z
+    updated_at: 2026-03-20T13:40:35.731Z
     version: 1
 business.businessprocess.changeset-review-flow:
   id: c4ba5c59-3f4e-49a9-9915-a48049ddb68e
@@ -31,19 +31,19 @@ business.businessprocess.changeset-review-flow:
     created_at: 2026-03-20T13:40:35.392Z
     updated_at: 2026-03-20T13:40:35.392Z
     version: 1
-business.businessprocess.authentication-flow:
-  id: c20e00b6-ef86-415a-92a3-3e9fd9dc7cd6
-  path: business.businessprocess.authentication-flow
+business.businessprocess.real-time-model-synchronization:
+  id: 83c81f34-4376-4ff9-8fb4-98f3ecbc6d68
+  path: business.businessprocess.real-time-model-synchronization
   spec_node_id: business.businessprocess
   type: businessprocess
   layer_id: business
-  name: Authentication Flow
-  description: Magic-link token receipt, storage, and injection into all subsequent API requests
+  name: Real-time Model Synchronization
+  description: Continuous synchronization of model state via WebSocket JSON-RPC connection to DR CLI server
   source_reference:
-    provenance: extracted
+    provenance: inferred
     locations:
-      - file: src/apps/embedded/stores/authStore.ts
+      - file: src/apps/embedded/stores/connectionStore.ts
   metadata:
-    created_at: 2026-03-20T13:40:35.731Z
-    updated_at: 2026-03-20T13:40:35.731Z
+    created_at: 2026-03-20T13:40:35.058Z
+    updated_at: 2026-03-20T13:40:35.058Z
     version: 1

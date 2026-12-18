@@ -1,24 +1,3 @@
-technology.node.vite-dev-server:
-  id: dce99b19-09af-41db-916c-64ff61e4d22f
-  path: technology.node.vite-dev-server
-  spec_node_id: technology.node
-  type: node
-  layer_id: technology
-  name: Vite Dev Server
-  description: "The Vite dev server, started by npm run dev on port 3001 (strictPort): serves the viewer from source with hot reload and proxies /api, /health and /ws to a dr serve (DR_API_URL and DR_WS_URL, default localhost:8080). The page is opened with the token from the link dr prints. A process on the developer workstation (runtime-host)."
-  attributes:
-    nodeType: runtime-host
-    environment: development
-    zone: developer machine
-    instanceCount: 1
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: vite.config.embedded.ts
-  metadata:
-    created_at: 2026-03-20T12:37:51.369Z
-    updated_at: 2026-03-20T12:37:51.369Z
-    version: 1
 technology.node.developer-workstation:
   id: 5945cdc7-e2ff-4550-b7e0-8fdc5928c4ed
   path: technology.node.developer-workstation
@@ -61,26 +40,26 @@ technology.node.dr-serve-development:
     created_at: 2026-12-07T20:30:41.764Z
     updated_at: 2026-12-07T20:30:41.764Z
     version: 1
-technology.node.user-workstation:
-  id: 2b9b14a0-dd40-4937-b90d-0563e01fc390
-  path: technology.node.user-workstation
+technology.node.dr-serve-e2e:
+  id: 14df0a8c-bfd4-4066-b8bd-3deea2258838
+  path: technology.node.dr-serve-e2e
   spec_node_id: technology.node
   type: node
   layer_id: technology
-  name: User Workstation
-  description: "A user's computer with the dr CLI installed. The CLI package carries a copy of the viewer bundle (its build downloads dr-viewer-bundle-<version>.zip from the viewer's GitHub Release into src/viewer, then copies it to dist/viewer), so dr serve serves the viewer with no viewer checkout. Environment: production."
+  name: dr serve (E2E)
+  description: "The dr serve that scripts/e2e-server.sh starts for the Playwright suite: port 8099, a scratch farm whose one project is a clone of the committed model, --state-dir and --token-file so it is isolated from any other dr process, serving dist/embedded/dr-viewer-bundle through --viewer-path. The script refuses to start on a dr CLI older than 0.18.0, which blocks dr serve for about 90 seconds on a layer report (#738). Stopped, and its scratch farm removed, when Playwright ends. A process on the GitHub Actions runner (runtime-host)."
   attributes:
-    nodeType: physical-server
-    environment: production
-    zone: user machine
+    nodeType: runtime-host
+    environment: ci
+    zone: GitHub-hosted runner
     instanceCount: 1
   source_reference:
     provenance: manual
     locations:
-      - file: README.md
+      - file: scripts/e2e-server.sh
   metadata:
-    created_at: 2026-12-07T20:30:42.062Z
-    updated_at: 2026-12-07T20:30:42.062Z
+    created_at: 2026-12-07T20:30:42.945Z
+    updated_at: 2026-12-07T20:30:42.945Z
     version: 1
 technology.node.dr-serve-installed-cli:
   id: f0eccf5e-c486-4173-9f79-c7abc638d120
@@ -124,27 +103,6 @@ technology.node.git-hub-actions-runner:
     created_at: 2026-12-07T20:30:42.653Z
     updated_at: 2026-12-07T20:30:42.653Z
     version: 1
-technology.node.dr-serve-e2e:
-  id: 14df0a8c-bfd4-4066-b8bd-3deea2258838
-  path: technology.node.dr-serve-e2e
-  spec_node_id: technology.node
-  type: node
-  layer_id: technology
-  name: dr serve (E2E)
-  description: "The dr serve that scripts/e2e-server.sh starts for the Playwright suite: port 8099, a scratch farm whose one project is a clone of the committed model, --state-dir and --token-file so it is isolated from any other dr process, serving dist/embedded/dr-viewer-bundle through --viewer-path. The script refuses to start on a dr CLI older than 0.18.0, which blocks dr serve for about 90 seconds on a layer report (#738). Stopped, and its scratch farm removed, when Playwright ends. A process on the GitHub Actions runner (runtime-host)."
-  attributes:
-    nodeType: runtime-host
-    environment: ci
-    zone: GitHub-hosted runner
-    instanceCount: 1
-  source_reference:
-    provenance: manual
-    locations:
-      - file: scripts/e2e-server.sh
-  metadata:
-    created_at: 2026-12-07T20:30:42.945Z
-    updated_at: 2026-12-07T20:30:42.945Z
-    version: 1
 technology.node.git-hub-releases:
   id: 2cf3505b-c1ce-4ebd-9518-78d37619b4e8
   path: technology.node.git-hub-releases
@@ -164,4 +122,46 @@ technology.node.git-hub-releases:
   metadata:
     created_at: 2026-12-07T20:30:43.239Z
     updated_at: 2026-12-07T20:30:43.239Z
+    version: 1
+technology.node.user-workstation:
+  id: 2b9b14a0-dd40-4937-b90d-0563e01fc390
+  path: technology.node.user-workstation
+  spec_node_id: technology.node
+  type: node
+  layer_id: technology
+  name: User Workstation
+  description: "A user's computer with the dr CLI installed. The CLI package carries a copy of the viewer bundle (its build downloads dr-viewer-bundle-<version>.zip from the viewer's GitHub Release into src/viewer, then copies it to dist/viewer), so dr serve serves the viewer with no viewer checkout. Environment: production."
+  attributes:
+    nodeType: physical-server
+    environment: production
+    zone: user machine
+    instanceCount: 1
+  source_reference:
+    provenance: manual
+    locations:
+      - file: README.md
+  metadata:
+    created_at: 2026-12-07T20:30:42.062Z
+    updated_at: 2026-12-07T20:30:42.062Z
+    version: 1
+technology.node.vite-dev-server:
+  id: dce99b19-09af-41db-916c-64ff61e4d22f
+  path: technology.node.vite-dev-server
+  spec_node_id: technology.node
+  type: node
+  layer_id: technology
+  name: Vite Dev Server
+  description: "The Vite dev server, started by npm run dev on port 3001 (strictPort): serves the viewer from source with hot reload and proxies /api, /health and /ws to a dr serve (DR_API_URL and DR_WS_URL, default localhost:8080). The page is opened with the token from the link dr prints. A process on the developer workstation (runtime-host)."
+  attributes:
+    nodeType: runtime-host
+    environment: development
+    zone: developer machine
+    instanceCount: 1
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: vite.config.embedded.ts
+  metadata:
+    created_at: 2026-03-20T12:37:51.369Z
+    updated_at: 2026-03-20T12:37:51.369Z
     version: 1

@@ -34,6 +34,20 @@ motivation.constraint.dr-cli-server-dependency:
     created_at: 2026-03-20T13:41:50.781Z
     updated_at: 2026-03-20T13:41:50.781Z
     version: 1
+motivation.constraint.heimdall-layout-semantics-stay-as-defined:
+  id: 6a5ced6d-0a93-4fbf-956c-97435583340b
+  path: motivation.constraint.heimdall-layout-semantics-stay-as-defined
+  spec_node_id: motivation.constraint
+  type: constraint
+  layer_id: motivation
+  name: Heimdall layout semantics stay as defined
+  description: The navigation map uses the semantics Heimdall's orthogonal layout already defines (page nodes, structural tree edges, navigation routes routed last, the view fan) without renaming or reinterpreting them. The viewer specialises by subclassing; the old ux-navigation layout is removed from Heimdall.
+  attributes:
+    constraintType: technical
+  metadata:
+    created_at: 2026-12-12T13:33:25.408Z
+    updated_at: 2026-12-12T13:49:08.730Z
+    version: 1
 motivation.constraint.type-script-strict-mode:
   id: 9fe1281a-2547-416f-872f-38e1b066db15
   path: motivation.constraint.type-script-strict-mode
@@ -51,18 +65,4 @@ motivation.constraint.type-script-strict-mode:
   metadata:
     created_at: 2026-03-20T13:41:51.120Z
     updated_at: 2026-03-20T13:41:51.120Z
-    version: 1
-motivation.constraint.heimdall-layout-semantics-stay-as-defined:
-  id: 6a5ced6d-0a93-4fbf-956c-97435583340b
-  path: motivation.constraint.heimdall-layout-semantics-stay-as-defined
-  spec_node_id: motivation.constraint
-  type: constraint
-  layer_id: motivation
-  name: Heimdall layout semantics stay as defined
-  description: The navigation map uses the semantics Heimdall's orthogonal layout already defines (page nodes, structural tree edges, navigation routes routed last, the view fan) without renaming or reinterpreting them. The viewer specialises by subclassing; the old ux-navigation layout is removed from Heimdall.
-  attributes:
-    constraintType: technical
-  metadata:
-    created_at: 2026-12-12T13:33:25.408Z
-    updated_at: 2026-12-12T13:49:08.730Z
     version: 1
