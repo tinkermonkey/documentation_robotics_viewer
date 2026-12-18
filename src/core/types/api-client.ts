@@ -2632,7 +2632,7 @@ export interface paths {
         put?: never;
         /**
          * Commit changeset
-         * @description Apply a staged changeset to the model (same as `dr changeset commit`): validates it, applies every change atomically, marks it committed, and deactivates it if it was active. Drift does not refuse it: when the base overlaps what the changeset stages (its drift.state is drifted), it lands all the same, and the result's drift lists each overlap with what landing did about it. Show GET /api/changesets/:id's drift.overlapping, with each consequence, before calling this. Refused (409) for a verification record or an upgrade record (whose actions do not include commit): it is never landed., in the named project's checkout
+         * @description Apply a staged changeset to the model (same as `dr changeset commit`): validates it, applies every change atomically, marks it committed, and deactivates it if it was active. Drift does not refuse it: when the base overlaps what the changeset stages (its drift.state is drifted), it lands all the same, and the result's drift lists each overlap with what landing did about it. An update to an element the base edited lands only the fields the plan changed; it is refused (409, drift.blocksCommit true) only when both changed the same field. Show GET /api/changesets/:id's drift.overlapping, with each consequence, before calling this. Refused (409) for a verification record or an upgrade record (whose actions do not include commit): it is never landed., in the named project's checkout
          */
         post: {
             parameters: {
@@ -2698,6 +2698,15 @@ export interface paths {
                                         consequence: string;
                                         /** @description How the plan resolves the overlap (unstage, restage, stage a delete), for the agent revising it */
                                         resolve: string;
+                                        /** @description On a changed-in-base update that recorded what it was made on: how a commit merges it onto the base's edit, by field */
+                                        merge?: {
+                                            /** @description Fields only the plan changed: the plan's value lands on the base's element */
+                                            plan: string[];
+                                            /** @description Fields only the base changed: the base's value stays */
+                                            base: string[];
+                                            /** @description Fields both changed to different values: a commit is refused (409) until the plan's change to them is restaged on the base's. Fields are the element's top-level keys, and each key of attributes as attributes.<key> */
+                                            conflicts: string[];
+                                        };
                                     }[];
                                     relationships: {
                                         /** @description Source element (dotted id) */
@@ -2719,6 +2728,15 @@ export interface paths {
                                     }[];
                                 };
                             };
+                            /** @description Commit only: the updates that landed on an element the base had edited, by field (#2072). Absent when none did */
+                            merged?: {
+                                /** @description The element (dotted id) the base had edited after the plan was staged */
+                                element: string;
+                                /** @description The fields only the plan changed: the plan's value landed */
+                                landedFromPlan: string[];
+                                /** @description The fields only the base changed: the base's value stayed */
+                                keptFromBase: string[];
+                            }[];
                             /** @description Commit with a body only: every sequence number left out, cascaded ones included */
                             dropped?: number[];
                             /** @description Commit with a body only: relationships deleted with the deletes named in deleteBlockedLinks */
@@ -2750,7 +2768,7 @@ export interface paths {
                         };
                     };
                 };
-                /** @description Changeset is not staged, or (commit) it is a verification record or an upgrade record, which is never landed. Never for drift: a drifted changeset lands */
+                /** @description Changeset is not staged, or (commit) it is a verification record or an upgrade record, which is never landed. Or (commit) the plan and the base both changed the same field of an element (the error names them; see the drift's overlapping[].merge.conflicts): nothing is applied until the plan's change is restaged on the base's. For no other drift: a drifted changeset lands */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -2864,6 +2882,15 @@ export interface paths {
                                         consequence: string;
                                         /** @description How the plan resolves the overlap (unstage, restage, stage a delete), for the agent revising it */
                                         resolve: string;
+                                        /** @description On a changed-in-base update that recorded what it was made on: how a commit merges it onto the base's edit, by field */
+                                        merge?: {
+                                            /** @description Fields only the plan changed: the plan's value lands on the base's element */
+                                            plan: string[];
+                                            /** @description Fields only the base changed: the base's value stays */
+                                            base: string[];
+                                            /** @description Fields both changed to different values: a commit is refused (409) until the plan's change to them is restaged on the base's. Fields are the element's top-level keys, and each key of attributes as attributes.<key> */
+                                            conflicts: string[];
+                                        };
                                     }[];
                                     relationships: {
                                         /** @description Source element (dotted id) */
@@ -2885,6 +2912,15 @@ export interface paths {
                                     }[];
                                 };
                             };
+                            /** @description Commit only: the updates that landed on an element the base had edited, by field (#2072). Absent when none did */
+                            merged?: {
+                                /** @description The element (dotted id) the base had edited after the plan was staged */
+                                element: string;
+                                /** @description The fields only the plan changed: the plan's value landed */
+                                landedFromPlan: string[];
+                                /** @description The fields only the base changed: the base's value stayed */
+                                keptFromBase: string[];
+                            }[];
                             /** @description Commit with a body only: every sequence number left out, cascaded ones included */
                             dropped?: number[];
                             /** @description Commit with a body only: relationships deleted with the deletes named in deleteBlockedLinks */
@@ -2904,7 +2940,7 @@ export interface paths {
                         };
                     };
                 };
-                /** @description Changeset is not staged, or (commit) it is a verification record or an upgrade record, which is never landed. Never for drift: a drifted changeset lands */
+                /** @description Changeset is not staged, or (commit) it is a verification record or an upgrade record, which is never landed. Or (commit) the plan and the base both changed the same field of an element (the error names them; see the drift's overlapping[].merge.conflicts): nothing is applied until the plan's change is restaged on the base's. For no other drift: a drifted changeset lands */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -3274,11 +3310,11 @@ export interface components {
         /** @description Base drift, checked on this read with no commit attempt, against the model as the server last loaded it (it reloads when a model file changes; a commit reads the model from disk). The changeset's own endpoint adds what changed */
         ChangesetDriftSummary: {
             /**
-             * @description Whether the base model changed under the changeset since it was created or re-baselined: none (the base is as it was), content-free (the base changed, as when another changeset lands, but it overlaps none of this one's staged changes), drifted (the base overlaps a staged change, listed in overlapping with what landing does about it, or the changeset has no base index to tell; a commit still lands it and reports the overlaps), not-applicable (a verification record or an upgrade record, which never lands, or a changeset that is no longer staged), unknown (no base snapshot was recorded, or the check failed). No state refuses a commit
+             * @description Whether the base model changed under the changeset since it was created or re-baselined: none (the base is as it was), content-free (the base changed, as when another changeset lands, but it overlaps none of this one's staged changes), drifted (the base overlaps a staged change, listed in overlapping with what landing does about it, or the changeset has no base index to tell; a commit still lands it and reports the overlaps), not-applicable (a verification record or an upgrade record, which never lands, or a changeset that is no longer staged), unknown (no base snapshot was recorded, or the check failed). A state refuses a commit only when blocksCommit is true
              * @enum {string}
              */
             state: "none" | "content-free" | "drifted" | "not-applicable" | "unknown";
-            /** @description Deprecated: always false. Drift warns at a commit and never refuses it, so do not hold Apply on this; read state */
+            /** @description True when the drift read shows a commit would be refused: the plan and the base both changed the same field of an element (see overlapping[].merge.conflicts). False otherwise: drift warns at a commit and does not refuse it */
             blocksCommit: boolean;
             /** @description What the state means for this changeset, in a sentence or two. Names no CLI command */
             message: string;
@@ -3286,11 +3322,11 @@ export interface components {
         /** @description Base drift, checked on this read with no commit attempt, against the model as the server last loaded it (it reloads when a model file changes; a commit reads the model from disk). warnings, baseIndex, rebaselined, overlapping and baseChanges are present only in states content-free and drifted */
         ChangesetDrift: {
             /**
-             * @description Whether the base model changed under the changeset since it was created or re-baselined: none (the base is as it was), content-free (the base changed, as when another changeset lands, but it overlaps none of this one's staged changes), drifted (the base overlaps a staged change, listed in overlapping with what landing does about it, or the changeset has no base index to tell; a commit still lands it and reports the overlaps), not-applicable (a verification record or an upgrade record, which never lands, or a changeset that is no longer staged), unknown (no base snapshot was recorded, or the check failed). No state refuses a commit
+             * @description Whether the base model changed under the changeset since it was created or re-baselined: none (the base is as it was), content-free (the base changed, as when another changeset lands, but it overlaps none of this one's staged changes), drifted (the base overlaps a staged change, listed in overlapping with what landing does about it, or the changeset has no base index to tell; a commit still lands it and reports the overlaps), not-applicable (a verification record or an upgrade record, which never lands, or a changeset that is no longer staged), unknown (no base snapshot was recorded, or the check failed). A state refuses a commit only when blocksCommit is true
              * @enum {string}
              */
             state: "none" | "content-free" | "drifted" | "not-applicable" | "unknown";
-            /** @description Deprecated: always false. Drift warns at a commit and never refuses it, so do not hold Apply on this; read state */
+            /** @description True when the drift read shows a commit would be refused: the plan and the base both changed the same field of an element (see overlapping[].merge.conflicts). False otherwise: drift warns at a commit and does not refuse it */
             blocksCommit: boolean;
             /** @description What the state means for this changeset, in a sentence or two. Names no CLI command */
             message: string;
@@ -3321,7 +3357,7 @@ export interface components {
                 /** @description The same, for a person: show it beside overlapping, which is not the whole answer when this is present */
                 sentence: string;
             };
-            /** @description The staged changes the base now overlaps, each with what landing does about it. Show them before Apply: a commit lands over them. A base change not listed here overlaps nothing the changeset stages */
+            /** @description The staged changes the base now overlaps, each with what landing does about it. Show them before Apply: a commit lands over them (an update to an element the base edited lands only the fields the plan changed). A base change not listed here overlaps nothing the changeset stages */
             overlapping?: {
                 elements: {
                     /** @description The element (dotted id) */
@@ -3335,6 +3371,15 @@ export interface components {
                     consequence: string;
                     /** @description How the plan resolves the overlap (unstage, restage, stage a delete), for the agent revising it */
                     resolve: string;
+                    /** @description On a changed-in-base update that recorded what it was made on: how a commit merges it onto the base's edit, by field */
+                    merge?: {
+                        /** @description Fields only the plan changed: the plan's value lands on the base's element */
+                        plan: string[];
+                        /** @description Fields only the base changed: the base's value stays */
+                        base: string[];
+                        /** @description Fields both changed to different values: a commit is refused (409) until the plan's change to them is restaged on the base's. Fields are the element's top-level keys, and each key of attributes as attributes.<key> */
+                        conflicts: string[];
+                    };
                 }[];
                 relationships: {
                     /** @description Source element (dotted id) */
@@ -3442,6 +3487,10 @@ export interface components {
              * @enum {string}
              */
             confirmed?: "auto" | "agent";
+            /** @description agent: the suggestion the agent accepted (edge:CALLS for a relationship suggested from a call, candidate-delete:file-deleted for a suggested delete) */
+            suggestedBy?: string;
+            /** @description agent: why the agent made the decision, as it gave it (an acceptLinks item's reason) */
+            reason?: string;
         };
         Tier1Status: {
             /**

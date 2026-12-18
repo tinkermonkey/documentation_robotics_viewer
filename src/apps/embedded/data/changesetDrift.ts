@@ -14,10 +14,12 @@
  * Two generations of the dr CLI read `drifted` differently:
  * - an older one refuses the commit (409) and says so with `blocksCommit: true`;
  *   the commit route takes no force, so the way forward is to have DrBot restage;
- * - a newer one (documentation_robotics, drift that warns) never refuses: a
- *   drifted plan lands over its overlaps, `blocksCommit` is always false, and
- *   each overlap carries a `consequence` (what landing does about it, for the
- *   person) and a `resolve` (how to revise the plan, for the agent).
+ * - a newer one (documentation_robotics, drift that warns) lands a drifted plan
+ *   over its overlaps, merging an update onto the base's edit field by field; it
+ *   refuses (409) only when plan and base changed the same field, and then says
+ *   so with `blocksCommit: true` (CLI 0.22.0). Each overlap carries a
+ *   `consequence` (what landing does about it, for the person) and a `resolve`
+ *   (how to revise the plan, for the agent).
  * `driftTone` tells them apart (`blocks` vs `overlaps`).
  *
  * The detail adds, when the base's hash changed (content-free, drifted), when
@@ -328,7 +330,7 @@ export function driftTone(drift: ChangesetDriftSummary | undefined): DriftTone |
   if (drift.blocksCommit) return 'blocks';
   switch (drift.state) {
     case 'drifted':
-      // A newer dr CLI: `blocksCommit` is always false and the plan lands over its overlaps.
+      // A newer dr CLI: without `blocksCommit` the plan lands over its overlaps.
       return 'overlaps';
     case 'content-free':
       return 'quiet';
