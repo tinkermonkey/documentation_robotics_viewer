@@ -15,22 +15,22 @@ application.applicationfunction.auth-store:
     created_at: 2026-03-20T12:56:59.895Z
     updated_at: 2026-03-20T12:56:59.896Z
     version: 1
-application.applicationfunction.connection-store:
-  id: 85f71f77-d9b8-419f-9a8b-3e21d2085b39
-  path: application.applicationfunction.connection-store
+application.applicationfunction.chat-frame-routing:
+  id: 9572e135-aad7-4168-97a8-8b10d276968a
+  path: application.applicationfunction.chat-frame-routing
   spec_node_id: application.applicationfunction
   type: applicationfunction
   layer_id: application
-  name: Connection Store
-  description: Zustand store tracking WebSocket connection state (connected/disconnected/reconnecting) to the DR CLI server
+  name: Chat Frame Routing
+  description: "In chatService: sends project and checkout with chat.send, chat.cancel and chat.status; ignores any chat notification whose conversation_id or project/checkout is not the current conversation's; starts a new conversation when the checkout changes (a conversation belongs to one checkout); and marks the pending reply queued on chat.turn.queued (position, the server's message) until chat.turn.started."
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
-      - file: src/apps/embedded/stores/connectionStore.ts
-        symbol: connectionStore
+      - file: src/apps/embedded/services/chatService.ts
+        symbol: ChatService.isForThisConversation
   metadata:
-    created_at: 2026-03-20T12:57:01.024Z
-    updated_at: 2026-03-20T12:57:01.025Z
+    created_at: 2026-11-24T11:32:31.378Z
+    updated_at: 2026-11-24T11:32:31.378Z
     version: 1
 application.applicationfunction.chat-store:
   id: 725b34cd-3815-4e25-b496-bd6de3be2735
@@ -49,39 +49,22 @@ application.applicationfunction.chat-store:
     created_at: 2026-03-20T12:57:10.392Z
     updated_at: 2026-03-20T12:57:10.392Z
     version: 1
-application.applicationfunction.ui-store:
-  id: c95e3e6c-bba2-4761-8b32-fcc6f3f4c1ff
-  path: application.applicationfunction.ui-store
+application.applicationfunction.checkout-feed-subscription:
+  id: 8f0fca1c-b43d-4a2b-828d-61e3fda8e0e1
+  path: application.applicationfunction.checkout-feed-subscription
   spec_node_id: application.applicationfunction
   type: applicationfunction
   layer_id: application
-  name: UI Store
-  description: "Zustand store for UI state: view (Model, Schema, Changesets or Architecture), layer, selection, changeset, graph/page mode, nav accordion, graph settings and canvas tone, plus the Architecture view's C4 level, scope element and selected box. A first visit gets a light canvas and DrBot closed; preferences persist to localStorage and a persisted choice wins; navigation state, the C4 level and scope included, is the router's and is not persisted."
+  name: Checkout Feed Subscription
+  description: "In websocketClient: sends {action: subscribe, project, checkout} for the checkout shown (on connect, after a reconnect, and on a switch, with unsubscribe for the one left), and drops every plain event stamped with another project or checkout before it reaches a handler. Hands checkout.removed and server.stopping to checkoutStore."
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
-      - file: src/apps/embedded/ui/uiStore.ts
-        symbol: useUiStore
+      - file: src/apps/embedded/services/websocketClient.ts
+        symbol: WebSocketClient.setCheckout
   metadata:
-    created_at: 2026-11-12T13:44:46.094Z
-    updated_at: 2026-11-12T13:44:46.094Z
-    version: 1
-application.applicationfunction.local-review-store:
-  id: 8abcba72-82b5-4207-bbb7-22d38e424419
-  path: application.applicationfunction.local-review-store
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Local Review Store
-  description: Zustand store (persisted to localStorage as dr-viewer-local-review) holding verdicts by changeset and sequence when the dr CLI can't store them, and the blockers seen per kept delete.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/stores/localReviewStore.ts
-        symbol: useLocalReviewStore
-  metadata:
-    created_at: 2026-11-18T16:26:33.167Z
-    updated_at: 2026-11-18T16:26:33.167Z
+    created_at: 2026-11-24T11:32:31.378Z
+    updated_at: 2026-11-24T11:32:31.378Z
     version: 1
 application.applicationfunction.checkout-store:
   id: 2783f9a7-5ad3-4508-8a41-de6b27c1339e
@@ -100,37 +83,54 @@ application.applicationfunction.checkout-store:
     created_at: 2026-11-24T11:32:08.572Z
     updated_at: 2026-11-24T11:32:08.572Z
     version: 1
-application.applicationfunction.checkout-feed-subscription:
-  id: 8f0fca1c-b43d-4a2b-828d-61e3fda8e0e1
-  path: application.applicationfunction.checkout-feed-subscription
+application.applicationfunction.connection-store:
+  id: 85f71f77-d9b8-419f-9a8b-3e21d2085b39
+  path: application.applicationfunction.connection-store
   spec_node_id: application.applicationfunction
   type: applicationfunction
   layer_id: application
-  name: Checkout Feed Subscription
-  description: "In websocketClient: sends {action: subscribe, project, checkout} for the checkout shown (on connect, after a reconnect, and on a switch, with unsubscribe for the one left), and drops every plain event stamped with another project or checkout before it reaches a handler. Hands checkout.removed and server.stopping to checkoutStore."
+  name: Connection Store
+  description: Zustand store tracking WebSocket connection state (connected/disconnected/reconnecting) to the DR CLI server
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: src/apps/embedded/services/websocketClient.ts
-        symbol: WebSocketClient.setCheckout
+      - file: src/apps/embedded/stores/connectionStore.ts
+        symbol: connectionStore
   metadata:
-    created_at: 2026-11-24T11:32:31.378Z
-    updated_at: 2026-11-24T11:32:31.378Z
+    created_at: 2026-03-20T12:57:01.024Z
+    updated_at: 2026-03-20T12:57:01.025Z
     version: 1
-application.applicationfunction.chat-frame-routing:
-  id: 9572e135-aad7-4168-97a8-8b10d276968a
-  path: application.applicationfunction.chat-frame-routing
+application.applicationfunction.local-review-store:
+  id: 8abcba72-82b5-4207-bbb7-22d38e424419
+  path: application.applicationfunction.local-review-store
   spec_node_id: application.applicationfunction
   type: applicationfunction
   layer_id: application
-  name: Chat Frame Routing
-  description: "In chatService: sends project and checkout with chat.send, chat.cancel and chat.status; ignores any chat notification whose conversation_id or project/checkout is not the current conversation's; starts a new conversation when the checkout changes (a conversation belongs to one checkout); and marks the pending reply queued on chat.turn.queued (position, the server's message) until chat.turn.started."
+  name: Local Review Store
+  description: Zustand store (persisted to localStorage as dr-viewer-local-review) holding verdicts by changeset and sequence when the dr CLI can't store them, and the blockers seen per kept delete.
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: src/apps/embedded/services/chatService.ts
-        symbol: ChatService.isForThisConversation
+      - file: src/apps/embedded/stores/localReviewStore.ts
+        symbol: useLocalReviewStore
   metadata:
-    created_at: 2026-11-24T11:32:31.378Z
-    updated_at: 2026-11-24T11:32:31.378Z
+    created_at: 2026-11-18T16:26:33.167Z
+    updated_at: 2026-11-18T16:26:33.167Z
+    version: 1
+application.applicationfunction.ui-store:
+  id: c95e3e6c-bba2-4761-8b32-fcc6f3f4c1ff
+  path: application.applicationfunction.ui-store
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: UI Store
+  description: "Zustand store for UI state: view (Model, Schema, Changesets or Architecture), layer, selection, changeset, graph/page mode, nav accordion, graph settings and canvas tone, plus the Architecture view's C4 level, scope element and selected box. A first visit gets a light canvas and DrBot closed; preferences persist to localStorage and a persisted choice wins; navigation state, the C4 level and scope included, is the router's and is not persisted."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/ui/uiStore.ts
+        symbol: useUiStore
+  metadata:
+    created_at: 2026-11-12T13:44:46.094Z
+    updated_at: 2026-11-12T13:44:46.094Z
     version: 1

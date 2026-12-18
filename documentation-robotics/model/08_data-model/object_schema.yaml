@@ -1,212 +1,3 @@
-data-model.objectschema.meta-model:
-  id: cfe8d725-4f64-4eae-b2fa-825e4a774a3a
-  path: data-model.objectschema.meta-model
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: MetaModel
-  description: Root container for the loaded architecture model; holds all layers, cross-layer references, and metadata. Loaded from DR CLI REST API response and stored in modelStore.
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/core/types/model.ts
-        symbol: MetaModel
-  metadata:
-    created_at: 2026-03-20T13:04:49.859Z
-    updated_at: 2026-03-20T13:04:49.859Z
-    version: 1
-data-model.objectschema.layer:
-  id: 877bd4ac-df45-4b0a-9a37-ea524c7f87d1
-  path: data-model.objectschema.layer
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: Layer
-  description: Individual architecture layer within the MetaModel; contains a flat list of elements, intra-layer relationships, and visual configuration.
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/core/types/model.ts
-        symbol: Layer
-  metadata:
-    created_at: 2026-03-20T13:04:54.447Z
-    updated_at: 2026-03-20T13:04:54.448Z
-    version: 1
-data-model.objectschema.model-element:
-  id: 0824d14d-9cd2-4729-9827-73ef19991ac2
-  path: data-model.objectschema.model-element
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: ModelElement
-  description: Base element interface for all architecture layer elements; holds the element ID (dot-notation), type, name, properties, visual positioning, and intra-layer relationship references.
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/core/types/model.ts
-        symbol: ModelElement
-  metadata:
-    created_at: 2026-03-20T13:04:57.612Z
-    updated_at: 2026-03-20T13:04:57.612Z
-    version: 1
-data-model.objectschema.relationship:
-  id: 93dc7494-0f4c-431e-9387-52d03c2e9ea6
-  path: data-model.objectschema.relationship
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: Relationship
-  description: Typed relationship between two elements within the same layer; supports 15 ArchiMate and custom relationship types (composition, aggregation, realization, serving, access, data-flow, etc.).
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/core/types/model.ts
-        symbol: Relationship
-  metadata:
-    created_at: 2026-03-20T13:05:00.615Z
-    updated_at: 2026-03-20T13:05:00.616Z
-    version: 1
-data-model.objectschema.reference:
-  id: a738a489-c1d5-4671-bf27-2782e7590630
-  path: data-model.objectschema.reference
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: Reference
-  description: Cross-layer reference connecting an element in one architecture layer to an element in another; carries source/target layer IDs, element IDs, and validation status.
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/core/types/model.ts
-        symbol: Reference
-  metadata:
-    created_at: 2026-03-20T13:05:06.587Z
-    updated_at: 2026-03-20T13:05:06.587Z
-    version: 1
-data-model.objectschema.model-metadata:
-  id: 2be6a14c-163a-4d4a-95ff-ee513accc0ca
-  path: data-model.objectschema.model-metadata
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: ModelMetadata
-  description: Metadata bag attached to the MetaModel root; includes author, timestamps, parse errors, element/layer counts, and cross-layer reference statistics.
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/core/types/model.ts
-        symbol: ModelMetadata
-  metadata:
-    created_at: 2026-03-20T13:05:10.551Z
-    updated_at: 2026-03-20T13:05:10.551Z
-    version: 1
-data-model.objectschema.extracted-reference:
-  id: b21be747-4721-4459-82c9-46e56426ddad
-  path: data-model.objectschema.extracted-reference
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: ExtractedReference
-  description: Raw reference metadata captured during YAML parsing before cross-layer resolution; stores property name, reference type, and target identifier or UUID.
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/core/types/model.ts
-        symbol: ExtractedReference
-  metadata:
-    created_at: 2026-03-20T13:05:13.617Z
-    updated_at: 2026-03-20T13:05:13.618Z
-    version: 1
-data-model.objectschema.chat-message:
-  id: 389d0672-e5c3-4d4e-acc9-227e8f5521f7
-  path: data-model.objectschema.chat-message
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: ChatMessage
-  description: Multi-part chat conversation message; contains a role (user/assistant/system), ordered content parts (text, tool invocations, thinking, usage, errors), and streaming state.
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/types/chat.ts
-        symbol: ChatMessage
-  metadata:
-    created_at: 2026-03-20T13:05:44.278Z
-    updated_at: 2026-03-20T13:05:44.279Z
-    version: 1
-data-model.objectschema.tool-invocation-content:
-  id: 8462ba91-5498-416f-8e19-933a87daa71e
-  path: data-model.objectschema.tool-invocation-content
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: ToolInvocationContent
-  description: Chat content part representing an AI tool invocation; tracks tool name, typed input parameters, and execution status (executing/completed/failed) with result or error.
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/types/chat.ts
-        symbol: ToolInvocationContent
-  metadata:
-    created_at: 2026-03-20T13:05:50.647Z
-    updated_at: 2026-03-20T13:05:50.647Z
-    version: 1
-data-model.objectschema.json-rpc-request:
-  id: 641a8ece-06ae-414b-95a9-f780ee07f42e
-  path: data-model.objectschema.json-rpc-request
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: JsonRpcRequest
-  description: JSON-RPC 2.0 request envelope used for all chat WebSocket messages; carries jsonrpc version string, method name, typed params, and request ID for correlation.
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/types/chat.ts
-        symbol: JsonRpcRequest
-  metadata:
-    created_at: 2026-03-20T13:05:53.638Z
-    updated_at: 2026-03-20T13:05:53.639Z
-    version: 1
-data-model.objectschema.chat-conversation:
-  id: 4c18e8f3-84bd-4450-989a-fec243bad02e
-  path: data-model.objectschema.chat-conversation
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: ChatConversation
-  description: Chat conversation grouping metadata; holds conversation ID, title, creation/update timestamps, and message count.
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/types/chat.ts
-        symbol: ChatConversation
-  metadata:
-    created_at: 2026-03-20T13:05:56.476Z
-    updated_at: 2026-03-20T13:05:56.476Z
-    version: 1
 data-model.objectschema.annotation:
   id: 582fd707-9e0d-4a98-9b47-b3cda7b26c3d
   path: data-model.objectschema.annotation
@@ -245,62 +36,562 @@ data-model.objectschema.annotation-create:
     created_at: 2026-03-20T13:06:03.053Z
     updated_at: 2026-03-20T13:06:03.053Z
     version: 1
-data-model.objectschema.web-socket-message:
-  id: 0c8c0e7b-3589-4b9b-8236-b57ab580473a
-  path: data-model.objectschema.web-socket-message
+data-model.objectschema.c4-diff:
+  id: 8f451e2b-1342-45ab-8798-f8ece10fa1b4
+  path: data-model.objectschema.c4-diff
   spec_node_id: data-model.objectschema
   type: objectschema
   layer_id: data-model
-  name: WebSocketMessage
-  description: Base WebSocket protocol message with discriminating type string; all real-time server messages extend this interface.
+  name: C4 Diff
+  description: "The result of `diffC4`: per C4 element a status and the change sequence numbers behind it, per relationship a status, roll-up counts per ancestor, and the changes no diagram shows."
+  attributes:
+    type: object
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/c4/c4Diff.ts
+        symbol: C4Diff
+  metadata:
+    created_at: 2026-11-21T01:28:57.577Z
+    updated_at: 2026-11-21T01:28:57.577Z
+    version: 1
+data-model.objectschema.c4-export-mark:
+  id: e084da13-cbf9-44d1-9cc0-f750ec7716a9
+  path: data-model.objectschema.c4-export-mark
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: C4 Export Mark
+  description: "What a mark on a drawn box or arrow becomes in an export: its status key (an overlay op or a plan verdict), glyph, words, the chip text and change count drawn on screen, colour and line style. Built by the UI from the same resolution `C4Diagram` draws with, so an export says what the screen says."
   attributes:
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/types/websocket.ts
-        symbol: WebSocketMessage
+      - file: src/apps/embedded/data/c4/c4Export.ts
+        symbol: C4ExportMark
   metadata:
-    created_at: 2026-03-20T13:06:05.994Z
-    updated_at: 2026-03-20T13:06:05.994Z
+    created_at: 2026-11-23T23:18:18.912Z
+    updated_at: 2026-11-23T23:18:18.912Z
     version: 1
-data-model.objectschema.web-socket-event-map:
-  id: 9fe72d3a-d6e4-4875-9a40-b5f3ee577890
-  path: data-model.objectschema.web-socket-event-map
+data-model.objectschema.c4-model:
+  id: b2d2f531-9748-4ec5-ba44-5c8c3330e456
+  path: data-model.objectschema.c4-model
   spec_node_id: data-model.objectschema
   type: objectschema
   layer_id: data-model
-  name: WebSocketEventMap
-  description: "Typed event map for all WebSocket client events: connect, disconnect, message, error, close, reconnecting, rest-mode, max-reconnect-attempts."
+  name: C4 Model
+  description: "The C4 reading of a DR model: elements (id, kind, name, technology, description, parent, the dotted ids of their sources, what was folded onto them) and relationships (source, target, predicates with counts, source link ids), plus the model elements no rule placed."
   attributes:
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/types/websocket.ts
-        symbol: WebSocketEventMap
+      - file: src/apps/embedded/data/c4/c4Model.ts
+        symbol: C4Model
   metadata:
-    created_at: 2026-03-20T13:06:09.333Z
-    updated_at: 2026-03-20T13:06:09.333Z
+    created_at: 2026-11-20T15:40:02.902Z
+    updated_at: 2026-11-20T15:40:02.902Z
     version: 1
-data-model.objectschema.source-reference:
-  id: 5230a930-d9eb-4b9e-a3a6-ac6f9f7952f8
-  path: data-model.objectschema.source-reference
+data-model.objectschema.c4-plan-comparison:
+  id: 4483507b-baaa-4c66-959b-4fc385140d4a
+  path: data-model.objectschema.c4-plan-comparison
   spec_node_id: data-model.objectschema
   type: objectschema
   layer_id: data-model
-  name: SourceReference
-  description: Tracks where a model element was extracted from; holds provenance type (extracted/manual/inferred/generated), a list of SourceLocation entries (file + optional symbol), and optional repository context (URL + commit SHA)
+  name: C4 Plan Comparison
+  description: "The result of `compareC4Plan`: per C4 element and relationship the worst verdict of the model elements and links behind it and the ids behind each verdict, a roll-up of verdict counts per ancestor, the tally, and what no diagram shows (counted, never dropped)."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/c4/c4PlanCompare.ts
+        symbol: C4PlanComparison
+  metadata:
+    created_at: 2026-11-23T16:33:54.250Z
+    updated_at: 2026-11-23T16:33:54.250Z
+    version: 1
+data-model.objectschema.c4-view:
+  id: 291eb141-e409-477d-a7f4-96f6844fe7e2
+  path: data-model.objectschema.c4-view
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: C4 View
+  description: "One C4 diagram: level, scope element, the elements in scope, the outside elements linked to them, the aggregated relationships, and the scope's ancestor chain."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/c4/c4Views.ts
+        symbol: C4View
+  metadata:
+    created_at: 2026-11-20T15:40:02.904Z
+    updated_at: 2026-11-20T15:40:02.904Z
+    version: 1
+data-model.objectschema.change-origin:
+  id: 8069f1b3-da13-4dcf-b39d-3b3b7a188912
+  path: data-model.objectschema.change-origin
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: ChangeOrigin
+  description: "Who decided a staged change: by (tier0, tier1, agent) with rule, provider, model, upstream, probabilities and confirmation."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/tier1.ts
+        symbol: ChangeOrigin
+  metadata:
+    created_at: 2026-11-18T16:27:42.056Z
+    updated_at: 2026-11-18T16:27:42.056Z
+    version: 1
+data-model.objectschema.changeset-action-result:
+  id: 464ef122-f6c8-4fac-be44-f754f863aab4
+  path: data-model.objectschema.changeset-action-result
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: ChangesetActionResult
+  description: "The response of POST /api/changesets/:id/commit and /discard: id, name, status, and for a commit the changes applied, skipped and failed, every sequence left out (dropped, cascades included) and the blocking links deleted with their elements (linksDeleted)."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/useChangesets.ts
+        symbol: ChangesetActionResult
+  metadata:
+    created_at: 2026-11-20T15:45:55.289Z
+    updated_at: 2026-11-20T15:45:55.289Z
+    version: 1
+data-model.objectschema.changeset-detail:
+  id: dd4dcaa6-6174-4072-bcc9-b8a67fa4618e
+  path: data-model.objectschema.changeset-detail
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: ChangesetDetail
+  description: "GET /api/changesets/:id's body: the changeset with its changes, revision, unstaged tombstones, review and delete blockers, its purpose (plan, chat, bootstrap, reconcile, verification), its allowed actions (commit, discard), for a verification record the plan it verifies and its scope (since, codeCommit), and its base drift (state, blocksCommit, message; when the base's hash changed, warnings, baseIndex, the staged changes the base now overlaps and baseChanges)."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/useChangesets.ts
+        symbol: ChangesetDetail
+  metadata:
+    created_at: 2026-11-18T16:27:42.056Z
+    updated_at: 2026-11-18T16:27:42.056Z
+    version: 1
+data-model.objectschema.changeset-summary:
+  id: 348601da-6f66-4185-ab7d-73b9c33314fc
+  path: data-model.objectschema.changeset-summary
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: ChangesetSummary
+  description: "One entry of GET /api/changesets's list, as the viewer reads it: id, name, status, created, change count, description, origin, revision, review progress (decided, total, asked), purpose, the actions the server allows, for a verification record the plan it verifies, and the base drift summary (state, blocksCommit, message). Fields a dr CLI doesn't send stay absent."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/useChangesets.ts
+        symbol: ChangesetSummary
+  metadata:
+    created_at: 2026-11-20T15:45:01.924Z
+    updated_at: 2026-11-20T15:45:01.924Z
+    version: 1
+data-model.objectschema.chat-conversation:
+  id: 4c18e8f3-84bd-4450-989a-fec243bad02e
+  path: data-model.objectschema.chat-conversation
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: ChatConversation
+  description: Chat conversation grouping metadata; holds conversation ID, title, creation/update timestamps, and message count.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/types/chat.ts
+        symbol: ChatConversation
+  metadata:
+    created_at: 2026-03-20T13:05:56.476Z
+    updated_at: 2026-03-20T13:05:56.476Z
+    version: 1
+data-model.objectschema.chat-message:
+  id: 389d0672-e5c3-4d4e-acc9-227e8f5521f7
+  path: data-model.objectschema.chat-message
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: ChatMessage
+  description: Multi-part chat conversation message; contains a role (user/assistant/system), ordered content parts (text, tool invocations, thinking, usage, errors), and streaming state.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/types/chat.ts
+        symbol: ChatMessage
+  metadata:
+    created_at: 2026-03-20T13:05:44.278Z
+    updated_at: 2026-03-20T13:05:44.279Z
+    version: 1
+data-model.objectschema.checkout-ref:
+  id: 8aeb5761-dc58-40cb-97ad-52f8dcd51bf5
+  path: data-model.objectschema.checkout-ref
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Checkout Ref
+  description: "{project, checkout}: names one checkout of the central process's farm (the CLI's CheckoutRef). The route, the API paths, query keys, the feed subscription and every DrBot frame carry it."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/stores/checkoutStore.ts
+        symbol: CheckoutRef
+  metadata:
+    created_at: 2026-11-24T11:32:31.378Z
+    updated_at: 2026-11-24T11:32:31.378Z
+    version: 1
+data-model.objectschema.commit-body:
+  id: d87ddf3d-f7c1-466b-804c-48499379afac
+  path: data-model.objectschema.commit-body
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: CommitBody
+  description: "POST /api/changesets/:id/commit's optional body, the reviewed Apply: drop (the sequences left out) and deleteBlockedLinks (the deletes whose blocking links go with their elements). The viewer always sends both lists when the server supports review, so the reviewed-commit rules apply; an older dr CLI gets no body."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/changesetReview.ts
+        symbol: CommitBody
+  metadata:
+    created_at: 2026-11-20T15:45:55.289Z
+    updated_at: 2026-11-20T15:45:55.289Z
+    version: 1
+data-model.objectschema.commit-progress:
+  id: e9144aae-6287-4ee7-aa06-474c503e4c2c
+  path: data-model.objectschema.commit-progress
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Commit Progress
+  description: "The dr CLI's changeset.commit.progress WebSocket event (documentation_robotics#1361), a plain {type} frame stamped with project and checkout: changesetId, applied, total (the changes that will land), optional phase (validating, applying, saving, reloading or another the server names) and layer. Validated before it reaches React: a frame missing a string changesetId or non-negative integer applied/total is dropped, applied is clamped to total, an unknown phase is kept as text, a non-string layer is dropped."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/commitProgress.ts
+        symbol: CommitProgress
+  metadata:
+    created_at: 2026-11-24T14:08:49.603Z
+    updated_at: 2026-11-24T14:08:49.603Z
+    version: 1
+data-model.objectschema.delete-blocker:
+  id: b1e7a571-b569-496a-9070-27b30fc7312b
+  path: data-model.objectschema.delete-blocker
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: DeleteBlocker
+  description: A relationship that still uses an element a staged delete removes; the server refuses Apply unless the links are deleted too.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/changesets.ts
+        symbol: DeleteBlocker
+  metadata:
+    created_at: 2026-11-18T16:27:42.057Z
+    updated_at: 2026-11-18T16:27:42.057Z
+    version: 1
+data-model.objectschema.dynamic-scenario:
+  id: d2ef1e62-3d8d-4b05-9192-3a9925f951a7
+  path: data-model.objectschema.dynamic-scenario
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Dynamic Scenario
+  description: "One entry of the c4-dynamic mapped graph's sequences: id (the navigation flow's dotted id), name, description, rule, sources, participants (element ids in order of first appearance), steps (sequence, sourceId, targetId, label, stepId, stepSequence, rule, linkIds) and issues."
+  attributes:
+    type: object
+    required:
+      - id
+      - name
+      - participants
+      - steps
+      - issues
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/c4/dynamicModel.ts
+        symbol: DynamicScenario
+  metadata:
+    created_at: 2026-12-12T13:54:03.660Z
+    updated_at: 2026-12-12T13:54:03.660Z
+    version: 1
+data-model.objectschema.extracted-reference:
+  id: b21be747-4721-4459-82c9-46e56426ddad
+  path: data-model.objectschema.extracted-reference
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: ExtractedReference
+  description: Raw reference metadata captured during YAML parsing before cross-layer resolution; stores property name, reference type, and target identifier or UUID.
   attributes:
     type: object
   source_reference:
     provenance: extracted
     locations:
       - file: src/core/types/model.ts
-        symbol: SourceReference
+        symbol: ExtractedReference
   metadata:
-    created_at: 2026-03-23T23:51:24.359Z
-    updated_at: 2026-03-23T23:51:24.359Z
+    created_at: 2026-03-20T13:05:13.617Z
+    updated_at: 2026-03-20T13:05:13.618Z
+    version: 1
+data-model.objectschema.graph-move:
+  id: 70ad8bc0-8079-40ae-b74f-bb2a79657292
+  path: data-model.objectschema.graph-move
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Graph Move
+  description: "uiStore.graphMove: { seq, kind: select | focus | expand | recentre | dwell | fit, target, at }. Written by the UI actions that make a deliberate graph move, in the same store write as the state they change; restore actions (router, back/forward) write none."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/routes/historyPolicy.ts
+        symbol: GraphMove
+  metadata:
+    created_at: 2026-11-24T15:09:51.899Z
+    updated_at: 2026-11-24T15:09:51.899Z
+    version: 1
+data-model.objectschema.json-rpc-request:
+  id: 641a8ece-06ae-414b-95a9-f780ee07f42e
+  path: data-model.objectschema.json-rpc-request
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: JsonRpcRequest
+  description: JSON-RPC 2.0 request envelope used for all chat WebSocket messages; carries jsonrpc version string, method name, typed params, and request ID for correlation.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/types/chat.ts
+        symbol: JsonRpcRequest
+  metadata:
+    created_at: 2026-03-20T13:05:53.638Z
+    updated_at: 2026-03-20T13:05:53.639Z
+    version: 1
+data-model.objectschema.layer:
+  id: 877bd4ac-df45-4b0a-9a37-ea524c7f87d1
+  path: data-model.objectschema.layer
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Layer
+  description: Individual architecture layer within the MetaModel; contains a flat list of elements, intra-layer relationships, and visual configuration.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/core/types/model.ts
+        symbol: Layer
+  metadata:
+    created_at: 2026-03-20T13:04:54.447Z
+    updated_at: 2026-03-20T13:04:54.448Z
+    version: 1
+data-model.objectschema.mapped-graph:
+  id: e7f80cf2-8180-4b3a-8407-3b2c0e345c0f
+  path: data-model.objectschema.mapped-graph
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Mapped Graph
+  description: "The wire shape of a model read through a spec mapping: elements (id, kind, name, technology, parent, the ids of the model elements behind each, what was folded onto it), relationships (labels with counts, the links behind each, the rules that made it), the model-element to mapped-element indexes, what no rule placed, and the issues."
+  attributes:
+    type: object
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/mapping/mappedGraph.ts
+        symbol: MappedGraph
+  metadata:
+    created_at: 2026-12-04T14:46:31.335Z
+    updated_at: 2026-12-04T14:46:31.335Z
+    version: 1
+data-model.objectschema.meta-model:
+  id: cfe8d725-4f64-4eae-b2fa-825e4a774a3a
+  path: data-model.objectschema.meta-model
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: MetaModel
+  description: Root container for the loaded architecture model; holds all layers, cross-layer references, and metadata. Loaded from DR CLI REST API response and stored in modelStore.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/core/types/model.ts
+        symbol: MetaModel
+  metadata:
+    created_at: 2026-03-20T13:04:49.859Z
+    updated_at: 2026-03-20T13:04:49.859Z
+    version: 1
+data-model.objectschema.model-element:
+  id: 0824d14d-9cd2-4729-9827-73ef19991ac2
+  path: data-model.objectschema.model-element
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: ModelElement
+  description: Base element interface for all architecture layer elements; holds the element ID (dot-notation), type, name, properties, visual positioning, and intra-layer relationship references.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/core/types/model.ts
+        symbol: ModelElement
+  metadata:
+    created_at: 2026-03-20T13:04:57.612Z
+    updated_at: 2026-03-20T13:04:57.612Z
+    version: 1
+data-model.objectschema.model-metadata:
+  id: 2be6a14c-163a-4d4a-95ff-ee513accc0ca
+  path: data-model.objectschema.model-metadata
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: ModelMetadata
+  description: Metadata bag attached to the MetaModel root; includes author, timestamps, parse errors, element/layer counts, and cross-layer reference statistics.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/core/types/model.ts
+        symbol: ModelMetadata
+  metadata:
+    created_at: 2026-03-20T13:05:10.551Z
+    updated_at: 2026-03-20T13:05:10.551Z
+    version: 1
+data-model.objectschema.nav-map-graph:
+  id: bfad98b2-6f19-4d33-b0dd-870bebc6afdd
+  path: data-model.objectschema.nav-map-graph
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Nav Map Graph
+  description: "The Navigation map's graph as the viewer reads it from the model: nodes (pages as kind page, sub-view instances as kind sub-view, and the nodes not in the tree: views with no route and sub-views no page composes, marked orphan), edges (containment, tree and fan, structural; navigation routes), and the summary: counts (pages, roots, sub-views, instances, orphans, shared, routes) and a degenerate list naming why a model reads flat (no page bindings, no route hierarchy, no navigation links). Ids are deterministic; sub-view instances are subview@page."
+  attributes:
+    type: object
+  source_reference:
+    provenance: manual
+    locations:
+      - file: src/apps/embedded/data/navMap/navMapGraph.ts
+        symbol: NavMapGraph
+  metadata:
+    created_at: 2026-12-13T03:21:26.789Z
+    updated_at: 2026-12-13T03:21:26.789Z
+    version: 1
+data-model.objectschema.plan-verification:
+  id: fa54cd28-9feb-4038-a669-13a35af46c80
+  path: data-model.objectschema.plan-verification
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Plan Verification
+  description: "The wire shape of Get Changeset Verification, validated before it reaches React (as `tier1.ts` does): the plan and as-built ids, the CLI's confidence (level and what limits it; there is no overall verdict since CLI 0.11.0), per-element and per-relationship verdicts the viewer derives from the report's lists by id, unplanned ids, the notes and counts. Malformed entries are dropped and counted."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/planVerification.ts
+        symbol: PlanVerification
+  metadata:
+    created_at: 2026-11-23T16:33:54.248Z
+    updated_at: 2026-11-23T16:33:54.248Z
+    version: 1
+data-model.objectschema.predicate-definition:
+  id: 99ee6fe9-d567-42b6-bde6-eca9490258cc
+  path: data-model.objectschema.predicate-definition
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: PredicateDefinition
+  description: Full predicate metadata from the v0.8.3 predicate catalog; carries predicate name, inverse name, category, description, optional ArchiMate alignment, semantic properties (directionality/transitivity/symmetry/reflexivity), default strength, and fieldPaths for dynamic reference discovery
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/core/types/model.ts
+        symbol: PredicateDefinition
+  metadata:
+    created_at: 2026-03-23T23:51:36.401Z
+    updated_at: 2026-03-23T23:51:36.401Z
+    version: 1
+data-model.objectschema.reference:
+  id: a738a489-c1d5-4671-bf27-2782e7590630
+  path: data-model.objectschema.reference
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Reference
+  description: Cross-layer reference connecting an element in one architecture layer to an element in another; carries source/target layer IDs, element IDs, and validation status.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/core/types/model.ts
+        symbol: Reference
+  metadata:
+    created_at: 2026-03-20T13:05:06.587Z
+    updated_at: 2026-03-20T13:05:06.587Z
+    version: 1
+data-model.objectschema.relationship:
+  id: 93dc7494-0f4c-431e-9387-52d03c2e9ea6
+  path: data-model.objectschema.relationship
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Relationship
+  description: Typed relationship between two elements within the same layer; supports 15 ArchiMate and custom relationship types (composition, aggregation, realization, serving, access, data-flow, etc.).
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/core/types/model.ts
+        symbol: Relationship
+  metadata:
+    created_at: 2026-03-20T13:05:00.615Z
+    updated_at: 2026-03-20T13:05:00.616Z
     version: 1
 data-model.objectschema.relationship-type:
   id: 5ec7bcdc-7ac1-4d5c-9388-7acad44bfabd
@@ -321,24 +612,43 @@ data-model.objectschema.relationship-type:
     created_at: 2026-03-23T23:51:28.601Z
     updated_at: 2026-03-23T23:51:28.601Z
     version: 1
-data-model.objectschema.predicate-definition:
-  id: 99ee6fe9-d567-42b6-bde6-eca9490258cc
-  path: data-model.objectschema.predicate-definition
+data-model.objectschema.review-decision:
+  id: 68e9f1c3-1960-4669-b97b-397161756b18
+  path: data-model.objectschema.review-decision
   spec_node_id: data-model.objectschema
   type: objectschema
   layer_id: data-model
-  name: PredicateDefinition
-  description: Full predicate metadata from the v0.8.3 predicate catalog; carries predicate name, inverse name, category, description, optional ArchiMate alignment, semantic properties (directionality/transitivity/symmetry/reflexivity), default strength, and fieldPaths for dynamic reference discovery
+  name: ReviewDecision
+  description: A reviewer's verdict on one change (keep, drop, ask) by sequence, with note, the revision it was given at and when.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/data/changesetReview.ts
+        symbol: ReviewDecision
+  metadata:
+    created_at: 2026-11-18T16:27:42.057Z
+    updated_at: 2026-11-18T16:27:42.057Z
+    version: 1
+data-model.objectschema.source-reference:
+  id: 5230a930-d9eb-4b9e-a3a6-ac6f9f7952f8
+  path: data-model.objectschema.source-reference
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: SourceReference
+  description: Tracks where a model element was extracted from; holds provenance type (extracted/manual/inferred/generated), a list of SourceLocation entries (file + optional symbol), and optional repository context (URL + commit SHA)
   attributes:
     type: object
   source_reference:
     provenance: extracted
     locations:
       - file: src/core/types/model.ts
-        symbol: PredicateDefinition
+        symbol: SourceReference
   metadata:
-    created_at: 2026-03-23T23:51:36.401Z
-    updated_at: 2026-03-23T23:51:36.401Z
+    created_at: 2026-03-23T23:51:24.359Z
+    updated_at: 2026-03-23T23:51:24.359Z
     version: 1
 data-model.objectschema.spec-layer-data:
   id: db9b2ef0-4833-4364-8225-4a0eb3af389c
@@ -397,370 +707,60 @@ data-model.objectschema.tier1status:
     created_at: 2026-11-18T16:27:42.056Z
     updated_at: 2026-11-18T16:27:42.056Z
     version: 1
-data-model.objectschema.change-origin:
-  id: 8069f1b3-da13-4dcf-b39d-3b3b7a188912
-  path: data-model.objectschema.change-origin
+data-model.objectschema.tool-invocation-content:
+  id: 8462ba91-5498-416f-8e19-933a87daa71e
+  path: data-model.objectschema.tool-invocation-content
   spec_node_id: data-model.objectschema
   type: objectschema
   layer_id: data-model
-  name: ChangeOrigin
-  description: "Who decided a staged change: by (tier0, tier1, agent) with rule, provider, model, upstream, probabilities and confirmation."
+  name: ToolInvocationContent
+  description: Chat content part representing an AI tool invocation; tracks tool name, typed input parameters, and execution status (executing/completed/failed) with result or error.
   attributes:
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/data/tier1.ts
-        symbol: ChangeOrigin
+      - file: src/apps/embedded/types/chat.ts
+        symbol: ToolInvocationContent
   metadata:
-    created_at: 2026-11-18T16:27:42.056Z
-    updated_at: 2026-11-18T16:27:42.056Z
+    created_at: 2026-03-20T13:05:50.647Z
+    updated_at: 2026-03-20T13:05:50.647Z
     version: 1
-data-model.objectschema.changeset-detail:
-  id: dd4dcaa6-6174-4072-bcc9-b8a67fa4618e
-  path: data-model.objectschema.changeset-detail
+data-model.objectschema.web-socket-event-map:
+  id: 9fe72d3a-d6e4-4875-9a40-b5f3ee577890
+  path: data-model.objectschema.web-socket-event-map
   spec_node_id: data-model.objectschema
   type: objectschema
   layer_id: data-model
-  name: ChangesetDetail
-  description: "GET /api/changesets/:id's body: the changeset with its changes, revision, unstaged tombstones, review and delete blockers, its purpose (plan, chat, bootstrap, reconcile, verification), its allowed actions (commit, discard), for a verification record the plan it verifies and its scope (since, codeCommit), and its base drift (state, blocksCommit, message; when the base's hash changed, warnings, baseIndex, the staged changes the base now overlaps and baseChanges)."
+  name: WebSocketEventMap
+  description: "Typed event map for all WebSocket client events: connect, disconnect, message, error, close, reconnecting, rest-mode, max-reconnect-attempts."
   attributes:
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/data/useChangesets.ts
-        symbol: ChangesetDetail
+      - file: src/apps/embedded/types/websocket.ts
+        symbol: WebSocketEventMap
   metadata:
-    created_at: 2026-11-18T16:27:42.056Z
-    updated_at: 2026-11-18T16:27:42.056Z
+    created_at: 2026-03-20T13:06:09.333Z
+    updated_at: 2026-03-20T13:06:09.333Z
     version: 1
-data-model.objectschema.review-decision:
-  id: 68e9f1c3-1960-4669-b97b-397161756b18
-  path: data-model.objectschema.review-decision
+data-model.objectschema.web-socket-message:
+  id: 0c8c0e7b-3589-4b9b-8236-b57ab580473a
+  path: data-model.objectschema.web-socket-message
   spec_node_id: data-model.objectschema
   type: objectschema
   layer_id: data-model
-  name: ReviewDecision
-  description: A reviewer's verdict on one change (keep, drop, ask) by sequence, with note, the revision it was given at and when.
+  name: WebSocketMessage
+  description: Base WebSocket protocol message with discriminating type string; all real-time server messages extend this interface.
   attributes:
     type: object
   source_reference:
     provenance: extracted
     locations:
-      - file: src/apps/embedded/data/changesetReview.ts
-        symbol: ReviewDecision
+      - file: src/apps/embedded/types/websocket.ts
+        symbol: WebSocketMessage
   metadata:
-    created_at: 2026-11-18T16:27:42.057Z
-    updated_at: 2026-11-18T16:27:42.057Z
-    version: 1
-data-model.objectschema.delete-blocker:
-  id: b1e7a571-b569-496a-9070-27b30fc7312b
-  path: data-model.objectschema.delete-blocker
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: DeleteBlocker
-  description: A relationship that still uses an element a staged delete removes; the server refuses Apply unless the links are deleted too.
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/changesets.ts
-        symbol: DeleteBlocker
-  metadata:
-    created_at: 2026-11-18T16:27:42.057Z
-    updated_at: 2026-11-18T16:27:42.057Z
-    version: 1
-data-model.objectschema.changeset-summary:
-  id: 348601da-6f66-4185-ab7d-73b9c33314fc
-  path: data-model.objectschema.changeset-summary
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: ChangesetSummary
-  description: "One entry of GET /api/changesets's list, as the viewer reads it: id, name, status, created, change count, description, origin, revision, review progress (decided, total, asked), purpose, the actions the server allows, for a verification record the plan it verifies, and the base drift summary (state, blocksCommit, message). Fields a dr CLI doesn't send stay absent."
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/useChangesets.ts
-        symbol: ChangesetSummary
-  metadata:
-    created_at: 2026-11-20T15:45:01.924Z
-    updated_at: 2026-11-20T15:45:01.924Z
-    version: 1
-data-model.objectschema.commit-body:
-  id: d87ddf3d-f7c1-466b-804c-48499379afac
-  path: data-model.objectschema.commit-body
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: CommitBody
-  description: "POST /api/changesets/:id/commit's optional body, the reviewed Apply: drop (the sequences left out) and deleteBlockedLinks (the deletes whose blocking links go with their elements). The viewer always sends both lists when the server supports review, so the reviewed-commit rules apply; an older dr CLI gets no body."
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/changesetReview.ts
-        symbol: CommitBody
-  metadata:
-    created_at: 2026-11-20T15:45:55.289Z
-    updated_at: 2026-11-20T15:45:55.289Z
-    version: 1
-data-model.objectschema.changeset-action-result:
-  id: 464ef122-f6c8-4fac-be44-f754f863aab4
-  path: data-model.objectschema.changeset-action-result
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: ChangesetActionResult
-  description: "The response of POST /api/changesets/:id/commit and /discard: id, name, status, and for a commit the changes applied, skipped and failed, every sequence left out (dropped, cascades included) and the blocking links deleted with their elements (linksDeleted)."
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/useChangesets.ts
-        symbol: ChangesetActionResult
-  metadata:
-    created_at: 2026-11-20T15:45:55.289Z
-    updated_at: 2026-11-20T15:45:55.289Z
-    version: 1
-data-model.objectschema.c4-model:
-  id: b2d2f531-9748-4ec5-ba44-5c8c3330e456
-  path: data-model.objectschema.c4-model
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: C4 Model
-  description: "The C4 reading of a DR model: elements (id, kind, name, technology, description, parent, the dotted ids of their sources, what was folded onto them) and relationships (source, target, predicates with counts, source link ids), plus the model elements no rule placed."
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/c4/c4Model.ts
-        symbol: C4Model
-  metadata:
-    created_at: 2026-11-20T15:40:02.902Z
-    updated_at: 2026-11-20T15:40:02.902Z
-    version: 1
-data-model.objectschema.c4-view:
-  id: 291eb141-e409-477d-a7f4-96f6844fe7e2
-  path: data-model.objectschema.c4-view
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: C4 View
-  description: "One C4 diagram: level, scope element, the elements in scope, the outside elements linked to them, the aggregated relationships, and the scope's ancestor chain."
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/c4/c4Views.ts
-        symbol: C4View
-  metadata:
-    created_at: 2026-11-20T15:40:02.904Z
-    updated_at: 2026-11-20T15:40:02.904Z
-    version: 1
-data-model.objectschema.c4-diff:
-  id: 8f451e2b-1342-45ab-8798-f8ece10fa1b4
-  path: data-model.objectschema.c4-diff
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: C4 Diff
-  description: "The result of `diffC4`: per C4 element a status and the change sequence numbers behind it, per relationship a status, roll-up counts per ancestor, and the changes no diagram shows."
-  attributes:
-    type: object
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/c4/c4Diff.ts
-        symbol: C4Diff
-  metadata:
-    created_at: 2026-11-21T01:28:57.577Z
-    updated_at: 2026-11-21T01:28:57.577Z
-    version: 1
-data-model.objectschema.plan-verification:
-  id: fa54cd28-9feb-4038-a669-13a35af46c80
-  path: data-model.objectschema.plan-verification
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: Plan Verification
-  description: "The wire shape of Get Changeset Verification, validated before it reaches React (as `tier1.ts` does): the plan and as-built ids, the CLI's confidence (level and what limits it; there is no overall verdict since CLI 0.11.0), per-element and per-relationship verdicts the viewer derives from the report's lists by id, unplanned ids, the notes and counts. Malformed entries are dropped and counted."
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/planVerification.ts
-        symbol: PlanVerification
-  metadata:
-    created_at: 2026-11-23T16:33:54.248Z
-    updated_at: 2026-11-23T16:33:54.248Z
-    version: 1
-data-model.objectschema.c4-plan-comparison:
-  id: 4483507b-baaa-4c66-959b-4fc385140d4a
-  path: data-model.objectschema.c4-plan-comparison
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: C4 Plan Comparison
-  description: "The result of `compareC4Plan`: per C4 element and relationship the worst verdict of the model elements and links behind it and the ids behind each verdict, a roll-up of verdict counts per ancestor, the tally, and what no diagram shows (counted, never dropped)."
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/c4/c4PlanCompare.ts
-        symbol: C4PlanComparison
-  metadata:
-    created_at: 2026-11-23T16:33:54.250Z
-    updated_at: 2026-11-23T16:33:54.250Z
-    version: 1
-data-model.objectschema.c4-export-mark:
-  id: e084da13-cbf9-44d1-9cc0-f750ec7716a9
-  path: data-model.objectschema.c4-export-mark
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: C4 Export Mark
-  description: "What a mark on a drawn box or arrow becomes in an export: its status key (an overlay op or a plan verdict), glyph, words, the chip text and change count drawn on screen, colour and line style. Built by the UI from the same resolution `C4Diagram` draws with, so an export says what the screen says."
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/c4/c4Export.ts
-        symbol: C4ExportMark
-  metadata:
-    created_at: 2026-11-23T23:18:18.912Z
-    updated_at: 2026-11-23T23:18:18.912Z
-    version: 1
-data-model.objectschema.checkout-ref:
-  id: 8aeb5761-dc58-40cb-97ad-52f8dcd51bf5
-  path: data-model.objectschema.checkout-ref
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: Checkout Ref
-  description: "{project, checkout}: names one checkout of the central process's farm (the CLI's CheckoutRef). The route, the API paths, query keys, the feed subscription and every DrBot frame carry it."
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/stores/checkoutStore.ts
-        symbol: CheckoutRef
-  metadata:
-    created_at: 2026-11-24T11:32:31.378Z
-    updated_at: 2026-11-24T11:32:31.378Z
-    version: 1
-data-model.objectschema.commit-progress:
-  id: e9144aae-6287-4ee7-aa06-474c503e4c2c
-  path: data-model.objectschema.commit-progress
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: Commit Progress
-  description: "The dr CLI's changeset.commit.progress WebSocket event (documentation_robotics#1361), a plain {type} frame stamped with project and checkout: changesetId, applied, total (the changes that will land), optional phase (validating, applying, saving, reloading or another the server names) and layer. Validated before it reaches React: a frame missing a string changesetId or non-negative integer applied/total is dropped, applied is clamped to total, an unknown phase is kept as text, a non-string layer is dropped."
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/commitProgress.ts
-        symbol: CommitProgress
-  metadata:
-    created_at: 2026-11-24T14:08:49.603Z
-    updated_at: 2026-11-24T14:08:49.603Z
-    version: 1
-data-model.objectschema.graph-move:
-  id: 70ad8bc0-8079-40ae-b74f-bb2a79657292
-  path: data-model.objectschema.graph-move
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: Graph Move
-  description: "uiStore.graphMove: { seq, kind: select | focus | expand | recentre | dwell | fit, target, at }. Written by the UI actions that make a deliberate graph move, in the same store write as the state they change; restore actions (router, back/forward) write none."
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/routes/historyPolicy.ts
-        symbol: GraphMove
-  metadata:
-    created_at: 2026-11-24T15:09:51.899Z
-    updated_at: 2026-11-24T15:09:51.899Z
-    version: 1
-data-model.objectschema.mapped-graph:
-  id: e7f80cf2-8180-4b3a-8407-3b2c0e345c0f
-  path: data-model.objectschema.mapped-graph
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: Mapped Graph
-  description: "The wire shape of a model read through a spec mapping: elements (id, kind, name, technology, parent, the ids of the model elements behind each, what was folded onto it), relationships (labels with counts, the links behind each, the rules that made it), the model-element to mapped-element indexes, what no rule placed, and the issues."
-  attributes:
-    type: object
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/mapping/mappedGraph.ts
-        symbol: MappedGraph
-  metadata:
-    created_at: 2026-12-04T14:46:31.335Z
-    updated_at: 2026-12-04T14:46:31.335Z
-    version: 1
-data-model.objectschema.nav-map-graph:
-  id: bfad98b2-6f19-4d33-b0dd-870bebc6afdd
-  path: data-model.objectschema.nav-map-graph
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: Nav Map Graph
-  description: "The Navigation map's graph as the viewer reads it from the model: nodes (pages as kind page, sub-view instances as kind sub-view, and the nodes not in the tree: views with no route and sub-views no page composes, marked orphan), edges (containment, tree and fan, structural; navigation routes), and the summary: counts (pages, roots, sub-views, instances, orphans, shared, routes) and a degenerate list naming why a model reads flat (no page bindings, no route hierarchy, no navigation links). Ids are deterministic; sub-view instances are subview@page."
-  attributes:
-    type: object
-  source_reference:
-    provenance: manual
-    locations:
-      - file: src/apps/embedded/data/navMap/navMapGraph.ts
-        symbol: NavMapGraph
-  metadata:
-    created_at: 2026-12-13T03:21:26.789Z
-    updated_at: 2026-12-13T03:21:26.789Z
-    version: 1
-data-model.objectschema.dynamic-scenario:
-  id: d2ef1e62-3d8d-4b05-9192-3a9925f951a7
-  path: data-model.objectschema.dynamic-scenario
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: Dynamic Scenario
-  description: "One entry of the c4-dynamic mapped graph's sequences: id (the navigation flow's dotted id), name, description, rule, sources, participants (element ids in order of first appearance), steps (sequence, sourceId, targetId, label, stepId, stepSequence, rule, linkIds) and issues."
-  attributes:
-    type: object
-    required:
-      - id
-      - name
-      - participants
-      - steps
-      - issues
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/data/c4/dynamicModel.ts
-        symbol: DynamicScenario
-  metadata:
-    created_at: 2026-12-12T13:54:03.660Z
-    updated_at: 2026-12-12T13:54:03.660Z
+    created_at: 2026-03-20T13:06:05.994Z
+    updated_at: 2026-03-20T13:06:05.994Z
     version: 1

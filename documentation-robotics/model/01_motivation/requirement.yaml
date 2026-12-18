@@ -1,137 +1,92 @@
-motivation.requirement.wcag-21-aa-compliance:
-  id: 9df37bbd-8ffd-4d80-899f-9437aa03282a
-  path: motivation.requirement.wcag-21-aa-compliance
+motivation.requirement.apply-shows-commit-progress:
+  id: 761abe82-9568-4f4d-9e08-6fe21b4d71bf
+  path: motivation.requirement.apply-shows-commit-progress
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: WCAG 2.1 AA Compliance
-  description: All interactive components must pass axe-core automated accessibility testing and meet WCAG 2.1 Level AA; verified via @axe-core/playwright in tests/e2e/a11y.spec.ts against every view in light + dark canvas mode
-  attributes:
-    requirementType: quality
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: CLAUDE.md
-        symbol: Accessibility Standards (WCAG 2.1 AA)
-  metadata:
-    created_at: 2026-03-20T13:41:28.155Z
-    updated_at: 2026-03-20T13:41:28.156Z
-    version: 1
-motivation.requirement.dr-cli-server-integration:
-  id: e748118c-b989-43fe-b0d2-9121e931fcd2
-  path: motivation.requirement.dr-cli-server-integration
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: DR CLI Server Integration
-  description: Viewer must connect to DR CLI REST API and WebSocket JSON-RPC endpoint to load and sync model data
-  attributes:
-    requirementType: functional
-    priority: critical
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: README.md
-  metadata:
-    created_at: 2026-03-20T13:41:28.485Z
-    updated_at: 2026-03-20T13:41:28.485Z
-    version: 1
-motivation.requirement.embedded-deployment-mode:
-  id: f2fba671-b7c1-4741-827a-af29130995d5
-  path: motivation.requirement.embedded-deployment-mode
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Embedded Deployment Mode
-  description: Viewer must support deployment as an embedded iframe within the DR CLI local web interface using hash-based routing
-  attributes:
-    requirementType: functional
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: src/apps/embedded/router.tsx
-  metadata:
-    created_at: 2026-03-20T13:41:29.146Z
-    updated_at: 2026-03-20T13:41:29.146Z
-    version: 1
-motivation.requirement.each-review-change-reads-on-its-own:
-  id: 76c0c4a0-d4cc-4f6e-8fba-73912268beb3
-  path: motivation.requirement.each-review-change-reads-on-its-own
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Each review change reads on its own
-  description: "A reviewer can judge any change in a changeset from the review list and the change inspector alone: what it does, what they decided, which layer it lands in, and how a link's ends connect, without reading its raw id."
-  attributes:
-    requirementType: functional
-    priority: high
-    documentation: "Verified on a large changeset (mcp-gateway-use-cases, 293 changes): the change chip and the decision are labelled and shaped differently; no chip reuses the word 'source' for anything but a source reference; a link shows source → predicate → target with each end's type, layer and whether this changeset adds it; an element's links list direction, predicate and the other end's type and layer."
-  metadata:
-    created_at: 2026-11-17T22:03:39.502Z
-    updated_at: 2026-11-17T22:03:39.502Z
-    version: 1
-motivation.requirement.viewer-covers-every-spec-layer:
-  id: f8781526-b50a-47a4-9ec1-49b7bf05f9ba
-  path: motivation.requirement.viewer-covers-every-spec-layer
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Viewer covers every spec layer
-  description: Every layer in the DR spec the server reports has a colour, a label and a place in the layer order; nothing falls back to grey, and no count of layers is written into the UI.
-  attributes:
-    requirementType: functional
-    priority: high
-    documentation: Spec 0.12+ has 13 layers with Product as layer 3; the viewer knew 12, so Product elements rendered with a grey swatch and the left rail said '12 layers'.
-  metadata:
-    created_at: 2026-11-17T22:03:39.519Z
-    updated_at: 2026-11-17T22:03:39.519Z
-    version: 1
-motivation.requirement.drift-shows-before-apply:
-  id: 1fb145fb-601e-4923-9678-7b97da97c40e
-  path: motivation.requirement.drift-shows-before-apply
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Drift shows before Apply
-  description: A reviewer learns that a changeset's base changed under it before reviewing and before confirming Apply, not from the commit's refusal; drift that doesn't block (content-free, a verification record, a settled changeset) is never shown as a problem.
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-11-18T20:17:56.261Z
-    updated_at: 2026-11-18T20:17:56.261Z
-    version: 1
-motivation.requirement.only-the-servers-allowed-moves-are-offered:
-  id: 283499d0-d88e-4983-bb47-7124e1d39ba6
-  path: motivation.requirement.only-the-servers-allowed-moves-are-offered
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Only the server's allowed moves are offered
-  description: "The viewer offers Apply and Discard for a changeset only when the dr CLI's actions allow them, and treats each changeset by its declared purpose: a verification record is never offered as a plan to apply. An older dr CLI that sends no purpose or actions keeps today's behaviour."
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-11-18T19:25:24.476Z
-    updated_at: 2026-11-18T19:25:24.476Z
-    version: 1
-motivation.requirement.find-anything-by-name:
-  id: f628ffc2-1cd9-44f4-8441-6b77b37bbfa4
-  path: motivation.requirement.find-anything-by-name
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Find anything by name
-  description: From any view, a person can reach any model element or spec node type by typing part of its name, without knowing its layer or browsing the nav tree, using the keyboard alone.
+  name: Apply shows commit progress
+  description: While a changeset commits, the person who pressed Apply sees how far it has got (applied of total, and the phase when the server says), or at least that it is still working on a dr CLI that reports no progress; Apply stays shut until the commit answers. Progress is announced to assistive technology now and then, not on every update.
   attributes:
     requirementType: functional
     priority: medium
   metadata:
-    created_at: 2026-11-19T17:48:57.905Z
-    updated_at: 2026-11-19T17:48:57.905Z
+    created_at: 2026-11-24T14:08:44.664Z
+    updated_at: 2026-11-24T14:08:44.664Z
+    version: 1
+motivation.requirement.architecture-reads-as-c4-diagrams:
+  id: ef8acbe2-363e-48b5-b457-b344f315715b
+  path: motivation.requirement.architecture-reads-as-c4-diagrams
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Architecture reads as C4 diagrams
+  description: A person can read the modelled system as the established C4 diagrams (Context, Container, Component), derived from the DR model by rule, without learning DR's layers or node types. Every box and arrow traces back to the model elements it came from, and nothing is drawn that the model doesn't hold.
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-11-20T15:40:02.878Z
+    updated_at: 2026-11-20T15:40:02.878Z
+    version: 1
+motivation.requirement.back-and-forward-replay-graph-moves:
+  id: fec40970-aab2-4c49-bcea-fa3931e19d6d
+  path: motivation.requirement.back-and-forward-replay-graph-moves
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Back and Forward replay graph moves
+  description: In the Model, Schema, Impact, by-type lanes and Architecture views, Back undoes the last graph move (selection, recentre, focus, expand) and Forward redoes it, with the viewport restored; a copied URL reopens that state; panning and zooming alone never add history entries (#619).
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-11-24T15:09:41.757Z
+    updated_at: 2026-11-24T15:09:41.757Z
+    version: 1
+motivation.requirement.changesets-read-as-architecture-change:
+  id: a5a99a4f-04d4-47b1-bcde-2ba017c89831
+  path: motivation.requirement.changesets-read-as-architecture-change
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Changesets read as architecture change
+  description: A reviewer can see what a changeset does to the C4 diagrams (boxes and arrows added, removed or changed) before Apply, each mark traced to the changes behind it.
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-11-21T01:28:54.086Z
+    updated_at: 2026-11-21T01:28:54.086Z
+    version: 1
+motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate:
+  id: d6d456a2-617e-4375-9c08-569a2f92e0e6
+  path: motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Degenerate Navigation Data Stays Visibly Degenerate
+  description: A model with no route hierarchy, no page-to-route bindings or no navigation links is drawn as the flat row or orphan block it is, with the summary naming why. The map never infers pages, parents or routes the model does not state.
+  attributes:
+    requirementType: non-functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-12T13:33:19.062Z
+    updated_at: 2026-12-12T13:33:19.062Z
+    version: 1
+motivation.requirement.diagrams-travel-outside-the-viewer:
+  id: af3e3ac1-1be1-4a45-a3b1-55b8ec0b7d37
+  path: motivation.requirement.diagrams-travel-outside-the-viewer
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Diagrams travel outside the viewer
+  description: A C4 diagram on screen, with its changeset overlay or plan comparison, can be taken out of the viewer as an image (SVG, PNG) or as diagram source the C4 tools read (Structurizr DSL, C4-PlantUML), so it can go into a document, a review or another tool without a screenshot.
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-11-23T23:18:18.911Z
+    updated_at: 2026-11-23T23:18:18.911Z
     version: 1
 motivation.requirement.dr-bot-opens-without-reflowing-the-canvas:
   id: 2d527d0b-8c90-460f-bc63-6868eefdee07
@@ -157,80 +112,89 @@ motivation.requirement.dr-bot-opens-without-reflowing-the-canvas:
     created_at: 2026-11-19T18:03:06.730Z
     updated_at: 2026-11-19T18:03:06.730Z
     version: 1
-motivation.requirement.architecture-reads-as-c4-diagrams:
-  id: ef8acbe2-363e-48b5-b457-b344f315715b
-  path: motivation.requirement.architecture-reads-as-c4-diagrams
+motivation.requirement.dr-cli-server-integration:
+  id: e748118c-b989-43fe-b0d2-9121e931fcd2
+  path: motivation.requirement.dr-cli-server-integration
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Architecture reads as C4 diagrams
-  description: A person can read the modelled system as the established C4 diagrams (Context, Container, Component), derived from the DR model by rule, without learning DR's layers or node types. Every box and arrow traces back to the model elements it came from, and nothing is drawn that the model doesn't hold.
+  name: DR CLI Server Integration
+  description: Viewer must connect to DR CLI REST API and WebSocket JSON-RPC endpoint to load and sync model data
+  attributes:
+    requirementType: functional
+    priority: critical
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: README.md
+  metadata:
+    created_at: 2026-03-20T13:41:28.485Z
+    updated_at: 2026-03-20T13:41:28.485Z
+    version: 1
+motivation.requirement.drift-shows-before-apply:
+  id: 1fb145fb-601e-4923-9678-7b97da97c40e
+  path: motivation.requirement.drift-shows-before-apply
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Drift shows before Apply
+  description: A reviewer learns that a changeset's base changed under it before reviewing and before confirming Apply, not from the commit's refusal; drift that doesn't block (content-free, a verification record, a settled changeset) is never shown as a problem.
   attributes:
     requirementType: functional
     priority: high
   metadata:
-    created_at: 2026-11-20T15:40:02.878Z
-    updated_at: 2026-11-20T15:40:02.878Z
+    created_at: 2026-11-18T20:17:56.261Z
+    updated_at: 2026-11-18T20:17:56.261Z
     version: 1
-motivation.requirement.changesets-read-as-architecture-change:
-  id: a5a99a4f-04d4-47b1-bcde-2ba017c89831
-  path: motivation.requirement.changesets-read-as-architecture-change
+motivation.requirement.each-review-change-reads-on-its-own:
+  id: 76c0c4a0-d4cc-4f6e-8fba-73912268beb3
+  path: motivation.requirement.each-review-change-reads-on-its-own
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Changesets read as architecture change
-  description: A reviewer can see what a changeset does to the C4 diagrams (boxes and arrows added, removed or changed) before Apply, each mark traced to the changes behind it.
+  name: Each review change reads on its own
+  description: "A reviewer can judge any change in a changeset from the review list and the change inspector alone: what it does, what they decided, which layer it lands in, and how a link's ends connect, without reading its raw id."
   attributes:
     requirementType: functional
     priority: high
+    documentation: "Verified on a large changeset (mcp-gateway-use-cases, 293 changes): the change chip and the decision are labelled and shaped differently; no chip reuses the word 'source' for anything but a source reference; a link shows source → predicate → target with each end's type, layer and whether this changeset adds it; an element's links list direction, predicate and the other end's type and layer."
   metadata:
-    created_at: 2026-11-21T01:28:54.086Z
-    updated_at: 2026-11-21T01:28:54.086Z
+    created_at: 2026-11-17T22:03:39.502Z
+    updated_at: 2026-11-17T22:03:39.502Z
     version: 1
-motivation.requirement.plan-outcome-reads-as-architecture:
-  id: 9e020955-3466-4dc5-b222-7989b4c5c39f
-  path: motivation.requirement.plan-outcome-reads-as-architecture
+motivation.requirement.embedded-deployment-mode:
+  id: f2fba671-b7c1-4741-827a-af29130995d5
+  path: motivation.requirement.embedded-deployment-mode
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Plan outcome reads as architecture
-  description: "A person can see, on the C4 diagrams, whether a plan was built as planned: which planned boxes and arrows were built, which were not, and what was built that the plan didn't name. The verdicts are the ones the dr CLI's plan verification gives, never a second matcher of the viewer's own."
+  name: Embedded Deployment Mode
+  description: Viewer must support deployment as an embedded iframe within the DR CLI local web interface using hash-based routing
   attributes:
     requirementType: functional
     priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: src/apps/embedded/router.tsx
   metadata:
-    created_at: 2026-11-23T16:33:54.225Z
-    updated_at: 2026-11-23T16:33:54.225Z
+    created_at: 2026-03-20T13:41:29.146Z
+    updated_at: 2026-03-20T13:41:29.146Z
     version: 1
-motivation.requirement.diagrams-travel-outside-the-viewer:
-  id: af3e3ac1-1be1-4a45-a3b1-55b8ec0b7d37
-  path: motivation.requirement.diagrams-travel-outside-the-viewer
+motivation.requirement.find-anything-by-name:
+  id: f628ffc2-1cd9-44f4-8441-6b77b37bbfa4
+  path: motivation.requirement.find-anything-by-name
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Diagrams travel outside the viewer
-  description: A C4 diagram on screen, with its changeset overlay or plan comparison, can be taken out of the viewer as an image (SVG, PNG) or as diagram source the C4 tools read (Structurizr DSL, C4-PlantUML), so it can go into a document, a review or another tool without a screenshot.
+  name: Find anything by name
+  description: From any view, a person can reach any model element or spec node type by typing part of its name, without knowing its layer or browsing the nav tree, using the keyboard alone.
   attributes:
     requirementType: functional
     priority: medium
   metadata:
-    created_at: 2026-11-23T23:18:18.911Z
-    updated_at: 2026-11-23T23:18:18.911Z
-    version: 1
-motivation.requirement.open-the-checkout-a-link-names:
-  id: 869a6b2b-efc7-4456-a407-71236fde940f
-  path: motivation.requirement.open-the-checkout-a-link-names
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Open the Checkout a Link Names
-  description: A viewer link from the dr CLI's central process (review_open, project_status, dr visualize) of the form /#/p/<project>/c/<checkout>/[changesets/<id>[?element=<id>] | elements/<id>]?token=<token> opens that project's checkout, and the changeset or element it names, never the process's default checkout.
-  attributes:
-    requirementType: functional
-    priority: critical
-  metadata:
-    created_at: 2026-11-24T11:32:08.549Z
-    updated_at: 2026-11-24T11:32:08.549Z
+    created_at: 2026-11-19T17:48:57.905Z
+    updated_at: 2026-11-19T17:48:57.905Z
     version: 1
 motivation.requirement.keep-checkouts-apart-in-one-browser:
   id: 04024be1-6b1f-423c-afb7-b4e5025fe38a
@@ -247,50 +211,50 @@ motivation.requirement.keep-checkouts-apart-in-one-browser:
     created_at: 2026-11-24T11:32:08.563Z
     updated_at: 2026-11-24T11:32:08.563Z
     version: 1
-motivation.requirement.apply-shows-commit-progress:
-  id: 761abe82-9568-4f4d-9e08-6fe21b4d71bf
-  path: motivation.requirement.apply-shows-commit-progress
+motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes:
+  id: d540c08d-7fdd-496e-9b61-83110acc7fd4
+  path: motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Apply shows commit progress
-  description: While a changeset commits, the person who pressed Apply sees how far it has got (applied of total, and the phase when the server says), or at least that it is still working on a dr CLI that reports no progress; Apply stays shut until the commit answers. Progress is announced to assistive technology now and then, not on every update.
+  name: Navigation Routes Show on Demand Without Moving Nodes
+  description: Navigation routes are orthogonal traces from a port on the source box to a port on the target box, clear of every other node, never sharing a segment, drawn as few bends as possible. They are hidden until a page or sub-view is hovered or selected, revealing that node's routes (a collapsed page also its sub-views' routes) without moving any node. A route's label shows only in focus.
   attributes:
     requirementType: functional
-    priority: medium
+    priority: high
   metadata:
-    created_at: 2026-11-24T14:08:44.664Z
-    updated_at: 2026-11-24T14:08:44.664Z
+    created_at: 2026-12-12T13:33:19.062Z
+    updated_at: 2026-12-12T13:33:19.062Z
     version: 1
-motivation.requirement.back-and-forward-replay-graph-moves:
-  id: fec40970-aab2-4c49-bcea-fa3931e19d6d
-  path: motivation.requirement.back-and-forward-replay-graph-moves
+motivation.requirement.only-the-servers-allowed-moves-are-offered:
+  id: 283499d0-d88e-4983-bb47-7124e1d39ba6
+  path: motivation.requirement.only-the-servers-allowed-moves-are-offered
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Back and Forward replay graph moves
-  description: In the Model, Schema, Impact, by-type lanes and Architecture views, Back undoes the last graph move (selection, recentre, focus, expand) and Forward redoes it, with the viewport restored; a copied URL reopens that state; panning and zooming alone never add history entries (#619).
+  name: Only the server's allowed moves are offered
+  description: "The viewer offers Apply and Discard for a changeset only when the dr CLI's actions allow them, and treats each changeset by its declared purpose: a verification record is never offered as a plan to apply. An older dr CLI that sends no purpose or actions keeps today's behaviour."
   attributes:
     requirementType: functional
-    priority: medium
+    priority: high
   metadata:
-    created_at: 2026-11-24T15:09:41.757Z
-    updated_at: 2026-11-24T15:09:41.757Z
+    created_at: 2026-11-18T19:25:24.476Z
+    updated_at: 2026-11-18T19:25:24.476Z
     version: 1
-motivation.requirement.writing-in-progress-shows-before-apply:
-  id: 91b43304-8974-4f14-8fb9-1c59885aeada
-  path: motivation.requirement.writing-in-progress-shows-before-apply
+motivation.requirement.open-the-checkout-a-link-names:
+  id: 869a6b2b-efc7-4456-a407-71236fde940f
+  path: motivation.requirement.open-the-checkout-a-link-names
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Writing in progress shows before Apply
-  description: A reviewer is told, before confirming Apply, when something is still writing to a staged changeset's files (a snapshot that ages out), and can check again; the warning never blocks Apply.
+  name: Open the Checkout a Link Names
+  description: A viewer link from the dr CLI's central process (review_open, project_status, dr visualize) of the form /#/p/<project>/c/<checkout>/[changesets/<id>[?element=<id>] | elements/<id>]?token=<token> opens that project's checkout, and the changeset or element it names, never the process's default checkout.
   attributes:
     requirementType: functional
-    priority: medium
+    priority: critical
   metadata:
-    created_at: 2026-12-04T18:41:34.846Z
-    updated_at: 2026-12-04T18:41:34.846Z
+    created_at: 2026-11-24T11:32:08.549Z
+    updated_at: 2026-11-24T11:32:08.549Z
     version: 1
 motivation.requirement.pages-form-a-tree-and-sub-views-fan-beside-their-page:
   id: b61ddde6-5086-42bb-ad68-49f143c558f8
@@ -307,35 +271,35 @@ motivation.requirement.pages-form-a-tree-and-sub-views-fan-beside-their-page:
     created_at: 2026-12-12T13:33:19.061Z
     updated_at: 2026-12-12T13:33:19.061Z
     version: 1
-motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes:
-  id: d540c08d-7fdd-496e-9b61-83110acc7fd4
-  path: motivation.requirement.navigation-routes-show-on-demand-without-moving-nodes
+motivation.requirement.plan-outcome-reads-as-architecture:
+  id: 9e020955-3466-4dc5-b222-7989b4c5c39f
+  path: motivation.requirement.plan-outcome-reads-as-architecture
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Navigation Routes Show on Demand Without Moving Nodes
-  description: Navigation routes are orthogonal traces from a port on the source box to a port on the target box, clear of every other node, never sharing a segment, drawn as few bends as possible. They are hidden until a page or sub-view is hovered or selected, revealing that node's routes (a collapsed page also its sub-views' routes) without moving any node. A route's label shows only in focus.
+  name: Plan outcome reads as architecture
+  description: "A person can see, on the C4 diagrams, whether a plan was built as planned: which planned boxes and arrows were built, which were not, and what was built that the plan didn't name. The verdicts are the ones the dr CLI's plan verification gives, never a second matcher of the viewer's own."
   attributes:
     requirementType: functional
     priority: high
   metadata:
-    created_at: 2026-12-12T13:33:19.062Z
-    updated_at: 2026-12-12T13:33:19.062Z
+    created_at: 2026-11-23T16:33:54.225Z
+    updated_at: 2026-11-23T16:33:54.225Z
     version: 1
-motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate:
-  id: d6d456a2-617e-4375-9c08-569a2f92e0e6
-  path: motivation.requirement.degenerate-navigation-data-stays-visibly-degenerate
+motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match:
+  id: f4b7b8f3-0e69-462b-9397-f0529483f85e
+  path: motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Degenerate Navigation Data Stays Visibly Degenerate
-  description: A model with no route hierarchy, no page-to-route bindings or no navigation links is drawn as the flat row or orphan block it is, with the summary naming why. The map never infers pages, parents or routes the model does not state.
+  name: Searching the Navigation map expands the pages holding a match
+  description: Finding a name on the Navigation map expands every page that holds a matching sub-view and highlights the match, using the viewer's search tiers; clearing the search restores the reader's own expand and collapse.
   attributes:
-    requirementType: non-functional
+    requirementType: functional
     priority: medium
   metadata:
-    created_at: 2026-12-12T13:33:19.062Z
-    updated_at: 2026-12-12T13:33:19.062Z
+    created_at: 2026-12-13T11:37:41.687Z
+    updated_at: 2026-12-13T11:37:41.687Z
     version: 1
 motivation.requirement.selecting-a-navigation-edge-shows-what-triggers-it:
   id: edf5c829-5dc2-432f-b94d-e381f28feb31
@@ -382,18 +346,54 @@ motivation.requirement.the-navigation-maps-selection-and-level-are-in-the-url:
     created_at: 2026-12-13T11:37:41.686Z
     updated_at: 2026-12-13T11:37:41.686Z
     version: 1
-motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match:
-  id: f4b7b8f3-0e69-462b-9397-f0529483f85e
-  path: motivation.requirement.searching-the-navigation-map-expands-the-pages-holding-a-match
+motivation.requirement.viewer-covers-every-spec-layer:
+  id: f8781526-b50a-47a4-9ec1-49b7bf05f9ba
+  path: motivation.requirement.viewer-covers-every-spec-layer
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Searching the Navigation map expands the pages holding a match
-  description: Finding a name on the Navigation map expands every page that holds a matching sub-view and highlights the match, using the viewer's search tiers; clearing the search restores the reader's own expand and collapse.
+  name: Viewer covers every spec layer
+  description: Every layer in the DR spec the server reports has a colour, a label and a place in the layer order; nothing falls back to grey, and no count of layers is written into the UI.
+  attributes:
+    requirementType: functional
+    priority: high
+    documentation: Spec 0.12+ has 13 layers with Product as layer 3; the viewer knew 12, so Product elements rendered with a grey swatch and the left rail said '12 layers'.
+  metadata:
+    created_at: 2026-11-17T22:03:39.519Z
+    updated_at: 2026-11-17T22:03:39.519Z
+    version: 1
+motivation.requirement.wcag-21-aa-compliance:
+  id: 9df37bbd-8ffd-4d80-899f-9437aa03282a
+  path: motivation.requirement.wcag-21-aa-compliance
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: WCAG 2.1 AA Compliance
+  description: All interactive components must pass axe-core automated accessibility testing and meet WCAG 2.1 Level AA; verified via @axe-core/playwright in tests/e2e/a11y.spec.ts against every view in light + dark canvas mode
+  attributes:
+    requirementType: quality
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: CLAUDE.md
+        symbol: Accessibility Standards (WCAG 2.1 AA)
+  metadata:
+    created_at: 2026-03-20T13:41:28.155Z
+    updated_at: 2026-03-20T13:41:28.156Z
+    version: 1
+motivation.requirement.writing-in-progress-shows-before-apply:
+  id: 91b43304-8974-4f14-8fb9-1c59885aeada
+  path: motivation.requirement.writing-in-progress-shows-before-apply
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Writing in progress shows before Apply
+  description: A reviewer is told, before confirming Apply, when something is still writing to a staged changeset's files (a snapshot that ages out), and can check again; the warning never blocks Apply.
   attributes:
     requirementType: functional
     priority: medium
   metadata:
-    created_at: 2026-12-13T11:37:41.687Z
-    updated_at: 2026-12-13T11:37:41.687Z
+    created_at: 2026-12-04T18:41:34.846Z
+    updated_at: 2026-12-04T18:41:34.846Z
     version: 1
