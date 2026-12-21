@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **The API spec copy matches the CLI again** (documentation_robotics#2369): `docs/api-spec.yaml` gains the health response's `handover` flag (`dr serve --restart`, CLI 0.23.0 on), which the CI sync check reported.
+- **The E2E server script stops the DR process it started, however the run ends** (documentation_robotics#2412): `scripts/e2e-server.sh` stopped it on SIGTERM, but a SIGKILL of the script (Playwright's fallback, a crashed runner) left the `dr serve --foreground` launcher and its process running. A watcher in its own process group now stops them once the script is gone. It stops only the launcher it started and that launcher's child, never one found by name, the process group or `dr serve --stop`, so a DR process of your own is left alone. A unit test runs the script against a stand-in `dr`, with a bystander process, on SIGTERM and on SIGKILL.
+
 ## [0.26.0] - 2026-12-13
 
 Export for the Dynamic diagram and a steadier E2E suite. Built on heimdall-ui 0.24.1. Running the E2E suite now needs a dr CLI of 0.18.0 or later; the viewer itself needs no CLI change.

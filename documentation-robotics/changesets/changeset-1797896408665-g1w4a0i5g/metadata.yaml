@@ -1,0 +1,14 @@
+id: changeset-1797896408665-g1w4a0i5g
+name: as-built-2412
+description: "As-built record of the #2412 build"
+created: 2026-12-21T23:40:08.679Z
+modified: 2026-12-21T23:40:18.699Z
+status: recorded
+baseSnapshot: v2:sha256:1c2d1d6dc4b34337d10783f6cf5bdc5f513884b0ae8e5bac164e9a6b80eba89c
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797896393184-8e09b7sji
+scope:
+  since: a8e3e36d641d5daeec31ee23cb08c330ed402539
+  codeCommit: 8b22b906fdd7efd941a4225ca3db820a6e7874ec
