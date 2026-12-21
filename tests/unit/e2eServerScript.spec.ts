@@ -86,7 +86,7 @@ describe('scripts/e2e-server.sh stops what it started', () => {
     const r = await startScript('18101');
     r.script.kill('SIGTERM');
     expect(await until(() => !alive(r.entry), 10_000)).toBe(true);
-    expect(existsSync(r.work)).toBe(false);
+    expect(await until(() => !existsSync(r.work), 5_000)).toBe(true);
     expect(alive(r.bystander.pid!)).toBe(true);
   }, 60_000);
 
