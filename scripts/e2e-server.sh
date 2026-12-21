@@ -22,10 +22,10 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PORT="${E2E_PORT:-8099}"
 DR="${DR_CLI:-dr}"
-BUNDLE="$ROOT/dist/embedded/dr-viewer-bundle"
+BUNDLE="${E2E_BUNDLE:-$ROOT/dist/embedded/dr-viewer-bundle}"
 WORK="${TMPDIR:-/tmp}"
 WORK="${WORK%/}/dr-viewer-e2e-$PORT"
-INFO="$ROOT/tests/e2e/.server.json"
+INFO="${E2E_INFO:-$ROOT/tests/e2e/.server.json}"
 
 # An older CLI answers `serve --help` with its root help and exit 0, so look for the subcommand's own usage,
 # and for the test mode's flags.
@@ -71,9 +71,46 @@ cd "$WORK/repo"
 $DR serve --foreground --json --port "$PORT" --state-dir "$WORK/state" --token-file "$WORK/token" \
   --viewer-path "$BUNDLE" > "$WORK/ready.json" &
 SERVER=$!
+# What this script starts, and only that, is what it stops: $SERVER (the `dr serve --foreground` launcher, which
+# forwards SIGTERM to its process) and the DR process that launcher spawned (its pid is in ready.json, and it is
+# checked to be the launcher's child). Never a process found by name, the process group or `dr serve --stop`,
+# which could reach a DR process of the user's own (documentation_robotics#2412).
+stop_server() {
+  local entry="" p
+  entry="$(sed -n 's/.*"pid":\([0-9][0-9]*\).*/\1/p' "$WORK/ready.json" 2>/dev/null | head -n 1)"
+  kill "$SERVER" 2>/dev/null || true
+  if [ -n "$entry" ] && [ "$(ps -o ppid= -p "$entry" 2>/dev/null | tr -d ' ')" = "$SERVER" ]; then
+    kill "$entry" 2>/dev/null || true
+  else
+    entry=""
+  fi
+  for _ in $(seq 1 20); do
+    kill -0 "$SERVER" 2>/dev/null && continue_wait=1 || continue_wait=0
+    if [ -n "$entry" ] && kill -0 "$entry" 2>/dev/null; then continue_wait=1; fi
+    [ "$continue_wait" = 0 ] && break
+    sleep 0.25
+  done
+  for p in "$SERVER" $entry; do
+    if kill -0 "$p" 2>/dev/null; then kill -9 "$p" 2>/dev/null || true; fi
+  done
+  return 0
+}
 # Playwright stops the webServer with SIGTERM (gracefulShutdown in playwright.config.ts): stop dr serve and
 # remove the clone, the state dir, the token and the info file.
-trap 'kill "$SERVER" 2>/dev/null; wait "$SERVER" 2>/dev/null; rm -rf "$WORK" "$INFO"' EXIT INT TERM
+trap '[ -z "${WATCHER:-}" ] || kill "$WATCHER" 2>/dev/null; stop_server; wait "$SERVER" 2>/dev/null; rm -rf "$WORK" "$INFO"' EXIT INT TERM HUP
+
+# A SIGKILL on this script (Playwright's fallback, a crashed runner) runs no trap, and the CLI's own checks don't
+# see it: the launcher is still alive. So a watcher in its own process group (job control, so a group-wide SIGKILL
+# misses it) waits for this script to go, then stops what it started.
+SELF=$$
+set -m
+(
+  while kill -0 "$SELF" 2>/dev/null; do sleep 1; done
+  stop_server
+  rm -rf "$WORK" "$INFO"
+) >/dev/null 2>&1 &
+WATCHER=$!
+set +m
 
 # The process prints its one {"ready":true,...} line once it serves.
 for _ in $(seq 1 60); do

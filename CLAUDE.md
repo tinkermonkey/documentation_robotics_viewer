@@ -1030,7 +1030,7 @@ The Heimdall-era suite (Vitest + Playwright) — see [documentation/TESTING_STRA
   CI (`playwright.config.ts`): a test that passes only on its retry fails the job, so a flake is fixed at its cause
   (#749). E2E needs **dr CLI 0.18.0 or later** (`scripts/e2e-server.sh` checks): an older `dr serve` blocks its whole
   event loop for ~90 s on `GET .../layers/<layer>/report`, so the first node page stalls and every later test times
-  out on `page.goto` (#738). A Back/Forward race shows with `--repeat-each=20` on the one test.
+  out on `page.goto` (#738). A Back/Forward race shows with `--repeat-each=20` on the one test. The script stops only the `dr serve` it started (the launcher and its child by pid, never by name, process group or `dr serve --stop`), on SIGTERM and, through a watcher in its own process group, after a SIGKILL of the script too (`tests/unit/e2eServerScript.spec.ts`).
 
 Tests assert **our** code (transforms, adapter, store, composition, flows) — not Heimdall or the CLI. Add tests
 alongside changes; for UI behavior also verify live with chrome-devtools / CDP.
