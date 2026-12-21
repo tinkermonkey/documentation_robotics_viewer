@@ -1,0 +1,10 @@
+id: changeset-1797896393184-8e09b7sji
+name: e2e-script-stops-what-it-started
+description: "scripts/e2e-server.sh stops the DR process it started when the run ends, however it ends (documentation_robotics#2412). In scope: its unit-test sketches. Done when: the test cases are modelled."
+created: 2026-12-21T23:39:53.207Z
+modified: 2026-12-21T23:40:18.645Z
+status: committed
+baseSnapshot: v2:sha256:1c2d1d6dc4b34337d10783f6cf5bdc5f513884b0ae8e5bac164e9a6b80eba89c
+origin:
+  kind: plan
+purpose: plan

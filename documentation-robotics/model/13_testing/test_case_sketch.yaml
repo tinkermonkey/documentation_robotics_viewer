@@ -17602,6 +17602,42 @@ testing.testcasesketch.schema-view-toggling-the-same-layer-between-model-and-sch
     created_at: 2026-11-18T16:22:43.196Z
     updated_at: 2026-11-18T16:22:43.196Z
     version: 1
+testing.testcasesketch.scripts-e2e-server-sh-stops-what-it-started-after-a-sigkill-of-the-script-no-trap-runs-stops-its-8304442b:
+  id: 6240c60c-e3ab-4b8a-8acb-8e3fdc88110a
+  path: testing.testcasesketch.scripts-e2e-server-sh-stops-what-it-started-after-a-sigkill-of-the-script-no-trap-runs-stops-its-8304442b
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: scripts/e2e-server.sh stops what it started > after a SIGKILL of the script (no trap runs), stops its server and leaves a bystander
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/unit/e2eServerScript.spec.ts
+        symbol: scripts/e2e-server.sh stops what it started > after a SIGKILL of the script (no trap runs), stops its server and leaves a bystander
+  metadata:
+    created_at: 2026-12-21T23:39:53.890Z
+    updated_at: 2026-12-21T23:39:53.890Z
+    version: 1
+testing.testcasesketch.scripts-e2e-server-sh-stops-what-it-started-on-sigterm-stops-its-server-and-removes-its-files-and-57094afc:
+  id: 07828a9d-c9db-4edf-b735-9bb50dff113d
+  path: testing.testcasesketch.scripts-e2e-server-sh-stops-what-it-started-on-sigterm-stops-its-server-and-removes-its-files-and-57094afc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: scripts/e2e-server.sh stops what it started > on SIGTERM stops its server and removes its files, and leaves a bystander
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: tests/unit/e2eServerScript.spec.ts
+        symbol: scripts/e2e-server.sh stops what it started > on SIGTERM stops its server and removes its files, and leaves a bystander
+  metadata:
+    created_at: 2026-12-21T23:39:53.550Z
+    updated_at: 2026-12-21T23:39:53.550Z
+    version: 1
 testing.testcasesketch.search-index-groups-results-by-layer-in-spec-order-and-caps-them:
   id: 3348552d-5e7f-44cf-b602-3759a24555d5
   path: testing.testcasesketch.search-index-groups-results-by-layer-in-spec-order-and-caps-them
