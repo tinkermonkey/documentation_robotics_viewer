@@ -73,7 +73,7 @@ describe('EdgeInspector — predicate tooltip on the edge badge', () => {
 describe('EdgeInspector — cross-view navigation', () => {
   // fireEvent.click (not userEvent.click) throughout — each badge sits inside
   // a NodeTypeBadge/PredicateTooltip hover-tracked RichTooltip overlay (see
-  // the identical gotcha noted in PageView.spec.tsx / CLAUDE.md).
+  // the identical gotcha noted in PageView.spec.tsx / docs/CODEBASE.md).
   it('clicking the source kind badge navigates to that type\'s Schema entry', async () => {
     renderEdgeSelection();
 

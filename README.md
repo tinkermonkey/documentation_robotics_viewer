@@ -26,7 +26,7 @@ TanStack Router + TanStack Query, and Zustand 5.
 - **DrBot**: live chat with the model's agent, in a floating or docked panel.
 - Search across elements and node types, light and dark canvas, deep links for every selection.
 
-[CLAUDE.md](CLAUDE.md) describes each feature and the code behind it in detail.
+[docs/CODEBASE.md](docs/CODEBASE.md) describes each feature and the code behind it in detail.
 
 ## Project structure
 
@@ -149,8 +149,8 @@ GitHub Actions, in [.github/workflows](.github/workflows):
 ## Documentation
 
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release.
-- [CLAUDE.md](CLAUDE.md): each feature and the code behind it, in detail (written for coding agents, readable by
-  anyone).
+- [docs/CODEBASE.md](docs/CODEBASE.md): each feature and the code behind it, in detail (written for coding agents,
+  readable by anyone). [CLAUDE.md](CLAUDE.md) holds the rules agents read before any change.
 - [docs/api-spec.yaml](docs/api-spec.yaml): the dr CLI's REST API the viewer reads.
 - [documentation-robotics/](documentation-robotics/): the viewer's own DR model; the viewer can show it.
 - [design/](design/): design references (HTML prototypes) for some of the views.

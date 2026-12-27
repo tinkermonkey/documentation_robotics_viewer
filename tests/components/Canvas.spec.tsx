@@ -344,7 +344,7 @@ describe('Canvas — graph layout/display control strip', () => {
     expect(useUiStore.getState().showInterLayerNodes).toBe(false);
 
     // Flyout controls. Opened via focus and driven with fireEvent.click: see
-    // CLAUDE.md's Common Issues on user-event inside hover-tracked overlays.
+    // docs/CODEBASE.md's Common issues on user-event inside hover-tracked overlays.
     fireEvent.focus(screen.getByTestId('graph-controls-toggle'));
     fireEvent.click(within(screen.getByTestId('graph-boundaries-control')).getByRole('radio', { name: 'Off' }));
     expect(useUiStore.getState().showClusterBoundaries).toBe(false);

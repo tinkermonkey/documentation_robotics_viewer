@@ -33,7 +33,7 @@ The build rewrites the "Generated at" timestamp in `generatedApiClient.ts`. If t
 ls -lh dist/embedded/dr-viewer-bundle/assets/
 ```
 
-- `main-*.js`, `vendor-*.js` and one `main-*.css`; the C4 layout's `elk.bundled-*.js` is a separate chunk loaded on first use.
+- `main-*.js`, `vendor-*.js` and one `main-*.css`.
 - The Inter / JetBrains Mono `woff2` files sit in `assets/` (imported from `@tinkermonkey/heimdall-ui/fonts`).
 
 ## Serve it
@@ -42,7 +42,7 @@ ls -lh dist/embedded/dr-viewer-bundle/assets/
 dr serve --foreground --viewer-path dist/embedded/dr-viewer-bundle
 ```
 
-Open the link it prints (the token is in the fragment). See CLAUDE.md "Data / API" for a scratch farm.
+Open the link it prints (the token is in the fragment). See `docs/CODEBASE.md` "Auth" for a scratch farm.
 
 ## Before you finish
 

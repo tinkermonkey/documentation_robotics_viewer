@@ -55,6 +55,13 @@ export interface paths {
                             drBotTurns?: number;
                             /** @description Checkout contexts loaded now. Only with the auth token */
                             loadedCheckouts?: number;
+                            /** @description The MCP tool calls running now, longest first, with the seconds each has run. Only with the auth token */
+                            toolCalls?: {
+                                tool: string;
+                                seconds: number;
+                            }[];
+                            /** @description True when the process can hand over to a new one on the same port (`dr serve --restart`, CLI 0.23.0 on) */
+                            handover?: boolean;
                         };
                     };
                 };
