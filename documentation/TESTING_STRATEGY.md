@@ -3,7 +3,7 @@
 The plan for the Vitest + Playwright suite that replaced the earlier Playwright + Storybook one in the Heimdall
 UX rebuild (June 2026). Its goals and priorities still describe the suite; the file lists and the `dr visualize`
 backend below are from that plan. The suite has grown well past them and now runs against `dr serve`
-(`scripts/e2e-server.sh`); [CLAUDE.md](../CLAUDE.md) "Testing" describes it as it is.
+(`scripts/e2e-server.sh`); [docs/CODEBASE.md](../docs/CODEBASE.md) "Testing" describes it as it is.
 
 ## Goals & philosophy
 

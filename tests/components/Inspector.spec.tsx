@@ -112,7 +112,7 @@ describe('Inspector — kind badge cross-view navigation', () => {
     const badge = await screen.findByTestId('inspector-kind-tooltip');
     // fireEvent.click, not userEvent.click — the badge sits inside
     // NodeTypeBadge's hover-tracked RichTooltip overlay (see the identical
-    // gotcha noted in PageView.spec.tsx / CLAUDE.md).
+    // gotcha noted in PageView.spec.tsx / docs/CODEBASE.md).
     fireEvent.click(within(badge).getByText('applicationservice'));
 
     const s = useUiStore.getState();

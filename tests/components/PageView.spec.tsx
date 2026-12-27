@@ -136,7 +136,7 @@ describe('PageView — table row navigation', () => {
   // hover-tracked RichTooltip overlay, and happy-dom/user-event doesn't
   // reliably exclude that shared ancestor when synthesizing the pointer path
   // to the target, so a spurious mouseleave can suppress the click (see
-  // CLAUDE.md's "userEvent.click() on a 2nd element inside a hover-tracked
+  // docs/CODEBASE.md's "userEvent.click() on a 2nd element inside a hover-tracked
   // overlay" gotcha — confirmed as a test-environment artifact, not a product
   // bug, by the fact fireEvent.click reaches the exact same onClick handler).
   it('clicking a row\'s fallback cell calls navigateToElement using the row\'s own target', () => {
